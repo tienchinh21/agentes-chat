@@ -1,0 +1,3120 @@
+{
+  "app": {
+    "failed": "Thao tác không thành công. Hãy thử lại.",
+    "send": "Gửi"
+  },
+  "categories": {
+    "where": "Nơi #{{channel}} hiện",
+    "whereHelp": "Thay đổi cho mọi người. Ai tham gia kênh vẫn giữ nguyên.",
+    "order": "Vị trí trong danh sách",
+    "up": "Di chuyển lên",
+    "down": "Di chuyển xuống",
+    "channelPosition": "{{at}} trên {{count}}."
+  },
+  "blocks": {
+    "send": "Gửi",
+    "more": "Thêm",
+    "thousand": "k",
+    "building": "Đang tổng hợp…",
+    "openBig": "Mở toàn màn hình",
+    "keep": "Lưu vào Drive",
+    "kept": "Đã lưu vào Drive",
+    "wake": "Chạm để mở",
+    "pageTitle": "Khối có mã riêng",
+    "pageBody": "Khối này chạy tách biệt với ứng dụng, không có quyền truy cập tài khoản của bạn hay internet.",
+    "runPage": "Mở khối",
+    "goesTo": "Gửi tới {{name}}:",
+    "sentAt": "Bạn đã gửi lúc {{time}}",
+    "sendFailed": "Thao tác không thành công. Hãy thử lại.",
+    "someone": "Ai đó",
+    "pollCloses": "Đóng vào {{time}}",
+    "pollClosed": "Đã đóng bình chọn",
+    "pollMultiple": "Bạn có thể chọn nhiều phương án.",
+    "pollAnswered_other": "{{count}} trên {{total}} đã trả lời",
+    "voteFailed": "Không gửi được phiếu chọn của bạn."
+  },
+  "choices": {
+    "step": "{{step}}/{{total}}",
+    "back": "Quay lại",
+    "next": "Sắp tới",
+    "close": "Đóng",
+    "closed": "{{title}} · đã đóng",
+    "reopen": "Hiện lại",
+    "answeredBy": "{{name}} đã chọn",
+    "failed": "Không gửi được lựa chọn của bạn. Hãy thử lại.",
+    "tooLongFix": "Hãy rút ngắn câu trả lời."
+  },
+  "chart": {
+    "table": "Bảng",
+    "item": "Mục",
+    "share": "Chia sẻ",
+    "gone": "Biểu đồ này không còn mở."
+  },
+  "code": {
+    "label": "Mã",
+    "copy": "Sao chép mã",
+    "copied": "Đã sao chép",
+    "fullScreen": "Toàn màn hình",
+    "wrap": "Xuống dòng tự động",
+    "raw": "Thô",
+    "more": "Xem cả {{count}} dòng",
+    "gone": "Mã này không còn mở."
+  },
+  "time": {
+    "today": "Hôm nay",
+    "yesterday": "Hôm qua",
+    "justNow": "bây giờ",
+    "minutesAgo_other": "{{count}} phút trước",
+    "hoursAgo_other": "{{count}} giờ trước",
+    "daysAgo_other": "{{count}} ngày trước",
+    "short": {
+      "now": "bây giờ",
+      "minutes": "{{count}} phút",
+      "hours": "{{count}} giờ",
+      "days": "{{count}} ngày"
+    }
+  },
+  "names": {
+    "two": "{{first}} và {{second}}",
+    "more": "{{first}}, {{second}} và {{count}} người khác"
+  },
+  "tabs": {
+    "chats": "Trò chuyện",
+    "threads": "Chuỗi hội thoại",
+    "agents": "Tác nhân",
+    "activity": "Hộp thư đến",
+    "search": "Tìm kiếm",
+    "withCount": "{{label}}, {{count}}"
+  },
+  "home": {
+    "greeting": {
+      "morning": "Chào buổi sáng, {{name}}",
+      "afternoon": "Chào buổi chiều, {{name}}",
+      "evening": "Chào buổi tối, {{name}}"
+    },
+    "hello": {
+      "morning": "Chào buổi sáng",
+      "afternoon": "Chào buổi chiều",
+      "evening": "Chào buổi tối"
+    },
+    "waiting": "Đang chờ bạn",
+    "workingNow": "Đang làm việc",
+    "missionTitle": "Nhiệm vụ {{title}}",
+    "directChat": "Trò chuyện trực tiếp"
+  },
+  "approval": {
+    "asksIn": "xin bạn phê duyệt · #{{channel}}",
+    "asksYou": "xin bạn phê duyệt",
+    "expiresIn_other": "hết hạn sau {{count}} phút",
+    "refuse": "Từ chối",
+    "approve": "Phê duyệt",
+    "hold": "Giữ để phê duyệt",
+    "holdNote": "Rủi ro cao: giữ nút một giây.",
+    "tapNote": "Phê duyệt sẽ thực hiện ngay.",
+    "tapNoteAhead": "Phê duyệt ngay bây giờ sẽ áp dụng cho {{when}}.",
+    "refuseTitle": "Từ chối yêu cầu",
+    "refuseAsk": "Từ chối yêu cầu?",
+    "leaves": "đi ra ngoài công ty",
+    "leavesPersonal": "đi ra ngoài không gian làm việc của bạn",
+    "refuseWhyF": "{{name}} học từ lý do. Tùy chọn.",
+    "refuseWhyM": "{{name}} học từ lý do. Tùy chọn.",
+    "sheet": {
+      "title": "Yêu cầu",
+      "request": "Yêu cầu",
+      "why": "Lý do",
+      "service": "Dịch vụ",
+      "nextTime": "Lần sau"
+    },
+    "whyPlaceholderF": "Vì sao? Tùy chọn, nhưng {{name}} học từ đó",
+    "whyPlaceholderM": "Vì sao? Tùy chọn, nhưng {{name}} học từ đó",
+    "approved": "Đã phê duyệt",
+    "approvedSubF": "{{name}} đang xử lý.",
+    "approvedSubM": "{{name}} đang xử lý.",
+    "approvedAhead": "Nó tự chạy {{when}}, không hỏi lại.",
+    "refused": "Đã từ chối",
+    "refusedSubF": "{{name}} sẽ nhớ lần sau.",
+    "refusedSubM": "{{name}} sẽ nhớ lần sau.",
+    "alwaysUndoF": "Để hoàn tác, mở hồ sơ của cô ấy, trong Luôn phê duyệt.",
+    "alwaysUndoM": "Để hoàn tác, mở hồ sơ của anh ấy, trong Luôn phê duyệt.",
+    "via": "Qua",
+    "why": "{{name}} đã nói trước đó: “{{text}}”",
+    "saidText": "“{{text}}”",
+    "answers": "Trả lời “{{subject}}”",
+    "answersFrom": "Trả lời “{{subject}}”, từ {{from}}",
+    "forwards": "Chuyển tiếp “{{subject}}”",
+    "forwardsFrom": "Chuyển tiếp “{{subject}}”, từ {{from}}",
+    "onlyOwner": "Chỉ {{name}} hoặc quản trị viên mới quyết định được.",
+    "onlyOwnerRole": "Chỉ người giữ {{role}} hoặc quản trị viên mới quyết định được.",
+    "onlyAdmins": "Chỉ quản trị viên mới quyết định được.",
+    "notFound": "Yêu cầu này không còn tồn tại hoặc bạn không thấy được.",
+    "trait": {
+      "production": "Cho mọi người, trên môi trường thật",
+      "irreversible": "Không thể hoàn tác",
+      "reversible": "Có thể hoàn tác",
+      "external": "Rời khỏi công ty",
+      "externalPersonal": "Ra khỏi không gian làm việc của bạn",
+      "unsent": "Không có gì được gửi đi",
+      "deletable": "Có thể xóa"
+    },
+    "status": {
+      "approved": "Đã phê duyệt.",
+      "refused": "Đã từ chối.",
+      "expired": "Hết hạn không có trả lời.",
+      "canceled": "Tác nhân đã hủy yêu cầu.",
+      "scheduled": "Đã phê duyệt. Hành động tự chạy {{when}}."
+    }
+  },
+  "chats": {
+    "title": "Trò chuyện",
+    "serverError": {
+      "offline": "Không có internet trên điện thoại của bạn.",
+      "answered": "{{host}} đã phản hồi, nhưng cuộc trò chuyện của bạn không tải được. Thử lại sau giây lát.",
+      "text": "Nó có thể đang ngừng hoặc ngoài mạng của bạn. Cuộc trò chuyện của bạn tự hiện khi nó trở lại.",
+      "kept": "Đang hiện những gì đã có trong ứng dụng."
+    },
+    "pinned": "Đã ghim",
+    "recent": "Gần đây",
+    "view": {
+      "title": "Hiện cuộc trò chuyện",
+      "sectors": "Khu vực",
+      "dms": "Tin nhắn trực tiếp",
+      "channels": "Kênh"
+    },
+    "seeAll": "Xem mọi cuộc trò chuyện",
+    "splitEmpty": "Cuộc trò chuyện của bạn mở ở đây.",
+    "wait": {
+      "verb": {
+        "approval": "cần bạn đồng ý",
+        "question": "có câu hỏi",
+        "mission": "muốn bạn đánh giá"
+      },
+      "line": "{{name}} {{verb}}",
+      "chip": {
+        "approval": "Phê duyệt",
+        "question": "Câu hỏi",
+        "mission": "Nhiệm vụ"
+      },
+      "review": "Xem xét",
+      "more_other": "và {{count}} cái khác đang chờ bạn",
+      "open": "Xem những gì đang chờ bạn"
+    },
+    "thread": "Luồng",
+    "missionState": {
+      "working": "đang làm việc…",
+      "waiting": "Đang chờ bạn",
+      "paused": "Đã tạm dừng",
+      "done": "Xong",
+      "canceled": "Đã hủy",
+      "active": "Đang tiến hành",
+      "proposed": "Đã đề xuất"
+    },
+    "sayHi": "Chào {{name}}.",
+    "channelEmpty": "Chưa có tin nhắn. Hãy bắt đầu cuộc trò chuyện.",
+    "closed": "Đã đóng",
+    "working": "đang làm việc…",
+    "missionProgress": "{{done}} trên {{total}} mục",
+    "missionIn": "Nhiệm vụ trong {{where}}",
+    "missionWith": "Nhiệm vụ với {{who}}",
+    "mission": "Nhiệm vụ",
+    "unreadLabel_other": "{{count}} chưa đọc",
+    "newChannel": "Kênh mới",
+    "newChannelHint": "Cho một nhóm hoặc một chủ đề",
+    "channelPlaceholder": "Tên kênh, ví dụ marketing",
+    "createChannel": "Tạo kênh",
+    "newChannelHintPersonal": "Cho một chủ đề, với nhiều tác nhân",
+    "channelPlaceholderPersonal": "Tên, ví dụ du lịch",
+    "createChannelPersonal": "Tạo cuộc trò chuyện nhóm",
+    "waitIn": "trong {{where}}",
+    "workingNowLine_other": "{{count}} tác nhân đang làm việc",
+    "nobodyWorking": "Hiện không có tác nhân nào đang làm việc",
+    "workingOne": "{{name}} đang làm việc",
+    "swipe": {
+      "mute": "Tắt tiếng",
+      "unmute": "Bật tiếng"
+    },
+    "first": {
+      "title": "Bắt đầu với tác nhân đầu tiên",
+      "subtitle": "Đặt tên và cho biết nó làm gì. Nó hiện ở đây, dưới dạng cuộc trò chuyện.",
+      "examples": "Ví dụ về những gì nó làm được",
+      "example": {
+        "support": {
+          "title": "Trả lời khách hàng",
+          "hint": "Trả lời câu hỏi và gọi bạn khi gấp",
+          "what": "Trả lời câu hỏi của khách và gọi tôi khi có việc gấp"
+        },
+        "reports": {
+          "title": "Viết báo cáo",
+          "hint": "Tập hợp các con số và đưa bạn một tài liệu",
+          "what": "Tập hợp số liệu tuần và đưa tôi một báo cáo"
+        },
+        "weekly": {
+          "title": "Làm điều gì đó mỗi tuần",
+          "hint": "Hỏi trong cuộc trò chuyện: “mỗi thứ Hai, gửi tôi…”",
+          "what": "Mỗi sáng thứ Hai, gửi tôi tóm tắt những gì đã xảy ra tuần đó"
+        }
+      }
+    }
+  },
+  "new": {
+    "title": "Mới",
+    "chat": "Trò chuyện với…",
+    "name": "Tên",
+    "channelFine": "Cho một nhóm hoặc một chủ đề.",
+    "channelPersonal": "Cuộc trò chuyện nhóm",
+    "channelFinePersonal": "Cho một chủ đề, với nhiều tác nhân.",
+    "chatSearch": "Tìm một người hoặc một tác nhân",
+    "to": "Đến:",
+    "people": "Mọi người",
+    "search": "Người hoặc tác nhân",
+    "agentHint": "Một tên và việc nó làm",
+    "create": "Tạo",
+    "chatShort": "Hội thoại",
+    "chatHint": "Một người hoặc một tác nhân",
+    "taskHint": "Với người phụ trách và hạn chót",
+    "routineHint": "Một tác nhân tự làm theo lịch",
+    "wikiPage": "Trang wiki",
+    "wikiHint": "Cho nhóm và tác nhân đọc",
+    "wikiHintPersonal": "Cho tác nhân của bạn đọc",
+    "inviteHint": "Qua email hoặc đường dẫn",
+    "agent": {
+      "question": "Nó sẽ làm gì?"
+    }
+  },
+  "along": {
+    "agent": "Một tác nhân",
+    "waits": "{{name}} · đang chờ bạn",
+    "on": "{{name}} · {{what}}",
+    "working": "{{name}} đang làm việc",
+    "more": "+{{count}}"
+  },
+  "share": {
+    "title": "Chia sẻ",
+    "to": "Đến",
+    "line": "Thêm một dòng, nếu bạn muốn",
+    "send": "Gửi cho {{name}}",
+    "pick": "Chọn một tác nhân",
+    "more": "+{{count}}",
+    "firstTen": "{{count}} cái đầu đi trong tin nhắn này.",
+    "waiting": "Đang nhận…",
+    "nothing": "Không có gì để chia sẻ",
+    "nothingHint": "Mở thứ bạn muốn gửi và chạm Chia sẻ.",
+    "noAgents": "Chưa có tác nhân nào",
+    "noAgentsHint": "Tạo một cái và nó hiện ở đây, sẵn sàng nhận.",
+    "createAgent": "Tạo tác nhân"
+  },
+  "voice": {
+    "slideToCancel": "vuốt để hủy",
+    "slideUpToLock": "vuốt lên để khóa",
+    "locked": "Đã khóa",
+    "recording": "Đang ghi âm",
+    "discard": "Xóa",
+    "send": "Gửi",
+    "seeAll": "Xem tất cả"
+  },
+  "chat": {
+    "someone": "Ai đó",
+    "handedTo": "Đã bàn giao cho {{name}}",
+    "pairAsked": "{{from}} đã hỏi",
+    "messageTo": "Nhắn tin {{name}}",
+    "messageIn": "Nhắn {{channel}}",
+    "reply": "Trả lời",
+    "people_other": "{{count}} người",
+    "agentsHere_other": "{{count}} tác nhân",
+    "threadIn": "Chuỗi thảo luận trong #{{channel}}",
+    "closedThreadIn": "Chuỗi hội thoại đã đóng trong #{{channel}}",
+    "missionIn": "Nhiệm vụ trong #{{channel}}",
+    "threadWith": "Chuỗi hội thoại với {{name}}",
+    "closedThreadWith": "Chuỗi hội thoại đã đóng với {{name}}",
+    "missionWith": "Nhiệm vụ với {{name}}",
+    "startedIn": "Bắt đầu trong #{{channel}}",
+    "startedWith": "Bắt đầu trong cuộc trò chuyện với {{name}}",
+    "replies_other": "{{count}} trả lời",
+    "repliesWord_other": "trả lời",
+    "dayAt": "{{day}} {{time}}",
+    "thread": "Luồng",
+    "closed": "đã đóng",
+    "options": "Tùy chọn",
+    "profile": "Hồ sơ",
+    "here_other": "{{count}} người ở đây",
+    "membersAdd": "Thêm",
+    "membersAdded_other": "Đã thêm {{count}} người vào #{{channel}}",
+    "memberRemoved": "{{name}} đã ra khỏi #{{channel}}",
+    "muted": "Đã tắt thông báo #{{channel}}",
+    "unmuted": "Đã bật thông báo #{{channel}}",
+    "headerAgent": "{{who}}. Mở hồ sơ",
+    "headerChannel": "{{who}}. Tùy chọn",
+    "headerMembers": "{{who}}. Xem ai đang ở đây",
+    "switchHint": "Giữ để chuyển cuộc trò chuyện",
+    "switchTitle": "Chuyển cuộc trò chuyện",
+    "switchSearch": "Tìm cuộc trò chuyện",
+    "switchAgents": "Tác nhân",
+    "switchChannels": "Kênh",
+    "switchPeople": "Mọi người",
+    "switchNone": "Không có cuộc trò chuyện nào tên đó.",
+    "switchWorking": "đang làm việc",
+    "join": "Tham gia kênh",
+    "sending": "Đang gửi…",
+    "toLatest": "Đi đến tin nhắn mới nhất",
+    "toLatestNew": "Đi đến tin nhắn mới nhất: {{text}}",
+    "stopAgent": "Dừng {{name}}",
+    "offlineWait": "Sẽ gửi đi khi có kết nối lại",
+    "steer": {
+      "waiting": "{{name}} sẽ đọc ở lần tạm dừng tiếp theo",
+      "computer": "{{name}} sẽ đọc khi nhận được máy tính",
+      "now": "{{name}} đã dừng để đọc",
+      "delivered": "{{name}} đã nhận",
+      "held": "{{name}} sẽ đọc sau quyết định của bạn",
+      "read": "{{name}} đã đọc",
+      "resolved": "{{name}} đã đóng yêu cầu hỗ trợ"
+    },
+    "stopped": {
+      "byYou": "Đã dừng tại đây",
+      "by": "{{name}} đã dừng ở đây",
+      "plain": "Đã dừng tại đây",
+      "limit": "Đã đạt giới hạn bước",
+      "stuck": "Đã dừng vì bị kẹt",
+      "continue": "Tiếp tục",
+      "failed": "Không tiếp tục được. Thử lại."
+    },
+    "unseen": {
+      "count_other": "{{count}} mới",
+      "working": "{{names}} đang viết",
+      "mentionsYou": "bạn được nhắc đến",
+      "divider": "Mới"
+    },
+    "longPressHint": "Giữ để bày tỏ cảm xúc và xem thêm hành động",
+    "file": "Tệp",
+    "fileOpen": "Chạm để mở",
+    "fileDeleted": "Tệp đã bị xóa",
+    "fileFailed": "Không mở được tệp.",
+    "question": {
+      "fromF": "Câu hỏi từ {{name}}",
+      "fromM": "Câu hỏi từ {{name}}",
+      "own": "Trả lời bằng lời của tôi",
+      "placeholder": "Câu trả lời của bạn",
+      "answered": "{{name}} đã trả lời: {{answer}}",
+      "answeredByYou": "Bạn đã trả lời: {{answer}}",
+      "taken": "Câu hỏi này đã được trả lời hoặc đóng.",
+      "closed": "Đã đóng mà chưa có câu trả lời."
+    },
+    "approvalPreview": "Yêu cầu phê duyệt",
+    "reactionLabel": "{{emoji}} {{count}}",
+    "agentReacted": "Một tác nhân đã bày tỏ cảm xúc bằng {{emoji}}",
+    "reactWith": "Bày tỏ cảm xúc bằng {{emoji}}",
+    "replyInThread": "Trả lời trong chuỗi hội thoại",
+    "openThread": "Mở chuỗi hội thoại",
+    "toMission": "Chuyển thành nhiệm vụ",
+    "copy": "Sao chép văn bản",
+    "copied": "Đã sao chép",
+    "seeAgent": "Xem {{name}}",
+    "summaryMessage": "Tóm tắt cuộc trò chuyện cho tôi: chuyện gì đã xảy ra khi tôi vắng mặt?",
+    "noMission": "Cuộc trò chuyện này không có nhiệm vụ.",
+    "missionDone": {
+      "pause": "Nhiệm vụ đã tạm dừng",
+      "resume": "Đã tiếp tục nhiệm vụ",
+      "stop": "Nhiệm vụ đã dừng"
+    },
+    "uploading": "Đang gửi tệp…",
+    "uploadFailed": "Không gửi được tệp.",
+    "doubleTapHint": "Chạm hai lần = 👍",
+    "react": "Thả cảm xúc",
+    "attach": {
+      "remove": "Xóa {{name}}",
+      "waiting": "{{name}}, đang chờ gửi",
+      "sending": "{{name}}, đang gửi",
+      "failed": "{{name}}, chưa gửi được: gửi để thử lại",
+      "preparing": "Đang chuẩn bị tệp…",
+      "tooMany": "Tối đa {{count}} tệp mỗi tin nhắn."
+    },
+    "swipeReply": "Vuốt sang phải để trả lời",
+    "intent": {
+      "arrived": "{{name}} đã tham gia nhóm",
+      "meet": "Cuộc trò chuyện đầu tiên của bạn với {{name}}",
+      "roleIntro": "{{role}} trong nhóm của bạn. Cứ hỏi bằng lời thường.",
+      "roleIntroPersonal": "{{role}}, ở đây vì bạn. Cứ hỏi bằng lời thường.",
+      "noIntro": "Hỏi điều bạn cần, bằng lời thường.",
+      "firstTitle": "Để bắt đầu",
+      "sendHint": "Chạm để gửi",
+      "hello": "Chào {{person}}! Tôi là {{name}}.",
+      "helloNoName": "Chào bạn! Tôi là {{name}}.",
+      "helloRole": "{{role}} trong nhóm.",
+      "helloRolePersonal": "{{role}}, ở đây vì bạn.",
+      "helloAsk": "Chúng ta bắt đầu từ đâu?",
+      "now": "bây giờ",
+      "start": {
+        "support": {
+          "how": "Điều gì gấp với bạn",
+          "task": "Trả lời về hạn chót",
+          "routine": "Việc gấp, mỗi sáng"
+        },
+        "ops": {
+          "how": "Cách bạn phát hiện sự cố",
+          "task": "Kiểm tra mọi thứ đang chạy",
+          "routine": "Ca đêm, mỗi sáng"
+        },
+        "qa": {
+          "how": "Bạn kiểm thử gì trước",
+          "task": "Các ca kiểm thử đăng nhập",
+          "routine": "Cái gì hỏng, mỗi tuần"
+        },
+        "dev": {
+          "how": "Bạn làm gì trong mã của chúng ta",
+          "task": "Đánh giá pull request mới nhất",
+          "routine": "Có gì thay đổi, mỗi thứ Sáu"
+        },
+        "research": {
+          "how": "Bạn nghiên cứu giỏi nhất điều gì",
+          "task": "So sánh ba đối thủ",
+          "routine": "Thị trường, mỗi thứ Hai"
+        },
+        "writing": {
+          "how": "Bạn viết giỏi nhất điều gì",
+          "task": "Cải thiện một văn bản của tôi",
+          "routine": "Tuần của bạn bằng văn bản"
+        },
+        "product": {
+          "how": "Cách bạn đặt ưu tiên",
+          "task": "Việc gì trễ trong các công việc",
+          "routine": "Kế hoạch, mỗi thứ Hai"
+        },
+        "sales": {
+          "how": "Cách bạn tìm khách tiềm năng tốt",
+          "task": "Một email giới thiệu sản phẩm",
+          "routine": "Khách tiềm năng mới, mỗi thứ Hai"
+        },
+        "general": {
+          "how": "Bạn làm được gì cho tôi",
+          "task": "Cho tôi một ví dụ",
+          "routine": "Tuần của bạn, mỗi thứ Hai"
+        }
+      },
+      "first": {
+        "support": {
+          "how": "Bạn quyết định thế nào là gấp?",
+          "task": "Viết trả lời cho người hỏi về hạn chót",
+          "routine": "Mỗi sáng, gửi tôi những việc gấp đã tới"
+        },
+        "ops": {
+          "how": "Bạn biết khi có gì đó sập bằng cách nào?",
+          "task": "Kiểm tra mọi thứ đang chạy ngay bây giờ",
+          "routine": "Mỗi sáng, cho tôi biết ca đêm thế nào"
+        },
+        "qa": {
+          "how": "Bạn quyết định kiểm thử gì trước bằng cách nào?",
+          "task": "Viết các ca kiểm thử cho đăng nhập",
+          "routine": "Mỗi tuần, gửi tôi cái gì đã hỏng"
+        },
+        "dev": {
+          "how": "Bạn làm được gì trong mã của chúng ta?",
+          "task": "Đánh giá pull request đang mở mới nhất",
+          "routine": "Mỗi thứ Sáu, gửi tôi những gì thay đổi trong mã"
+        },
+        "research": {
+          "how": "Bạn nghiên cứu loại gì giỏi nhất?",
+          "task": "Nghiên cứu ba đối thủ và so sánh giá của họ",
+          "routine": "Mỗi thứ Hai, gửi tôi có gì mới trên thị trường"
+        },
+        "writing": {
+          "how": "Bạn viết loại gì giỏi nhất?",
+          "task": "Đánh giá một văn bản của tôi và cho tôi biết cần cải thiện gì",
+          "routine": "Mỗi thứ Sáu, cho tôi biết bạn đã viết gì tuần này"
+        },
+        "product": {
+          "how": "Bạn đặt ưu tiên thế nào?",
+          "task": "Liệt kê việc gì trễ trong các công việc",
+          "routine": "Mỗi thứ Hai, gửi tôi kế hoạch cho tuần"
+        },
+        "sales": {
+          "how": "Bạn tìm khách tiềm năng tốt thế nào?",
+          "task": "Viết email giới thiệu sản phẩm",
+          "routine": "Mỗi thứ Hai, gửi tôi khách tiềm năng mới"
+        },
+        "general": {
+          "how": "Bạn có thể làm gì cho tôi?",
+          "task": "Cho tôi một ví dụ về việc bạn làm",
+          "routine": "Mỗi thứ Hai, cho tôi biết bạn đã làm gì tuần này"
+        }
+      }
+    }
+  },
+  "plus": {
+    "camera": "Máy ảnh",
+    "photos": "Ảnh",
+    "file": "Tệp",
+    "paste": "Dán",
+    "pasteGone": "Không đọc được hình đã sao chép. Sao chép lại, rồi chạm Dán.",
+    "media": "GIF",
+    "noCamera": "Không có quyền truy cập máy ảnh. Cho phép trong Cài đặt của điện thoại.",
+    "summary": "Tóm tắt cuộc trò chuyện",
+    "summaryHint": "Chuyện gì đã xảy ra khi bạn vắng mặt",
+    "remind": "Nhắc lại sau",
+    "remindHint": "Một tác nhân nhắc bạn ở đây"
+  },
+  "remind": {
+    "title": "Nhắc tôi",
+    "sub": "Một tác nhân ở đây sẽ nhắc bạn trong cuộc trò chuyện này",
+    "what": "Nhắc bạn điều gì?",
+    "placeholder": "Nhắc bạn điều gì? Ví dụ: xem lại trang giá",
+    "aboutThis": "Nhắc tôi về điều này",
+    "preset": {
+      "inHour": "Sau 1 giờ",
+      "tonight": "Tối nay",
+      "tomorrowMorning": "Sáng mai"
+    },
+    "custom": "Chọn một thời điểm…",
+    "tomorrow": "Mai",
+    "todayAt": "Hôm nay, {{time}}",
+    "tomorrowAt": "Mai, {{time}}",
+    "dayAt": "{{day}}, {{time}}",
+    "hour": "Giờ",
+    "hourLess": "Sớm hơn một giờ",
+    "hourMore": "Muộn hơn một giờ",
+    "minute": "Phút",
+    "minuteLess": "Sớm hơn {{n}} phút",
+    "minuteMore": "Muộn hơn {{n}} phút",
+    "submit": "Nhắc tôi vào lúc này",
+    "done": "Đã đặt nhắc hẹn",
+    "error": {
+      "noAgent": "Không có tác nhân nào ở đây nhắc bạn được",
+      "past": "Thời điểm đó đã qua",
+      "tooFar": "Nhắc hẹn lên tới một năm tới",
+      "noText": "Viết điều cần nhắc bạn",
+      "failed": "Không đặt được nhắc hẹn. Thử lại."
+    }
+  },
+  "pins": {
+    "title": "Đã ghim",
+    "pin": "Ghim",
+    "unpin": "Bỏ ghim",
+    "pinned": "Đã ghim tin nhắn",
+    "unpinned": "Đã bỏ ghim tin nhắn",
+    "full": "Cuộc trò chuyện này đã có 100 tin ghim. Bỏ ghim một cái trước.",
+    "mark": "Đã ghim",
+    "none": "Chưa ghim gì",
+    "empty": "Chưa ghim gì ở đây. Giữ một tin nhắn và chạm Ghim.",
+    "bar_other": "Tin nhắn đã ghim ({{count}})",
+    "unpinOf": "Bỏ ghim tin nhắn của {{name}}",
+    "peek": "Đã ghim",
+    "peekHint": "Kéo xuống để xem tin nhắn đã ghim"
+  },
+  "thread": {
+    "threadIn": "Chuỗi thảo luận trong #{{channel}}",
+    "missionIn": "Nhiệm vụ trong #{{channel}}",
+    "seePlan": "Xem kế hoạch và tiến độ",
+    "pause": "Tạm dừng nhiệm vụ",
+    "pauseHintF": "{{name}} hoàn tất mục hiện tại rồi dừng",
+    "pauseHintM": "{{name}} hoàn tất mục hiện tại rồi dừng",
+    "resume": "Tiếp tục nhiệm vụ",
+    "conclude": "Hoàn thành nhiệm vụ",
+    "concludeHint": "Giữ các quyết định trong wiki",
+    "toMissionHint": "Trở thành công việc có kế hoạch",
+    "follow": "Theo dõi",
+    "followHint": "Cho tôi biết khi có ai trả lời",
+    "close": "Đóng",
+    "closeHint": "Đã giải quyết. Nó mở lại nếu có ai trả lời",
+    "reopen": "Mở lại",
+    "archive": "Lưu trữ",
+    "archiveHint": "Rời khỏi các danh sách và tìm kiếm",
+    "done": {
+      "close": "Đã đóng chuỗi hội thoại",
+      "closeSub": "Nó mở lại nếu có ai trả lời.",
+      "reopen": "Đã mở lại chuỗi hội thoại",
+      "archive": "Đã lưu trữ",
+      "paused": "Nhiệm vụ đã tạm dừng",
+      "resumed": "Đã tiếp tục nhiệm vụ",
+      "concluded": "Đã hoàn thành nhiệm vụ"
+    }
+  },
+  "newMission": {
+    "title": "Nhiệm vụ mới",
+    "intro": "Tác nhân lập kế hoạch và chỉ bắt đầu khi bạn đồng ý.",
+    "placeholder": "Cần hoàn thành việc gì?",
+    "who": "Tác nhân thực hiện",
+    "submit": "Yêu cầu một kế hoạch",
+    "created": "{{name}} đang lập kế hoạch",
+    "noAgents": "Chưa có tác nhân nào chạy được nhiệm vụ. Kết nối một máy tính trên trang web.",
+    "reason": {
+      "no_computer": "Cần một máy tính đã kết nối",
+      "exec_off": "Máy tính không cho phép chạy lệnh",
+      "runner_outdated": "Máy tính cần cập nhật",
+      "not_in_audience": "Không làm việc với bạn"
+    }
+  },
+  "mission": {
+    "kind": "Nhiệm vụ",
+    "in": "Nhiệm vụ trong #{{channel}}",
+    "working": "{{name}} đang làm việc",
+    "ofTotal": "trên {{total}}",
+    "waitingYou_other": "{{count}} đang chờ bạn",
+    "cardLabel": "Nhiệm vụ {{title}}, {{done}} trên {{total}} mục đã xong",
+    "owner": "{{name}} sở hữu nó",
+    "since": "từ {{when}}",
+    "hours_other": "{{count}} giờ làm việc",
+    "itemsDone": "trên {{total}} mục đã xong",
+    "computerOn": "{{name}} · bật",
+    "computerOff": "{{name}} · tắt",
+    "computerNotAnswering": "{{name}} · không phản hồi",
+    "computerOffPlain": "Máy tính tắt",
+    "computerNotAnsweringPlain": "Máy tính không phản hồi",
+    "running_other": "{{count}} mục đang thực hiện",
+    "conversation": "Trò chuyện nhiệm vụ",
+    "onComputer": "Đang trên máy tính",
+    "queued": "Đang xếp hàng",
+    "base": "từ {{base}}",
+    "setupTitle": "Chuẩn bị dự án",
+    "readOnly": "chỉ đọc",
+    "setup": {
+      "cap": "Dự án",
+      "preparing": "Đang chuẩn bị dự án…",
+      "failedShort": "Không thể chuẩn bị dự án",
+      "failedTitle": "Tôi không thể chuẩn bị dự án",
+      "retry": "Thử lại",
+      "retrying": "Đang chuẩn bị lại dự án",
+      "ready": "Dự án đã sẵn sàng: nhiệm vụ tiếp tục",
+      "waiting": "Người phụ trách nhiệm vụ có thể thử lại.",
+      "lostTitle": "Công việc của nhiệm vụ đã biến mất khỏi máy tính này",
+      "lostText": "Nhánh {{branch}} không còn tồn tại. Bắt đầu lại sẽ tạo một bản sao mới từ nhánh gốc.",
+      "restart": "Bắt đầu lại"
+    },
+    "minutes_other": "{{count}} phút",
+    "decisions": "Quyết định",
+    "notFound": "Nhiệm vụ này không còn tồn tại hoặc bạn không thấy được.",
+    "status": {
+      "proposed": "Kế hoạch cần phê duyệt",
+      "active": "Đang tiến hành",
+      "paused": "Đã tạm dừng",
+      "awaiting_close": "Sẵn sàng hoàn tất",
+      "done": "Đã hoàn thành",
+      "canceled": "Đã hủy"
+    },
+    "plan": {
+      "section": "Gói dịch vụ",
+      "title": "Kế hoạch nhiệm vụ",
+      "titleCount_other": "Kế hoạch · {{count}} mục",
+      "more_other": "và {{count}} cái khác",
+      "planningF": "{{name}} đang lập kế hoạch…",
+      "planningM": "{{name}} đang lập kế hoạch…",
+      "change": "Thay đổi",
+      "changeTitle": "Kế hoạch cần thay đổi gì?",
+      "changePlaceholder": "Ví dụ: bắt đầu với màn hình đăng nhập",
+      "changeSent": "Đã gửi ghi chú",
+      "changeQueued": "Đã lưu ghi chú: nó tới khi máy tính bật",
+      "start": "Bắt đầu",
+      "started": "Đã bắt đầu nhiệm vụ: {{title}}",
+      "startedToast": "Đã bắt đầu nhiệm vụ",
+      "startedSubF": "{{name}} sẽ cho bạn xem khi có gì đó để xem.",
+      "startedSubM": "{{name}} sẽ cho bạn xem khi có gì đó để xem.",
+      "doing": "Đang tiến hành",
+      "waiting": "Đang chờ bạn"
+    },
+    "review": {
+      "ready": "Sẵn sàng cho bạn xem",
+      "approve": "Phê duyệt",
+      "askChanges": "Yêu cầu chỉnh sửa",
+      "whatChange": "Cần thay đổi nội dung gì?",
+      "changesPlaceholder": "Ví dụ: nút gửi nhỏ trên Android",
+      "sendChanges": "Gửi yêu cầu chỉnh sửa",
+      "changesSent": "Đã gửi chỉnh sửa",
+      "changesSentSubF": "{{name}} chỉnh nó và cho bạn xem lại.",
+      "changesSentSubM": "{{name}} chỉnh nó và cho bạn xem lại.",
+      "approvedSubF": "{{name}} chuyển sang mục tiếp theo.",
+      "approvedSubM": "{{name}} chuyển sang mục tiếp theo.",
+      "approved": "Bạn đã phê duyệt: {{title}}",
+      "changes": "Đã yêu cầu chỉnh sửa: {{title}}"
+    },
+    "decision": {
+      "title": "Quyết định",
+      "decided": "Đã quyết định",
+      "recommended": "Được đề xuất",
+      "noted": "Đã ghi nhận quyết định",
+      "notedSub": "Nó vẫn ở trong các quyết định của nhiệm vụ."
+    }
+  },
+  "threads": {
+    "title": "Chuỗi hội thoại",
+    "section": {
+      "missions": "Nhiệm vụ",
+      "threads": "Chuỗi hội thoại"
+    },
+    "splitEmpty": "Các chuỗi hội thoại của bạn mở ở đây."
+  },
+  "agents": {
+    "title": "Tác nhân",
+    "splitEmpty": "Trang của tác nhân bạn mở ở đây.",
+    "subtitle_other": "{{count}} trong nhóm · {{working}} đang làm việc",
+    "free": "Miễn phí",
+    "workingLabel": "{{name}}, đang làm việc",
+    "new": "Tác nhân mới",
+    "namePlaceholder": "Tên, ví dụ Nina",
+    "whatPlaceholder": "Ví dụ: trả lời khách qua email và báo tôi khi có việc gấp",
+    "create": "Tạo tác nhân",
+    "created": "{{name}} đã tham gia nhóm",
+    "createFailed": "Không tạo được tác nhân. Có thể tên đó đã bị dùng.",
+    "freeSection": "Miễn phí",
+    "noGroupSection": "Không thuộc phòng ban nào",
+    "workingSection": "Đang làm việc",
+    "teamSection": "Nhóm",
+    "teamSectionPersonal": "Các tác nhân của bạn",
+    "managerQuiet": "Không có gì đang tiến hành",
+    "state": {
+      "waitsYou": "đang chờ bạn",
+      "noAi": "Chưa kết nối AI",
+      "connect": "Kết nối",
+      "archived": "Đã lưu trữ",
+      "routine": "Đang chạy routine · {{time}}",
+      "routineShort": "theo quy trình"
+    },
+    "thinksWith": "Suy nghĩ bằng {{label}}"
+  },
+  "team": {
+    "entry": "Sơ đồ tổ chức và kênh",
+    "sectorLead": "{{name}} phụ trách",
+    "sectorBackup": "{{name}} thay thế",
+    "mapHint": "Để chuyển một tác nhân sang kênh khác, dùng bản đồ trên web hoặc nói với {{name}}."
+  },
+  "agentEdit": {
+    "missing": "Tác nhân này không còn tồn tại.",
+    "saved": "Đã lưu thay đổi",
+    "adminsOnly": "Chỉ người có quyền chỉnh sửa tác nhân này mới đổi được vai trò và hướng dẫn của nó. Tên của nó, chỉ quản trị viên.",
+    "discardTitle": "Bỏ các thay đổi của bạn?",
+    "discardText": "Những gì bạn thay đổi chưa được lưu.",
+    "discard": "Hủy bỏ",
+    "keepEditing": "Tiếp tục chỉnh sửa"
+  },
+  "newAgent": {
+    "identityQuestion": "Tác nhân là ai?",
+    "identityLead": "Tên của nó, cách gọi nó trong cuộc trò chuyện, và gương mặt của nó.",
+    "handleMention": "Nhắc đến @{{handle}} để gọi agent.",
+    "handleFromName": "Trong cuộc trò chuyện: @{{handle}}. Nó đến từ tên. Bạn có thể đổi.",
+    "handleFromNameEmpty": "@ của nó trong cuộc trò chuyện đến từ tên.",
+    "planHint": "Hoặc kết nối gói AI của bạn: {{name}} sau đó suy nghĩ bằng nó, không tốn khóa.",
+    "partly": "Tác nhân đã được tạo, nhưng một phần những gì vai trò của nó mang lại chưa hoàn tất. Chỉnh nó trên hồ sơ của nó.",
+    "import": {
+      "where": {
+        "openbotrun": "Chọn openbot-import.json (từ Migrator của OpenBot) hoặc openbot-transfer.json (từ bản chuyển instance). Tệp .zip mở trong ứng dụng Tệp trước: chạm để giải nén.",
+        "openmausbot": "Trong OpenMausBot: nhấp chuột phải vào nhóm › Chia sẻ nhóm… › Lưu tệp. Rồi chọn tệp đó ở đây.",
+        "hermes": "Hermes xuất từ terminal (`hermes profile export`), dưới dạng .tar.gz mà điện thoại không mở được. Nhập nó trên máy tính, hoặc chọn các tệp .md và .yaml của hồ sơ ở đây.",
+        "openclaw": "OpenClaw giữ tác nhân trong thư mục `~/.openclaw` trên máy tính. Chọn các tệp .md của một không gian làm việc ở đây, hoặc nhập cả thư mục trên máy tính.",
+        "paperclip": "Dán liên kết GitHub của gói bên dưới, hoặc chọn tệp COMPANY.md và các tệp .md khác của nó.",
+        "agenteschat": "Trong không gian làm việc kia: Cài đặt › Nhập và xuất › Tải tệp xuống. Rồi chọn tệp .json ở đây."
+      },
+      "pick": "Chọn tệp",
+      "pasteTitle": "Hoặc dán câu trả lời của ứng dụng kia hoặc một liên kết GitHub",
+      "paste": "Dán",
+      "read": "Đọc",
+      "copyFailed": "Không sao chép được. Thử lại.",
+      "archive": "Điện thoại không mở được tệp .zip hay .tar.gz. Trong ứng dụng Tệp, chạm tệp .zip để giải nén và chọn các tệp bên trong, hoặc nhập trên máy tính.",
+      "privacy": "Được đọc trên điện thoại này. Các tệp khóa và đăng nhập không bao giờ được mở.",
+      "also": "Cũng đi kèm",
+      "arrived_other": "{{count}} tác nhân đã đến",
+      "partial": "{{done}} trên {{total}} đã đến. Nhập lại sẽ mang phần còn lại."
+    }
+  },
+  "agent": {
+    "talk": "Trò chuyện",
+    "task": "Tác vụ",
+    "owner": "chủ sở hữu: {{name}}",
+    "cantTalk": "Tác nhân này không làm việc với bạn.",
+    "now": "Hiện tại",
+    "freeHint": "Gọi nó khi bạn cần",
+    "does": "Việc sẽ làm",
+    "canUse": "Có thể sử dụng",
+    "month": "Tháng này",
+    "ofBudget": "trên {{budget}} một tháng",
+    "ofMonthBudget": "của ngân sách tháng này",
+    "exhaustedF": "{{name}} đã dùng hết ngân sách tháng này.",
+    "exhaustedM": "{{name}} đã dùng hết ngân sách tháng này.",
+    "taskForF": "Công việc cho {{name}}",
+    "taskForM": "Công việc cho {{name}}",
+    "taskPlaceholder": "Cần hoàn thành việc gì?",
+    "sendTask": "Gửi công việc",
+    "taskSent": "Đã gửi công việc",
+    "brakes": {
+      "forgetTitle": "Quên các câu trả lời này?",
+      "forgetText": "{{name}} hỏi lại trước loại công việc này."
+    }
+  },
+  "activity": {
+    "title": "Hộp thư đến",
+    "chooseModel": "Chọn mô hình khác",
+    "filter": {
+      "all": "Tất cả",
+      "waiting": "Yêu cầu",
+      "done": "Xong"
+    },
+    "doneToast": "Xong",
+    "undo": "Hoàn tác",
+    "doneAllToast_other": "Đã chuyển {{count}} sang Xong",
+    "day": {
+      "today": "Hôm nay",
+      "yesterday": "Hôm qua",
+      "week": "Tuần này",
+      "older": "Cũ hơn"
+    },
+    "kind": {
+      "proposal_waiting_other": "{{names}} đề xuất cải tiến",
+      "proposal_applied_other": "{{names}} đã áp dụng {{count}} cải tiến",
+      "proposal_applied_agents_other": "{{names}} đã áp dụng {{count}} cải tiến",
+      "proposal_applied_auto_other": "{{count}} cải tiến đã được áp dụng tự động",
+      "mention_other": "{{names}} đã nhắc đến bạn",
+      "thread_reply_other": "{{names}} đã trả lời trong chuỗi hội thoại",
+      "agent_reply_other": "{{names}} đã trả lời",
+      "dm_other": "{{names}} đã gửi tin nhắn cho bạn",
+      "agent_question_other": "{{names}} hỏi",
+      "issue_assigned_other": "Công việc cho bạn",
+      "issue_comment_other": "{{names}} đã bình luận về một công việc",
+      "issue_status_other": "{{names}} đã đổi một công việc",
+      "approval_other": "{{names}} xin phê duyệt",
+      "mission_finished_other": "Nhiệm vụ đã xong",
+      "mission_stopped_other": "Nhiệm vụ đã dừng",
+      "routine_finished_other": "Routine đã xong",
+      "routine_failed_other": "Routine thất bại",
+      "run_failed_other": "Không hoàn tất được",
+      "admin_ask_channel_agent": "{{names}} xin bạn thêm {{agent}} vào #{{label}}",
+      "admin_ask_create_agents": "{{names}} xin được tạo tác nhân",
+      "admin_ask_webhook": "{{names}} xin bạn thiết lập webhook {{service}} cho routine",
+      "routine_paused_other": "Routine đã tạm dừng",
+      "routine_stalled_other": "Routine đang chờ máy tính",
+      "agent_unreached_other": "Một routine không gọi được tác nhân",
+      "routine_waiting_plan_other": "Routine đang chờ gói được đặt lại",
+      "plan_reset_unknown_other": "{{plan}} không cho biết khi nào giới hạn được đặt lại",
+      "catch_up_closed_other": "{{names}} đã bỏ qua {{count}} cuộc trò chuyện không cần trả lời",
+      "catch_up_closed_asker_other": "{{names}} không trả lời: {{who}} đã xử lý rồi",
+      "catch_up_closed_asker_task_other": "{{names}} không trả lời: {{who}} đã hủy công việc",
+      "reaction_other": "{{names}} đã bày tỏ cảm xúc",
+      "browser_handoff_other": "{{names}} cần bạn trong trình duyệt",
+      "secret_request_other": "{{names}} cần một bí mật từ bạn",
+      "desktop_handoff_other": "{{names}} cần bạn trên máy tính",
+      "org_standing_other": "Trạng thái của không gian làm việc đã thay đổi",
+      "computer_ready_other": "Máy tính của không gian làm việc đã sẵn sàng",
+      "invitation_accepted_other": "{{names}} đã chấp nhận lời mời của bạn",
+      "composio_limit_other": "Không gian làm việc này đã dùng hết lượt gọi Composio trong tháng",
+      "change_request_other": "{{names}} xin thay đổi nhóm",
+      "usage_limit_warning": "Bạn đã dùng {{percent}}% giới hạn tháng này",
+      "usage_limit_reached_notify": "Bạn đã đạt giới hạn sử dụng trong tháng này",
+      "usage_limit_reached": "{{names}} đã đạt giới hạn {{amount}}",
+      "usage_limit_request": "{{names}} đã đạt giới hạn {{amount}} và xin thêm",
+      "usage_limit_raised": "{{names}} đã tăng giới hạn của bạn cho tháng này",
+      "usage_limit_refused": "{{names}} đã từ chối yêu cầu thêm của bạn",
+      "approval_cover_other": "{{names}} đã chọn bạn ở Ai phê duyệt thay tôi",
+      "approval_cover_declined_other": "{{names}} sẽ không phê duyệt thay bạn nữa",
+      "approval_cover_ended_other": "{{names}} đã kết thúc việc phê duyệt thay bạn",
+      "right_hand_decided_other": "{{names}} đã phê duyệt yêu cầu thay bạn hôm nay",
+      "right_hand_paused_other": "{{names}} đã ngừng phê duyệt thay bạn",
+      "browser_profile_request_other": "{{names}} xin thêm một hồ sơ trình duyệt",
+      "desktop_taken_other": "{{names}} đã nắm quyền điều khiển màn hình máy tính của {{agent}}",
+      "plan_lent_other": "{{names}} đã kết nối gói {{plan}} của bạn với {{agent}}",
+      "plan_serves_other": "Gói {{plan}} của bạn giờ phục vụ cả không gian làm việc",
+      "plan_model_dropped_other": "{{model}} đã rời {{plan}}. {{names}} đang dùng {{runs}} tạm thời",
+      "computer_disk_full_other": "Đĩa của một máy tính gần đầy",
+      "computer_no_chrome_other": "Máy tính cần Google Chrome. Tải tại google.com/chrome",
+      "computer_down_other": "Một máy tính không phản hồi",
+      "computer_back_other": "Một máy tính đã trở lại",
+      "app_created_other": "Một ứng dụng AI đã tạo đồ cho bạn"
+    },
+    "markRead": "Đánh dấu đã đọc",
+    "markUnread": "Đánh dấu chưa đọc",
+    "unread": "Chưa đọc",
+    "done": "Xong",
+    "restore": "Chuyển lại",
+    "noneDone": "Không có mục nào được đánh dấu xong trong 30 ngày qua.",
+    "more": "Xem thêm",
+    "empty": "Không có gì chờ bạn. Hít thở đi."
+  },
+  "find": {
+    "title": "Tìm kiếm",
+    "short": "Tìm kiếm",
+    "recent": "Gần đây",
+    "placeholder": "Tìm cuộc trò chuyện, tác nhân, tin nhắn",
+    "actions": "Thao tác",
+    "agents": "Tác nhân",
+    "conversations": "Trò chuyện",
+    "messages": "Tin nhắn",
+    "files": "Tệp",
+    "filter": {
+      "all": "Tất cả"
+    },
+    "nothing": "Không tìm thấy kết quả nào cho “{{q}}”.",
+    "filters": "Bộ lọc",
+    "filterWord": {
+      "from": "Từ",
+      "in": "Trong",
+      "has": "Có tệp",
+      "date": "Ngày"
+    },
+    "action": {
+      "newConversation": "Trò chuyện mới",
+      "newTask": "Yêu cầu một công việc",
+      "newAgent": "Tạo tác nhân"
+    }
+  },
+  "channelRef": {
+    "list": "Kênh",
+    "a11y": "Kênh #{{name}}",
+    "archivedA11y": "Kênh #{{name}}, đã lưu trữ",
+    "archived": "#{{name}} đã được lưu trữ",
+    "notMember": "bạn chưa tham gia"
+  },
+  "mention": {
+    "list": "Mọi người và tác nhân",
+    "inChannel": "Trong kênh này",
+    "outside": "Không ở trong kênh",
+    "agent": "tác nhân",
+    "person": "người",
+    "add": "Thêm",
+    "addA11y": "Thêm {{name}} vào kênh",
+    "added": "{{name}} đã tham gia kênh"
+  },
+  "settingsSearch": {
+    "open": "Tìm cài đặt",
+    "title": "Tìm kiếm",
+    "placeholder": "Tìm trong Bạn và cài đặt",
+    "workspace": "Cài đặt không gian làm việc",
+    "words": {
+      "status": "vắng mặt, bận, hiện diện, trực tuyến",
+      "account": "tên, ảnh, email, múi giờ, mật khẩu, tên gọi",
+      "deleteAccount": "xóa, gỡ, đóng tài khoản",
+      "workspaces": "chuyển, máy chủ, tài khoản",
+      "notifications": "cảnh báo, thông báo đẩy, huy hiệu",
+      "approvals": "phê duyệt, ủy quyền",
+      "start": "mở, nhà, màn hình đầu",
+      "activity": "công cụ, tác nhân đã làm gì",
+      "chatLook": "bong bóng, tin nhắn, cuộc trò chuyện",
+      "wallpaper": "nền, hình nền, ảnh",
+      "agentStyle": "kỹ thuật, đơn giản, giọng điệu",
+      "sounds": "âm thanh, yên tĩnh, im lặng",
+      "appearance": "giao diện, tối, sáng, chế độ",
+      "appIcon": "biểu tượng",
+      "language": "Tiếng Anh, Tiếng Bồ Đào Nha, Tiếng Tây Ban Nha",
+      "about": "phiên bản, giấy phép",
+      "aiAccounts": "khóa, API, nhà cung cấp, gói, mô hình",
+      "general": "tên, logo, múi giờ, ngữ cảnh",
+      "media": "GIF, nhãn dán",
+      "members": "mọi người, nhóm",
+      "invites": "mời, liên kết",
+      "roles": "quyền",
+      "usage": "chi phí, chi tiêu, gói, token, ngân sách",
+      "connectors": "tích hợp, MCP, dịch vụ",
+      "skills": "khả năng",
+      "vault": "mật khẩu, khóa, thông tin đăng nhập, bí mật",
+      "access": "quyền, quyền truy cập của tác nhân",
+      "apps": "ứng dụng AI, MCP",
+      "computers": "thiết bị, máy, máy tính, điện thoại",
+      "storage": "tệp, S3, lưu trữ",
+      "import": "xuất, nhập, di chuyển",
+      "audit": "nhật ký, lịch sử"
+    }
+  },
+  "me": {
+    "title": "Bạn",
+    "role": {
+      "owner": "chủ sở hữu",
+      "member": "thành viên",
+      "ownerPersonal": "không gian làm việc cá nhân của bạn",
+      "memberPersonal": "một không gian làm việc cá nhân được chia sẻ với bạn"
+    },
+    "appearance": "Giao diện",
+    "notifications": "Thông báo",
+    "pushOff": "Thông báo đang tắt",
+    "pushOffSub": "Bật chúng trong Cài đặt của điện thoại để nhận cảnh báo.",
+    "language": "Ngôn ngữ",
+    "start": "Khi mở ứng dụng",
+    "startHome": "Cuộc trò chuyện",
+    "startLast": "Nơi bạn đã dừng lại",
+    "startChannels": "Một kênh",
+    "startHint": "Cho không gian làm việc này, ở đây và trên máy tính của bạn, nơi trang chủ là trang Nhà.",
+    "startFailed": "Không thể lưu thay đổi. Hãy thử lại.",
+    "activity": "Phản hồi của tác nhân",
+    "activityShow": "Hiển thị hành động của agent dưới mỗi câu trả lời",
+    "activityHint": "Các công cụ chúng dùng và mất bao lâu, trong không gian làm việc này, ở đây và trên máy tính của bạn. Khi chúng làm việc, bạn vẫn thấy chúng đang làm gì.",
+    "activityFailed": "Không thể lưu thay đổi. Hãy thử lại.",
+    "sounds": "Âm thanh",
+    "soundsOn": "Âm thanh trong ứng dụng",
+    "soundsOff": "Tắt",
+    "soundsHint": "Nhỏ, khi ứng dụng đang mở. Ở chế độ im lặng, không phát gì.",
+    "soundStyle": "Kiểu",
+    "soundTactile": "Xúc giác",
+    "soundSky": "Bầu trời",
+    "soundPixel": "Pixel",
+    "signOut": "Đăng xuất",
+    "signOutConfirm": "Đăng xuất khỏi tài khoản này?",
+    "signOutConfirmText": "Để quay lại, đăng nhập lại bằng email của bạn.",
+    "deleteAccount": "Xóa tài khoản",
+    "deleteAccountHint": "Vĩnh viễn, cùng mọi thứ chỉ thuộc về bạn",
+    "accountSub": "@{{handle}} · ảnh, tên và tài khoản",
+    "workspaceSub_other": "Bạn là {{role}} · {{count}} không gian làm việc",
+    "switchOrg": "Chuyển",
+    "fromWorkspace": "Từ không gian làm việc",
+    "issues": "Tác vụ",
+    "issuesWithMe_other": "{{count}} với bạn",
+    "drive": "Drive",
+    "connectors": "Trình kết nối và MCP",
+    "preferences": "Tùy chọn",
+    "editProfile": "Chỉnh sửa hồ sơ",
+    "switchWorkspace": "Chuyển không gian làm việc",
+    "yourAgents": "Các tác nhân của bạn",
+    "newAgent": "Mới",
+    "thinksWith": "Chúng suy nghĩ bằng",
+    "ownOn": "Đã đăng nhập trên {{computer}}",
+    "on": "Đã bật",
+    "off": "Tắt",
+    "notificationsPhone": "Thông báo trên điện thoại này",
+    "chatOpenAtHelp": "Chỗ bạn dừng, một dòng “Mới” đánh dấu những gì đến sau.",
+    "notificationsOnHint": "Chúng cũng tới trình duyệt và ứng dụng máy tính, nếu chúng được bật ở đó.",
+    "notificationsOffHint": "Bật chúng để nhận thông báo ở đây. Các loại bên dưới áp dụng cho mọi thiết bị của bạn.",
+    "notificationsKindsHint": "Hoạt động giữ lại mọi thứ. Mục này áp dụng cho không gian làm việc này, trên mọi thiết bị của bạn.",
+    "liveActivity": "Tác nhân trong Dynamic Island",
+    "liveActivityHint": "Khi một tác nhân làm việc bạn yêu cầu, nó hiện ở đầu màn hình, trong bất kỳ ứng dụng nào, và trên màn hình khóa. Khi ứng dụng đóng, cần iOS 17.2 trở lên.",
+    "version": "agentes.chat · phiên bản {{version}}",
+    "edit": "Sửa",
+    "status": "Trạng thái",
+    "workspace": "Không gian làm việc",
+    "workspaceMore_other": "{{count}} cái khác",
+    "workspaceMoreElsewhere_other": "{{count}} cái khác, trên máy chủ khác",
+    "workspaceMoreServers_other": "{{count}} cái khác, trên các máy chủ khác",
+    "allAgents": "Xem tất cả",
+    "work": "Công việc",
+    "dashboards": "Bảng thông tin",
+    "agentStyle": "Cách tác nhân nói chuyện",
+    "workspaces": "Không gian làm việc",
+    "workspacesIn": "Bạn đã vào",
+    "workspacesFoot": "Bạn vẫn đăng nhập ở từng cái và nhận thông báo từ tất cả.",
+    "workspacesUnreachable": "Hiện không có phản hồi",
+    "addWorkspace": "Thêm không gian làm việc",
+    "addWorkspaceCreate": "Tạo không gian làm việc mới",
+    "addWorkspaceCreateSub": "Trên agentes.chat",
+    "addWorkspaceTeam": "Tham gia máy chủ của nhóm bạn",
+    "addWorkspaceTeamSub": "Bằng địa chỉ của nó hoặc mã QR hiện trên máy tính",
+    "teamServer": "Máy chủ nhóm",
+    "teamServerLead": "Địa chỉ agentes.chat của nhóm bạn, đúng cái hiện trong trình duyệt.",
+    "teamServerFoot": "Bạn không rời không gian làm việc nào: máy chủ của nhóm được thêm vào danh sách, cùng tài khoản của bạn ở đó.",
+    "workspacesHoldHint": "Giữ để chuyển không gian làm việc",
+    "workspacesSheetFoot": "Bạn vẫn đăng nhập ở tất cả. Thông báo của từng cái tới bạn ở đây.",
+    "addWorkspaceTeamShort": "Tham gia máy chủ của nhóm bạn",
+    "addWorkspaceTeamSubShort": "Địa chỉ hoặc mã QR của máy tính",
+    "addWorkspaceFoot": "Bạn không rời không gian làm việc nào.",
+    "addAccount": "Đăng nhập tài khoản khác",
+    "addAccountSub": "Trên {{host}}, không rời cái này",
+    "accountNoWorkspace": "Chưa có không gian làm việc",
+    "teamServerLeadShort": "Địa chỉ nhóm bạn mở trong trình duyệt.",
+    "teamServerQuestion": "Địa chỉ của nhóm bạn là gì?",
+    "account": {
+      "title": "Tài khoản",
+      "save": "OK",
+      "changePhoto": "Đổi ảnh",
+      "fromLibrary": "Chọn từ thư viện",
+      "fromCamera": "Chụp ảnh",
+      "removePhoto": "Xóa ảnh",
+      "noCamera": "Không có quyền truy cập camera",
+      "photoSaved": "Đã lưu ảnh",
+      "photoRemoved": "Đã gỡ ảnh",
+      "photoFailed": "Không tải ảnh lên được",
+      "photoTooBig": "Ảnh đó quá lớn. Thử ảnh khác.",
+      "name": "Tên",
+      "namePlaceholder": "Tên của bạn",
+      "email": "Email",
+      "emailWebLead": "Đăng nhập lại trên trang web và đổi ở đó, không cần mã.",
+      "emailWeb": "Đăng nhập lại trên trang web",
+      "inWorkspace": "Trong không gian làm việc này · {{org}}",
+      "handle": "@ của bạn",
+      "timezone": "Múi giờ",
+      "timezoneHint": "Hiện trên thẻ hồ sơ của bạn và đặt khi nào routine và nhắc hẹn chạy.",
+      "orgZone": "Của không gian làm việc",
+      "nameEmpty": "Vui lòng nhập tên của bạn.",
+      "handleInvalid": "@ của bạn có 2 đến 32 chữ thường, chữ số, - hoặc _.",
+      "handleTaken": "@ đó thuộc về người khác.",
+      "handleAgent": "@ đó thuộc về một tác nhân.",
+      "saved": "Đã lưu tài khoản"
+    },
+    "zone": {
+      "title": "Múi giờ",
+      "search": "Tìm một thành phố hoặc vùng",
+      "useOrg": "Dùng múi giờ của không gian làm việc",
+      "suggested": "Gợi ý",
+      "all": "Tất cả",
+      "none": "Không có múi giờ nào tên đó"
+    }
+  },
+  "delete": {
+    "intro": "Không thể hoàn tác.",
+    "introGrace": "Bạn có 7 ngày để đổi ý.",
+    "goes": {
+      "account": "Tài khoản, quyền truy cập và các phiên của bạn sẽ mất.",
+      "orgs": "Các không gian làm việc nơi bạn là thành viên duy nhất sẽ bị xóa.",
+      "phones": "Điện thoại này và các điện thoại khác ngừng nhận cảnh báo."
+    },
+    "stays": "Tin nhắn bạn viết vẫn ở trong cuộc trò chuyện, không kèm tên bạn.",
+    "blocked": "Bạn là chủ sở hữu duy nhất của {{names}}. Trên trang web, trong Mọi người, đặt người khác làm chủ sở hữu, rồi quay lại.",
+    "addPasswordFirst": "Thêm mật khẩu cho tài khoản của bạn trên trang web trước, rồi nhập ở đây.",
+    "addPasswordWeb": "Thêm mật khẩu trên trang web",
+    "onThisComputer": "Xóa nó trong ứng dụng agentes.chat trên máy tính chạy máy chủ này.",
+    "otherAccount": "Bạn đã đăng nhập tài khoản khác. Không có gì bị xóa.",
+    "hold": "Giữ để xóa"
+  },
+  "files": {
+    "type": {
+      "image": "Hình ảnh",
+      "video": "Video",
+      "pdf": "PDF",
+      "document": "Tài liệu",
+      "table": "Bảng",
+      "code": "Mã",
+      "archive": "Lưu trữ",
+      "diff": "Thay đổi mã",
+      "diagram": "Sơ đồ",
+      "page": "Trang",
+      "text": "Nội dung",
+      "spreadsheet": "Bảng tính",
+      "slides": "Bài thuyết trình",
+      "canvas": "Canvas",
+      "file": "Tệp"
+    },
+    "more": "Tùy chọn khác",
+    "sendCopy": "Gửi một bản sao",
+    "savePhotos": "Lưu vào Ảnh",
+    "drive": "Xem trong Drive",
+    "saved": "Đã lưu vào Ảnh",
+    "photosDenied": "Không có quyền truy cập Ảnh",
+    "photosDeniedSub": "Cho phép trong Cài đặt để lưu hình.",
+    "shareFailed": "Không gửi được tệp.",
+    "saveFailed": "Không lưu được hình.",
+    "loadFailed": "Không mở được tệp.",
+    "openImage": "Mở hình",
+    "imageOf": "Hình {{index}} trên {{count}}",
+    "place": "{{index}} / {{count}}",
+    "previous": "Hình trước",
+    "next": "Hình tiếp",
+    "noPreviewTitle": "Không có bản xem trước",
+    "noPreview": "Tệp này không mở trong ứng dụng. Gửi sang ứng dụng khác để mở.",
+    "video": {
+      "play": "Phát",
+      "pause": "Tạm dừng",
+      "replay": "Phát lại",
+      "seek": "Vị trí trong video",
+      "mute": "Tắt tiếng",
+      "unmute": "Bật tiếng",
+      "fullscreen": "Toàn màn hình",
+      "open": "Mở",
+      "cantPlay": "Video này không phát được trên điện thoại này."
+    },
+    "talk": {
+      "hint": {
+        "pdf": "Chạm và giữ trang để đánh dấu một điểm"
+      },
+      "pdfPage": "Trang {{page}} trên {{count}}",
+      "pdfFailed": "Không hiển thị được PDF này."
+    }
+  },
+  "issues": {
+    "title": "Tác vụ",
+    "new": "Tác vụ mới",
+    "viewList": "Danh sách",
+    "viewBoard": "Bảng",
+    "search": "Tìm kiếm tác vụ",
+    "noMatch": "Không có công việc nào tên đó.",
+    "list": {
+      "mine": "Cho bạn",
+      "in_progress": "Đang tiến hành",
+      "in_review": "Đang xem xét",
+      "todo": "Cần làm",
+      "doneToday": "Hoàn thành hôm nay"
+    },
+    "filters": "Lọc tác vụ",
+    "section": {
+      "todo": "Cần làm",
+      "in_progress": "Đang tiến hành",
+      "in_review": "Đang xem xét",
+      "done": "Xong",
+      "canceled": "Đã hủy"
+    },
+    "columnEmpty": "Hiện chưa có gì ở đây.",
+    "commentHere": "Bình luận…",
+    "state": {
+      "running": "Đang làm việc",
+      "waiting": "Đang chờ bạn",
+      "stalled": "Bị kẹt",
+      "review": "Đang xem xét",
+      "reviewPr": "Đang đánh giá · PR #{{number}}",
+      "progress": "Đang tiến hành",
+      "todo": "Cần làm",
+      "done": "Xong",
+      "canceled": "Đã hủy"
+    },
+    "until": "hạn {{date}}",
+    "loadFailed": "Không tải được các công việc.",
+    "createdBy": "do {{name}} tạo",
+    "fromMessage": "từ một tin nhắn",
+    "fromAgent": "từ yêu cầu gửi cho trợ lý",
+    "fromWebhook": "từ {{provider}}",
+    "workingFor_other": "đã làm {{count}} phút",
+    "justStarted": "vừa bắt đầu",
+    "waitsYou": "đang chờ bạn",
+    "stalledSince": "dừng {{when}}",
+    "criteriaOf": "{{done}} / {{total}}",
+    "linkMessage": "Tin nhắn trong #{{channel}}",
+    "linkMessagePlain": "Tin nhắn gốc",
+    "removeFileText": "Tệp vẫn ở trong Drive.",
+    "subIssues": "Công việc con",
+    "talk": "Trò chuyện",
+    "finish": "Đánh dấu xong",
+    "reopen": "Mở lại",
+    "finished": "#{{number}} đã xong",
+    "reopened": "#{{number}} đã mở lại",
+    "changed": "Công việc đã cập nhật",
+    "moved": "Đã chuyển #{{number}} sang {{column}}",
+    "more": "Tùy chọn khác",
+    "actions": {
+      "status": "Cột",
+      "priority": "Độ ưu tiên",
+      "assignee": "Tác nhân thực hiện",
+      "cancel": "Hủy công việc",
+      "canceled": "#{{number}} đã hủy"
+    },
+    "nobody": "Không ai",
+    "you": "Bạn",
+    "form": {
+      "title": "Tác vụ mới",
+      "create": "Tạo",
+      "titlePlaceholder": "Cần làm gì",
+      "description": "Mô tả (tùy chọn)",
+      "who": "Tác nhân thực hiện",
+      "agentStarts": "Tác nhân bắt đầu ngay khi bạn tạo công việc.",
+      "details": "Chi tiết",
+      "due": "Hạn",
+      "dueChoice": {
+        "none": "Không có",
+        "today": "Hôm nay",
+        "tomorrow": "Mai",
+        "friday": "Thứ Sáu",
+        "nextWeek": "Sau một tuần"
+      },
+      "created": "Đã tạo công việc #{{number}}",
+      "createFailed": "Không tạo được công việc."
+    }
+  },
+  "drive": {
+    "title": "Drive",
+    "search": "Tìm trong Drive",
+    "type": {
+      "all": "Tất cả",
+      "documents": "Tài liệu",
+      "spreadsheets": "Bảng tính",
+      "presentations": "Bài trình bày",
+      "canvases": "Canvas",
+      "images": "Hình ảnh",
+      "tables": "Bảng",
+      "diffs": "Diff"
+    },
+    "section": {
+      "today": "Hôm nay",
+      "week": "Tuần này"
+    },
+    "kind": {
+      "document": "Tài liệu",
+      "table": "Bảng",
+      "diff": "Diff",
+      "image": "Hình ảnh",
+      "spreadsheet": "Bảng tính",
+      "slides": "Bài thuyết trình",
+      "canvas": "Canvas",
+      "file": "Tệp"
+    },
+    "by": "{{name}} · {{when}}",
+    "noResults": "Không có gì với các bộ lọc này.",
+    "more": "Hiển thị thêm"
+  },
+  "constellation": {
+    "openHint": "Mở thứ bạn đã chạm trên bầu trời"
+  },
+  "memory": {
+    "title": "Bộ nhớ",
+    "subtitle": "Những gì tác nhân học được từ nhóm.",
+    "search": "Tìm ký ức",
+    "all": "Tất cả",
+    "sky": "Chòm sao",
+    "recent": "Vừa học",
+    "mostUsed": "Dùng nhiều nhất",
+    "noMatch": "Không có ký ức nào như vậy.",
+    "gone": "Ký ức này không còn tồn tại.",
+    "of": "Bộ nhớ của {{name}}",
+    "line_other": "{{name}} · dùng {{count}} lần",
+    "agentLine_other": "{{count}} ký ức",
+    "uses_other": "Dùng {{count}} lần",
+    "confirmed": "Được một người xác nhận",
+    "details": "Chi tiết kỹ thuật",
+    "before": "Trước đây nó nói: {{text}}",
+    "fix": "Sửa",
+    "forgetTitle": "Quên ký ức này?",
+    "forgetText": "{{name}} ngừng dùng điều này trong các cuộc trò chuyện sau."
+  },
+  "proposals": {
+    "title": "Cải tiến của tác nhân",
+    "emptyTitle": "Chưa có gì thay đổi",
+    "empty": "Khi một tác nhân cải thiện hướng dẫn của nó hoặc của đồng đội, thay đổi hiện ở đây, kèm Hoàn tác.",
+    "more": "Hiển thị thêm",
+    "reviewing": "Đang xem xét…",
+    "appliedBy": "Được áp dụng bởi {{name}}",
+    "appliedAuto": "Được áp dụng tự động",
+    "leftOutBy": "Bị {{name}} bỏ qua",
+    "leftOut": "Bị bỏ qua",
+    "undoneBy": "{{name}} đã hoàn tác",
+    "undoneByYou": "Bạn đã hoàn tác"
+  },
+  "wiki": {
+    "map": "Bản đồ trang",
+    "graph": "Kết nối",
+    "links_other": "{{count}} liên kết",
+    "linksOut": "Liên kết tới",
+    "continue": "Đọc tiếp",
+    "more": "Tùy chọn khác",
+    "mapAgent": "Tác nhân đã đọc trang tuần này",
+    "usedBy": "Các tác nhân dùng nó",
+    "readsWeek_other": "{{count}} lượt đọc tuần này",
+    "blank": "Trang trống.",
+    "folderGone": "Thư mục này không còn trang nào nữa.",
+    "reads_other": "{{count}} lần",
+    "taskConflict": "Trang đã thay đổi và giờ đã cập nhật. Hãy xem lại.",
+    "view": "Xem",
+    "notSaved": "Xem trước · chưa lưu",
+    "placeholder": "Viết ở đây. [[ liên kết tới trang khác.",
+    "hideKeyboard": "Ẩn bàn phím",
+    "createLink": "Tạo “{{title}}”",
+    "discardTitle": "Rời đi khi chưa lưu?",
+    "discardText": "Những gì bạn viết ở đây sẽ mất.",
+    "discard": "Hủy bỏ",
+    "keepWriting": "Tiếp tục viết",
+    "conflictText": "Bản đã lưu giờ là v{{version}}. Xem khác biệt và chọn bản nào giữ lại.",
+    "conflictDiff": "Khác biệt: đã lưu → của bạn",
+    "createAndWrite": "Tạo và viết",
+    "exists": "Đã có một trang với tiêu đề này.",
+    "openExisting": "Mở trang"
+  },
+  "routines": {
+    "create": "Tạo",
+    "when": {
+      "custom": "Cách của riêng bạn",
+      "write": "Viết theo cách của bạn…",
+      "day": "Ngày",
+      "monthDay": "Ngày {{day}}",
+      "lastDay": "Ngày cuối"
+    }
+  },
+  "coding": {
+    "pill": "{{who}}. Xem mã",
+    "seeChanges": "Xem thay đổi",
+    "project": "Dự án",
+    "whereSearch": "Tìm hoặc nhập một tên",
+    "listed": "Của tác nhân",
+    "commit": "Commit {{short}}",
+    "waiting": "Đang chờ bạn",
+    "next": {
+      "pr": "Đã gửi nhánh, chưa có pull request",
+      "mergeLocal": "Sẵn sàng hợp nhất vào {{base}}"
+    },
+    "terminal": {
+      "keys": "Phím terminal",
+      "keyboard": "Bàn phím",
+      "pasteHint": "Dán những gì bạn sao chép vào terminal",
+      "key": {
+        "CtrlC": "Control-C, ngắt",
+        "CtrlD": "Control-D, kết thúc nhập"
+      }
+    }
+  },
+  "taskManager": {
+    "loadFailed": "Không tải được các công việc.",
+    "gone": "Công việc này không còn ở đây.",
+    "quiet": "Không có gì đang tiến hành",
+    "doneToday_other": "{{count}} xong hôm nay",
+    "request": "Yêu cầu",
+    "stopTitle": "Dừng “{{title}}”?",
+    "stopBody": "{{name}} dừng ngay và cho cuộc trò chuyện biết những gì đã làm được đến giờ."
+  },
+  "homeNow": {
+    "working_other": "{{count}} đang làm việc",
+    "finished": {
+      "run": "đã xong “{{what}}”",
+      "mission": "đã xong nhiệm vụ “{{what}}”",
+      "routine": "đã xong routine “{{what}}”",
+      "plain": "đã xong một công việc"
+    },
+    "rowWait": {
+      "approval": "đang chờ bạn",
+      "question": "chờ câu trả lời của bạn",
+      "mission": "chờ bạn đánh giá"
+    },
+    "doingLabel": "đang làm: {{what}}",
+    "first": {
+      "subtitle": "Nó hiện ở đây, dưới dạng cuộc trò chuyện.",
+      "create": "Tạo tác nhân đầu tiên của tôi",
+      "examples": "Hoặc bắt đầu với một trong những cái này"
+    }
+  },
+  "activityNow": {
+    "kind": {
+      "approval": "Phê duyệt",
+      "question": "Câu hỏi",
+      "browser": "Trình duyệt",
+      "secret": "Mã bí mật",
+      "join": "Thành viên",
+      "limit": "Giới hạn"
+    },
+    "review": "Xem xét",
+    "answer": "Trả lời",
+    "open": "Mở",
+    "clear": {
+      "title": "Không có gì chờ bạn",
+      "text": "Khi tác nhân cần bạn, nó hiện ở đây trước."
+    },
+    "next": {
+      "title": "Tiếp: {{name}}",
+      "routineOf": "Routine của {{agent}} · {{when}}",
+      "routine": "Routine · {{when}}",
+      "today": "hôm nay lúc {{time}}",
+      "tomorrow": "ngày mai lúc {{time}}",
+      "later": "{{day}} lúc {{time}}"
+    }
+  },
+  "intentAgents": {
+    "waitingSection": "Đang chờ bạn",
+    "waitingLine": "{{title}} · đang chờ bạn",
+    "waitingMore_other": "{{title}} · và {{count}} cái khác đang chờ bạn",
+    "waitingLabel": "{{name}}, đang chờ bạn",
+    "owner": "Chủ sở hữu: {{name}}",
+    "ownerYou": "Chủ sở hữu: bạn",
+    "nowWaiting": "Đang chờ bạn: {{title}}",
+    "did": {
+      "title": "Những gì nó đã làm cho bạn",
+      "month_other": "{{count}} trong tháng này",
+      "seeAll": "Xem tất cả",
+      "seeLess": "Xem ít hơn",
+      "emptyF": "Chưa có gì.",
+      "emptyM": "Chưa có gì.",
+      "file": "{{title}}",
+      "approval": "{{title}}",
+      "fileKind": {
+        "document": "Tài liệu",
+        "table": "Bảng",
+        "diff": "Thay đổi mã",
+        "image": "Hình ảnh",
+        "file": "Tệp"
+      },
+      "waitingOnYou": "Đang chờ bạn",
+      "youApproved": "Bạn đã phê duyệt",
+      "youRefused": "Bạn đã từ chối",
+      "action": {
+        "issueCreated": "Đã mở công việc #{{number}}",
+        "issueUpdated": "Đã đổi công việc #{{number}}",
+        "issueAssigned": "Đã bàn giao công việc #{{number}}",
+        "routineCreated": "Đã tạo routine {{name}}",
+        "routineUpdated": "Đã đổi routine {{name}}",
+        "agentAdded": "Đã đưa {{name}} vào #{{channel}}",
+        "pageCreated": "Đã tạo trang {{title}}",
+        "pageEdited": "Đã sửa trang {{title}}",
+        "pageEditedRestricted": "Đã sửa một trang bị hạn chế",
+        "threadRenamed": "Đã đổi tên chuỗi hội thoại thành {{to}}",
+        "threadClosed": "Đã đóng chuỗi hội thoại {{title}}"
+      }
+    },
+    "knows": {
+      "title": "Những gì nó biết về bạn",
+      "footF": "Chạm để sửa hoặc quên.",
+      "footM": "Chạm để sửa hoặc quên.",
+      "footSwipe": "Chạm để sửa. Vuốt để quên.",
+      "forgetTitle": "Quên cái này?",
+      "forgetBody": "{{name}} ngừng dùng ký ức này. Các tin nhắn vẫn còn.",
+      "forget": "Quên",
+      "ruleTitle": "Gỡ quy tắc này?",
+      "ruleBody": "{{name}} ngừng theo quy tắc này. Người đã đưa quy tắc có thể đưa lại quy tắc tương tự.",
+      "ruleRemove": "Xóa",
+      "footOwner": "Chỉ {{name}} hoặc quản trị viên mới sửa được những cái này.",
+      "footOwnerRole": "Chỉ người giữ {{role}} hoặc quản trị viên mới sửa được những cái này.",
+      "footAdmins": "Chỉ quản trị viên mới sửa được những cái này.",
+      "emptyF": "{{name}} chưa lưu gì về bạn.",
+      "emptyM": "{{name}} chưa lưu gì về bạn.",
+      "saidDm": "Bạn đã nói {{when}}, trong trò chuyện trực tiếp",
+      "saidChannel": "Bạn đã nói trong #{{channel}} · {{date}}",
+      "saidSomewhere": "Bạn đã nói trong một cuộc trò chuyện · {{date}}",
+      "wrote": "Bạn đã viết · {{date}}",
+      "learned": "Học được trong một cuộc trò chuyện · {{date}}",
+      "when": {
+        "today": "hôm nay",
+        "yesterday": "hôm qua",
+        "date": "vào {{date}}"
+      }
+    },
+    "fix": {
+      "titleF": "Những gì {{name}} biết",
+      "titleM": "Những gì {{name}} biết",
+      "from": "Từ cuộc trò chuyện của bạn · {{when}}",
+      "see": "Xem",
+      "save": "Lưu",
+      "forget": "Quên cái này",
+      "saved": "Đã sửa ký ức",
+      "forgotten": "Đã quên"
+    },
+    "thinks": "Tư duy bằng",
+    "asksApproval": "Yêu cầu bạn phê duyệt",
+    "uses": {
+      "title": "Những gì nó dùng được",
+      "level": {
+        "read": "Đọc",
+        "write": "Đọc và ghi",
+        "some": "Một phần"
+      },
+      "area": {
+        "context": "Bộ nhớ",
+        "drive": "Drive",
+        "issues": "Tác vụ",
+        "calendar": "Lịch",
+        "wiki": "Wiki",
+        "skills": "Kỹ năng",
+        "schedule": "Quy trình",
+        "sandbox": "Máy tính riêng",
+        "browser": "Trình duyệt",
+        "setup": "Thiết lập không gian làm việc",
+        "desktop": "Màn hình máy tính"
+      },
+      "asksYou": "Hợp nhất và đăng cần bạn phê duyệt, trừ khi tác nhân không bao giờ hỏi.",
+      "asksOwner": "Hợp nhất và đăng cần {{name}} phê duyệt, trừ khi tác nhân không bao giờ hỏi.",
+      "asksOwnerRole": "Hợp nhất và đăng cần người giữ {{role}} phê duyệt, trừ khi tác nhân không bao giờ hỏi.",
+      "asksAdmins": "Hợp nhất và đăng cần quản trị viên phê duyệt, trừ khi tác nhân không bao giờ hỏi.",
+      "empty": "Hiện tại, chỉ trò chuyện."
+    }
+  },
+  "outage": {
+    "a11y": "Máy tính đã ngắt kết nối",
+    "title": "{{computer}} đã ngắt kết nối",
+    "back": "{{computer}} đã trở lại",
+    "whoOne": "{{name}} đang chờ nó",
+    "whoMany": "{{names}} đang chờ nó",
+    "tasks_other": "{{count}} công việc",
+    "switch": "Đổi máy tính",
+    "dismiss": "Đóng thông báo",
+    "rowWaiting": "Đang chờ {{computer}}",
+    "rowWaitingLabel": "{{name}}, đang chờ {{computer}}",
+    "waiting": {
+      "routines_other": "{{count}} routine đang chờ",
+      "conversations_other": "{{count}} cuộc trò chuyện đang chờ",
+      "tasks_other": "{{count}} công việc đang chờ",
+      "none": "Không có gì đang chờ"
+    },
+    "sheet": {
+      "title": "Đổi máy tính",
+      "descOne": "Chọn nơi {{names}} làm việc từ giờ.",
+      "descMany": "Chọn nơi {{names}} làm việc từ giờ.",
+      "where": "Chuyển tới",
+      "who": "Ai sẽ chuyển",
+      "hint": "Các công việc đã thay đổi tệp trên {{computer}} sẽ chờ nó.",
+      "submit_other": "Chuyển {{count}} tác nhân",
+      "later": "Để sau",
+      "on": "Đã bật",
+      "cloudTag": "Luôn bật",
+      "managedDesc": "Chỉ cho không gian làm việc này · một người dùng mỗi tác nhân",
+      "has": "Có {{brains}}",
+      "none": "Hiện không có máy tính nào khác nhận được các tác nhân này. Kết nối một cái trên trang web.",
+      "gone": "{{computer}} đã trở lại. Không ai cần chuyển.",
+      "reason": {
+        "offline": "Đã ngắt kết nối",
+        "paused": "Đã tạm dừng",
+        "missing_brain": "Không có {{brain}}",
+        "exec_off": "Không cho phép chạy lệnh",
+        "runner_old": "Cần cập nhật",
+        "outdated": "Cần cập nhật",
+        "tool_off": "{{brain}} đang tắt trên đó",
+        "not_installed": "{{brain}} chưa được cài",
+        "other": "Không dùng được ngay lúc này"
+      }
+    },
+    "result": {
+      "done_other": "{{count}} tác nhân đã chuyển máy tính",
+      "none": "Không ai chuyển máy tính",
+      "resumed_other": "{{count}} công việc đã tiếp tục",
+      "still_other": "{{count}} công việc đang chờ {{computer}}",
+      "skipped_other": "{{count}} tác nhân không chuyển được"
+    },
+    "error": {
+      "target_offline": "Máy tính đó đã ngắt kết nối. Chọn cái khác.",
+      "target_not_found": "Máy tính đó không còn kết nối. Chọn cái khác.",
+      "target_same": "Chọn một máy tính khác {{computer}}.",
+      "target_paused": "Máy tính đó đang tạm dừng. Hãy chọn máy tính khác.",
+      "not_found": "{{computer}} không còn trong danh sách máy tính."
+    },
+    "card": {
+      "waiting": "Đang chờ {{computer}} trở lại",
+      "body": "{{brain}} chạy trên đó. Tôi sẽ tiếp tục từ đây ngay khi nó trở lại",
+      "back": "{{computer}} đã trở lại",
+      "backSome": "Máy tính đã trở lại",
+      "backBody": "Đang tiếp tục với những gì đang chờ.",
+      "moved": "Đã chuyển máy tính",
+      "movedBody": "Những gì chờ {{computer}} tiếp tục trên máy tính mới."
+    },
+    "titleCloud": "{{computer}} không phản hồi",
+    "a11yCloud": "Máy tính không phản hồi",
+    "cloudSub": "Chúng tôi đang xử lý"
+  },
+  "browser": {
+    "card": {
+      "stopAskF": "Đóng trình duyệt của {{name}}?",
+      "stopAskM": "Đóng trình duyệt của {{name}}?",
+      "open": "Mở",
+      "stop": "Dừng",
+      "giveUp": "Bỏ cuộc"
+    },
+    "live": {
+      "inControl": "Bạn đang điều khiển",
+      "helping": "{{name}} đang điều khiển",
+      "watchOnly": "{{name}} đang điều khiển. Bạn chỉ đang xem.",
+      "done": "Xong",
+      "handBack": "Bàn giao lại",
+      "couldnt": "Không làm được",
+      "typeHere": "Nhập tại đây",
+      "typeMarked": "Nhập vào trường đã đánh dấu",
+      "typeMarkedSecret": "Mật khẩu cho trường đã đánh dấu",
+      "keys": "Khóa",
+      "paste": "Dán",
+      "pasteHint": "Dán nội dung bạn đã sao chép vào trang",
+      "secureOn": "Hiện văn bản",
+      "secureOff": "Ẩn văn bản (mật khẩu)",
+      "send": "Gửi",
+      "password": "Mật khẩu",
+      "page": "Trang của trình duyệt. Chạm để nhấp.",
+      "graceF": "Nếu bạn rời đi, {{name}} sẽ chờ 2 phút.",
+      "graceM": "Nếu bạn rời đi, {{name}} sẽ chờ 2 phút.",
+      "closedHelpF": "Thông tin đăng nhập vẫn được lưu cho lần sau.",
+      "closedHelpM": "Thông tin đăng nhập vẫn được lưu cho lần sau.",
+      "stuckHelpF": "Thử lại sẽ khởi động lại trình duyệt. Các phiên đăng nhập vẫn được lưu.",
+      "stuckHelpM": "Thử lại sẽ khởi động lại trình duyệt. Các phiên đăng nhập vẫn được lưu.",
+      "key": {
+        "Tab": "Tab",
+        "Enter": "Enter",
+        "Backspace": "Xóa",
+        "Escape": "Esc",
+        "ArrowLeft": "Mũi tên trái",
+        "ArrowUp": "Mũi tên lên",
+        "ArrowDown": "Mũi tên xuống",
+        "ArrowRight": "Mũi tên phải"
+      },
+      "unavailable": {
+        "reconnectingF": "Đang kết nối lại…",
+        "reconnectingM": "Đang kết nối lại…",
+        "offlineF": "Máy tính của {{name}} đang ngoại tuyến.",
+        "offlineM": "Máy tính của {{name}} đang ngoại tuyến.",
+        "no_computerF": "{{name}} không có máy tính.",
+        "no_computerM": "{{name}} không có máy tính.",
+        "unavailableF": "Trình duyệt của {{name}} hiện không khả dụng.",
+        "unavailableM": "Trình duyệt của {{name}} hiện không khả dụng.",
+        "endedF": "Đã đóng trình duyệt của {{name}}.",
+        "endedM": "Đã đóng trình duyệt của {{name}}.",
+        "forbiddenF": "Bạn không có quyền xem trình duyệt này.",
+        "forbiddenM": "Bạn không có quyền xem trình duyệt này.",
+        "closedF": "Trình duyệt của {{name}} đã đóng.",
+        "closedM": "Trình duyệt của {{name}} đã đóng.",
+        "offlineCloudF": "Máy tính của {{name}} hiện không phản hồi.",
+        "offlineCloudM": "Máy tính của {{name}} hiện không phản hồi.",
+        "stuckF": "Không mở được trình duyệt của {{name}}.",
+        "stuckM": "Không mở được trình duyệt của {{name}}.",
+        "noAnswerF": "Trình duyệt của {{name}} không phản hồi.",
+        "noAnswerM": "Trình duyệt của {{name}} không phản hồi.",
+        "tooManyF": "Quá nhiều trình duyệt đang mở cùng lúc. Trình duyệt này sẽ hiển thị khi một trình duyệt khác đóng lại.",
+        "tooManyM": "Quá nhiều trình duyệt đang mở cùng lúc. Trình duyệt này sẽ hiển thị khi một trình duyệt khác đóng lại."
+      }
+    },
+    "done": {
+      "title": "Có gì cần thêm không?",
+      "introF": "Tùy chọn. {{name}} đọc nó trước khi tiếp tục.",
+      "introM": "Tùy chọn. {{name}} đọc nó trước khi tiếp tục.",
+      "placeholder": "Ví dụ: tôi đã đăng nhập bằng tài khoản thử nghiệm"
+    },
+    "failed": {
+      "title": "Đã xảy ra chuyện gì?",
+      "introF": "{{name}} sẽ đọc cái này và quyết định làm gì.",
+      "introM": "{{name}} sẽ đọc cái này và quyết định làm gì.",
+      "placeholder": "Vài lời (tùy chọn)",
+      "send": "Gửi",
+      "reason": {
+        "code": "Nó yêu cầu một mã tôi không có",
+        "password": "Tôi không biết mật khẩu",
+        "blocked": "Trang web đã chặn nó"
+      }
+    }
+  },
+  "computer": {
+    "pick": "Chọn một máy tính",
+    "pickHelp": "Chọn một trong các máy tính đang bật."
+  },
+  "devices": {
+    "title": "Thiết bị",
+    "empty": {
+      "title": "Chưa có thiết bị nào",
+      "text": "Kết nối một máy tính, rồi cắm điện thoại vào đó."
+    },
+    "status": {
+      "ready": "Sẵn sàng",
+      "inUse": "Đang được {{name}} sử dụng",
+      "inUseFor": "cho {{person}} từ {{time}}",
+      "since": "từ {{time}}",
+      "busy": "Đang bận {{running}}/{{max}}",
+      "needsYou": "Cần bạn",
+      "preparing": "Đang chuẩn bị",
+      "paused": "Đã tạm dừng",
+      "until": "đến {{time}}",
+      "offline": "Ngoại tuyến",
+      "seen": "thấy lần cuối {{when}}",
+      "withHost": "với {{host}}",
+      "unsupported": "Không thể dùng"
+    },
+    "reason": {
+      "locked": "Màn hình đang khóa",
+      "unauthorized": "Chạm Cho phép trên điện thoại",
+      "untrusted": "Chạm Tin cậy trên iPhone",
+      "developer_mode_off": "Chế độ nhà phát triển đang tắt",
+      "ui_automation_off": "Tự động hóa UI đang tắt",
+      "xcode_missing": "Máy Mac cần Xcode",
+      "xcode_too_old": "Xcode quá cũ cho iPhone này",
+      "ios_behind_xcode": "Cập nhật iOS của iPhone này",
+      "device_support": "Máy Mac đang chuẩn bị iPhone này",
+      "helper_missing": "Chưa thiết lập trình hỗ trợ kiểm thử",
+      "helper_expired": "Trình hỗ trợ kiểm thử cần được gia hạn",
+      "apple_account_missing": "Xcode trên máy Mac cần Tài khoản Apple",
+      "apple_team_missing": "Xcode trên máy Mac chưa hiện nhóm nào",
+      "ui_not_authorized": "iPhone này từ chối cú chạm của công cụ hỗ trợ kiểm thử",
+      "team_limit": "Gỡ một ứng dụng bạn đã dựng khỏi iPhone này",
+      "helper_untrusted": "Tin cậy công cụ hỗ trợ kiểm thử trên iPhone này",
+      "booting": "Đang khởi động",
+      "no_driver": "Windows cần trình điều khiển USB của hãng điện thoại",
+      "no_driverLinux": "Linux cần quy tắc udev cho điện thoại này",
+      "os_too_old": "Hệ thống của điện thoại này quá cũ",
+      "adb_offline": "Rút cáp và cắm lại",
+      "wifi_away": "Bật Wi-Fi của máy Mac trên iPhone này, hoặc cắm vào",
+      "wifi_asleep": "Đánh thức và mở khóa iPhone này, và để gần máy Mac",
+      "tunnel_down": "Mất liên kết Wi-Fi. Để iPhone này gần máy Mac, hoặc cắm vào",
+      "wifi_untrusted": "Cắm cáp một lần và chạm Tin cậy",
+      "other": "Chưa sẵn sàng"
+    },
+    "os": {
+      "android": "Android {{version}}",
+      "ios": "iOS {{version}}"
+    },
+    "onHost": "trên {{host}}",
+    "cpus_other": "{{count}} CPU",
+    "memory": "{{gb}} GB",
+    "audience": {
+      "label": "Ai có thể sử dụng",
+      "me": "Chỉ riêng tôi",
+      "only": "Chỉ {{name}}",
+      "everyone": "Mọi người",
+      "sameAs": "Giống như {{host}}",
+      "mode": {
+        "owner": "Chỉ riêng tôi",
+        "ownerOf": "Chỉ {{name}}",
+        "everyone": "Mọi người trong không gian làm việc",
+        "people": "Chỉ một số người hoặc vai trò"
+      },
+      "modeText": {
+        "owner": "Bạn, và các tác nhân làm việc cho bạn.",
+        "ownerOf": "{{name}}, và các tác nhân làm việc cho họ.",
+        "everyone": "Tác nhân của bất kỳ ai trong không gian làm việc đều dùng được.",
+        "people": "Chọn những người và vai trò có tác nhân được dùng nó."
+      },
+      "people": "Thành viên và vai trò",
+      "pickSomeone": "Chọn ít nhất một người hoặc vai trò.",
+      "narrowOnly": "Bạn chỉ có thể thu hẹp người dùng thiết bị của {{name}}, không bao giờ mở rộng.",
+      "runsAs": "Tác nhân của người khác sẽ chạy dưới danh nghĩa bạn trên đó và có thể đọc tệp của bạn.",
+      "phoneOnly": "Chỉ chia sẻ điện thoại, không bao giờ {{host}}.",
+      "saved": "Đã lưu"
+    },
+    "page": {
+      "belongs": "Thuộc về không gian làm việc",
+      "belongsHint": "Nó vẫn ở lại khi chủ sở hữu rời không gian làm việc, và khi đó Chỉ mình tôi đọc thành mọi người.",
+      "phones": "Điện thoại",
+      "ownerReads": "Chủ sở hữu có thể đọc mã, tệp và bản dựng mà tác nhân của bạn đặt ở đây.",
+      "followsHost": "iPhone theo quy tắc của máy Mac.",
+      "shareNote": "Chia sẻ điện thoại không bao giờ chia sẻ {{host}}.",
+      "showHow": "Hướng dẫn tôi",
+      "name": "Tên",
+      "renamed": "Đã đổi tên thành {{name}}",
+      "stop": "Dừng {{name}}",
+      "stopped": "{{device}} đã trở lại từ {{name}}",
+      "forget": "Quên điện thoại này",
+      "forgetTitle": "Quên {{name}}?",
+      "forgetText": "Nó sẽ trở lại nếu {{host}} thấy nó lần nữa.",
+      "forgotten": "Đã quên {{name}}",
+      "notFound": "Thiết bị này không còn ở đây nữa",
+      "notFoundText": "Nó đã bị gỡ, hoặc rời đi cùng chủ sở hữu."
+    },
+    "join": {
+      "header": "Đang yêu cầu tham gia",
+      "title": "{{name}} muốn tham gia {{org}}",
+      "allow": "Cho phép tham gia",
+      "deny": "Từ chối",
+      "joined": "{{name}} đã tham gia",
+      "denied": "{{name}} đã bị từ chối"
+    },
+    "connect": {
+      "title": "Kết nối thiết bị",
+      "thisPhone": "Điện thoại này",
+      "computers": "Máy tính",
+      "androidText": "Qua một máy tính mà nó được cắm vào",
+      "iphoneText": "Qua một máy Mac",
+      "server": "Máy chủ hoặc VPS",
+      "serverText": "Một dòng lệnh để dán vào terminal của máy đó",
+      "computer": "Máy tính khác",
+      "computerText": "Cài đặt ứng dụng trên máy đó",
+      "appNote": "Trên máy Mac hoặc PC bạn dùng, ứng dụng máy tính agentes.chat cũng kết nối được.",
+      "appStep1": "Cài ứng dụng agentes.chat trên đó",
+      "appStep2": "Mở nó và đăng nhập bằng chính bạn",
+      "appStep3": "Bấm Cho phép khi được hỏi có cho tác nhân của {{org}} dùng không",
+      "appShows": "Máy sẽ tự động hiện ở đây, chỉ mình bạn thấy cho đến khi bạn chia sẻ.",
+      "appWaiting": "Đang chờ một máy tính của bạn…",
+      "appConnected": "Đã kết nối: {{name}}",
+      "appLine": "Không cài được ứng dụng trên máy đó? Hãy dùng dòng lệnh terminal",
+      "unix": "Linux và macOS",
+      "windows": "Windows",
+      "once": "Chỉ dùng được một lần, trong 10 phút. Chạy trên máy tính, rồi cho nó tham gia ở đây.",
+      "copied": "Đã sao chép lệnh. Dán vào terminal của máy tính.",
+      "waiting": "Đang chờ máy tính chạy lệnh",
+      "joined": "{{name}} đã kết nối",
+      "denied": "Bạn đã không cho {{name}} tham gia.",
+      "expired": "Liên kết này đã hết hạn.",
+      "again": "Tạo liên kết mới"
+    },
+    "android": {
+      "entry": "Dùng điện thoại này với tác nhân",
+      "title": "Cho tác nhân dùng điện thoại này",
+      "connecting": "Đang kết nối tới {{host}}",
+      "computer": "Máy tính",
+      "noHost": "Điện thoại này hoạt động qua một máy tính của bạn. Hãy kết nối một máy trước.",
+      "hostOffline": "{{host}} đang ngoại tuyến. Bật nó lên và mở agentes.chat ở đó.",
+      "step1": "Bật Tùy chọn nhà phát triển",
+      "step1Text": "Chạm Số bản dựng 7 lần, rồi nhập PIN. Trên Samsung: Thông tin phần mềm › Số bản dựng.",
+      "openAbout": "Mở Giới thiệu điện thoại",
+      "step2": "Bật Gỡ lỗi USB",
+      "openDev": "Mở Tùy chọn nhà phát triển",
+      "step3": "Cắm vào {{host}}",
+      "looking": "Đang tìm điện thoại này",
+      "step4": "Chạm Cho phép trên điện thoại này",
+      "step4Text": "Đánh dấu Luôn cho phép từ máy tính này trước.",
+      "prompt": {
+        "a11y": "Android hỏi: Cho phép gỡ lỗi USB? Chọn Luôn cho phép từ máy tính này, rồi chạm Cho phép.",
+        "title": "Cho phép gỡ lỗi USB?",
+        "fingerprint": "Dấu vân tay khóa RSA của máy tính là:",
+        "always": "Luôn cho phép từ máy tính này",
+        "cancel": "Hủy",
+        "allow": "Cho phép"
+      },
+      "wifi": "Không có cáp? Ghép nối qua Wi-Fi",
+      "wifiText": "Điện thoại và máy tính cùng một Wi-Fi",
+      "cable": "Dùng cáp thay thế",
+      "wifi1": "Bật Gỡ lỗi không dây",
+      "wifi1Text": "Chọn Luôn cho phép trên mạng này, rồi chạm Cho phép.",
+      "wifi2": "Quét mã trên một máy tính",
+      "wifi2Text": "Từ Gỡ lỗi không dây › Ghép nối thiết bị bằng mã QR. Đừng dùng camera: nó đọc mã như một mạng Wi-Fi và ngắt điện thoại khỏi Wi-Fi của bạn.",
+      "wifi2Hint": "Trong agentes.chat trên máy tính, mở Kết nối thiết bị › Điện thoại Android › Qua Wi-Fi và chọn {{host}}.",
+      "codeHead": "Ghép nối bằng mã ghép nối",
+      "codeNote": "Từ Gỡ lỗi không dây › Ghép nối thiết bị bằng mã ghép nối. Mở Cài đặt và agentes.chat cạnh nhau để mã ở lại trên màn hình.",
+      "wifiNote": "Wi-Fi có thể mất sau khi khởi động lại. Cáp đáng tin hơn.",
+      "done": "{{name}} đã kết nối",
+      "openFailed": "Điện thoại này không mở màn hình đó. Tìm nó trong Cài đặt."
+    },
+    "iphone": {
+      "title": "Kết nối iPhone này",
+      "with": "Với {{host}}",
+      "noHost": "iPhone kết nối qua một máy Mac của bạn. Hãy kết nối một máy trước.",
+      "step1": "Cắm vào {{host}}",
+      "step2": "Chạm Tin cậy trên iPhone này",
+      "step2Text": "Rồi nhập mật mã của bạn.",
+      "step3": "Bật Chế độ nhà phát triển",
+      "step3Hint": "Ứng dụng iPhone không mở được cài đặt của ứng dụng khác, nên đây là đường dẫn.",
+      "path": {
+        "settings": "Cài đặt",
+        "privacy": "Quyền riêng tư & Bảo mật",
+        "devMode": "Chế độ nhà phát triển"
+      },
+      "pathA11y": "Trên iPhone này: Cài đặt, rồi Quyền riêng tư & Bảo mật, rồi Chế độ nhà phát triển",
+      "switchA11y": "Công tắc Chế độ nhà phát triển, đang tắt",
+      "step3Text": "Bật lên và chạm Khởi động lại. Sau khi khởi động lại, chạm Bật và nhập mật mã của bạn.",
+      "step4": "Bật Tự động hóa UI",
+      "step4Text": "Cài đặt › Nhà phát triển › Bật Tự động hóa giao diện",
+      "step5": "Tin cậy công cụ hỗ trợ kiểm thử",
+      "step5Hint": "Ứng dụng {{host}} cài để tác nhân có thể chạm và gõ trên iPhone này. Nó hiện trong danh sách này khi đã cài.",
+      "step5Text": "Cài đặt › Cài đặt chung › VPN & Quản lý thiết bị. Chạm tên nhà phát triển, rồi Tin cậy.",
+      "waiting": "Đang chờ {{host}} thấy nó",
+      "footer": "Máy Mac làm phần còn lại, và gia hạn công cụ hỗ trợ kiểm thử mỗi 7 ngày khi nó bật.",
+      "tooOld": "iPhone này chạy iOS {{version}}, và tác nhân cần iOS 17 trở lên. Cập nhật nếu có thể, hoặc dùng iPhone mới hơn.",
+      "xcodeOld": "iPhone này chạy iOS {{version}}, mới hơn mức Xcode trên {{host}} biết. Cài Xcode {{major}} ở đó, rồi chạy xcrun devicectl manage ddis update trong Terminal.",
+      "teamMissing": "Xcode đã đăng nhập nhưng chưa hiện nhóm nào. Trong Xcode, tạo một ứng dụng iOS bất kỳ, chọn nhóm dưới Ký & Khả năng và chạy nó trên iPhone này một lần.",
+      "uiRefused": "Tác nhân thấy màn hình iPhone này, nhưng iOS từ chối cú chạm của chúng.",
+      "pluggedIn": "Đã cắm cáp rồi",
+      "wifi": {
+        "also": "Cũng trên Wi-Fi của {{host}}: {{name}}",
+        "use": "Dùng qua Wi-Fi",
+        "hint": "Chỉ iPhone đã tin cậy máy Mac qua cáp mới hiện ở đây. Máy Mac kết nối tới nó qua liên kết mã hóa riêng của Apple, liên kết mà Xcode dùng.",
+        "stop": "Ngừng dùng qua Wi-Fi",
+        "stopTitle": "Ngừng dùng {{name}} qua Wi-Fi?",
+        "stopText": "Tác nhân không kết nối tới nó được nữa. Chọn lại với {{host}} để dùng nó.",
+        "stopped": "{{name}} không còn được dùng qua Wi-Fi nữa"
+      },
+      "stall": {
+        "plug": "{{host}} chưa thấy iPhone này. Dùng cáp truyền dữ liệu, không chỉ sạc, giữ iPhone này mở khóa và chạm Tin cậy nếu được hỏi."
+      },
+      "devMode": {
+        "restarting": "{{host}} chưa thấy lại iPhone này sau khi khởi động lại. Giữ nó được cắm.",
+        "back": "Chạm Bật trong thông báo trên iPhone này và nhập mật mã.",
+        "check": "Tôi đã bật, kiểm tra lại",
+        "stillOff": "{{host}} vẫn thấy Chế độ nhà phát triển đang tắt.",
+        "missing": "Không thấy tùy chọn này?",
+        "hidden": "iPhone này ẩn tùy chọn cho đến khi Xcode yêu cầu hiện nó.",
+        "hiddenOpen": "iPhone này ẩn tùy chọn cho đến khi Xcode yêu cầu hiện nó. Mở Xcode trên {{host}} với iPhone này được cắm vào.",
+        "openXcode": "Mở Xcode",
+        "opened": "Xcode đã mở trên {{host}}. Xem lại trong Cài đặt, rồi đóng Xcode ở đó.",
+        "unlock": "Đã bật và nó khởi động lại? Thông báo có nút Bật sẽ hiện khi iPhone này được mở khóa.",
+        "outdated": "Ứng dụng agentes.chat trên {{host}} đã cũ. Cập nhật nó trên máy Mac đó."
+      }
+    },
+    "notice": {
+      "kind": "Thiết bị",
+      "join_request": "{{device}} muốn tham gia {{org}}",
+      "in_use": "{{names}} đang dùng {{device}}",
+      "in_useFor": "{{names}} đang dùng {{device}} cho {{person}}",
+      "access_request": "{{names}} xin dùng {{device}}",
+      "access_requestFor": "{{names}} xin dùng {{device}} cho {{person}}",
+      "waiting": "{{names}} đang chờ {{device}}",
+      "waitingFor": "{{names}} đang chờ {{device}} cho {{person}}",
+      "tool_request": "{{names}} xin bạn bật {{tool}} trên {{device}} của bạn",
+      "cli_request": "{{names}} xin bạn cài {{tool}} trên {{device}} của bạn",
+      "folder_request": "{{names}} xin thư mục {{path}} trên {{device}} của bạn",
+      "internet_shared": "Tác nhân giờ mở trang web qua internet của {{device}}",
+      "allowOnce": "Cho phép một lần",
+      "always": "Luôn cho phép {{name}}",
+      "no": "Từ chối",
+      "stop": "Dừng"
+    },
+    "wait": {
+      "waiting": "Đang chờ {{device}}",
+      "back": "{{device}} đã trở lại",
+      "tryNow": "Thử ngay",
+      "other": "Dùng thiết bị khác",
+      "stop": "Ngừng chờ",
+      "useInstead": "Dùng {{name}} thay thế",
+      "none": "Không có thiết bị nào khác bạn dùng được đang sẵn sàng.",
+      "tried": "Đang thử {{device}} lại.",
+      "stopped": "Không còn chờ {{device}}."
+    }
+  },
+  "connectors": {
+    "title": "Trình kết nối",
+    "search": "Tìm hoặc dán một địa chỉ",
+    "mcps": "MCP",
+    "mcpsNone": "Các máy chủ MCP bạn kết nối bằng địa chỉ sẽ hiển thị tại đây.",
+    "addMcp": "Thêm MCP",
+    "waitLine_other": "{{count}} công cụ đang chờ bạn",
+    "toolsWait_other": "{{count}} đang chờ bạn",
+    "connectedState": "Đã kết nối",
+    "connected": "Đã kết nối",
+    "seeAll": "Xem tất cả",
+    "noResults": "Không có dịch vụ nào tên đó. Thử địa chỉ của nó.",
+    "soon": "Sớm ra mắt",
+    "loadFailed": "Không tải được các connector.",
+    "adminsOnly": "Chỉ quản trị viên của {{org}} mới kết nối dịch vụ. Hãy nhờ một người trong số họ.",
+    "adminsOnlyPersonal": "Chỉ người vận hành không gian làm việc này mới kết nối ứng dụng. Hãy nhờ họ.",
+    "canTitle": "Tác nhân sẽ có thể",
+    "asks": "{{text}} · cần bạn phê duyệt",
+    "connect": "Kết nối",
+    "signIn": "Đăng nhập {{name}}",
+    "useKey": "Dùng một khóa",
+    "useSignIn": "Đăng nhập trong trình duyệt",
+    "keyLabel": "Khóa {{name}}",
+    "keyHelp": "Được lưu mã hóa. Cả bạn và tác nhân đều không thấy lại được.",
+    "keyShort": "Khóa có vẻ quá ngắn.",
+    "paste": "Dán",
+    "addressTitle": "Kết nối bằng địa chỉ",
+    "addressHelp": "Địa chỉ máy chủ MCP của dịch vụ (bắt đầu bằng https://).",
+    "addressLabel": "Địa chỉ",
+    "addressInvalid": "Dùng địa chỉ https://.",
+    "needsKey": "Máy chủ này yêu cầu một khóa.",
+    "working": "Đang kết nối…",
+    "failed": "Không kết nối được. Thử lại.",
+    "refused": "{{name}} chưa ủy quyền. Chưa kết nối gì.",
+    "connectedTitle": "Đã kết nối {{name}}",
+    "connectedDone": "Đã kết nối dịch vụ.",
+    "levelFailed": "Không đổi được quyền truy cập của {{name}}. Thử lại.",
+    "everyoneFailed": "Không đổi được quyền truy cập của mọi người. Thử lại.",
+    "disconnectFailed": "Không ngắt kết nối {{name}} được. Thử lại.",
+    "needsReconnect": "Tài khoản {{name}} ngừng hoạt động. Tác nhân không dùng được cho đến khi ai đó kết nối lại.",
+    "noTools": "Không đọc được các công cụ của {{name}}. Tác nhân sẽ thiếu chúng cho đến khi đọc được lần nữa.",
+    "readAgain": "Đọc lại",
+    "accountTitle": "Tài khoản",
+    "renameFailed": "Không đổi tên được. Thử lại.",
+    "whoTitle": "Ai đang dùng",
+    "level": {
+      "none": "Không dùng",
+      "read": "Chỉ xem",
+      "write": "Được thay đổi",
+      "custom": "Cách của riêng bạn"
+    },
+    "safe": "Xóa và đăng luôn hỏi bạn trước.",
+    "done": "Xong",
+    "step": "Bước {{n}} trên {{total}}: {{label}}",
+    "disconnect": "Ngắt kết nối",
+    "disconnected": "Đã ngắt kết nối {{name}}.",
+    "usedBy_zero": "Không tác nhân nào dùng nó",
+    "usedBy_other": "{{names}} dùng nó",
+    "page": {
+      "missing": "Dịch vụ này không còn trong danh mục nữa.",
+      "connected": "Đã kết nối",
+      "open": "Mở kết nối",
+      "category": "Danh mục",
+      "tools": "Công cụ",
+      "toolsAsk_other": "{{count}} cần phê duyệt",
+      "toolsAskNone": "không cái nào cần phê duyệt",
+      "toolsLater": "khi đã kết nối",
+      "who": "Ai kết nối",
+      "whoAdmins": "Quản trị viên {{org}}",
+      "whoRuns": "Người vận hành không gian làm việc",
+      "whoYou": "Bạn, cho chính mình",
+      "signIn": "Đăng nhập bằng",
+      "how": {
+        "signIn": "Tài khoản của bạn",
+        "key": "Một khóa",
+        "either": "Tài khoản hoặc khóa"
+      },
+      "canTitle": "Tác nhân làm gì với nó",
+      "address": "Địa chỉ",
+      "addressNote": "Tác nhân dùng địa chỉ này với tài khoản đã kết nối. Mỗi tác nhân chỉ nhận điều bạn cho phép.",
+      "host": "Kết nối tới",
+      "more": "Thêm trong {{category}}"
+    },
+    "fromAgent": "Kết nối một dịch vụ",
+    "githubApp": {
+      "useApp": "Dùng ứng dụng agentes.chat",
+      "useAccount": "Dùng tài khoản GitHub",
+      "createInBrowser": "Tạo trong trình duyệt"
+    },
+    "review": {
+      "stepAbout": "Nó làm được gì",
+      "saving": "Đang lưu…",
+      "saveFailed": "Không lưu được các công cụ của {{name}}. Thử lại.",
+      "refreshing": "Đang tìm…",
+      "refreshFailed": "Không tìm lại được các công cụ. Thử lại.",
+      "waiting": "Quản trị viên cần duyệt các công cụ của máy chủ này trước khi tác nhân dùng."
+    }
+  },
+  "invite": {
+    "invitedBy": "{{name}} đã mời bạn tham gia {{org}}",
+    "invited": "Bạn được mời tham gia {{org}}",
+    "joinAs": "Bạn tham gia với vai trò {{role}}.",
+    "apple": "Tiếp tục với Apple",
+    "signIn": "Đăng nhập để chấp nhận",
+    "accept": "Tham gia {{org}}",
+    "wrongAccount": "Lời mời này dành cho {{email}}.",
+    "otherAccount": "Dùng tài khoản khác",
+    "failed": "Không chấp nhận được lời mời. Thử lại.",
+    "askNewOf": "Xin {{name}} cái khác",
+    "ask": {
+      "called": "{{name}} đã gọi bạn tới {{org}}.",
+      "calledNoName": "Đây là lời mời của {{org}}.",
+      "approves": "Ai đó ở {{org}} duyệt việc bạn tham gia.",
+      "youTitle": "Chỉ còn thiếu bạn.",
+      "emailConfirmed": "Đã xác nhận email",
+      "stepOf": "{{n}} trên {{total}} · {{name}}",
+      "step": {
+        "email": "Email của bạn",
+        "code": "Mã",
+        "you": "Bạn"
+      },
+      "haveAccount": "Tôi đã có tài khoản",
+      "notePlaceholder": "Có gì cho người duyệt không? Tùy chọn"
+    },
+    "join": {
+      "skip": "Bỏ qua",
+      "sharedBy": "{{name}} đã chia sẻ liên kết này",
+      "waitLead": "Bạn vào ngay khi quản trị viên duyệt. Bạn có thể đóng ứng dụng: chúng tôi sẽ báo qua email.",
+      "waitLeadOpen": "Với ứng dụng mở, bạn tự vào khi họ duyệt. Nếu đóng, chúng tôi sẽ báo qua email.",
+      "passwordLead": "Mật khẩu của bạn, và bạn đã vào."
+    }
+  },
+  "joinRequests": {
+    "share": "Chia sẻ liên kết"
+  },
+  "humanCheck": {
+    "title": "Kiểm tra nhanh",
+    "blocked": "Không tải được bước kiểm tra. Thử mạng khác."
+  },
+  "invitePeople": {
+    "optional": "Tùy chọn",
+    "ok": "OK",
+    "noteHelp": "Nó hiện trong email kèm tên bạn. Tối đa {{max}} ký tự.",
+    "sendAgain": "Gửi lại",
+    "cancelTitle": "Hủy lời mời tới {{email}}?",
+    "cancelText": "Liên kết của nó ngừng mở.",
+    "send": "Gửi"
+  },
+  "members": {
+    "waiting_other": "{{count}} đang chờ"
+  },
+  "reset": {
+    "title": "Chọn mật khẩu mới",
+    "save": "Lưu và đăng nhập",
+    "done": "Đã đổi mật khẩu.",
+    "expired": "Liên kết này đã hết hạn",
+    "expiredLead": "Liên kết mật khẩu kéo dài 1 giờ.",
+    "toSignIn": "Tới đăng nhập"
+  },
+  "entering": {
+    "title": "Đang vào {{org}}…",
+    "titleNew": "Đang vào…",
+    "lead": "Các cuộc trò chuyện của bạn đang trên đường tới.",
+    "team": "Nhóm đã ở đó rồi."
+  },
+  "splash": {
+    "slow": "Đang kết nối…",
+    "offline": "Không có kết nối. Đang thử lại."
+  },
+  "onb": {
+    "logo": "Logo",
+    "logoHelp": "Tùy chọn.",
+    "logoPick": "Chọn",
+    "zone": "Múi giờ: {{zone}}",
+    "zoneChange": "Thay đổi",
+    "zoneTitle": "Múi giờ",
+    "anotherTitle": "Không gian làm việc mới tên là gì?",
+    "anotherPurpose": "Không gian làm việc mới dùng để làm gì?",
+    "anotherLead": "Trên agentes.chat. Bạn vẫn ở trong {{org}} và có thể đổi bất cứ lúc nào.",
+    "suggested": "Từ email {{domain}} của bạn, tôi gợi ý {{org}}.",
+    "create": "Tạo",
+    "enter": "Vào không gian làm việc",
+    "shareMessage": "Tham gia {{org}} trên agentes.chat: {{url}}",
+    "failed": "Không thể lưu. Hãy thử lại."
+  },
+  "ai": {
+    "yourPlan": "Gói AI của bạn",
+    "plansSub": "Claude, ChatGPT, Gemini, GLM và những cái khác",
+    "plansFoot": "Tác nhân suy nghĩ bằng gói của bạn, không cần khóa API. Nó đăng nhập trên máy tính của tác nhân.",
+    "change": "Thay đổi",
+    "how": "Cách kết nối",
+    "whose": "Khóa của ai",
+    "meanwhile": "Trong lúc đó, tác nhân có thể suy nghĩ bằng một khóa API.",
+    "failed": "Không lưu được khóa này. Kiểm tra nó đúng rồi thử lại.",
+    "save": "Lưu khóa",
+    "saving": "Đang lưu…",
+    "row": "Tài khoản AI",
+    "rowNone": "Không có",
+    "rowPlans_other": "{{count}} gói",
+    "rowKeys_other": "{{count}} khóa",
+    "taskNoAi": "{{name}} chưa có AI: công việc chờ cho đến khi có một cái được kết nối.",
+    "connect": "Kết nối AI",
+    "moveHere": "Chuyển nó tới đây",
+    "audience": "Nó trả lời ai",
+    "another": "AI khác",
+    "question": "{{name}} sẽ suy nghĩ thế nào?",
+    "questionAny": "Các tác nhân sẽ suy nghĩ thế nào?",
+    "questionLead": "Bạn có thể đổi sau, trên hồ sơ.",
+    "planRow": "Gói AI của tôi",
+    "planRowSub": "Đăng nhập trên máy tính của tác nhân, không cần khóa",
+    "keyRow": "Một khóa",
+    "keyRowSub": "Bạn trả theo mức dùng, trực tiếp cho nhà sản xuất",
+    "stepOf": "{{step}}/{{total}}"
+  },
+  "crash": {
+    "title": "Có gì đó không ổn ở màn hình này",
+    "retry": "Thử lại"
+  },
+  "notFound": {
+    "title": "Chúng tôi không tìm thấy nó",
+    "subtitle": "Liên kết có thể đã thay đổi hoặc bạn không thấy được.",
+    "home": "Tới trò chuyện"
+  },
+  "settings": {
+    "edit": "Chỉnh sửa không gian làm việc",
+    "editSub": "Tên, logo, múi giờ và những gì tác nhân biết",
+    "group": {
+      "org": "Không gian làm việc",
+      "people": "Mọi người"
+    },
+    "section": {
+      "members": "Thành viên",
+      "roles": "Vai trò",
+      "access": "Quyền truy cập của tác nhân",
+      "connectors": "Trình kết nối"
+    },
+    "ofOnline": "{{online}} trên {{count}}",
+    "deleteName": "Xóa {{name}}",
+    "deleteFoot": "Bạn có 7 ngày để đổi ý.",
+    "deleteAlert": "Từ giờ mọi người chỉ đọc được nó. Có thể khôi phục trong 7 ngày.",
+    "deleteAction": "Xóa",
+    "deleteIntro": "{{name}} chuyển sang chỉ đọc với mọi người ngay và bị xóa vĩnh viễn sau 7 ngày.",
+    "holdDelete": "Giữ để xóa",
+    "deleteFailed": "Không xóa được không gian làm việc. Thử lại.",
+    "holdReset": "Giữ để đặt lại",
+    "resetFailed": "Không đặt lại được không gian làm việc. Thử lại.",
+    "logo": {
+      "failed": "Không tải logo lên được",
+      "tooBig": "Hình đó quá lớn. Thử hình khác."
+    },
+    "machine": {
+      "toolsHow": "Chạm một công cụ đang bật để tắt. Để bật lại: trên chính máy tính đó, hoặc ở đây bởi người đã kết nối nó.",
+      "toolsHowOwner": "Chạm một công cụ để bật hoặc tắt."
+    },
+    "import": {
+      "preparing": "Đang chuẩn bị tệp…",
+      "failed": "Không tải tệp xuống được. Thử lại."
+    }
+  },
+  "roles": {
+    "create": "Tạo",
+    "search": "Tìm kiếm vai trò",
+    "baseHint": "Áp dụng cho mọi người trong không gian làm việc. Các vai trò bổ sung thêm.",
+    "orderHint": "Ai ở trên quản lý các vai trò và những người ở dưới. Màu tên của mỗi người đến từ vai trò cao nhất của họ.",
+    "order": "Sắp xếp lại",
+    "orderDone": "Xong",
+    "up": "Di chuyển {{name}} lên",
+    "down": "Di chuyển {{name}} xuống",
+    "orderChanged": "Danh sách vai trò đã thay đổi trong lúc bạn đang sắp xếp. Hãy tải lại và thử lại.",
+    "none": "Chưa có vai trò nào. Hãy tạo một vai trò để cấp thêm quyền cho một số người.",
+    "noMatch": "Không có vai trò nào khớp với “{{q}}”.",
+    "tooMany": "Không gian làm việc này đã có 100 vai trò. Xóa một cái để tạo cái khác.",
+    "loadFailed": "Không thể tải danh sách vai trò. {{cause}}",
+    "nobody": "Không ai",
+    "reach": {
+      "permissions_other": "{{count}} quyền",
+      "channels_other": "{{count}} kênh",
+      "agents_other": "{{count}} tác nhân",
+      "more": "+{{what}}",
+      "all": "Có thể làm mọi thứ",
+      "owner": "Luôn có thể làm mọi thứ",
+      "none": "Chỉ những gì Mọi người có thể làm",
+      "baseNone": "Chỉ đọc"
+    },
+    "tabs": {
+      "permissions": "Quyền hạn",
+      "channels": "Kênh",
+      "agents": "Tác nhân"
+    },
+    "addOwners": "Thêm chủ sở hữu",
+    "icons": {
+      "shield": "Khiên",
+      "code": "Mã",
+      "wallet": "Ví",
+      "mail": "Email",
+      "bolt": "Tia sét",
+      "flag": "Cờ",
+      "book": "Sách",
+      "chart": "Biểu đồ",
+      "bulb": "Bóng đèn",
+      "globe": "Địa cầu",
+      "pullRequest": "Pull request",
+      "calendar": "Lịch",
+      "message": "Nhắn tin",
+      "eye": "Con mắt",
+      "plug": "Phích cắm",
+      "person": "Người"
+    },
+    "inviteWith": "Mời với vai trò này",
+    "searchPermission": "Tìm kiếm quyền",
+    "everyoneCan": "Mọi người có thể",
+    "only": "Chỉ {{names}}",
+    "notHeld": "Bạn không có quyền này.",
+    "noPermissionMatch": "Không có quyền nào khớp với “{{q}}”.",
+    "advanced": "Nâng cao",
+    "peopleOnly": "Vai trò dành cho người dùng. Mỗi tác nhân có quyền riêng trên trang của nó.",
+    "nowAbove": "Vai trò này giờ ở trên bạn. Chỉ người cao hơn mới đổi được.",
+    "admin": {
+      "title": "Bật Quản trị viên cho {{name}}?",
+      "text": "Mọi người có {{name}} sau đó làm được mọi thứ trừ việc chỉ chủ sở hữu làm.",
+      "count_other": "Đó là {{count}} người.",
+      "on": "Bật quyền Quản trị viên",
+      "note": "Với quyền Quản trị viên, {{name}} có thể làm mọi thứ trừ những việc chỉ chủ sở hữu mới làm được."
+    },
+    "computers": {
+      "title": "Máy tính của tác nhân",
+      "hint": "Trình duyệt: trình duyệt và các yêu cầu đăng nhập. Máy tính: cả toàn màn hình và terminal. Tác nhân riêng: những tác nhân người đó phụ trách và các máy tính họ đã kết nối.",
+      "steps": {
+        "0": "Không dùng",
+        "1": "Trình duyệt của tác nhân riêng",
+        "2": "Máy tính của tác nhân riêng",
+        "3": "Trình duyệt của bất kỳ tác nhân nào",
+        "4": "Máy tính của bất kỳ tác nhân nào"
+      },
+      "stepsIn": {
+        "1": "trình duyệt của tác nhân riêng",
+        "2": "máy tính của tác nhân riêng",
+        "3": "trình duyệt của bất kỳ tác nhân nào",
+        "4": "máy tính của bất kỳ tác nhân nào"
+      },
+      "everyoneTo": "Mọi người được {{step}}.",
+      "everyoneNone": "Tất cả mọi người ngừng sử dụng máy tính của các tác nhân."
+    },
+    "whoCan": "Ai có thể",
+    "everyoneSub": "Mọi người trong không gian làm việc",
+    "someRoles": "Chỉ một số vai trò",
+    "losing": "Mất nó: {{names}}.",
+    "nobodyLoses": "Không ai bị mất quyền.",
+    "everyoneGets": "Tất cả mọi người đều nhận được quyền này.",
+    "ownersAlways": "Chủ sở hữu luôn có thể.",
+    "noOtherRoles": "Chưa có vai trò nào khác.",
+    "channels": {
+      "header": "Người có {{name}} thấy",
+      "headerBase": "Mọi người thấy",
+      "hint": "Đây là về con người. Một tác nhân tham gia kênh khi có ai đó thêm nó.",
+      "search": "Tìm kiếm kênh",
+      "everyone": "Mọi người thấy nó",
+      "private": "Riêng tư",
+      "general": "Mọi người đều ở trong kênh #general.",
+      "locked": "Chỉ người tạo #{{channel}} hoặc người sắp xếp kênh mới có thể thay đổi ai được xem kênh này.",
+      "leaveTitle": "Gỡ #{{channel}} khỏi {{name}}?",
+      "leave_other": "{{names}} rời kênh.",
+      "leaveAction": "Xóa",
+      "openTitle": "Mở #{{channel}} cho {{name}}?",
+      "openText": "Người có {{name}} thấy kênh và toàn bộ lịch sử, và có thể tham gia.",
+      "openAction": "Mở",
+      "openAllTitle": "Mở #{{channel}} cho mọi người?",
+      "openAllText": "Toàn bộ lịch sử kênh sẽ được hiển thị cho cả không gian làm việc.",
+      "admin": "Với quyền Quản trị viên, những người có vai trò {{name}} sẽ thấy mọi kênh.",
+      "onlyGeneral": "Hiện tại chỉ có kênh #general.",
+      "noMatch": "Không có kênh nào khớp với “{{q}}”.",
+      "ungrouped": "Kênh",
+      "whoSees": "Ai được xem",
+      "allSub": "Bất kỳ ai trong không gian làm việc đều thấy và tham gia được.",
+      "invited": "Chỉ người được thêm",
+      "invitedSub": "Không ai mới thấy nó. Người đang trong vẫn ở lại.",
+      "unsee": "Người đang trong vẫn ở lại. Không còn thấy nó: {{names}}."
+    },
+    "agents": {
+      "header": "Người có {{name}} nói chuyện với",
+      "headerBase": "Mọi người nói chuyện với",
+      "hint": "Phần này dành cho người dùng. Những việc mỗi tác nhân làm nằm trên trang của tác nhân đó.",
+      "everyone": "Mọi người nói chuyện với nó",
+      "gate": "Những người chỉ có vai trò {{name}} sẽ không thể trò chuyện với tác nhân.",
+      "gateOn": "Bật quyền Trò chuyện với tác nhân",
+      "locked": "Chỉ {{owner}}, người phụ trách {{name}}, hoặc người có quyền sửa tác nhân mới đổi được.",
+      "lockedNoOwner": "Chỉ người có quyền sửa tác nhân mới đổi được.",
+      "none": "Chưa có tác nhân nào.",
+      "some": "Chỉ một số vai trò và cá nhân",
+      "addPerson": "Thêm người",
+      "losing": "Không còn nói chuyện với {{agent}}: {{names}}."
+    },
+    "people": {
+      "removed": "{{person}} không còn vai trò {{name}} nữa",
+      "selfTitle": "Tự đưa bạn ra khỏi {{name}}?",
+      "selfText": "Bạn mất những gì chỉ {{name}} mang lại. Chỉ người ở trên bạn mới cấp lại được."
+    },
+    "mail": {
+      "title_other": "Tác nhân mất {{count}} hộp thư",
+      "loses": "{{agent}} mất {{address}}, hộp thư của {{owner}}.",
+      "losesAddress": "{{agent}} mất hộp thư {{address}}.",
+      "only": "Chỉ người đã cấp hộp thư mới cấp lại được.",
+      "addAnyway": "Vẫn thêm",
+      "giveAnyway": "Vẫn cấp nó"
+    }
+  },
+  "vault": {
+    "newItem": "Mục mới",
+    "search": "Tìm trong Két bảo mật",
+    "noResults": "Không có gì khớp “{{q}}”.",
+    "personalText": "Chỉ bạn mới thấy các mục này. Các tác nhân chỉ dùng khi bạn yêu cầu.",
+    "teamText": "Thông tin đăng nhập, khóa và liên hệ của nhóm. Bạn chọn ai thấy mỗi cái và tác nhân nào dùng.",
+    "teamReadText": "Được chia sẻ với bạn bởi những người quản lý khóa của không gian làm việc.",
+    "missing": "Không tìm thấy",
+    "usedAt": "dùng {{when}}",
+    "neverUsed": "chưa dùng",
+    "kindTitle": "Lưu gì",
+    "teamAudience": "Mọi người trong không gian làm việc đều thấy. Bạn có thể thu hẹp sau khi lưu.",
+    "savedToVault": "Đã lưu vào Két bảo mật",
+    "tab": {
+      "team": "Nhóm",
+      "personal": "Cá nhân",
+      "connections": "Kết nối"
+    },
+    "kind": {
+      "login": "Đăng nhập",
+      "key": "Khóa",
+      "contact": "Liên hệ"
+    },
+    "kinds": {
+      "all": "Tất cả",
+      "login": "Thông tin đăng nhập",
+      "key": "Khóa",
+      "contact": "Liên hệ"
+    },
+    "kindText": {
+      "login": "Một trang web, tên đăng nhập và mật khẩu. Tác nhân đăng nhập mà không thấy mật khẩu.",
+      "key": "Một khóa API hoặc token. Tác nhân dùng trong lệnh mà không thấy nó.",
+      "contact": "Tên, công ty, email, điện thoại và địa chỉ để tác nhân điền vào biểu mẫu."
+    },
+    "import": {
+      "title": "Nhập từ một máy tính",
+      "text": "Để mang mật khẩu từ trình duyệt hoặc trình quản lý mật khẩu, hãy nhập chúng trên web."
+    },
+    "connections": {
+      "text": "Kết nối một trình quản lý mật khẩu và tác nhân dùng thông tin đăng nhập ở đó. Không có gì bị sao chép: mật khẩu chỉ được đọc khi dùng.",
+      "connected": "Đã kết nối",
+      "add": "Kết nối",
+      "none": "Không có trình quản lý mật khẩu nào có thể kết nối tại đây.",
+      "help": "Dùng một vault hoặc thư mục riêng cho tác nhân, chỉ với những gì chúng cần."
+    },
+    "connect": {
+      "title": "Kết nối {{name}}",
+      "reconnectTitle": "Kết nối lại {{name}}",
+      "action": "Kết nối",
+      "text": "Tác nhân của bạn sẽ dùng thông tin đăng nhập mà {{name}} giữ cho chúng, mà không thấy mật khẩu.",
+      "steps": "Cách kết nối",
+      "guide": "Mở hướng dẫn {{name}}",
+      "fields": "Chi tiết",
+      "private": "Những chi tiết này được lưu mã hóa và không bao giờ hiện lại.",
+      "teamHelp": "Mọi người trong không gian làm việc thấy các mục của nó và mọi tác nhân dùng được. Bạn có thể chỉnh sau.",
+      "personalHelp": "Chỉ bạn thấy các mục của nó, và tác nhân dùng khi bạn yêu cầu.",
+      "checking": "Đang kiểm tra với {{name}}…",
+      "connected": "Đã kết nối {{name}}",
+      "reconnected": "{{name}} đã kết nối lại",
+      "unknown": "Trình quản lý mật khẩu này không khả dụng tại đây."
+    },
+    "connection": {
+      "ready": "Đã kết nối",
+      "syncing": "Đang đồng bộ…",
+      "reads": "Đọc {{label}}",
+      "noWrites": "chỉ đọc",
+      "items_other": "{{count}} mục",
+      "synced": "đã đồng bộ {{when}}",
+      "sync": "Đồng bộ ngay",
+      "syncDone": "Đã đồng bộ",
+      "reconnect": "Kết nối lại",
+      "change": "Đổi thông tin đăng nhập",
+      "readOnly": "Thông tin đăng nhập từ {{name}} thay đổi trong {{name}}. Ở đây bạn chọn ai dùng chúng.",
+      "disconnect": "Ngắt kết nối",
+      "disconnectTitle": "Ngắt kết nối {{name}}?",
+      "disconnectText_other": "{{count}} mục của nó rời khỏi Vault và tác nhân ngừng dùng. Không có gì thay đổi trong {{name}}.",
+      "disconnected": "Đã ngắt kết nối {{name}}",
+      "gone": "Kết nối này đã mất hoặc bạn không thấy được."
+    },
+    "item": {
+      "gone": "Mục này đã mất hoặc bạn không thấy được.",
+      "missingText": "Nó đã mất khỏi {{name}} kể từ lần đồng bộ cuối. Tác nhân không dùng được.",
+      "unreadable": "Không thể đọc thông tin liên hệ này tại đây. Người quản lý mục này có thể nhập lại và lưu.",
+      "externalText": "Nó đến từ {{name}}. Đổi tên, địa chỉ, tên đăng nhập hoặc mật khẩu ở đó.",
+      "noValue": "Chưa lưu giá trị nào.",
+      "sealedHelp": "Để bảo mật, nội dung đã lưu tại đây sẽ không hiển thị lại. Để thay đổi, hãy nhập lại.",
+      "changePassword": "Đổi mật khẩu",
+      "changeValue": "Đổi giá trị",
+      "changeHelp": "Tác nhân dùng cái mới sau khi bạn lưu.",
+      "hidden": "Đã ẩn",
+      "saved": "Đã lưu",
+      "delete": "Xóa",
+      "deleteTitle": "Xóa {{title}}?",
+      "deleteText": "Tác nhân ngừng dùng ngay. Không thể hoàn tác.",
+      "deleteExternal": "Nó rời khỏi Vault và tác nhân ngừng dùng. Nó vẫn ở trong {{name}}.",
+      "deleted": "Xóad"
+    },
+    "field": {
+      "title": "Tên",
+      "titleOptional": "Tùy chọn",
+      "website": "Trang web",
+      "websitePlaceholder": "acme.example",
+      "username": "Tên người dùng",
+      "password": "Mật khẩu",
+      "newPassword": "Mật khẩu mới",
+      "keyName": "Biến",
+      "keyNamePlaceholder": "ACME_API_KEY",
+      "keyNameHelp": "Chữ in hoa, chữ số và _, như `ACME_API_KEY`. Tác nhân xin khóa theo tên này.",
+      "value": "Giá trị",
+      "newValue": "Giá trị mới",
+      "description": "Mô tả",
+      "descriptionPlaceholder": "Mục đích sử dụng",
+      "descriptionHelp": "Tác nhân đọc cái này để biết khi nào dùng.",
+      "loginHelp": "Tác nhân chỉ gõ mật khẩu trên trang web này, mà không thấy nó.",
+      "contactHelp": "Không phải bí mật: tác nhân đọc và điền vào biểu mẫu."
+    },
+    "contact": {
+      "fullName": "Họ và tên",
+      "company": "Công ty",
+      "document": "Mã số thuế",
+      "email": "Email",
+      "phone": "Điện thoại",
+      "address": "Địa chỉ",
+      "address2": "Địa chỉ dòng 2",
+      "city": "Thành phố",
+      "region": "Trạng thái",
+      "postalCode": "Mã bưu chính",
+      "country": "Quốc gia"
+    },
+    "match": {
+      "title": "Nơi tác nhân được phép nhập",
+      "exact": "Chỉ địa chỉ này",
+      "exactText": "Đúng địa chỉ ở trên",
+      "site": "Toàn bộ trang web",
+      "siteOn": "Mọi trang trên cùng site với {{host}}",
+      "siteText": "Mọi trang trên cùng site",
+      "help": "Chỉ trên trang bảo mật (https). Ở nơi khác, máy tính của tác nhân từ chối gõ nó."
+    },
+    "problem": {
+      "secret": "Nhập mật khẩu hoặc giá trị của khóa."
+    },
+    "scope": {
+      "title": "Ai có thể xem",
+      "personal": "Cá nhân",
+      "personalText": "Chỉ bạn thấy. Tác nhân dùng chỉ khi bạn yêu cầu.",
+      "team": "Nhóm",
+      "teamText": "Người có quyền thấy nó. Tác nhân dùng khi một trong số họ yêu cầu.",
+      "teamLocked": "Chỉ người quản lý khóa của không gian làm việc mới lưu cho nhóm."
+    },
+    "agents": {
+      "title": "Các tác nhân được dùng nó",
+      "allText": "Mọi tác nhân, kể cả cái mới",
+      "personalHelp": "Các tác nhân chỉ dùng khi bạn yêu cầu.",
+      "teamHelp": "Chúng dùng khi người có quyền yêu cầu."
+    },
+    "access": {
+      "title": "Ai có quyền truy cập",
+      "defaultTitle": "Quyền truy cập mặc định",
+      "defaultText": "Các mục của nó theo cái này cho đến khi ai đó đổi của họ.",
+      "teamText": "Chọn ai thấy nó và tác nhân nào dùng cho họ.",
+      "people": "Mọi người",
+      "persons": "Những người cụ thể",
+      "roles": "Vai trò",
+      "agents": "Tác nhân",
+      "allAgents": "Tất cả tác nhân",
+      "noAgent": "Chưa có tác nhân nào",
+      "onlyYou": "Chỉ mình bạn",
+      "everyone": "Mọi người trong không gian làm việc",
+      "everyoneText": "Bất kỳ ai ở đây thấy nó, và tác nhân dùng cho họ.",
+      "everyoneIn": "Có",
+      "everyoneOut": "Từ chối",
+      "levelIn": "Có quyền truy cập",
+      "levelOut": "Không có quyền truy cập",
+      "everyoneHelp": "Chạm Mọi người trong không gian làm việc để chọn vai trò và người thay vào.",
+      "managersHelp": "Người quản lý khóa của không gian làm việc luôn thấy các mục của nhóm.",
+      "managersOnly": "Chỉ người quản lý khóa",
+      "inRole": "người trong {{role}}",
+      "saved": "Đã lưu quyền truy cập",
+      "useConnection": "Theo quyền truy cập của kết nối",
+      "followsConnection": "Nó theo quyền truy cập của kết nối.",
+      "tooManyRoles": "Chọn tối đa 100 vai trò.",
+      "tooManyPeople": "Chọn tối đa 500 người.",
+      "tooManyAgents": "Chọn tối đa 200 tác nhân.",
+      "sentence": {
+        "none": "Chưa có tác nhân nào dùng nó.",
+        "personalAll": "Tác nhân của bạn dùng khi bạn yêu cầu.",
+        "everyAgent": "Tất cả tác nhân",
+        "personal_other": "{{agents}} dùng khi bạn yêu cầu.",
+        "everyone_other": "{{agents}} dùng khi bất kỳ ai trong không gian làm việc yêu cầu.",
+        "managers_other": "{{agents}} dùng khi người quản lý khóa yêu cầu.",
+        "people_other": "{{agents}} dùng nó cho {{people}}."
+      }
+    },
+    "use": {
+      "fill": "{{name}} đã đăng nhập",
+      "fillOn": "{{name}}, trên {{host}}",
+      "key": "{{name}} đã dùng trong một lệnh",
+      "read": "{{name}} đã đọc",
+      "create": "{{name}} đã lưu nó",
+      "edit": "{{name}} đã đổi nó",
+      "for": "cho {{name}}",
+      "routine": "quy trình {{name}}"
+    },
+    "uses": {
+      "title": "Lượt dùng gần đây",
+      "none": "Chưa dùng."
+    },
+    "card": {
+      "save": "Lưu vào Két bảo mật",
+      "saveText": "Lần sau các tác nhân sẽ dùng mà không cần hỏi bạn.",
+      "personalOnly": "Lưu dạng cá nhân: chỉ bạn thấy.",
+      "choose": "Chọn",
+      "agentsText": "Tác nhân đã xin đã được chọn sẵn.",
+      "as": "Đăng nhập với {{username}}.",
+      "saved": "Đã lưu vào Két bảo mật",
+      "notSaved": "Đã gửi, nhưng chưa lưu vào Két bảo mật",
+      "codeIncomplete": "Nhập đủ mọi chữ số của mã.",
+      "codeNote": "Được gửi mã hóa thẳng tới máy tính. Mã không bao giờ được lưu."
+    }
+  },
+  "status": {
+    "title": "Trạng thái",
+    "doing": "Bạn đang làm gì",
+    "placeholder": "Đang họp, đang ăn trưa…",
+    "noEmoji": "Không emoji",
+    "cleared": "Đã xóa trạng thái",
+    "bySelfUntil": "Do {{name}} viết · {{when}}"
+  },
+  "dashboards": {
+    "homeRow": "Chỉ mình bạn",
+    "create": "Tạo",
+    "routineTarget": "tiện ích của nó",
+    "pin": {
+      "which": "Biểu đồ nào"
+    },
+    "organize": {
+      "hint": "Giữ một tiện ích và kéo tới chỗ mới, hoặc dùng các mũi tên, và chọn kích thước của từng cái. Xong sẽ lưu thứ tự.",
+      "holdHint": "Giữ và kéo để di chuyển nó.",
+      "up": "Di chuyển lên",
+      "down": "Di chuyển xuống",
+      "position": "{{at}} trên {{count}}",
+      "saved": "Đã sắp xếp bảng điều khiển"
+    },
+    "edit": {
+      "saved": "Đã lưu bảng điều khiển"
+    },
+    "pinned": "Đã ghim lên đầu",
+    "unpinned": "Đã bỏ ghim",
+    "sizeHint": {
+      "s": "Nửa hàng trên điện thoại, một phần tư bảng trên web.",
+      "m": "Cả hàng trên điện thoại, nửa bảng trên web.",
+      "l": "Cả hàng, vẽ lớn. Nửa bảng và cao gấp đôi trên web."
+    },
+    "widget": {
+      "caresFor": "{{name}} phụ trách nó",
+      "refreshing": "{{name}} đang cập nhật nó.",
+      "scheduleSaved": "Nó cập nhật {{schedule}} từ giờ",
+      "alertSaved": "Đã lưu cảnh báo",
+      "removed": "Đã gỡ tiện ích. Routine của nó đã dừng.",
+      "routine": "Routine của nó",
+      "onBoard": "Nơi hoạt động",
+      "title": "Tiêu đề",
+      "titlePlaceholder": "Một tên ngắn cho tiện ích",
+      "titleSaved": "Đã lưu tiêu đề"
+    },
+    "formatAuto": "{{name}} chọn cái tốt nhất",
+    "newWidget": {
+      "alerts": "Có cảnh báo",
+      "realData": "Dữ liệu thật",
+      "editAsk": "Đổi yêu cầu",
+      "asked": "“{{ask}}”",
+      "autoFormat": "Tự động định dạng"
+    },
+    "agentPick": {
+      "search": "Tìm kiếm tác nhân",
+      "noMatch": "Không có tác nhân nào với tên hoặc vai trò đó.",
+      "note": "Mỗi tác nhân chỉ đọc các ứng dụng nó được cấp quyền.",
+      "reads": "Đọc {{apps}}",
+      "noApps": "Không có ứng dụng đã kết nối"
+    },
+    "notice": {
+      "widget_alert_other": "{{names}} đã gắn cờ một tiện ích",
+      "widget_failed_other": "{{names}} không cập nhật được một tiện ích",
+      "dashboard_proposal_other": "{{names}} muốn công bố một bảng điều khiển",
+      "card": {
+        "alert": "Cảnh báo",
+        "failed": "Chưa cập nhật được",
+        "proposal": "Bảng điều khiển"
+      }
+    }
+  },
+  "empty": {
+    "agents": {
+      "title": "Xây dựng đội ngũ tác nhân của bạn",
+      "text": "Mỗi tác nhân đảm nhận một vai trò và làm việc với bạn ngay trong cuộc trò chuyện.",
+      "viewerTitle": "Đội tác nhân của bạn sống ở đây",
+      "viewerText": "Ai tạo tác nhân trong không gian làm việc này sẽ thêm cái đầu tiên, và nó hiện ở đây.",
+      "titlePersonal": "Nhận trợ giúp từ tác nhân của riêng bạn",
+      "textPersonal": "Mỗi tác nhân lo một việc cho bạn, ngay trong cuộc trò chuyện.",
+      "viewerTitlePersonal": "Tác nhân của bạn sống ở đây",
+      "viewerTextPersonal": "Ai tạo tác nhân ở đây sẽ thêm cái đầu tiên, và nó hiện ở đây."
+    },
+    "agentsForYou": {
+      "title": "Các tác nhân của bạn sẽ xuất hiện tại đây",
+      "text": "Người quản lý tác nhân chọn cái nào làm việc với bạn."
+    },
+    "drive": {
+      "title": "Mọi thứ cả nhóm tạo ra, tại một nơi",
+      "text": "Báo cáo, bảng và tệp từ tác nhân và mọi người ở lại đây.",
+      "viewerTitle": "Tìm những gì nhóm tạo ra",
+      "viewerText": "Những gì tác nhân và mọi người tạo trong cuộc trò chuyện hiện ở đây.",
+      "titlePersonal": "Mọi thứ tác nhân của bạn tạo ra, ở một nơi",
+      "textPersonal": "Báo cáo, bảng và tệp từ tác nhân của bạn ở lại đây.",
+      "viewerTitlePersonal": "Tìm những gì tác nhân của bạn tạo ra",
+      "viewerTextPersonal": "Những gì tác nhân tạo trong cuộc trò chuyện của bạn hiện ở đây."
+    },
+    "tasks": {
+      "title": "Giao việc cho nhóm",
+      "text": "Tạo công việc cho một tác nhân hoặc một người và theo dõi tới cùng.",
+      "viewerTitle": "Theo dõi công việc của nhóm",
+      "viewerText": "Công việc hiện ở đây ngay khi ai đó tạo cái đầu tiên.",
+      "titlePersonal": "Giao việc cần làm cho tác nhân của bạn",
+      "textPersonal": "Tạo công việc cho một tác nhân và theo dõi tới cùng.",
+      "viewerTitlePersonal": "Theo dõi công việc của tác nhân bạn"
+    },
+    "coding": {
+      "title": "Viết mã cùng tác nhân của bạn",
+      "text": "Mỗi phiên là một cuộc trò chuyện với một tác nhân làm việc trên nhánh riêng, trên máy tính của nó."
+    },
+    "routines": {
+      "title": "Để việc lặp lại cho tác nhân của bạn",
+      "text": "Routine tự chạy, theo lịch hoặc khi có sự kiện xảy ra.",
+      "viewerTitle": "Xem những gì tự động chạy",
+      "viewerText": "Người quản lý routine hoặc sở hữu tác nhân tạo chúng, và chúng hiện ở đây."
+    },
+    "wiki": {
+      "title": "Lưu trữ những thông tin đội ngũ cần biết",
+      "text": "Mọi người và tác nhân đọc các trang này, nên ai cũng làm việc từ cùng một dữ kiện.",
+      "viewerTitle": "Tra cứu những gì nhóm biết",
+      "viewerText": "Ai sửa wiki sẽ viết trang đầu tiên, và nó hiện ở đây.",
+      "titlePersonal": "Giữ ghi chú để tác nhân của bạn đọc được",
+      "textPersonal": "Tác nhân của bạn đọc các trang này, nên chúng làm việc từ những gì bạn viết.",
+      "viewerTitlePersonal": "Tra cứu những gì được viết ở đây"
+    },
+    "memory": {
+      "title": "Tác nhân của bạn học khi làm việc",
+      "text": "Những gì chúng tiếp thu trong cuộc trò chuyện ở lại đây, để bạn thấy chúng biết gì.",
+      "ask": "Để tôi kể bạn nghe chúng ta làm việc ở đây thế nào.",
+      "noneForAgent": "Không có ký ức nào từ tác nhân này."
+    },
+    "threads": {
+      "title": "Mỗi chủ đề nằm trong cuộc trò chuyện riêng",
+      "text": "Giữ một tin nhắn để trả lời trong chuỗi hội thoại hoặc chuyển thành nhiệm vụ.",
+      "action": "Tới Trò chuyện"
+    },
+    "chats": {
+      "title": "Nói chuyện với tác nhân của bạn",
+      "text": "Yêu cầu điều gì đó trong cuộc trò chuyện và một tác nhân sẽ bắt tay làm.",
+      "action": "Trò chuyện mới"
+    },
+    "channels": {
+      "title": "Đưa mọi người và tác nhân lại với nhau",
+      "text": "Mỗi kênh tập hợp những người phụ trách một chủ đề.",
+      "viewerTitle": "Các kênh của nhóm ở đây",
+      "viewerText": "Ai tạo kênh sẽ mở cái đầu tiên, và nó hiện ở đây.",
+      "action": "Tạo kênh",
+      "titlePersonal": "Nói chuyện với nhiều tác nhân cùng lúc",
+      "textPersonal": "Mỗi cuộc trò chuyện nhóm tập hợp các tác nhân và mọi người cho một chủ đề.",
+      "viewerTitlePersonal": "Các cuộc trò chuyện nhóm ở đây",
+      "viewerTextPersonal": "Ai tạo cuộc trò chuyện nhóm sẽ mở cái đầu tiên, và nó hiện ở đây."
+    },
+    "people": {
+      "title": "Làm việc với nhóm của bạn ở đây",
+      "text": "Mời mọi người để nói chuyện với họ và với tác nhân của bạn ở một nơi.",
+      "viewerTitle": "Nhóm của bạn sẽ xuất hiện tại đây",
+      "viewerText": "Ai mời mọi người sẽ mang phần còn lại của nhóm vào, và họ hiện ở đây.",
+      "titlePersonal": "Mời gia đình hoặc bạn bè của bạn vào",
+      "textPersonal": "Mời ai đó để nói chuyện với bạn và với tác nhân của bạn ở một nơi.",
+      "viewerTitlePersonal": "Gia đình và bạn bè hiện ở đây",
+      "viewerTextPersonal": "Khi ai đó tham gia, họ hiện ở đây."
+    },
+    "chat": {
+      "title": "Bắt đầu cuộc trò chuyện",
+      "text": "Viết bên dưới và mọi người ở đây đều thấy.",
+      "viewerTitle": "Tin nhắn sẽ hiển thị ở đây",
+      "viewerText": "Khi ai đó viết, bạn đọc ở đây."
+    },
+    "ai": {
+      "title": "Cho tác nhân của bạn một AI để suy nghĩ",
+      "text": "Kết nối một gói bạn đã trả tiền và chúng bắt đầu làm việc với nó."
+    },
+    "vaultPersonal": {
+      "title": "Giữ thông tin đăng nhập của bạn an toàn ở đây",
+      "text": "Lưu một thông tin đăng nhập hoặc một khóa và tác nhân dùng khi bạn yêu cầu."
+    },
+    "vaultTeam": {
+      "title": "Chia sẻ thông tin đăng nhập mà không cần gửi mật khẩu",
+      "text": "Lưu thông tin đăng nhập và khóa mà tác nhân dùng cho nhóm.",
+      "viewerTitle": "Thông tin đăng nhập của nhóm hiện ở đây",
+      "viewerText": "Khi ai đó chia sẻ thông tin đăng nhập hoặc khóa với bạn, nó hiện ở đây.",
+      "titlePersonal": "Lưu giữ thông tin đăng nhập dùng chung tại một nơi",
+      "textPersonal": "Lưu thông tin đăng nhập và khóa mà tác nhân dùng cho mọi người ở đây.",
+      "viewerTitlePersonal": "Thông tin đăng nhập được chia sẻ hiện ở đây",
+      "viewerTextPersonal": "Khi ai đó ở đây chia sẻ thông tin đăng nhập hoặc khóa với bạn, nó hiện ở đây."
+    },
+    "skills": {
+      "title": "Dạy tác nhân của bạn cách bạn làm việc",
+      "text": "Một kỹ năng chứa các bước cho một công việc, và tác nhân mở nó khi cần."
+    },
+    "apps": {
+      "title": "Hỏi tác nhân của bạn từ ứng dụng khác",
+      "text": "Kết nối Claude hoặc ứng dụng khác và yêu cầu công việc mà không cần rời khỏi đó."
+    },
+    "access": {
+      "title": "Chọn những gì mỗi agent có thể sử dụng",
+      "text": "Kết nối một dịch vụ và đặt quyền truy cập của từng tác nhân ở đây.",
+      "viewerTitle": "Quyền truy cập của từng tác nhân hiện ở đây",
+      "viewerText": "Người quản lý connector kết nối dịch vụ đầu tiên.",
+      "action": "Kết nối một dịch vụ"
+    },
+    "board": {
+      "title": "Xem điều quan trọng trên một bảng",
+      "text": "Thêm một tiện ích, nhờ tác nhân tạo một cái hoặc ghim một khối từ cuộc trò chuyện.",
+      "viewerTitle": "Tiện ích hiện ở đây",
+      "viewerText": "Người chỉnh sửa bảng này thêm chúng."
+    },
+    "computers": {
+      "title": "Mang thêm một máy tính cho tác nhân của bạn",
+      "text": "Kết nối một Mac mini ở nhà hoặc một máy chủ khác bằng mã.",
+      "viewerTitle": "Các máy tính khác hiện ở đây",
+      "viewerText": "Ai kết nối máy tính sẽ thêm chúng, và chúng hiện ở đây."
+    },
+    "connectors": {
+      "title": "Cho tác nhân của bạn công cụ",
+      "text": "Kết nối một dịch vụ và chúng bắt đầu đọc và hành động trong đó.",
+      "viewerTitle": "Công cụ của tác nhân hiện ở đây",
+      "viewerText": "Người quản lý connector kết nối các dịch vụ bên dưới."
+    },
+    "audit": {
+      "title": "Không có gì để xem xét",
+      "text": "Khi một tác nhân làm gì đó ngoài cuộc trò chuyện, nó hiện ở đây."
+    }
+  },
+  "live": {
+    "status": {
+      "opening": "Đang mở…",
+      "saved": "Đã lưu",
+      "saving": "Đang lưu…",
+      "offline": "Không có kết nối",
+      "offlineKept": "Không có kết nối · thay đổi được giữ trên điện thoại này",
+      "readOnly": "Chỉ đọc"
+    },
+    "closed": {
+      "missing": "Tệp này không tồn tại hoặc chưa được chia sẻ với bạn",
+      "signedOut": "Đăng nhập lại để mở tệp này",
+      "broken": "Không mở được tệp này trong ứng dụng",
+      "toDrive": "Quay lại Drive"
+    },
+    "menu": {
+      "undo": "Hoàn tác",
+      "redo": "Làm lại"
+    },
+    "here": {
+      "title": "Ai đang ở đây",
+      "faces_other": "{{count}} người khác ở đây. Xem là ai",
+      "group": {
+        "editing": "Đang chỉnh sửa",
+        "viewing": "Đang xem"
+      },
+      "editing": "đang chỉnh sửa",
+      "viewing": "đang xem",
+      "editingAt": "đang chỉnh sửa {{where}}",
+      "viewingAt": "trên {{where}}",
+      "editingSlide": "đang chỉnh sửa trang chiếu {{n}}",
+      "onSlide": "ở trang chiếu {{n}}",
+      "editingShapes_other": "đang chỉnh sửa {{count}} mục",
+      "followingName": "Đang theo {{name}}",
+      "stop": "Dừng",
+      "alone": "Hiện chỉ có bạn ở đây",
+      "aloneHint": "Ai mở tệp này sẽ hiện ở đây, kèm việc họ đang làm."
+    },
+    "card": {
+      "sheets_other": "{{count}} trang tính",
+      "slides_other": "{{count}} trang chiếu",
+      "shapes_other": "{{count}} mục"
+    },
+    "sheet": {
+      "edit": "Sửa",
+      "editHint": "Gõ vào ô này",
+      "editing": "Đang sửa {{cell}}",
+      "placeholder": "Nhập một giá trị hoặc =",
+      "empty": "Trống",
+      "cancel": "Để nguyên như cũ",
+      "done": "Xong",
+      "typeKey": "Gõ {{key}}",
+      "stats": "Tổng {{sum}} · Trung bình {{average}} · Đếm {{count}}",
+      "countOnly": "Đếm {{count}}",
+      "cantDo": "Không thể làm vậy ở đây",
+      "copied": "Đã sao chép",
+      "newSheet": "Trang tính mới",
+      "sheetWord": "Trang tính",
+      "duplicateSheet": "Nhân bản trang tính",
+      "copyOf": "{{name}} (bản sao)",
+      "deleteSheet": "Xóa trang tính",
+      "deleteSheetTitle": "Xóa {{name}}?",
+      "deleteSheetText": "Mọi thứ trong trang tính này sẽ mất với mọi người trong tệp. Hoàn tác sẽ đưa nó trở lại.",
+      "menu": {
+        "copy": "Sao chép",
+        "paste": "Dán",
+        "clear": "Xóa",
+        "rowsAbove_other": "Chèn {{count}} hàng phía trên",
+        "rowsBelow_other": "Chèn {{count}} hàng phía dưới",
+        "colsLeft_other": "Chèn {{count}} cột sang trái",
+        "colsRight_other": "Chèn {{count}} cột sang phải",
+        "sortUp": "Sắp xếp A đến Z",
+        "sortDown": "Sắp xếp Z đến A",
+        "deleteRows_other": "Xóa {{count}} hàng",
+        "deleteCols_other": "Xóa {{count}} cột"
+      },
+      "problem": {
+        "empty": "Nhập gì đó sau dấu =",
+        "unexpected": "Có gì đó sai quanh {{text}}",
+        "paren": "Một dấu ngoặc chưa đóng",
+        "quote": "Một dấu nháy chưa đóng",
+        "sheetQuote": "Dấu nháy của tên trang tính chưa đóng",
+        "operand": "Thiếu một giá trị bên cạnh một dấu",
+        "array": "Danh sách giá trị này chưa đầy đủ",
+        "range": "Vùng này không hợp lệ",
+        "sheet": "Không có trang tính nào tên {{text}}",
+        "args": "{{fn}} có sai số lượng giá trị",
+        "tooLong": "Cái này quá dài cho một ô",
+        "tooDeep": "Công thức này có quá nhiều tầng",
+        "tooFar": "Tham chiếu này vượt quá giới hạn của bảng tính",
+        "limit": "Bảng tính đã đạt giới hạn kích thước",
+        "merged": "Ô đã hợp nhất đang cản trở",
+        "failed": "Thao tác không thành công. Hãy thử lại."
+      }
+    },
+    "slides": {
+      "placeholder": {
+        "title": "Chạm để thêm tiêu đề",
+        "text": "Chạm để thêm văn bản",
+        "image": "Chạm để thêm ảnh"
+      },
+      "part": {
+        "title": "Tiêu đề",
+        "subtitle": "Phụ đề",
+        "body": "Nội dung",
+        "caption": "Chú thích",
+        "number": "Con số lớn",
+        "quote": "Trích dẫn",
+        "shape": "Văn bản trong hình",
+        "text": "Hộp văn bản",
+        "note": "Ghi chú"
+      },
+      "openHint": "Mở trang chiếu",
+      "editHint": "Sửa nội dung chữ",
+      "place": "Trang chiếu {{n}} trên {{count}}",
+      "placeHidden": "Trang chiếu {{n}} trên {{count}} · ẩn khi trình bày",
+      "deleteTitle": "Xóa trang chiếu {{n}}?",
+      "deleteText": "Nó mất với mọi người trong tệp. Hoàn tác sẽ đưa nó trở lại.",
+      "notesPlaceholder": "Viết nội dung cần nói cho trang chiếu này",
+      "pickPhoto": "Chọn một ảnh",
+      "tools": {
+        "text": "Nội dung",
+        "photo": "Ảnh",
+        "sending": "Đang gửi…"
+      }
+    },
+    "text": {
+      "title": "Nội dung",
+      "noteTitle": "Ghi chú",
+      "done": "Xong",
+      "placeholder": "Nhập văn bản",
+      "titlePlaceholder": "Nhập tiêu đề",
+      "hint": "Mỗi dòng là một đoạn văn."
+    },
+    "show": {
+      "nothing": "Mọi trang chiếu đều bị ẩn, nên không có gì để trình bày.",
+      "upright": "Dựng điện thoại đứng",
+      "sideways": "Xoay điện thoại nằm ngang"
+    },
+    "canvas": {
+      "tools": {
+        "label": "Công cụ",
+        "select": "Chọn",
+        "pen": "Bút",
+        "shapes": "Hình",
+        "arrow": "Mũi tên",
+        "note": "Ghi chú",
+        "text": "Nội dung",
+        "photo": "Ảnh",
+        "comment": "Bình luận"
+      },
+      "shapes": {
+        "rect": "Chữ nhật",
+        "ellipse": "Elip",
+        "diamond": "Hình thoi",
+        "triangle": "Tam giác",
+        "star": "Ngôi sao",
+        "line": "Biểu đồ đường"
+      },
+      "penHint": "Vẽ bằng ngón tay. Hai ngón tay di chuyển canvas.",
+      "arrowHint": "Kéo từ chỗ này sang chỗ khác",
+      "commentHint": "Chạm vào chỗ bạn muốn bình luận",
+      "pin": "Bình luận {{n}} của {{name}}",
+      "addToSelection": "Chọn cả cái này",
+      "emptyText": "Thêm ghi chú hoặc ảnh, hoặc nhờ tác nhân trong cuộc trò chuyện."
+    },
+    "talk": {
+      "start": "Bàn về {{what}}",
+      "openHint": "Mở cuộc trò chuyện",
+      "placeholder": {
+        "spreadsheet": "Viết trên bảng tính…",
+        "slides": "Viết trên bài trình bày…",
+        "canvas": "Viết trên canvas…",
+        "document": "Viết trên tài liệu…"
+      },
+      "aboutPoint": "Bình luận về một điểm trên canvas",
+      "comment": "Bình luận",
+      "imported": "Được <0>{{name}}</0> nhập từ {{file}}",
+      "variationsText": "tạo các biến thể của hình này"
+    },
+    "doc": {
+      "styles": {
+        "paragraph": "Nội dung",
+        "h1": "Tiêu đề 1",
+        "h2": "Tiêu đề 2",
+        "h3": "Tiêu đề 3",
+        "quote": "Trích dẫn",
+        "code": "Mã"
+      },
+      "style": "Kiểu chữ",
+      "bold": "In đậm",
+      "italic": "In nghiêng",
+      "bullets": "Danh sách gạch đầu dòng",
+      "numbers": "Danh sách đánh số",
+      "quote": "Trích dẫn",
+      "link": "Thêm liên kết",
+      "linkChoose": "Chọn các từ làm liên kết trước",
+      "linkBad": "Địa chỉ đó không thể làm liên kết",
+      "linkPlaceholder": "Địa chỉ liên kết",
+      "linkApply": "Thêm liên kết",
+      "placeholder": "Viết ở đây",
+      "add": "Thêm đoạn văn",
+      "editHint": "Sửa phần này",
+      "notHere": "Phần này được chỉnh sửa trên máy tính"
+    }
+  },
+  "aiHub": {
+    "accounts": "Tài khoản",
+    "accountsHint": "Mọi gói và khóa API trong không gian làm việc này, bất kể ai kết nối. Chạm một tài khoản để xem giới hạn và ai được dùng.",
+    "order": "Thứ tự sử dụng",
+    "orderSub": "Khi chạm giới hạn, tác nhân tiếp tục bằng tài khoản tiếp theo.",
+    "skipped": "đã bỏ qua",
+    "orderGroup": "{{plan}} · {{computer}}",
+    "noOrder": "Khi có hai tài khoản cùng một AI trên một máy tính, thứ tự của chúng hiện ở đây.",
+    "keyFallback": "Tiếp tục bằng khóa API khi mọi gói đều chạm giới hạn",
+    "keyFallbackHint": "Sau tài khoản cuối, tác nhân tiếp tục bằng khóa API của không gian làm việc, tính phí theo lượt dùng. Nhiệm vụ không bao giờ chuyển sang khóa.",
+    "keyFallbackLocked": "Chỉ quản trị viên mới đổi được mục này.",
+    "limits": "Giới hạn",
+    "permissions": "Quyền hạn",
+    "manage": "Quản lý",
+    "manageSub": "Đổi tên, đăng nhập lại, gỡ",
+    "manageHint": "Ai được đổi tên tài khoản này, đăng nhập lại và gỡ nó. Chỉ người đã kết nối nó mới đổi được.",
+    "use": "Dùng trong tác nhân",
+    "useSub": "Chọn nó ở Ai suy nghĩ",
+    "useHint": "Tác nhân của ai được suy nghĩ bằng tài khoản này, và Lodi của ai. Người quản lý nó thay đổi mục này.",
+    "reply": "Trả lời mọi người",
+    "replySub": "Tác nhân nói chuyện với ai",
+    "replyHint": "Tác nhân trên tài khoản này trả lời ai ngoài chủ sở hữu của nó. Điều khoản Claude yêu cầu gói được dùng bởi người trả tiền: hãy kiểm tra trước khi mở cho mọi người.",
+    "audience": {
+      "owner": "Chỉ mình bạn",
+      "ownerOf": "Chỉ {{name}}",
+      "admins": "Bạn và quản trị viên",
+      "adminsOf": "{{name}} và quản trị viên",
+      "roles": "Vai trò…",
+      "people": "Người…",
+      "everyone": "Mọi người",
+      "agentOwner": "Chỉ chủ sở hữu tác nhân",
+      "rolesCount_other": "{{count}} vai trò",
+      "peopleCount_other": "{{count}} người"
+    },
+    "pickRoles": "Vai trò",
+    "pickPeople": "Mọi người",
+    "pickNone": "Chọn ít nhất một.",
+    "choice": {
+      "account": "Tài khoản",
+      "model": "Mô hình",
+      "effort": "Mức nỗ lực",
+      "yours": "Của bạn",
+      "others": "Của nhóm",
+      "keys": "Khóa API",
+      "workspace": "Của không gian làm việc",
+      "workspaceSub": "Khóa API của không gian làm việc",
+      "key": "khóa API",
+      "keyDefault": "mặc định của không gian làm việc",
+      "api": "API",
+      "asksMove": "{{agent}} ngừng dùng nó."
+    },
+    "missionAi": "AI",
+    "missionLocked": "Ai làm việc được chọn trước khi Bắt đầu. Mô hình có thể đổi bất cứ lúc nào."
+  },
+  "surface": {
+    "on": "Đã bật",
+    "codeText": "Gửi tin nhắn mở ở đó, rồi quay lại đây.",
+    "openFailed": "Không mở được {{surface}} trên điện thoại này. Hãy gửi mã bên dưới cho nó.",
+    "orType": "Hoặc gửi mã này ở đó"
+  }
+}
