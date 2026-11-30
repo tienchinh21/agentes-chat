@@ -40,6 +40,7 @@ import {
   noteRefusedSignIn,
   OAUTH_STATE_TTL_MS,
   oauthRedirectUri,
+  oauthRedirectUris,
   openConnectionSecret,
   prefixService,
   secretHeaders,
@@ -883,6 +884,7 @@ export async function syncCustomTools(deps: CustomDeps, c: ConnectorConnection) 
   caches.connections.delete(`${c.orgId}:active`);
   caches.connections.delete(toolsKey(c));
   await refreshServerIcon(deps, c, info).catch(() => {});
+  deps.onConnected?.(c);
 }
 
 /** The server as stored now (a listing may have just changed its icon). */
@@ -989,7 +991,7 @@ export async function connectCustomServer(
       "connector.headers_with_sign_in",
     );
   }
-  return beginMcpOAuth(deps, actorId, orgId, {
+  const started = beginMcpOAuth(deps, actorId, orgId, {
     connector: "custom",
     serverUrl,
     label,
@@ -1000,6 +1002,13 @@ export async function connectCustomServer(
     connectionId: input.connectionId,
     personal,
   });
+  if (!probe.optional) return started;
+  // It also lets in without a sign-in: one it can't start connects it as it answered.
+  const signIn = await started.catch((error) => {
+    if (error instanceof ValidationError) return null;
+    throw error;
+  });
+  return signIn?.status === "oauth" ? signIn : stored("none", null);
 }
 
 /**
@@ -1028,15 +1037,21 @@ export async function beginMcpOAuth(
 ): Promise<Exclude<CustomConnectStart, { status: "connected" }>> {
   const meta = await authServerMetadata(deps, input.issuer);
   if (!meta) throw discoveryFailed(input.issuer);
-  const redirectUri = oauthRedirectUri(deps.publicUrl);
   // Worked out again each time: a client still in use keeps the scope it was registered with, maybe without
   // offline_access.
   const asked = oauthScope(meta, input.scopes);
-  const client = await ensureOAuthClient(deps, orgId, input.issuer, meta, { redirectUri, scope: asked });
+  const client = await ensureOAuthClient(deps, orgId, input.issuer, meta, {
+    redirectUris: oauthRedirectUris(deps),
+    scope: asked,
+  });
   if (client && "notApproved" in client) {
     return { status: "needs_key", reason: "not_approved", ...(client.detail ? { detail: client.detail } : {}) };
   }
   if (!client) return { status: "needs_key" };
+  // Started at the server's loopback origin (ADR 0265 §5): back there when its client was registered with it, since
+  // this computer's own browser may not reach `PUBLIC_URL`; else `PUBLIC_URL`'s, as everywhere else.
+  const loopback = deps.atLoopback && deps.loopbackUrl ? oauthRedirectUri(deps.loopbackUrl) : null;
+  const redirectUri = loopback && client.redirectUris?.includes(loopback) ? loopback : oauthRedirectUri(deps.publicUrl);
   // An admin's own app asks for the scopes they typed, when they typed any.
   const scope = (client.providedByPerson && client.scope) || asked;
   const state = randomToken(32);
@@ -1063,6 +1078,7 @@ export async function beginMcpOAuth(
     label: input.label ?? null,
     connectionId: input.connectionId ?? null,
     personal: input.personal === true,
+    redirectUri: redirectUri === loopback ? loopback : null,
     expiresAt: new Date((deps.now?.() ?? new Date()).getTime() + OAUTH_STATE_TTL_MS),
   });
   const url = new URL(client.authorizationEndpoint);
@@ -1168,6 +1184,7 @@ export async function saveCustomTools(
     .map((t) => t.name);
   // The names the agent called them by: the prefix as it was before this rename.
   await releaseUnasked(deps, actorId, orgId, { connectionId: c.id, prefix: toolPrefixOfConnection(c), tools: freed });
+  deps.onConnected?.(c);
   return serverView(deps.db, orgId, id);
 }
 

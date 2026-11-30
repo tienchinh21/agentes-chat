@@ -45,6 +45,8 @@ export const words: EmailWords = {
       ),
     more: (n) => `${n} lainnya`,
     what: "agentes.chat adalah tempat orang dan agen AI bekerja bersama.",
+    arrive:
+      "Saat bergabung, kamu membuat agenmu sendiri: AI-mu menemukan tugas yang paling banyak menyita waktumu dan mengusulkan agen untuk mengerjakannya.",
     noteFrom: (inviter, note) => [{ b: inviter ? `${inviter}: ` : "Pesannya: " }, `“${note}”`],
     button: "Terima undangan",
     small: "Undangan berlaku 7 hari. Terima dengan alamat email ini.",
@@ -399,48 +401,6 @@ export const words: EmailWords = {
       why: () => "Kamu menerima email ini karena kamu ada di ruang kerja ini di agentes.chat.",
     },
   },
-  computerDown: {
-    subject: "Sebuah komputer tidak merespons",
-    preheader: "Pekerjaan agenmu di komputer ini sedang menunggu.",
-    headline: "Sebuah komputer tidak merespons",
-    body: (name, org, away) => [
-      { b: name },
-      " di ",
-      { b: org },
-      ` tidak merespons selama ${away}. Pekerjaan yang membutuhkannya menunggu dan berlanjut saat komputer ini kembali.`,
-    ],
-    runs: "Permintaan ke agen yang menunggu",
-    calls: "Panggilan webhook yang menunggu",
-    note: "Untuk lanjut sekarang, pindahkan agennya ke komputer lain dari halamannya.",
-    button: "Buka komputer",
-    why: (org) => `Kamu menerima email ini karena kamu mengelola komputer ${org} di agentes.chat.`,
-    back: {
-      subject: "Sebuah komputer sudah kembali",
-      preheader: "Pekerjaan yang menunggunya kini berlanjut.",
-      headline: "Komputer sudah kembali",
-      runs: "Permintaan ke agen yang sempat menunggu",
-      calls: "Panggilan webhook yang sempat menunggu",
-      body: (name, org, away) => [
-        { b: name },
-        " di ",
-        { b: org },
-        ` kembali setelah ${away}. Pekerjaan yang menunggunya kini berlanjut.`,
-      ],
-    },
-    personal: {
-      body: (name, _org, away) => [
-        { b: name },
-        ` tidak merespons selama ${away}. Pekerjaan yang membutuhkannya menunggu dan berlanjut saat komputer ini kembali.`,
-      ],
-      why: () => "Kamu menerima email ini karena kamu mengelola komputer di ruang kerja pribadimu di agentes.chat.",
-      back: {
-        body: (name, _org, away) => [
-          { b: name },
-          ` kembali setelah ${away}. Pekerjaan yang menunggunya kini berlanjut.`,
-        ],
-      },
-    },
-  },
   appConnected: {
     subject: "Sebuah aplikasi terhubung ke akun agentes.chat kamu",
     preheader: "Aplikasi ini bisa membaca dan mengirim tugas ke agen atas namamu di satu ruang kerja.",
@@ -618,6 +578,50 @@ export const words: EmailWords = {
       },
       why: () =>
         "Kamu menerima email ini karena ruang kerja ini di agentes.chat adalah milikmu. Kami hanya mengirim dua pemberitahuan seperti ini.",
+    },
+    picked: {
+      first: {
+        subject: "Agen pertamamu sudah siap dan menunggumu",
+        preheader: "AI-mu sudah menemukan titik awalnya. Tinggal merekrut.",
+        headline: "Agen pertamamu sudah siap",
+        body: (ai, agent, _feminine, role, today) => [
+          ai ? `${ai} sudah menemukan titik awalnya: ` : "AI-mu sudah menemukan titik awalnya: ",
+          { b: agent },
+          ...(role ? [` (${role})`] : []),
+          ...(today > 0 ? [`, dengan ${today} hasil kerja siap untuk hari ini`] : []),
+          ". Tinggal merekrut.",
+        ],
+        button: "Rekrut tim",
+        personal: { subject: "Agen pertamamu sudah siap dan menunggumu", button: "Rekrut agen-agenmu" },
+      },
+      later: {
+        subject: (today) =>
+          today > 1
+            ? `${today} hasil kerja pertama belum dimulai`
+            : today === 1
+              ? "Hasil kerja pertama belum dimulai"
+              : "Agen pertamamu belum mulai bekerja",
+        preheader: "Rekrut hari ini, kerjanya mulai hari ini.",
+        headline: (today) =>
+          today > 1
+            ? `${today} hasil kerja pertama belum dimulai`
+            : today === 1
+              ? "Hasil kerja pertama belum dimulai"
+              : "Agen pertamamu belum mulai bekerja",
+        body: (agent, _feminine, today, org) =>
+          today > 0
+            ? ["Yang dikerjakan ", { b: agent }, " di hari pertama di ", { b: org }, ":"]
+            : [{ b: agent }, " masih menunggu paket ", { b: org }, " untuk mulai."],
+        start: (agent) => ["Rekrut hari ini, dan ", { b: agent }, " mulai hari ini."],
+        button: "Rekrut tim",
+        personal: {
+          body: (agent, _feminine, today) =>
+            today > 0
+              ? ["Yang dikerjakan ", { b: agent }, " di hari pertama:"]
+              : [{ b: agent }, " masih menunggu paketmu untuk mulai."],
+          button: "Rekrut agen-agenmu",
+        },
+      },
     },
   },
   surface: {

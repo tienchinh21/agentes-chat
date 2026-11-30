@@ -9,7 +9,6 @@
  * approved from the notification.
  */
 
-import { formatSpan } from "@agenteschat/i18n/format";
 import { type AppLocale, appLocale } from "@agenteschat/i18n/locale";
 import { pushStrings } from "./push/messages";
 
@@ -40,6 +39,10 @@ export interface PushTextInput {
   suggestedBy?: string | null;
   /** Snippet of what was said. */
   text?: string | null;
+  /** No words of its own (`pushStandIn`): a reply cut before it wrote any (`cut`), work moved on its own (`moved`). */
+  standIn?: "cut" | "moved" | null;
+  /** A body the server wrote, in English: the snippet on an English device, where `text` is null. */
+  serverText?: string | null;
   /** A GIF or a sticker with no words (ADR 0091), or a voice message (ADR 0100): the push says so in place of the snippet. */
   media?: "gif" | "sticker" | "voice" | null;
   /** An approval of a production, irreversible or external action. */
@@ -57,8 +60,6 @@ export interface PushTextInput {
   percent?: number | null;
   /** `widget_failed`: its coded reason (ADR 0135 §6); `agent_reported` sends the agent's words in `text`. */
   reason?: string | null;
-  /** `computer_back`: how long the computer was away (ms). */
-  awayMs?: number | null;
   /** The workspace is personal (ADR 0159): the words for one person and their agents, where a team's would differ. */
   personal?: boolean;
 }
@@ -83,7 +84,8 @@ function renderOne(locale: PushLocale, input: PushTextInput): { title: string; b
   const actor = input.actorName?.trim() || (input.actorType === "agent" ? s.anAgent : s.someone);
   // A GIF or a sticker alone (ADR 0091) says what it was where its words would go.
   const sent = input.media ? { gif: s.sentGif, sticker: s.sentSticker, voice: s.sentVoice }[input.media] : "";
-  const text = input.text?.trim() || sent;
+  const stood = input.standIn ? { cut: s.cutBody, moved: s.movedBody }[input.standIn] : "";
+  const text = input.text?.trim() || sent || stood || (locale === "en" ? input.serverText?.trim() : "") || "";
   const what = input.title?.trim() || input.label?.trim() || "";
   const out = (title: string, body: string) => ({
     title: clip(title, PUSH_TITLE_MAX),
@@ -148,10 +150,6 @@ function renderOne(locale: PushLocale, input: PushTextInput): { title: string; b
       );
     case "computer_ready":
       return out(input.personal ? s.computerReadyTitlePersonal : s.computerReadyTitle, s.computerReadyBody);
-    case "computer_down":
-      return out(s.computerDownTitle(what || s.someone), s.computerDownBody);
-    case "computer_back":
-      return out(s.computerBackTitle(what || s.someone), s.computerBackBody(formatSpan(locale, input.awayMs ?? 0)));
     case "browser_handoff":
       // What the agent asked for, in its words ("Entrar no Stripe com a conta de teste"). A desktop doesn't
       // open on the phone: its body says where it does.

@@ -19,6 +19,7 @@ export {
   ACCESSORIES,
   ACCESSORY_REACH,
   AGENT_GRADIENTS,
+  accessoryTop,
   BODY_CUT,
   BODY_RADIUS,
   bodyPath,
@@ -92,6 +93,7 @@ export {
   randomAppearance,
 } from "./components/AgentLook";
 export { AgentSticker, type AgentStickerProps } from "./components/AgentSticker";
+export { AppMark } from "./components/AppMark";
 export { ApprovalCard, type ApprovalCardProps, type ApprovalStatus } from "./components/ApprovalCard";
 export { type AutonomyKind, AutonomyPixels, drawAutonomy } from "./components/AutonomyPixels";
 export {
@@ -360,6 +362,7 @@ export {
   WorkSweep,
 } from "./components/RunPixels";
 export { SavedNote } from "./components/SavedNote";
+export { ScrollArea, type ScrollAreaProps } from "./components/ScrollArea";
 export { AgentSearching } from "./components/SearchPixels";
 export { SearchSelect, type SearchSelectLabels, type SearchSelectProps } from "./components/SearchSelect";
 export { Segmented, type SegmentedOption, SplitButton } from "./components/Segmented";
@@ -367,6 +370,7 @@ export { ChosenValue, Select, type SelectOption, type SelectProps } from "./comp
 export { SettingNote, SettingRow, SettingsMore, SettingsSection } from "./components/Settings";
 export { SettingsPath } from "./components/SettingsPath";
 export {
+  Refreshing,
   SKELETON_DELAY_MS,
   Skeleton,
   SkeletonCard,
@@ -437,6 +441,7 @@ export {
   type VoicePlayerProps,
 } from "./components/VoicePlayer";
 export {
+  recordingVoice,
   type VoiceNotice,
   type VoiceTake,
   voiceRecordingSupported,
@@ -493,6 +498,7 @@ export {
 } from "./hooks/useHoverCard";
 export { HOVERLESS, matchesNow, TOUCH, useMatchMedia } from "./hooks/useMatchMedia";
 export { useNow } from "./hooks/useNow";
+export { useScrollEdges } from "./hooks/useScrollEdges";
 export { type ScrollSides, useScrollSides } from "./hooks/useScrollSides";
 export { Icon, type IconName, type IconProps, iconNames, icons } from "./icons/Icon";
 export { arriveAfter, crossFade, glideHeight, MorphRoom, useMorph } from "./motion";
@@ -530,7 +536,7 @@ export {
   zonedInstant,
 } from "./recurrence";
 export { fold, matchesWords } from "./search";
-export { IDLE_MS, onSight, type Sight, sight, watchSight } from "./sight";
+export { IDLE_MS, lastInputAt, onSight, type Sight, sight, watchSight } from "./sight";
 export { workspaceSky } from "./sky/accent";
 export { pixelBurst, pixelConfetti, pixelVeil } from "./sky/burst";
 export { ditherCells, ditherSvg, ditherTones, ditherUrl } from "./sky/dither";
@@ -597,8 +603,17 @@ export {
 } from "./timezones";
 export { installTitleTips, TITLE_TIP_GRACE_MS, TITLE_TIP_ID, TITLE_TIP_OPEN_MS } from "./title-tips";
 export { dragsFiles, pastedFiles, transferFiles } from "./transfer";
-export { DitherLine, fillEnds, paintCells, paintLineArea, useElementWidth } from "./widgets/ChartPieces";
-export { formatWidgetNumber, formatWithUnit, useCountUp, widgetDigits } from "./widgets/format";
+export {
+  ChartTip,
+  type ChartTipAt,
+  DitherLine,
+  fillEnds,
+  paintCells,
+  paintLineArea,
+  useChartCursor,
+  useElementWidth,
+} from "./widgets/ChartPieces";
+export { formatWidgetNumber, formatWithUnit, seriesTip, useCountUp, widgetDigits } from "./widgets/format";
 export { ditherTile, WIDGET_CELL, widgetTileVars, widgetTones } from "./widgets/tiles";
 export { BuildingDither, WidgetBody, type WidgetBodyProps } from "./widgets/WidgetBody";
 export {

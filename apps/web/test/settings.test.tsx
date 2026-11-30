@@ -135,14 +135,14 @@ describe("Configurações do workspace", () => {
     await go(seedState({ telemetry: { enabled: true, envOff: true, report: { report: 1, install: "desktop" } } }));
     const desktop = screen().getByRole("region", { name: "Estatísticas de uso" });
     expect(desktop.querySelector(".settings-row__status")?.textContent).toBe(
-      "Desligado no app do agentes.chat no computador deste servidor (Preferências\u00a0›\u00a0Servidores).",
+      "Desligado no app do agentes.chat no computador deste servidor (Configurações\u00a0›\u00a0Servidor neste Mac).",
     );
     expect(desktop.textContent).not.toContain("TELEMETRY=off");
     cleanup();
-    // In that app, on that very computer: the line says so and the button opens its Preferences › Servers.
+    // In that app, on that very computer: the line says so and the button opens its Server on this Mac, at the switch.
     const win = window as { __agentesDesktop?: unknown; __TAURI_INTERNALS__?: unknown };
     const asked: Record<string, unknown>[] = [];
-    win.__agentesDesktop = { version: "0.8.6" };
+    win.__agentesDesktop = { version: "0.20.0", settings: 1 };
     win.__TAURI_INTERNALS__ = {
       invoke: async (cmd: string, args: { request?: Record<string, unknown> }) => {
         if (cmd !== "this_mac" || !args.request) return {};
@@ -154,9 +154,16 @@ describe("Configurações do workspace", () => {
       await go(seedState({ telemetry: { enabled: true, envOff: true, report: { report: 1, install: "desktop" } } }));
       const here = screen().getByRole("region", { name: "Estatísticas de uso" });
       expect(here.querySelector(".settings-row__status")?.textContent).toBe(
-        "Desligado no app do agentes.chat deste computador.Abrir Servidores",
+        "Desligado no app do agentes.chat deste computador.Abrir Servidor neste Mac",
       );
-      await click(within(here).getByRole("button", { name: "Abrir Servidores" }));
+      await click(within(here).getByRole("button", { name: "Abrir Servidor neste Mac" }));
+      expect(asked).toContainEqual({ kind: "settings", section: "server", focus: "telemetry" });
+      // An app from before This Mac's settings: its Preferences, on Servers.
+      cleanup();
+      win.__agentesDesktop = { version: "0.8.6" };
+      await go(seedState({ telemetry: { enabled: true, envOff: true, report: { report: 1, install: "desktop" } } }));
+      const before = screen().getByRole("region", { name: "Estatísticas de uso" });
+      await click(within(before).getByRole("button", { name: "Abrir Servidor neste Mac" }));
       expect(asked).toContainEqual({ kind: "prefs", tab: "servers" });
     } finally {
       delete win.__agentesDesktop;
@@ -268,8 +275,8 @@ describe("Configurações do workspace", () => {
     await click(within(tools).getByRole("button", { name: "Cancelar" }));
     await settle(2);
     // In the store it now reads as connected; back in Settings it's on the list.
-    expect(within(document.querySelector(".store") as HTMLElement).getByText("Conectado")).toBeTruthy();
-    await click(screen().getByRole("link", { name: "Configurações" }));
+    expect(within(store).getByText("Conectado")).toBeTruthy();
+    await click(within(store).getByRole("link", { name: "Configurações" }));
     await settle(6);
     expect(connectedNames()).toContain("Sentry");
   });
@@ -1043,5 +1050,32 @@ describe("the same key saved more than once", () => {
     await settle(4);
     expect(state.credentials).toHaveLength(1);
     expect(document.body.textContent).toContain("Essa chave já estava salva. Atualizei os dados.");
+  });
+});
+
+describe("Geral's cards and header", () => {
+  test("Memória do time ends at its last memory: its list is a plain column, never a row's 200px text block", async () => {
+    const state = seedState();
+    const [first] = state.memories;
+    if (!first) throw new Error("fixture");
+    state.memories.push({ ...first, id: "mem-team", agentId: "", text: "Respondemos clientes em até um dia útil." });
+    await go(state);
+    const card = screen().getByRole("region", { name: "Memória do time" });
+    const list = card.querySelector("ul");
+    expect(list?.textContent).toContain("Respondemos clientes em até um dia útil.");
+    expect(list?.classList.contains("agp-list")).toBe(true);
+    expect(list?.classList.contains("list-col")).toBe(false);
+    (globalThis as { geometrySnapshot?: () => void }).geometrySnapshot?.();
+  });
+
+  test("the workspace's name under Configurações stands 4px apart from the title, past the page meta's -2px", async () => {
+    const css = (await Bun.file(new URL("../src/layout.css", import.meta.url).pathname).text()).replace(
+      /\/\*[\s\S]*?\*\//g,
+      "",
+    );
+    const body = css.split("\n.settings__head .ac-pagehead__meta {")[1]?.split("}")[0] ?? "";
+    expect(body).toContain("margin-top: var(--space-1);");
+    await go();
+    expect(document.querySelector(".settings__head .ac-pagehead__meta .settings__org")?.textContent).toContain("Acme");
   });
 });

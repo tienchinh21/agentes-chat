@@ -215,28 +215,6 @@ export const EMAIL_SAMPLES: Record<string, EmailTemplate> = {
     ],
     url: `${APP}/org/${ORG}`,
   },
-  "computer_down.en": {
-    kind: "computer_down",
-    locale: "en",
-    back: false,
-    orgName: "Souza Bakery",
-    name: "Workspace computer",
-    awayMinutes: 34,
-    runs: 3,
-    calls: 7,
-    url: `${APP}/org/${ORG}/settings/computers/0c5e2b7a-3f41-4d8e-9a26-7b1d4e9f0c33`,
-  },
-  "computer_down-back.pt-BR": {
-    kind: "computer_down",
-    locale: "pt-BR",
-    back: true,
-    orgName: "Padaria Souza",
-    name: "Computador do workspace",
-    awayMinutes: 125,
-    runs: 2,
-    calls: 0,
-    url: `${APP}/org/${ORG}/settings/computers/0c5e2b7a-3f41-4d8e-9a26-7b1d4e9f0c33`,
-  },
   "computer_ready-create.en": {
     kind: "computer_ready",
     locale: "en",
@@ -499,6 +477,41 @@ export const EMAIL_SAMPLES: Record<string, EmailTemplate> = {
     routines: 2,
     url: `${APP}/org/${ORG}/settings/billing`,
   },
+  /**
+   * Its first agent was picked from what the person's own AI proposed (ADR 0264): that agent, ready, and what it
+   * delivers on its first day, instead of the counts.
+   */
+  "plan_waiting-picked.en": {
+    kind: "plan_waiting",
+    locale: "en",
+    orgName: "Souza Bakery",
+    agents: 1,
+    channels: 1,
+    routines: 1,
+    url: `${APP}/org/${ORG}/settings/billing`,
+    picked: {
+      agentName: "Iara",
+      role: "Billing",
+      today: ["The list of who is late", "A reminder ready for each one"],
+      ai: "Claude",
+    },
+  },
+  /** Its second reminder, on the third day: the first day's deliveries that haven't started yet. */
+  "plan_waiting-picked-later.pt-BR": {
+    kind: "plan_waiting",
+    locale: "pt-BR",
+    orgName: "Padaria Souza",
+    agents: 1,
+    channels: 1,
+    routines: 1,
+    url: `${APP}/org/${ORG}/settings/billing`,
+    picked: {
+      agentName: "Caio",
+      role: "Cobrança",
+      today: ["A lista de quem está atrasado", "Um lembrete pronto para cada um"],
+      later: true,
+    },
+  },
   /** Deleted by the person: the date, the workspace that closed with it, and how to come back. */
   "account_deleting.en": {
     kind: "account_deleting",
@@ -641,8 +654,6 @@ export const PERSONAL_EMAIL_SAMPLES: Record<string, EmailTemplate> = Object.from
     "approval_digest-many.pt-BR",
     "computer_ready-task.en",
     "computer_ready-ai.pt-BR",
-    "computer_down.en",
-    "computer_down-back.pt-BR",
     "join_request.en",
     "join_answer-joined.en",
     "join_answer-invited.en",
@@ -655,6 +666,8 @@ export const PERSONAL_EMAIL_SAMPLES: Record<string, EmailTemplate> = Object.from
     "plan_opened.en",
     "plan_lent.pt-BR",
     "plan_waiting.pt-BR",
+    "plan_waiting-picked.en",
+    "plan_waiting-picked-later.pt-BR",
   ].map((id) => {
     const sample = EMAIL_SAMPLES[id] as EmailTemplate;
     const orgName = sample.locale === "pt-BR" ? "Pessoal" : "Personal";

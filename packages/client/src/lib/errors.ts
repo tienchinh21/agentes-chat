@@ -2,6 +2,7 @@ import type { TFunction } from "i18next";
 import { ApiError, NetworkError } from "../api/http";
 import type { AuthConfig, OrgStanding } from "../api/types";
 import { widgetWaitOf, widgetWaitText } from "../dashboards/lib";
+import { refusalText } from "./audience";
 import { billingHoldOf } from "./billing";
 import { MAX_UPLOAD_MB } from "./files";
 import { joinNames, lowerFirst } from "./format";
@@ -20,6 +21,8 @@ export const REAUTH_PASSWORD = "reauth.password";
  * takes `untranslatedText`; a guard test (`error-words.test.ts`) fails on a new code that isn't here or on its list.
  */
 const KNOWN = {
+  // A saved provider key this server can't open: saved under another AGENTES_SECRET.
+  credential_unreadable: "agentPage.activity.errors.credential_unreadable",
   // Moving a plan to another workspace (ADR 0079).
   "plan_move.not_payer": "errors.planMove.notPayer",
   "plan_move.same": "errors.planMove.same",
@@ -63,6 +66,7 @@ const KNOWN = {
   "channel.permission_forbidden": "channel.perms.forbidden",
   "agent.handle_taken": "newAgent.errors.handleTaken",
   "agent.right_hand_permanent": "errors.rightHand.permanent",
+  "agent.right_hand_computer": "errors.rightHand.computer",
   "agent.not_owner": "errors.agent.ownerOrAdmin",
   "usage_queue.cancel_forbidden": "errors.agent.ownerOrAdmin",
   "agent.details_hidden": "errors.agent.detailsHidden",
@@ -83,6 +87,14 @@ const KNOWN = {
   "team_proposal.decided": "errors.agentProposal.decided",
   "team_proposal.expired": "errors.agentProposal.expired",
   "team_proposal.undo_expired": "errors.teamProposal.undoExpired",
+  // The first agents a person's own AI proposed (ADR 0264).
+  create_agents_required: "errors.firstAgents.needsAdmin",
+  "first_agents.invalid": "errors.firstAgents.invalid",
+  "first_agents.picking": "errors.firstAgents.picking",
+  "first_agents.rate_limited": "errors.firstAgents.rateLimited",
+  // One first agent: another is kept and the request didn't take its place (ADR 0264 addendum).
+  "first_agents.kept": "errors.firstAgents.kept",
+  "first_agents.failed": "errors.firstAgents.failed",
   "agent_proposal.routine_made": "errors.agentProposal.routineMade",
   "agent_proposal.no_routine": "errors.agentProposal.noRoutine",
   "mail.account_not_found": "errors.mail.accountNotFound",
@@ -139,6 +151,7 @@ const KNOWN = {
   "device.spill_owner_only": "errors.device.spillOwnerOnly",
   "device.share_owner_only": "errors.device.shareOwnerOnly",
   "device.share_connected_only": "errors.device.shareConnectedOnly",
+  "device.share_off": "errors.device.shareOff",
   "device.tasks_owner_only": "errors.device.tasksOwnerOnly",
   "device.tasks_cloud": "errors.device.tasksCloud",
   "device.not_home": "errors.device.notHome",
@@ -157,6 +170,9 @@ const KNOWN = {
   "machine.not_owner": "errors.machine.notOwner",
   "machine.ask_self": "errors.machine.askSelf",
   "admin_ask.self": "errors.machine.adminAskSelf",
+  "proxy.invalid": "errors.machine.proxyInvalid",
+  "proxy.forbidden": "errors.machine.proxyForbidden",
+  "proxy.card_source_gone": "errors.machine.proxySourceGone",
   // A computer that can't take the request now (`MachineOfflineError`, `MachinePausedError`: `name`), or its own
   // refusal (`MachineRequestError`, as `machine.<code>`).
   "machine.offline": "errors.machine.offline",
@@ -376,6 +392,7 @@ const KNOWN = {
   "skill.no_skill_md": "errors.skill.noSkillMd",
   "skill.too_many_skills": "errors.skill.tooManySkills",
   "skill.zip_too_many_skills": "errors.skill.zipTooManySkills",
+  "skill.zip_too_big": "errors.skill.zipTooBig",
   "skill.invalid_name": "errors.skill.invalidName",
   "skill.invalid_description": "errors.skill.invalidDescription",
   "skill.too_large": "errors.skill.tooLarge",
@@ -394,9 +411,11 @@ const KNOWN = {
   "skill.no_pending_update": "errors.skill.noPendingUpdate",
   "skill.picked_twice": "errors.skill.pickedTwice",
   "skill.draft_unavailable": "errors.skill.draftUnavailable",
+  "skill.draft_no_ai": "errors.skill.draftNoAi",
   "skill.draft_failed": "errors.skill.draftFailed",
   "skill.draft_empty": "errors.skill.draftEmpty",
   "skill.change_empty": "errors.skill.changeEmpty",
+  "skill.changed_meanwhile": "errors.skill.changedMeanwhile",
   "skill.secret": "errors.skill.secret",
   "skill.permissions": "errors.skill.permissions",
   "handle.invalid": "errors.handle.invalid",
@@ -492,6 +511,9 @@ const KNOWN = {
   "agent_proposal.not_found": "errors.said.gone",
   "approval_cover.not_found": "errors.said.gone",
   "database.not_found": "errors.said.gone",
+  "first_agents.no_option": "errors.said.gone",
+  "first_agents.not_found": "errors.said.gone",
+  "first_delivery.no_agent": "errors.said.gone",
   "follow_up.not_found": "errors.said.gone",
   "message.not_found": "errors.said.gone",
   "mission.command_not_found": "errors.said.gone",
@@ -578,6 +600,12 @@ const KNOWN = {
   "mail.invalid_from": "errors.said.validEmail",
   "mail.invalid_rule": "errors.said.validEmail",
   "database.too_many": "errors.said.tooMany",
+  // Integration apps (ADR 0251): Settings › Integrations.
+  "integration.too_many": "errors.said.tooMany",
+  "integration.too_many_channels": "errors.said.tooMany",
+  "integration.name_required": "errors.said.fillIn",
+  "integration.not_found": "errors.said.gone",
+  "integration.channel": "errors.said.gone",
   "endpoint.too_many_models": "errors.said.tooMany",
   "mail.too_many_addresses": "errors.said.tooMany",
   "mail.too_many_aliases": "errors.said.tooMany",
@@ -587,10 +615,16 @@ const KNOWN = {
   "routine.too_many_actions": "errors.said.tooMany",
   token_limit: "errors.said.tooMany",
   "voice.limit": "errors.said.tooMany",
+  "voice.plan": "voice.plan",
   "wiki.folder_depth": "errors.said.tooMany",
   "wiki.import_too_many": "errors.said.tooMany",
   "database.host_required": "errors.said.fillIn",
   "device.name_required": "errors.said.fillIn",
+  "device.power_gone": "devices.power.gone",
+  "device.power_busy": "devices.power.busy",
+  "device.power_start_failed": "devices.power.startFailed",
+  "device.power_stop_failed": "devices.power.stopFailed",
+  "device.not_simulator": "devices.power.notSimulator",
   "database.password_required": "errors.said.fillIn",
   "database.user_required": "errors.said.fillIn",
   "endpoint.no_models": "errors.said.fillIn",
@@ -623,6 +657,10 @@ const KNOWN = {
   "account.runner_old": "errors.said.updateComputerApp",
   "account.system": "brain.reasons.system",
   "machine.access_outdated": "errors.said.updateComputerApp",
+  "machine.no_app": "machines.access.noApp",
+  "machine.request_done": "machines.access.requestDone",
+  "machine.request_not_found": "machines.access.requestDone",
+  "agent.not_found": "errors.said.gone",
   "machine.cli_outdated": "errors.said.updateComputerApp",
   "machine.cli_not_fetched": "errors.said.cliNotFetched",
   "machine.outdated": "errors.said.updateComputerApp",
@@ -650,6 +688,7 @@ const KNOWN = {
   "channel.general_stays": "errors.said.generalStays",
   "channel.lead_channel_only": "errors.said.leadChannelOnly",
   "channel.lead_not_member": "errors.said.leadNotMember",
+  "channel.name_invalid": "errors.said.groupNameInvalid",
   "connector.mcp_status": "errors.said.mcpUnreachable",
   "connector.mcp_unreachable": "errors.said.mcpUnreachable",
   "connector.not_approved": "errors.said.notApproved",
@@ -813,6 +852,9 @@ export const CONTINUE_ERRORS: ReadonlySet<string> = new Set([
   "run.continue_forbidden",
 ]);
 
+/** A thrown thing's own words, for an error screen's details: an Error's message, anything else as text. */
+export const errorWords = (error: unknown) => (error instanceof Error ? error.message : String(error ?? ""));
+
 export const errorCode = (error: unknown) => (error instanceof ApiError ? error.code : undefined);
 
 /**
@@ -902,6 +944,8 @@ export function knownErrorText(t: TFunction, error: unknown, locale = "en"): str
   if (restriction) return restriction;
   const limit = limitRefusalText(t, locale, error.code, error.params);
   if (limit) return limit;
+  const refused = refusalText(t, error.code, error.params);
+  if (refused) return refused;
   // An agent that doesn't answer this person (`audienceError`): whom it answers, by name.
   if (
     (error.code === "audience.only" || error.code === "audience.nobody") &&
@@ -920,6 +964,10 @@ export function knownErrorText(t: TFunction, error: unknown, locale = "en"): str
     return t("errors.mail.ownerOnlyUnknown", error.params);
   // Everyone else in the workspaces that keep the account is an outside collaborator, who can't own one (ADR 0191).
   if (error.code === "sole_owner" && error.params?.onlyOutside === true) return t("errors.said.soleOwnerOutside");
+  if (error.code === "device.power_tool_missing")
+    return t(error.params?.platform === "ios" ? "devices.power.toolMissingIos" : "devices.power.toolMissingAndroid", {
+      computer: error.params?.computer ?? "",
+    });
   if (error.code === "browser_profile.unavailable")
     return t("browser.profiles.notOpened", { machine: error.params?.machineName ?? "" });
   // `provider`: the provider whose key is missing, when the server could name it.
@@ -1169,6 +1217,7 @@ export function errorText(t: TFunction, error: unknown, locale?: string, { maxMb
 const KEY_FAILURES = new Set([
   "run.missing_credential",
   "run.credential_revoked",
+  "run.credential_unreadable",
   "run.credential_wrong_provider",
   "run.provider_account",
   "run.provider_no_credit",

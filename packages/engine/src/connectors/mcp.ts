@@ -1,4 +1,6 @@
 import { type ComposioClient, composioFile, FileTooLargeError } from "@agenteschat/adapters";
+import { and, eq, schema } from "@agenteschat/db";
+import type { ToolImage } from "@agenteschat/providers";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import type { FetchLike, Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
@@ -6,10 +8,11 @@ import type { jsonSchemaValidator } from "@modelcontextprotocol/sdk/validation/t
 import { ARTIFACT_LIMITS, type ArtifactDeps, createFileArtifact, fileBytesOf, fileReach } from "../artifacts";
 import { recordAudit } from "../audit";
 import { runAuthorityById } from "../authority";
+import { MODEL_IMAGE_BYTES, sniffModelImage } from "../avatars";
 import { CONFIDENTIAL_META_KEY } from "../confidential";
 import { connectorKeyOf } from "../connector-usage";
 import { signJwtHs256 } from "../crypto";
-import { cutText } from "../format";
+import { cutText, formatBytes } from "../format";
 import { type GitHubAppAccess, githubCallAuth, githubListingHeaders } from "../git/github-call";
 import { githubItemOfCall, recordGitHubItem } from "../git/github-events";
 import { creditedMessage, runCoAuthors, signatureLine, signedBody } from "../git/signature";
@@ -64,6 +67,8 @@ export interface McpTool {
 export interface McpCallResult {
   content: string;
   isError: boolean;
+  /** The result's `image` blocks the model is shown (`mcpPictures`). */
+  images?: ToolImage[];
   /** A Composio action's answer as Composio gave it (files and all), for `keepComposioFiles`. */
   data?: unknown;
   /** The result's own `_meta`, as the server sent it: what it says of its answer beside the content. */
@@ -107,6 +112,42 @@ const NO_OUTPUT_VALIDATION: jsonSchemaValidator = {
   getValidator: () => (input) => ({ valid: true, data: input as never, errorMessage: undefined }),
 };
 
+type McpContent = { type: string; text?: string; data?: unknown; mimeType?: unknown; resource?: { text?: unknown } };
+
+/**
+ * A result's `image` blocks as pictures for the model, up to `MODEL_IMAGE_BYTES` in all, each typed by its own bytes
+ * (the APIs refuse one sent under another type), and the words standing in each block's place, by its index.
+ */
+function mcpPictures(content: McpContent[]): { images: ToolImage[]; notes: Map<number, string> } {
+  const images: ToolImage[] = [];
+  const notes = new Map<number, string>();
+  let total = 0;
+  content.forEach((c, i) => {
+    if (c.type !== "image" || typeof c.data !== "string") return;
+    const bytes = Buffer.from(c.data, "base64");
+    const type = sniffModelImage(bytes);
+    if (!type) {
+      notes.set(
+        i,
+        `[image${typeof c.mimeType === "string" ? ` (${c.mimeType})` : ""}: not a PNG, JPEG, GIF or WebP, so not shown to you]`,
+      );
+      return;
+    }
+    if (total + bytes.byteLength > MODEL_IMAGE_BYTES) {
+      notes.set(
+        i,
+        `[image of ${formatBytes(bytes.byteLength)}: past the ${formatBytes(MODEL_IMAGE_BYTES)} of pictures an AI is shown at once, so not shown to you]`,
+      );
+      return;
+    }
+    total += bytes.byteLength;
+    // Encoded again: a server may wrap its base64 in lines, which an API refuses.
+    images.push({ mediaType: type, data: bytes.toString("base64") });
+    notes.set(i, "[image: shown to you with this result]");
+  });
+  return { images, notes };
+}
+
 /** Wraps an official MCP SDK client over any transport. */
 export async function mcpSessionOver(transport: Transport): Promise<McpSession> {
   const client = new Client({ name: "agentes.chat", version: "1" }, { jsonSchemaValidator: NO_OUTPUT_VALIDATION });
@@ -133,21 +174,27 @@ export async function mcpSessionOver(transport: Transport): Promise<McpSession> 
     },
     async callTool(name, args, meta) {
       const res = (await client.callTool({ name, arguments: args, ...(meta ? { _meta: meta } : {}) })) as {
-        content?: { type: string; text?: string; resource?: { text?: unknown } }[];
+        content?: McpContent[];
         isError?: boolean;
         structuredContent?: unknown;
         _meta?: Record<string, unknown>;
       };
+      const pictures = mcpPictures(res.content ?? []);
       // GitHub's `get_file_contents` sends the file itself as an embedded resource next to a one-line text block.
-      const parts = (res.content ?? []).map((c) =>
+      const parts = (res.content ?? []).map((c, i) =>
         c.type === "text"
           ? (c.text ?? "")
           : c.type === "resource" && typeof c.resource?.text === "string"
             ? c.resource.text
-            : `[${c.type}]`,
+            : (pictures.notes.get(i) ?? `[${c.type}]`),
       );
       if (parts.length === 0 && res.structuredContent !== undefined) parts.push(JSON.stringify(res.structuredContent));
-      return { content: parts.join("\n"), isError: res.isError === true, ...(res._meta ? { meta: res._meta } : {}) };
+      return {
+        content: parts.join("\n"),
+        isError: res.isError === true,
+        ...(pictures.images.length > 0 ? { images: pictures.images } : {}),
+        ...(res._meta ? { meta: res._meta } : {}),
+      };
     },
     serverInfo: () => (client.getServerVersion() as McpServerInfo | undefined) ?? null,
     instructions: () => client.getInstructions() ?? null,
@@ -324,7 +371,12 @@ export function serverInstructionsPrompt(
 }
 
 const LIST_TTL_MS = 60_000;
-/** How old a listed set may get and still be served while a refresh runs: a server's tool changes reach the pins check by then. */
+/**
+ * A process's first listing of a connection (after a restart) waits this long for the server before it starts from
+ * the pinned tools: a server's change still reaches agents with the listing that found it, a slow server holds nobody.
+ */
+const COLD_LIST_WAIT_MS = 500;
+/** A server whose refresh failed this long after its last listing that worked is taken as down: its tools are hidden. */
 const STALE_MAX_MS = 10 * LIST_TTL_MS;
 
 /** Where a tool call's signed caller statement goes in the request's `params._meta` (ADR 0181). */
@@ -360,6 +412,8 @@ export function createConnectorToolSource(
   /** `at` is the last try, `listed` the last listing that worked. */
   const cache = new Map<string, ({ at: number; listed: number } & ServerListing) | { at: number; failed: unknown }>();
   const listing = new Map<string, Promise<ServerListing>>();
+  /** Connections this process listed, whatever their key: a changed one lists again instead of reading its pins. */
+  const listedHere = new Set<string>();
   /** How many times a listing found changed tools and worked out a custom server's levels again. */
   let reclassified = 0;
   const github = { fetch: deps.http ?? fetch, apiUrl: "https://api.github.com", ...deps.githubApp?.http };
@@ -387,9 +441,12 @@ export function createConnectorToolSource(
 
   /**
    * The server's tools (and its instructions), stale-while-revalidate: a list past its TTL is returned at once while
-   * one refresh per connection runs behind it. A connection with no list yet, or one older than `STALE_MAX_MS`, waits
-   * on the network. A failed refresh keeps the last list; a failure with no usable list is kept for the TTL, so a
-   * server that is down isn't asked again on every claim.
+   * one refresh per connection runs behind it, so a server's changes reach the pins check on its next use; once a
+   * refresh failed more than `STALE_MAX_MS` after the last listing that worked, the server is down and its tools are
+   * hidden. A connection this process never listed (it restarted) gets its listing when the server answers within
+   * `COLD_LIST_WAIT_MS`, else its pinned tools, the version agents last read (`connector_tool_pins`), and its kept
+   * instructions while the listing goes on; only one with no pin (its first listing ever) waits on the network. A failed refresh keeps the last list; a failure with no
+   * usable list is kept for the TTL, so a server that is down isn't asked again on every claim.
    */
   async function serverTools(connection: ConnectorConnection): Promise<ServerListing> {
     // A change to the connection lists again at once; a token refresh isn't one (it leaves `updatedAt` as it was).
@@ -397,16 +454,44 @@ export function createConnectorToolSource(
     const hit = cache.get(key);
     const now = Date.now();
     const fresh = hit !== undefined && now - hit.at < LIST_TTL_MS;
-    if (hit && "tools" in hit && now - hit.listed < STALE_MAX_MS) {
+    if (hit && "tools" in hit && (hit.at === hit.listed || now - hit.listed < STALE_MAX_MS)) {
       if (!fresh) refreshTools(connection, key).catch(() => {});
       return hit;
     }
     if (hit && "failed" in hit && fresh) throw hit.failed;
-    return refreshTools(connection, key);
+    // A connection that changed in this process is listed again before it is used: only a restart starts from pins.
+    if (hit || listedHere.has(connection.id)) return refreshTools(connection, key);
+    const pinned = pinnedListing(connection).catch(() => null);
+    const listed = refreshTools(connection, key);
+    const quick = await Promise.race([listed.catch(() => null), Bun.sleep(COLD_LIST_WAIT_MS).then(() => undefined)]);
+    if (quick) return quick;
+    // Slow: the pinned version now, the listing for the next claim. A server that refused has no tools this turn.
+    return (quick === undefined && (await pinned)) || listed;
+  }
+
+  /** The tools agents last read from this connection (its pins) and its kept instructions; null with no pin. */
+  async function pinnedListing(connection: ConnectorConnection): Promise<ServerListing | null> {
+    const pinned = pinnedTool(connection);
+    const rows = await deps.db
+      .select({
+        name: schema.connectorToolPins.toolName,
+        description: schema.connectorToolPins.description,
+        inputSchema: schema.connectorToolPins.inputSchema,
+      })
+      .from(schema.connectorToolPins)
+      .where(
+        and(
+          eq(schema.connectorToolPins.orgId, connection.orgId),
+          eq(schema.connectorToolPins.connectionId, connection.id),
+        ),
+      );
+    const tools = rows.filter((r) => pinned(r.name));
+    return tools.length > 0 ? { tools, instructions: connection.instructions ?? null } : null;
   }
 
   function refreshTools(connection: ConnectorConnection, key: string): Promise<ServerListing> {
     let pending = listing.get(key);
+    listedHere.add(connection.id);
     if (!pending) {
       pending = listNow(connection)
         .then(
@@ -418,6 +503,7 @@ export function createConnectorToolSource(
           (failed: unknown) => {
             const now = Date.now();
             const prev = cache.get(key);
+            // Down past `STALE_MAX_MS`: the failure is what claims read for the TTL, never a wait on the server each.
             cache.set(
               key,
               prev && "tools" in prev && now - prev.listed < STALE_MAX_MS ? { ...prev, at: now } : { at: now, failed },
@@ -664,6 +750,7 @@ export function createConnectorToolSource(
           return {
             content: result.content,
             isError: result.isError,
+            ...(result.images ? { images: result.images } : {}),
             data: { connector: "custom", serverId: connection.id, tool: tool.name, isError: result.isError },
             // Only a listed server's word counts: any other could lock a run by saying so.
             ...(vouched && result.meta?.[CONFIDENTIAL_META_KEY] === true ? { confidential: true as const } : {}),
@@ -753,6 +840,7 @@ export function createConnectorToolSource(
           return {
             content: result.content,
             isError: result.isError,
+            ...(result.images ? { images: result.images } : {}),
             data: { connector: def.id, tool: tool.name, isError: result.isError },
             ...(mapped.onSuccess && !result.isError
               ? {

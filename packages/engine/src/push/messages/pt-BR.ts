@@ -31,10 +31,6 @@ export const ptBR: PushStrings = {
   machineConnectedTitle: "Um computador novo entrou no workspace",
   computerReadyTitle: "O computador do seu workspace está pronto",
   computerReadyBody: "Abra a página de um agente para ver ao vivo.",
-  computerDownTitle: (n) => `${n} não está respondendo`,
-  computerDownBody: "O trabalho dos seus agentes nele está esperando. Toque para ver o que fazer.",
-  computerBackTitle: (n) => `${n} voltou`,
-  computerBackBody: (away) => `Ficou fora por ${away}. O trabalho que esperava continua agora.`,
   browserHandoffTitle: (a) => `${a} precisa de você no navegador`,
   browserHandoffReminderTitle: (a) => `${a} ainda precisa de você no navegador`,
   browserHandoffBody: "Toque para abrir a tela.",
@@ -68,6 +64,8 @@ export const ptBR: PushStrings = {
   deviceJoinRequestBody: "Toque para deixar entrar ou recusar.",
   waitingTitle: "Tem algo esperando você",
   openBody: "Toque para abrir.",
+  cutBody: "Parou antes de terminar. Peça de novo para continuar.",
+  movedBody: "Isso vai levar um tempo, então sigo em segundo plano.",
   sentGif: "Mandou um GIF",
   sentSticker: "Mandou uma figurinha",
   sentVoice: "Mandou uma mensagem de voz",
@@ -91,11 +89,13 @@ export const ptBR: PushStrings = {
   deviceFolderTitle: (a, f, d) => (f ? `${a} pede ${f} no seu ${d}` : `${a} pede uma pasta no seu ${d}`),
   deviceFolderBody: "Libere no app do computador.",
   adminAskTitle: (a, what, l) =>
-    what === "channel_agent"
-      ? `${a} pede para adicionar um agente a #${l}`
-      : what === "create_agents"
-        ? `${a} pede para poder criar agentes`
-        : `${a} pede para ligar o webhook do ${l} para rotinas`,
+    what === "voice"
+      ? `${a} pede para ligar as mensagens de voz`
+      : what === "channel_agent"
+        ? `${a} pede para adicionar um agente a #${l}`
+        : what === "create_agents"
+          ? `${a} pede para poder criar agentes`
+          : `${a} pede para ligar o webhook do ${l} para rotinas`,
   deviceWaitingTitle: (p, d) => `O agente de ${p} está esperando seu ${d}`,
   deviceWaitingBody: "Começa quando ele voltar.",
   teamWeekReady: "Sua semana da equipe está pronta",
@@ -121,4 +121,5 @@ export const ptBR: PushStrings = {
   liveActivityWorkingStep: "Trabalhando",
   liveActivityQueuedStep: "Na fila",
   liveActivityDone: "Pronto",
+  liveActivityResumesAt: "roda às",
 };

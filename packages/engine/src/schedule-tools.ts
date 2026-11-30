@@ -7,12 +7,14 @@ import { decidesAgentApprovals } from "./approval-rules";
 import { cancelAheadApproval, cancelableAhead } from "./approvals";
 import { canTalkTo, NO_OWNER, OWNER_COLUMNS, speakerFor } from "./audience";
 import { runAuthorityById } from "./authority";
+import { channelNameIs, typedChannelName } from "./channels";
 import { cardPlace } from "./consultations";
 import { getChannelCached } from "./context";
 import { schedulesOf } from "./context/summaries";
 import { ForbiddenError } from "./errors";
 import { cutText, stringsOf } from "./format";
 import { watchesFor } from "./mail/watches";
+import { relayedRefusal, relayedRequest } from "./requester";
 import { isRightHand } from "./right-hand";
 import { ROUTINE_REPORT, routineReportOf } from "./routine-brief";
 import { HOOK_METHODS, routineHookKeys } from "./routine-hooks";
@@ -84,7 +86,7 @@ async function conversationOf(ctx: ToolContext) {
  * the agent's part, checked when the routine is saved.
  */
 async function channelTarget(ctx: ToolContext, requester: string, raw: string) {
-  const name = raw.trim().replace(/^#/, "").toLowerCase();
+  const name = typedChannelName(raw);
   const { channels, channelMembers } = schema;
   const [channel] = await ctx.db
     .select({ id: channels.id, name: channels.name })
@@ -93,7 +95,7 @@ async function channelTarget(ctx: ToolContext, requester: string, raw: string) {
     .where(
       and(
         eq(channels.orgId, ctx.orgId),
-        eq(channels.name, name),
+        channelNameIs(name),
         eq(channels.kind, "channel"),
         isNull(channels.archivedAt),
         eq(channelMembers.userId, requester),
@@ -691,6 +693,8 @@ export function createScheduleToolSource(deps: Omit<RoutineDeps, "db">): ToolSou
         try {
           const requester = await requesterOf(ctx);
           if (!requester) return noRequester;
+          // A routine is standing work, run again and again (ADR 0250): never set up from words relayed in.
+          if (await relayedRequest(ctx)) return relayedRefusal();
           const hasSchedule = Boolean(str(input.schedule).trim());
           const rawTrigger = input.trigger as Record<string, unknown> | undefined;
           if (hasSchedule === Boolean(rawTrigger)) {
@@ -887,6 +891,7 @@ export function createScheduleToolSource(deps: Omit<RoutineDeps, "db">): ToolSou
         try {
           const requester = await requesterOf(ctx);
           if (!requester) return noRequester;
+          if (await relayedRequest(ctx)) return relayedRefusal();
           const id = str(input.id);
           const own = await ownRoutine(ctx, id, true);
           if (!own.row) return { content: own.error, isError: true };

@@ -1,4 +1,12 @@
-import { type AppNotification, type InstallableCli, useCliInstall, useNotificationAction } from "@agenteschat/client";
+import {
+  type AppNotification,
+  type InstallableCli,
+  useAskMachineFolder,
+  useCliInstall,
+  useMachines,
+  useNotificationAction,
+  useRefuseFolderRequest,
+} from "@agenteschat/client";
 import { errorText } from "@agenteschat/client/lib/errors";
 import { firstName } from "@agenteschat/client/lib/format";
 import { cliInstallFailure, computerKind, installableCli } from "@agenteschat/client/lib/machines";
@@ -11,6 +19,7 @@ import { Button, Text, useToast } from "@/ui";
 import { router } from "@/ui/navigation";
 import { AskButtons } from "../chat/asks";
 import { useRowDirectory } from "../chat/row-data";
+import { confirmAction } from "../settings/parts";
 import { useColors, useDirectory, useOrgId, useWhen } from "../shared/hooks";
 import { Tile } from "../shared/parts";
 import { WaitingCard } from "../shared/WaitingCard";
@@ -41,12 +50,18 @@ export function DeviceNoticeCard({ item: n, first }: { item: AppNotification; fi
 
 /**
  * An agent waits for a folder on the viewer's computer: it is allowed there, in the app on that computer (or with the
- * runner's command), so the card only says what waits, with no button that would grant it from here.
+ * runner's command), so the card has no button that would grant it from here: No, and where the app runs that
+ * computer, Liberar no computador, which opens the request there.
  */
 function FolderNotice({ n, d }: { n: AppNotification; d: DeviceNotice }) {
   const { t } = useTranslation();
+  const toast = useToast();
   const when = useWhen();
   const dir = useDirectory();
+  const orgId = useOrgId();
+  const refuse = useRefuseFolderRequest(orgId);
+  const show = useAskMachineFolder(orgId);
+  const computer = useMachines(orgId).data?.find((m) => m.id === d.machineId);
   const agent = n.actors.find((a) => a.type === "agent");
   const name = dir.nameOf(agent ? { type: "agent", id: agent.id } : null);
   return (
@@ -57,6 +72,51 @@ function FolderNotice({ n, d }: { n: AppNotification; d: DeviceNotice }) {
       title={deviceNoticeTitle(t, d, name, "", "")}
       where={when.short(n.updatedAt)}
       onPress={() => router.push(deviceHref(d))}
+      decision={
+        d.machineId && d.requestId ? (
+          <View style={styles.acts}>
+            {computer?.folderPick ? (
+              <Button
+                variant="primary"
+                size="sm"
+                label={t("devices.notice.folderOnComputer")}
+                loading={show.isPending}
+                disabled={refuse.isPending}
+                onPress={() =>
+                  d.machineId &&
+                  d.requestId &&
+                  show.mutate(
+                    { machineId: d.machineId, requestId: d.requestId },
+                    {
+                      onSuccess: () =>
+                        toast({ title: t("devices.notice.folderShown", { deviceName: d.device }), icon: "check" }),
+                      onError: (err) => toast({ title: errorText(t, err), icon: "x" }),
+                    },
+                  )
+                }
+              />
+            ) : null}
+            <Button
+              variant="secondary"
+              size="sm"
+              label={t("devices.notice.no")}
+              loading={refuse.isPending}
+              disabled={show.isPending}
+              onPress={() =>
+                d.machineId &&
+                d.requestId &&
+                refuse.mutate(
+                  { machineId: d.machineId, requestId: d.requestId },
+                  {
+                    onSuccess: () => toast({ title: t("devices.notice.decided.no"), icon: "check" }),
+                    onError: (err) => toast({ title: errorText(t, err), icon: "x" }),
+                  },
+                )
+              }
+            />
+          </View>
+        ) : undefined
+      }
     >
       {d.doing ? (
         <Text variant="small" tone="muted">
@@ -168,7 +228,7 @@ function JoinNotice({ n, d }: { n: AppNotification; d: DeviceNotice }) {
         <Text variant="small" tone="muted">
           {joinFacts(t, request)}
         </Text>
-        <JoinInternetLine />
+        <JoinInternetLine os={request.os} />
       </WaitingCard>
     );
   // Answered elsewhere, or out of time: the card opens the devices.
@@ -281,8 +341,19 @@ export function DeviceNoticeActions({ item: n }: { item: AppNotification }) {
         size="sm"
         label={t("mobile.devices.notice.stop")}
         disabled={stop.isPending}
+        // Asked first, as the phone's page asks: what runs on it now stops, and can't be taken back.
         onPress={() =>
-          stop.mutate(phoneId, { onSuccess: done, onError: (err) => toast({ title: errorText(t, err), icon: "x" }) })
+          confirmAction({
+            title: t("mobile.devices.notice.stopTitle", { device: d.device }),
+            text: t("mobile.devices.page.stopText"),
+            action: t("taskManager.confirm.stop", { count: 1 }),
+            cancel: t("common.cancel"),
+            onConfirm: () =>
+              stop.mutate(phoneId, {
+                onSuccess: done,
+                onError: (err) => toast({ title: errorText(t, err), icon: "x" }),
+              }),
+          })
         }
       />
     </View>
@@ -292,4 +363,5 @@ export function DeviceNoticeActions({ item: n }: { item: AppNotification }) {
 const styles = StyleSheet.create({
   decide: { gap: 8 },
   row: { flexDirection: "row" },
+  acts: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
 });

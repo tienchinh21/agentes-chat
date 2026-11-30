@@ -93,7 +93,12 @@ describe("protocol", () => {
     expect(client.getServerVersion()).toMatchObject({ name: "agentes-chat", title: "agentes.chat" });
     expect(client.getInstructions()).toContain('This connection acts as owner in the workspace "Acme"');
     const { tools } = await client.listTools();
-    expect(tools.map((x) => x.name)).toEqual([...APP_TOOL_NAMES, "list_wiki_pages", "read_wiki_page"]);
+    expect(tools.map((x) => x.name)).toEqual([
+      ...APP_TOOL_NAMES,
+      "list_wiki_pages",
+      "read_wiki_page",
+      "propose_first_agents",
+    ]);
     await client.close();
   });
 
@@ -164,6 +169,7 @@ describe("protocol", () => {
       ...APP_TOOL_NAMES.filter((n) => n !== "send_to_agent"),
       "list_wiki_pages",
       "read_wiki_page",
+      "propose_first_agents",
     ]);
   });
 
@@ -321,6 +327,8 @@ describe("tools", () => {
     });
     // Written by the person's AI, which may carry text it read elsewhere: outside content for learning.
     expect(message?.meta.readOutside).toBe(true);
+    // Posted with a token, not typed in our apps (ADR 0250): never the person's own words.
+    expect(message?.origin).toBe("mcp");
     expect(s.message_url).toBe(`${ORIGIN}/org/${orgId}/c/${message?.channelId}?m=${message?.id}`);
     expect((await t.db.select().from(schema.appSends)).map((r) => r.agentId)).toEqual([agentId]);
     const audit = await t.db.select().from(schema.auditLog).where(eq(schema.auditLog.action, "apps.message_sent"));

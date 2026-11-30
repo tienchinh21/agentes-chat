@@ -137,11 +137,17 @@ describe("an agent's card to connect an app or an MCP server, and to invite peop
   test("an MCP server's address: Conectar opens connecting by address with it filled in; once connected, one line", async () => {
     const state = seedState();
     state.messages.push(
-      offer("c-mcp", "connect_app", { url: "https://oauth.acme.example.com/mcp", why: "Você pediu o MCP da Acme." }),
+      offer("c-mcp", "connect_app", {
+        url: "https://oauth.acme.example.com/mcp",
+        signIn: "oauth",
+        scopes: ["read", "write"],
+        why: "Você pediu o MCP da Acme.",
+      }),
     );
     await open(state);
     const row = cardRow("Conectar oauth.acme.example.com");
     expect(row.textContent).toContain("Você pediu o MCP da Acme.");
+    expect(row.textContent).toContain("Entra com uma conta · Pede: read, write");
     expect(row.textContent).not.toContain("server text");
     await click(within(row).getByRole("button", { name: "Conectar" }));
     const flow = dialog("Conectar servidor MCP") as HTMLElement;
@@ -150,9 +156,10 @@ describe("an agent's card to connect an app or an MCP server, and to invite peop
     );
     await type(within(flow).getByLabelText("Nome"), "Acme");
     await click(within(flow).getByRole("button", { name: "Conectar" }), 8);
-    const done = cardRow("Conectar oauth.acme.example.com");
+    // Done: the server by the name it was connected under, and who uses it (the dialog's own sentence).
+    const done = cardRow("Conectado: Acme");
     expect(done.querySelector(".rq-open")).toBeNull();
-    expect(done.textContent).toContain("Conectado");
+    expect(done.textContent).toContain("1 ação pede aprovação no chat.");
   });
 
   test("a catalog service opens its own connect step; with no address, connecting by address asks for it", async () => {
@@ -685,6 +692,42 @@ describe("an agent's card to install or update a skill", () => {
       ["skills/deploy"],
       ATLAS_ID,
     ]);
+  });
+
+  test("a .zip sent in the conversation: Instalar reads it from Drive, its one skill picked, and installs it on for the agent", async () => {
+    const state = seedState();
+    const kit = { file: "f-kit", name: "kit-main.zip", skills: ["deploy"], why: "Faz deploys." };
+    state.messages.push(offer("c-zip", "install_skill", kit));
+    await open(state);
+    const row = cardRow("Instalar uma skill");
+    expect(row.textContent).toContain("Faz deploys.");
+    expect(row.textContent).toContain("kit-main.zip");
+    await click(within(row).getByRole("button", { name: "Instalar" }), 8);
+    const install = dialog("Instalar skill") as HTMLElement;
+    expect(install.textContent).toContain("kit-main.zip");
+    // Read on the server by its Drive id, nothing installed yet; no GitHub link kept for the way back.
+    expect(state.calls.filter((c) => c.method === "skills.import").map((c) => c.args[1])).toEqual([
+      { fileId: "f-kit", list: true },
+    ]);
+    expect(sessionStorage.getItem("agentes.skills.installFor")).toBeNull();
+    expect(
+      within(install)
+        .getByRole("checkbox", { name: /deploy/ })
+        .getAttribute("aria-checked"),
+    ).toBe("true");
+    expect(within(install).getByRole("checkbox", { name: "Fica ligada para Atlas" }).getAttribute("aria-checked")).toBe(
+      "true",
+    );
+    await click(within(install).getByRole("button", { name: "Instalar" }));
+    await settle(6);
+    expect(state.calls.find((c) => c.method === "skills.importPickedFile")?.args.slice(1)).toEqual([
+      "f-kit",
+      ["skills/deploy"],
+      ATLAS_ID,
+    ]);
+    // Done once the library has every skill its .zip names.
+    await settle(8);
+    expect(cardRow("Instalada")?.textContent).toContain("Instalada: kit-main.zip");
   });
 
   test("unchecked, or on a link typed over the card's, what installs goes on for nobody; a same name says it replaces", async () => {

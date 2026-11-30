@@ -55,7 +55,7 @@ import { gitVerbOf } from "../git/hosts/refs";
 import { mergeReposOfCall, recordMergeDone, reposOfGithubCall } from "../git/repos";
 import { recordRead } from "../outbound";
 import { ownerOnlyPerson, personalLostNote } from "../personal-use";
-import { routineCreatorOf } from "../requester";
+import { relayedRefusal, routineCreatorOf } from "../requester";
 import { isRightHand, RIGHT_HAND_NOT_OFFERED } from "../right-hand";
 import { type RoutineBrief, routineBriefOf } from "../routine-brief";
 import { keysOfCall, RUN_CODE_TOOL, routineKeysAllowed, routineKeysKind } from "../routine-keys";
@@ -637,6 +637,9 @@ const stubbed = (output: ToolOutput): ToolOutput => ({
   ...(output.data ? { data: output.data } : {}),
 });
 
+/** A source of tools slower than this to list is told (`ToolContext.slowSource`): a run waits on its tools. */
+export const SLOW_TOOL_SOURCE_MS = 500;
+
 export function createToolGateway(deps: {
   sources: ToolSource[];
   now?: () => Date;
@@ -655,9 +658,18 @@ export function createToolGateway(deps: {
   async function allTools(ctx: ToolContext) {
     const byName = new Map<string, ToolDefinition>();
     // Sources are independent reads: all run at once, and the merge below keeps their order.
+    const timed = async (source: ToolSource) => {
+      const started = Date.now();
+      try {
+        return await source.tools(ctx);
+      } finally {
+        const ms = Date.now() - started;
+        if (ms > SLOW_TOOL_SOURCE_MS) ctx.slowSource?.(source.name, ms);
+      }
+    };
     const [agent, lists] = await Promise.all([
       getAgentCached(ctx.db, ctx.orgId, ctx.agentId),
-      Promise.all(deps.sources.map((source) => source.tools(ctx))),
+      Promise.all(deps.sources.map(timed)),
     ]);
     const rightHand = isRightHand(agent);
     for (const list of lists) {
@@ -854,6 +866,8 @@ export function createToolGateway(deps: {
   ): Promise<AheadOutcome> {
     const no = (message: string): AheadOutcome => ({ ok: false, message });
     if (authority?.kind !== "person") return no("Only a person's request can have an action approved ahead.");
+    // An approval asked ahead stands until its time (ADR 0250): only for a request the person typed in our apps.
+    if (authority.relayed) return no(relayedRefusal().content);
     const tool = (await allTools(ctx)).get(request.tool.trim());
     if (!tool)
       return no(`No tool named "${request.tool}": use its exact name (a big connector's find_tools gives it).`);

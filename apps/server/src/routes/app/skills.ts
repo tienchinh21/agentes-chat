@@ -15,10 +15,12 @@ import {
   importPickedSkills,
   importPickedZipSkills,
   importSkillFromUrl,
+  importSkillsFromFile,
   importSkillsZip,
   listSkills,
   NotFoundError,
   parseSkillMarkdown,
+  proposeSkillRewrite,
   publishAgentsChanged,
   reopenSkillUpdate,
   restoreSkill,
@@ -29,6 +31,7 @@ import {
   type SkillDeps,
   saveDraftedSkill,
   saveSkill,
+  saveSkillText,
   setAgentLearnsSkills,
   setAgentSkills,
   setSkillAgentsImprove,
@@ -408,7 +411,7 @@ export function skillRoutes(deps: AppDeps) {
       tags,
       security,
       summary:
-        "Import a skill: a GitHub link (a skill's folder or a file in it, or a folder holding several to pick from) or a zip of the folder, or of several to pick from (base64)",
+        "Import a skill: a GitHub link (a skill's folder or a file in it, or a folder holding several to pick from), a zip of the folder or of several to pick from (base64), or such a zip sent in a conversation (a Drive file)",
       description:
         "A private repository (github.com answers 404) is read through the workspace's GitHub: the GitHub App's token for it, else the GitHub connection's, never sent to the app. `github.repo_missing` says in `connection` how the GitHub connection fared (`none`; `refused`: GitHub no longer takes its token; `ok`: it works and can't see the repository) and in `app` whether the GitHub App is installed on some account for the workspace. `github.unreachable`: GitHub didn't answer, try again.",
       request: {
@@ -445,6 +448,26 @@ export function skillRoutes(deps: AppDeps) {
                 .max(SKILLS_PER_ARCHIVE)
                 .optional()
                 .openapi({ description: "The skills picked among the zip's `choices` (their `path`)." }),
+              personal: Personal,
+            }),
+            z.object({
+              fileId: z.uuid().openapi({
+                description:
+                  "A .zip of skills in Drive, as the installer reads it: the file an agent's card (`offer_install_skill`) names.",
+              }),
+              paths: z
+                .array(z.string().max(500))
+                .min(1)
+                .max(SKILLS_PER_ARCHIVE)
+                .optional()
+                .openapi({ description: "The skills picked among the file's `choices` (their `path`)." }),
+              list: z.boolean().optional().openapi({
+                description: "Answer with the skills the file holds to pick, even one, installing none.",
+              }),
+              forAgentId: z.uuid().optional().openapi({
+                description:
+                  "The agent whose card opened the install: what installs goes on for it when the installer may change its skills.",
+              }),
               personal: Personal,
             }),
           ]),
@@ -486,6 +509,12 @@ export function skillRoutes(deps: AppDeps) {
           forAgentId,
           personal,
         });
+        return "choices" in result ? c.json(result, 200) : c.json(result, 201);
+      }
+      if ("fileId" in input) {
+        const { fileId, ...options } = input;
+        const result = await importSkillsFromFile(skills(), actor, orgId, fileId, options);
+        if (Array.isArray(result)) return c.json({ skills: result }, 201);
         return "choices" in result ? c.json(result, 200) : c.json(result, 201);
       }
       let zip: Uint8Array;
@@ -556,7 +585,7 @@ export function skillRoutes(deps: AppDeps) {
       security,
       summary: "Write a skill from a person's words (nothing saved)",
       description:
-        "The workspace's summary model writes a skill (name, title, line, when to use, steps, icon) from how the person says the task is done, or makes `change` to `draft`. It says which apps it uses that the chosen agents don't have yet.",
+        "The workspace's summary model writes a skill (name, title, line, when to use, steps, icon) from how the person says the task is done, or makes `change` to `draft`. With no key for it, a plan writes it: the person's own, else one the chosen agents think with. It says which apps it uses that the chosen agents don't have yet. 400 `skill.draft_no_ai`: no key and no plan online to write it; `skill.draft_unavailable`: each plan was busy.",
       request: {
         params: OrgParams,
         body: body(
@@ -576,7 +605,9 @@ export function skillRoutes(deps: AppDeps) {
     async (c) => {
       const context = deps.extras?.context;
       if (!context) throw unavailable();
-      return c.json(await draftSkill(context, c.get("user").id, c.req.valid("param").orgId, c.req.valid("json")), 200);
+      const { orgId } = c.req.valid("param");
+      const plans = deps.extras?.sandbox?.machines?.hub;
+      return c.json(await draftSkill(context, c.get("user").id, orgId, c.req.valid("json"), plans), 200);
     },
   );
   app.openapi(
@@ -637,6 +668,65 @@ export function skillRoutes(deps: AppDeps) {
         await rewriteSkill(context, skills(), c.get("user").id, orgId, skillId, c.req.valid("json").words),
         200,
       );
+    },
+  );
+
+  app.openapi(
+    createRoute({
+      method: "post",
+      path: "/organizations/{orgId}/skills/{skillId}/proposal",
+      tags,
+      security,
+      summary: "A change to a skill written as the person asks in words, to read before applying (nothing is saved)",
+      request: { params: SkillParams, body: body(z.object({ words: z.string().min(1).max(2000) })) },
+      responses: {
+        200: json(
+          z.object({
+            description: z.string(),
+            body: z.string(),
+            version: z.number().int().openapi({ description: "The version it was written on." }),
+          }),
+        ),
+        ...errors,
+      },
+    }),
+    async (c) => {
+      const context = deps.extras?.context;
+      if (!context) throw unavailable();
+      const { orgId, skillId } = c.req.valid("param");
+      return c.json(
+        await proposeSkillRewrite(context, skills(), c.get("user").id, orgId, skillId, c.req.valid("json").words),
+        200,
+      );
+    },
+  );
+  app.openapi(
+    createRoute({
+      method: "put",
+      path: "/organizations/{orgId}/skills/{skillId}/text",
+      tags,
+      security,
+      summary: "A skill's new text as a new version, with undo (refused with 409 when it changed past `version`)",
+      request: {
+        params: SkillParams,
+        body: body(
+          z.object({
+            description: z.string().max(1024),
+            body: z.string().max(200_000),
+            version: z.number().int().min(1),
+            words: z
+              .string()
+              .max(2000)
+              .optional()
+              .openapi({ description: "What the person asked, when this is a proposal they applied." }),
+          }),
+        ),
+      },
+      responses: { 200: json(SkillDetail), ...errors },
+    }),
+    async (c) => {
+      const { orgId, skillId } = c.req.valid("param");
+      return c.json(await saveSkillText(skills(), c.get("user").id, orgId, skillId, c.req.valid("json")), 200);
     },
   );
 

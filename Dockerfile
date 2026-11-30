@@ -18,7 +18,7 @@ RUN bun install --frozen-lockfile --backend=copyfile \
 FROM oven/bun:1.4.4
 WORKDIR /app
 # A named volume mounted on an empty image directory takes its owner: FILES_DIR in docker-compose.yml.
-RUN install -d -o bun -g bun /data/files
+RUN install -d -o bun -g bun /data/files /data/speech
 COPY --from=fonts /fonts /app/fonts
 COPY --from=builder /app /app
 # The root filesystem can be read-only: the server writes only to /tmp and FILES_DIR, and the

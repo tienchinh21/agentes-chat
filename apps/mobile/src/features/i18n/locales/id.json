@@ -4,12 +4,17 @@
     "send": "Kirim"
   },
   "categories": {
-    "where": "Tempat #{{channel}} muncul",
-    "whereHelp": "Berubah untuk semua orang. Siapa yang ikut di kanal tetap sama.",
-    "order": "Posisi di daftar",
     "up": "Naikkan",
     "down": "Turunkan",
     "channelPosition": "{{at}} dari {{count}}."
+  },
+  "sections": {
+    "title": "Bagian",
+    "where": "Tempat #{{channel}} untuk Anda",
+    "whereHelp": "Hanya daftar Anda yang berubah. Setiap orang mengatur bagiannya sendiri.",
+    "none": "Tanpa bagian",
+    "order": "Posisi di bagian",
+    "tooLong": "Gunakan paling banyak 40 karakter."
   },
   "blocks": {
     "send": "Kirim",
@@ -60,6 +65,15 @@
     "more": "Lihat semua {{count}} baris",
     "gone": "Kode ini sudah tidak terbuka."
   },
+  "table": {
+    "label_other": "Tabel · {{count}} baris",
+    "title": "Tabel",
+    "rows_other": "{{count}} baris",
+    "copy": "Salin tabel",
+    "copied": "Tabel disalin",
+    "more": "Lihat semua {{count}} baris",
+    "gone": "Tabel ini sudah tidak terbuka."
+  },
   "time": {
     "today": "Hari ini",
     "yesterday": "Kemarin",
@@ -80,7 +94,6 @@
   },
   "tabs": {
     "chats": "Obrolan",
-    "threads": "Utas",
     "agents": "Agen",
     "activity": "Kotak masuk",
     "search": "Cari",
@@ -103,6 +116,8 @@
     "directChat": "Obrolan langsung"
   },
   "approval": {
+    "cancelAheadTitle": "Batalkan tindakan terjadwal ini?",
+    "cancelAheadText": "Tindakan ini tidak berjalan pada waktunya. Untuk melakukannya nanti, setujui lagi saat agen memintanya.",
     "asksIn": "meminta persetujuanmu · #{{channel}}",
     "asksYou": "meminta persetujuanmu",
     "expiresIn_other": "berakhir dalam {{count}} mnt",
@@ -172,11 +187,11 @@
       "text": "Mungkin sedang mati atau di luar jaringanmu. Obrolanmu akan muncul sendiri begitu server kembali.",
       "kept": "Menampilkan yang sudah ada di aplikasi."
     },
-    "pinned": "Disematkan",
+    "favorites": "Favorit",
     "recent": "Terbaru",
     "view": {
       "title": "Tampilkan percakapan",
-      "sectors": "Sektor",
+      "sections": "Bagian",
       "dms": "Pesan langsung",
       "channels": "Kanal"
     },
@@ -309,12 +324,16 @@
     "recording": "Merekam",
     "discard": "Hapus",
     "send": "Kirim",
-    "seeAll": "Lihat selengkapnya"
+    "seeAll": "Lihat selengkapnya",
+    "nowPlaying": "Pesan suara",
+    "nowPlayingFile": "Audio"
   },
   "chat": {
+    "followUpCancelTitle": "Batalkan tindak lanjut {{name}} {{when}}?",
     "someone": "Seseorang",
     "handedTo": "Diserahkan ke {{name}}",
     "handedTo_female": "Diserahkan ke {{name}}",
+    "inBackground": "Di latar belakang",
     "pairAsked": "{{from}} bertanya",
     "messageTo": "Kirim pesan ke {{name}}",
     "messageIn": "Kirim pesan di {{channel}}",
@@ -736,8 +755,7 @@
     "section": {
       "missions": "Misi",
       "threads": "Utas"
-    },
-    "splitEmpty": "Utasmu terbuka di sini."
+    }
   },
   "agents": {
     "title": "Agen",
@@ -813,6 +831,7 @@
   },
   "agent": {
     "talk": "Obrolan",
+    "responsible": "Penanggung jawab",
     "task": "Tugas",
     "owner": "pemilik: {{name}}",
     "cantTalk": "Agen ini tidak bekerja denganmu.",
@@ -874,6 +893,8 @@
       "admin_ask_channel_agent": "{{names}} memintamu menambahkan {{agent}} ke #{{label}}",
       "admin_ask_create_agents": "{{names}} meminta izin membuat agen",
       "admin_ask_webhook": "{{names}} memintamu menyiapkan webhook {{service}} untuk rutinitas",
+      "admin_ask_voice": "{{names}} memintamu menyalakan pesan suara",
+      "admin_ask_connector": "{{names}} memintamu menghubungkan {{service}}",
       "routine_paused_other": "Rutinitas dijeda",
       "routine_stalled_other": "Rutinitas menunggu komputer",
       "agent_unreached_other": "Rutinitas tidak bisa memanggil agen",
@@ -1050,7 +1071,6 @@
     "fromWorkspace": "Dari ruang kerja",
     "issues": "Tugas",
     "issuesWithMe_other": "{{count}} bersamamu",
-    "drive": "Drive",
     "connectors": "Konektor dan MCP",
     "preferences": "Preferensi",
     "editProfile": "Ubah profil",
@@ -1271,7 +1291,9 @@
       "priority": "Prioritas",
       "assignee": "Siapa yang mengerjakan",
       "cancel": "Batalkan tugas",
-      "canceled": "#{{number}} dibatalkan"
+      "canceled": "#{{number}} dibatalkan",
+      "cancelTitle": "Batalkan tugas #{{number}}?",
+      "cancelText": "Tugas ini keluar dari tugas yang terbuka. Kamu bisa membukanya lagi nanti."
     },
     "nobody": "Tidak ada",
     "you": "Kamu",
@@ -1404,7 +1426,40 @@
       "lastDay": "Hari terakhir"
     }
   },
+  "calendar": {
+    "proposalBy": "Usulan {{name}}",
+    "confirm": "Konfirmasi",
+    "due": "tenggat",
+    "allDay": "sepanjang hari",
+    "until": "sampai {{time}}",
+    "nothingThatDay": "Tidak ada jadwal.",
+    "after": "Setelahnya",
+    "showWeek": "Tampilkan minggu saja",
+    "showMonth": "Tampilkan bulan",
+    "day": "Hari",
+    "time": "Waktu",
+    "repeats": "Berulang",
+    "going": "Kamu ikut?",
+    "participantsCount": "Peserta · {{count}}",
+    "timeRange": "{{from}} sampai {{to}}",
+    "dayRange": "{{from}} sampai {{to}}",
+    "noAnswer": "belum menjawab",
+    "agentPrepares": "Menyiapkan ringkasan sebelumnya",
+    "task": "Tugas",
+    "conversation": "Percakapan",
+    "deleteEvent": "Hapus acara",
+    "deleteAsk": "Hapus acara ini?",
+    "starts": "Mulai",
+    "ends": "Selesai",
+    "noRepeat": "Tidak berulang",
+    "addPeople": "Tambah orang atau agen"
+  },
   "coding": {
+    "removeTitle": "Keluarkan {{name}} dari sesi?",
+    "removeText": "Dia tidak lagi melihat sesi dan percakapannya. Untuk memanggilnya lagi, ketik @ dan namanya di percakapan.",
+    "removeConfirm": "Keluarkan dari sesi",
+    "leaveTitle": "Keluar dari sesi?",
+    "leaveText": "Sesi ini hilang dari daftarmu. Untuk kembali, seseorang di sesi harus memanggilmu.",
     "pill": "{{who}}. Lihat kodenya",
     "seeChanges": "Lihat perubahannya",
     "project": "Proyek",
@@ -1429,8 +1484,22 @@
   "taskManager": {
     "loadFailed": "Tidak bisa memuat tugas.",
     "gone": "Tugas ini sudah tidak ada di sini.",
-    "quiet": "Tidak ada yang berjalan",
-    "doneToday_other": "{{count}} selesai hari ini",
+    "title": "Sedang berjalan",
+    "sections": {
+      "you": "Menunggu kamu",
+      "working": "Bekerja",
+      "later": "Nanti"
+    },
+    "computerBusy": "{{name}} sedang dipakai.",
+    "wantsOk": "Menunggu persetujuanmu",
+    "asked": "Mengajukan pertanyaan untukmu",
+    "routine": "Rutinitas",
+    "asks": "Yang diminta {{name}}",
+    "approveNote": "{{name}} lanjut begitu kamu menyetujui.",
+    "answer": "Jawab di percakapan",
+    "progress": "Kemajuan",
+    "allSteps_other": "Lihat semua {{count}} langkah",
+    "stopAll_other": "Hentikan semua {{count}} tugas",
     "request": "Permintaan",
     "stopTitle": "Hentikan “{{title}}”?",
     "stopBody": "{{name}} berhenti sekarang dan memberi tahu percakapan apa yang sudah dikerjakan sejauh ini."
@@ -1843,6 +1912,8 @@
       "name": "Nama",
       "renamed": "Nama diganti menjadi {{name}}",
       "stop": "Hentikan {{name}}",
+      "stopTitle": "Hentikan {{name}} di {{device}}?",
+      "stopText": "Yang sedang berjalan di sana berhenti sekarang. Kamu bisa meminta lagi nanti.",
       "stopped": "{{device}} sudah dilepas oleh {{name}}",
       "forget": "Lupakan ponsel ini",
       "forgetTitle": "Lupakan {{name}}?",
@@ -1996,7 +2067,8 @@
       "allowOnce": "Izinkan sekali",
       "always": "Selalu izinkan {{name}}",
       "no": "Tidak",
-      "stop": "Hentikan"
+      "stop": "Hentikan",
+      "stopTitle": "Hentikan penggunaan {{device}}?"
     },
     "wait": {
       "waiting": "Menunggu {{device}}",
@@ -2195,6 +2267,8 @@
     "failed": "Tidak bisa menyimpan. Coba lagi."
   },
   "ai": {
+    "dontRunTitle": "Jangan jalankan permintaan ini?",
+    "dontRunText": "Permintaan dibatalkan dan tidak berjalan saat batasnya kembali.",
     "yourPlan": "Paket AI-mu",
     "plansSub": "Claude, ChatGPT, Gemini, GLM, dan lainnya",
     "plansFoot": "Agen berpikir dengan paketmu, tanpa perlu kunci API. Paket masuk di komputer agen.",
@@ -2225,7 +2299,7 @@
     "stepOf": "{{step}} dari {{total}}"
   },
   "crash": {
-    "title": "Ada yang salah di layar ini",
+    "text": "Coba lagi untuk melanjutkan.",
     "retry": "Coba lagi"
   },
   "notFound": {
@@ -2684,11 +2758,12 @@
     },
     "formatAuto": "{{name}} memilih yang terbaik",
     "newWidget": {
-      "alerts": "Peringatan aktif",
       "realData": "Data sungguhan",
       "editAsk": "Ubah permintaan",
       "asked": "“{{ask}}”",
-      "autoFormat": "Bentuk otomatis"
+      "testReal": "Uji dengan data sungguhan",
+      "addHome": "Tambah ke Beranda",
+      "addTo": "Tambah ke {{where}}"
     },
     "agentPick": {
       "search": "Cari agen",

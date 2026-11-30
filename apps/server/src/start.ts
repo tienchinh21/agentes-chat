@@ -67,6 +67,7 @@ import {
   enableOperatorEvents,
   enableSvgRasterizer,
   ensureRightHands,
+  friendlyMachineNames,
   type GifKey,
   hasFontFiles,
   isAgentesCloud,
@@ -75,6 +76,7 @@ import {
   memoryBudget,
   meterComposio,
   moveIssueComments,
+  noticeLendingComputers,
   poolNeededFor,
   publicHostAddress,
   publicHttpsFetch,
@@ -85,10 +87,12 @@ import {
   retireMillionSendMailboxes,
   STARTUP_RAMP_MS,
   SURFACE_PREFIX,
+  serverLending,
   setFontsDir,
   setMessageLinkBase,
   setRestrictionNotices,
   setScreenJudgments,
+  setServerLending,
   setSurface,
   setWorkspaceComputers,
   shareCacheInvalidations,
@@ -106,7 +110,10 @@ import { clientVitals } from "./client-vitals";
 import { buildEngine } from "./engine";
 import { watchEventLoopLag } from "./event-loop-lag";
 import { startFreezeWatch } from "./freeze-watch";
+import { trustPeer } from "./http/client-ip";
 import { checkHumanCheckAtBoot, createHumanCheck } from "./http/human-check";
+import { loopbackCookies, withLoopbackCookies } from "./http/loopback-cookies";
+import { nativeHostGuard } from "./http/native-hosts";
 import { watchLoad } from "./load-shed";
 import { createLogger, type Logger } from "./logger";
 import { OPERATOR_API_PREFIX, serveOperatorApi } from "./operator/app";
@@ -119,6 +126,7 @@ import { createRealtime, type SocketData } from "./realtime/ws";
 import { takeRouteTimes } from "./route-times";
 import type { AppDeps } from "./routes/app/context";
 import { workerHealth } from "./routes/health";
+import { reportRunProfile } from "./run-reports";
 import { startTelemetry } from "./telemetry";
 import { releaseOf, version } from "./version";
 import { type BootTask, startWorkers } from "./workers";
@@ -138,9 +146,12 @@ export interface StartOptions {
   edition: Edition;
   modules?: AgentesModule[];
   /**
-   * Answer only requests addressed to this server's own names (`127.0.0.1:<PORT>`, `localhost:<PORT>`
-   * and `PUBLIC_URL`'s host), with a 421 for any other: native mode listens on loopback, where a web
-   * page that points a name of its own at 127.0.0.1 (DNS rebinding) would otherwise reach it.
+   * Native mode (`http/native-hosts.ts`, ADR 0265 §5): answer only requests addressed to this server's own names
+   * (`127.0.0.1:<PORT>`, `localhost:<PORT>` and `PUBLIC_URL`'s host), with a 421 for any other: it listens on
+   * loopback, where a web page that points a name of its own at 127.0.0.1 (DNS rebinding) would otherwise reach it.
+   * `127.0.0.1:<PORT>` is served as its own origin, its sign-in cookies named per port (`http/loopback-cookies.ts`).
+   * The one exemption: `GET`/`HEAD` `/api/native/here-id`, this process's id for any Host, so the app can check that
+   * an address of the person's own leads here before it becomes `PUBLIC_URL` (ADR 0265 §4).
    */
   ownHostsOnly?: boolean;
 }
@@ -416,6 +427,9 @@ async function boot(
   // Addresses a workspace names (custom MCP servers, its own bucket, pages agents read) are pinned to public ones at
   // every request, except where the operator lets workspaces reach this server's network.
   allowPrivateOutbound(allowsPrivateEndpoints(config));
+  // ADR 0237: people's computers lend their internet to this server's own computer and its reads of web pages, except
+  // where a provisioner makes the workspaces' computers (the Cloud), which borrow alone.
+  setServerLending(config.MACHINE_PROVISIONING !== "external");
   // The private hosts and ranges the operator named pass every guard for typed addresses (ADR 0210). agentes.chat
   // Cloud never lets a workspace reach a private network, whatever is set.
   const outboundLists = { hosts: config.OUTBOUND_ALLOW_HOSTS, cidrs: config.OUTBOUND_ALLOW_CIDRS };
@@ -460,7 +474,10 @@ async function boot(
     adapters,
     modelProviders,
     onTiming: (name, ms, attrs) => log.info("latency", { metric: name, ms, ...attrs }),
-    onRunProfile: (p) => log.debug("run profile", p),
+    onRunProfile: (p) => {
+      log.debug("run profile", { ...p });
+      void reportRunProfile(errors, p, async (id) => (await engine.machineHub.status(id))?.protocol).catch(() => {});
+    },
     emailArt,
     log,
     errors,
@@ -469,6 +486,8 @@ async function boot(
   await engine.jevKey.ready();
   await engine.githubApp.ready();
   await engine.speech.ready();
+  // Set up here before: the helper again, without waiting for it.
+  void engine.speechLocal?.resume();
   log.info("voice messages", { engines: engine.speech.chain().map((e) => e.id) });
   const vectors = engine.embeddings;
   if (config.EMBEDDINGS_PROVIDER !== "none" && !vectors) {
@@ -540,6 +559,28 @@ async function boot(
       run: async () => {
         const moved = await surfaceRoomFiles(database.db);
         if (moved > 0) log.info("files moved out of agent rooms", { moved });
+      },
+    },
+    // Where this server lends (ADR 0237), each lending computer's owner hears it once.
+    ...(serverLending()
+      ? [
+          {
+            name: "egress-share-notice-server",
+            once: true,
+            run: async () => {
+              const told = await noticeLendingComputers(database.db);
+              if (told > 0) log.info("lending computers' owners told", { told });
+            },
+          },
+        ]
+      : []),
+    // Computers still called by their host name take their model and owner's name ("MacBook Pro do Tomás").
+    {
+      name: "friendly-machine-names",
+      once: true,
+      run: async () => {
+        const renamed = await friendlyMachineNames(database.db, adapters.pubsub);
+        if (renamed > 0) log.info("computers named after their model and owner", { renamed });
       },
     },
   ];
@@ -650,6 +691,7 @@ async function boot(
       gifKey: gifKey ?? undefined,
       githubApp: engine.githubApp,
       speech: engine.speech,
+      speechLocal: engine.speechLocal,
       voice: engine.voice,
       gitProxy: engine.gitProxy,
       pushRelaySender: relayServeSender(direct),
@@ -696,23 +738,14 @@ async function boot(
     streams: createStreamSockets({ db: database.db, auth, config, broker: engine.streams }),
     live: liveSockets,
     onTyping: engine.warmWhileTyping,
+    onIntent: engine.noteWakeIntent,
   });
-  const publicUrl = new URL(config.PUBLIC_URL);
-  const ownHosts = ownHostsOnly
-    ? new Set([`127.0.0.1:${config.PORT}`, `localhost:${config.PORT}`, publicUrl.host])
-    : null;
-  /**
-   * A 421 for a name not its own; and a page opened at another of its own names goes to `PUBLIC_URL`,
-   * the only origin that sign-in and saving accept. Temporary: `PUBLIC_URL` changes with Tailscale.
-   */
-  const ownHostAnswer = (req: Request) => {
-    const host = req.headers.get("host") ?? "";
-    if (!ownHosts || host === publicUrl.host) return null;
-    if (!ownHosts.has(host)) return new Response("This server answers only at its own address.\n", { status: 421 });
-    if (req.method !== "GET" || !req.headers.get("accept")?.includes("text/html")) return null;
-    const { pathname, search } = new URL(req.url);
-    return Response.redirect(new URL(pathname + search, publicUrl).href, 302);
-  };
+  // Native mode (ADR 0265 §5): its own names only, the loopback origin served as itself, and that origin's sign-in
+  // cookies named per port, for WebSocket upgrades and data sockets too.
+  const addresses = { port: config.PORT, publicUrl: config.PUBLIC_URL };
+  const ownHostAnswer = ownHostsOnly ? nativeHostGuard(addresses) : () => null;
+  const serveApp = (req: Request, srv: Bun.Server<SocketData>) => realtime.fetch(req, srv, (r) => app.fetch(r));
+  const serveHere = ownHostsOnly ? withLoopbackCookies(loopbackCookies(addresses), serveApp) : serveApp;
   // A worker answers its health check alone: the image's check reads it, and a deploy waits for it.
   const server = worker
     ? Bun.serve({
@@ -732,7 +765,10 @@ async function boot(
         // Bun's default (10 s) cuts a request still waiting on its answer: opening a site in an agent's
         // browser waits for the page, and a closed browser starts first (up to 90 s on the computer).
         idleTimeout: 120,
-        fetch: (req, srv) => ownHostAnswer(req) ?? realtime.fetch(req, srv, (r) => app.fetch(r)),
+        fetch: (req, srv) => {
+          trustPeer(req.headers, srv.requestIP(req)?.address, config.TRUSTED_PROXIES);
+          return ownHostAnswer(req) ?? serveHere(req, srv);
+        },
         websocket: realtime.websocket,
         // What the HTTP app doesn't answer itself: a WebSocket upgrade that failed before the socket opened.
         error(error) {
@@ -750,7 +786,11 @@ async function boot(
     role: config.SERVER_ROLE,
     version: release,
     eventLoopLag,
-    clientVitals: () => clientVitals.take(),
+    clientVitals: () => {
+      // The apps' starts, step by step and by build, in the log: what two builds of an app did at start, side by side.
+      for (const line of clientVitals.takeStartups()) log.info("client startups", { ...line });
+      return clientVitals.take();
+    },
     heapSnapshotMb: config.HEAP_SNAPSHOT_MB,
     heapSnapshotDir: config.HEAP_SNAPSHOT_DIR,
     ...(worker ? {} : { routeTimes: takeRouteTimes }),
@@ -791,6 +831,7 @@ async function boot(
     // The switch is the process's: a server started after this one sets its own.
     allowPrivateOutbound(false);
     allowOutbound();
+    setServerLending(false);
     // `/api/health` answers 503 from now on: the proxy's health check takes this instance out before it stops
     // listening, and holds new requests for the next one instead of failing them.
     if (config.SHUTDOWN_DELAY_MS > 0) await Bun.sleep(config.SHUTDOWN_DELAY_MS);

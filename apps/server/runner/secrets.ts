@@ -10,6 +10,7 @@ import {
 } from "@agenteschat/adapters/secret-box";
 import { originOf } from "./browser";
 import { coAuthorEnv, coAuthorHooks, coAuthorLines, commitAuthorEnv } from "./co-authors";
+import { egressProxyEnv } from "./egress-relay";
 import { errnoCode, RunnerError } from "./errors";
 import { touchesGitInternals } from "./git-guard";
 import { agentFolderName, isInside, normalizeRequestPath, resolveInWorkspace } from "./paths";
@@ -297,13 +298,11 @@ async function handleSecretLocked(
       // value to commands, browser use, or files in the workspace.
       const staged = stagedFile(dir, req.requestId);
       await ensureDir(path.dirname(staged));
-      const payload = JSON.stringify(req);
-      try {
-        await writeFile(staged, payload, { flag: "wx", mode: 0o600 });
-      } catch (err) {
-        if (errnoCode(err) !== "EEXIST" || (await readFile(staged, "utf8")) !== payload) throw err;
-        // A lost stage reply may be retried with the same sealed box.
-      }
+      // The person's latest Send replaces what an earlier try staged: each try seals a new box, and a try whose reply
+      // was lost left its box here while the request stayed open.
+      const tmp = `${staged}.${process.pid}.${crypto.randomUUID()}.tmp`;
+      await writeFile(tmp, JSON.stringify(req), { mode: 0o600 });
+      await rename(tmp, staged);
       return { size: Buffer.byteLength(value) };
     }
     case "activate": {
@@ -576,8 +575,10 @@ export async function agentSecrets(root: string | undefined, agent: AgentScope |
   const lines = coAuthorLines(agent);
   const hooks = root && lines.length > 0 ? coAuthorHooks(path.join(path.dirname(root), "git-hooks")) : null;
   const author = commitAuthorEnv(agent);
-  if (values.length === 0 && !hooks && Object.keys(author).length === 0) return null;
-  const env: Record<string, string> = {};
+  // ADR 0237: while this computer borrows a person's internet, the agent's programs go out through its proxy.
+  const proxy = egressProxyEnv();
+  if (values.length === 0 && !hooks && Object.keys(author).length === 0 && Object.keys(proxy).length === 0) return null;
+  const env: Record<string, string> = { ...proxy };
   // One kept before its name was reserved still never reaches the env.
   for (const s of secrets) if (s.target.kind === "env" && !isReservedSecretName(s.name)) env[s.name] = s.value;
   if (hooks) Object.assign(env, coAuthorEnv(lines, hooks, { ...process.env, ...env }));

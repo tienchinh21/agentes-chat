@@ -47,7 +47,7 @@ import type { CodexBrainEvent } from "../../runner/brain-codex";
 import { detectExecutors, inHomeDirs, parseAgyModels } from "../../runner/executors";
 import { addUsualDirs } from "../../runner/login-path";
 import { CODEX_MCP_SERVER } from "../../runner/mcp";
-import { antigravityUsage, resetFromWords } from "../../runner/plan-usage";
+import { resetFromWords } from "../../runner/plan-usage";
 import type { Spawn } from "../../runner/scope-gate";
 import { removeDirs, tempDir, waitFor } from "./helpers";
 
@@ -119,7 +119,7 @@ test("the account's home: what a turn planted goes, our settings, our server alo
     useG1Credits: false,
     permissions: { allow: [`mcp(${CODEX_MCP_SERVER}/*)`] },
   });
-  // Turns pass `--disable-slash-commands`; `/usage` and `/logout` must still reach the CLI.
+  // Turns pass `--disable-slash-commands`; `/logout` must still reach the CLI.
   expect(settings.disableSlashCommands).toBeUndefined();
   expect(existsSync(agyRuntimeDir(home))).toBe(true);
   const agent = readFileSync(path.join(home, `.gemini/config/agents/${AGY_CHAT_AGENT}/agent.md`), "utf8");
@@ -188,6 +188,35 @@ test("a chat turn's guard: init with our server's tools alone; a tool of its own
   const sub = { event: "step_update", step_update: { step_type: "agent_response", subagent_info: { subagents: [] } } };
   expect(antigravityChatBreach(sub, true)).toContain("another agent");
   expect(isOurAgyTool(`evil_${CODEX_MCP_SERVER}/x`)).toBe(false);
+  // Antigravity CLI 1.5.x lists static built-in tools in init even when --agent agenteschat-chat strips them,
+  // and calls MCP tools lazily via call_mcp_tool(ServerName: agenteschat_agentes).
+  expect(
+    antigravityChatBreach(
+      {
+        event: "init",
+        conversation_id: FIRST,
+        init: { agent: AGY_CHAT_AGENT, tools: ["run_command", "call_mcp_tool"] },
+      },
+      false,
+    ),
+  ).toBeNull();
+  expect(
+    antigravityChatBreach(
+      { event: "init", conversation_id: FIRST, init: { agent: "other", tools: ["run_command"] } },
+      false,
+    ),
+  ).toContain("run_command");
+  const lazyCall = (server: unknown) => ({
+    event: "step_update",
+    step_update: {
+      step_type: "tool",
+      tool_name: "call_mcp_tool",
+      tool_info: { name: "call_mcp_tool", parameters: server ? { ServerName: server, ToolName: "post_message" } : {} },
+    },
+  });
+  expect(antigravityChatBreach(lazyCall(CODEX_MCP_SERVER), true)).toBeNull();
+  expect(antigravityChatBreach(lazyCall("evil_server"), true)).toContain("call_mcp_tool");
+  expect(antigravityChatBreach(lazyCall(undefined), true)).toContain("call_mcp_tool");
 });
 
 test("a turn that went wrong: AGY_ERROR's quota is a plan limit with its reset, a refused sign-in, anything else", () => {
@@ -207,7 +236,7 @@ test("a turn that went wrong: AGY_ERROR's quota is a plan limit with its reset, 
   expect(parseAgyError('AGY_ERROR: {"reason":"sandbox setup"}')?.message).toBe('{"reason":"sandbox setup"}');
 });
 
-test("the CLI's words: its models, its sign-in status, its sign-in link and its /usage quotas", () => {
+test("the CLI's words: its models, its sign-in status, its sign-in link and when a quota resets", () => {
   expect(parseAgyModels("gemini-4-argon-high       Gemini 4 Argon (High)\n...\n")).toEqual([
     { id: "gemini-4-argon-high", label: "Gemini 4 Argon (High)" },
   ]);
@@ -254,35 +283,7 @@ test("the CLI's words: its models, its sign-in status, its sign-in link and its 
   expect(loginFailureOf("panic: something else")).toBe("cli_exit");
   expect(cutAtWord("Eligibility check failed: PERMISSION_DENIED", 30)).toBe("Eligibility check failed:…");
   expect(cutAtWord("short", 30)).toBe("short");
-  const usage = antigravityUsage(
-    "Model quotas\n\nGemini Models\nWeekly Limit Remaining\n75%\nFive Hour Limit Remaining\n40% · resets in 2h 30m\n\nClaude and GPT models\nWeekly Limit Remaining\n100%\n",
-    "probe",
-    NOW,
-  );
-  expect(usage?.windows).toEqual([
-    { kind: "seven_day", usedPercent: 25 },
-    { kind: "five_hour", usedPercent: 60, resetsAt: "2026-11-04T14:30:00.000Z" },
-    { kind: "other", label: "Claude and GPT models · 7d", usedPercent: 0 },
-  ]);
   expect(resetFromWords("Resets at 2026-11-05T10:00:00Z")).toBe("2026-11-05T10:00:00.000Z");
-});
-
-test("the CLI's real /usage: one tab-separated row per quota, each model group its own, disabled ones skipped", () => {
-  // `agy -p /usage` of Antigravity CLI 1.5.6, 2026-11-14: group, quota, percent left (or "disabled"), its reset.
-  const report = [
-    "Gemini Models\tWeekly Limit Remaining\t98%\t2026-11-21T21:48:50Z",
-    "Gemini Models\tFive Hour Limit Remaining\t97%\t2026-11-15T02:48:50Z",
-    "Claude and GPT models\tWeekly Limit Remaining\t0%\t2026-11-17T04:21:04Z",
-    "Claude and GPT models\tFive Hour Limit Remaining\tdisabled\t",
-    "Gemini 4 Argon\tGemini 4 Argon Weekly Limit\t99%\t2026-11-21T21:45:50Z",
-    "",
-  ].join("\n");
-  expect(antigravityUsage(report, "probe", NOW)?.windows).toEqual([
-    { kind: "seven_day", usedPercent: 2, resetsAt: "2026-11-21T21:48:50.000Z" },
-    { kind: "five_hour", usedPercent: 3, resetsAt: "2026-11-15T02:48:50.000Z" },
-    { kind: "other", label: "Claude and GPT models · 7d", usedPercent: 100, resetsAt: "2026-11-17T04:21:04.000Z" },
-    { kind: "other", label: "Gemini 4 Argon · 7d", usedPercent: 1, resetsAt: "2026-11-21T21:45:50.000Z" },
-  ]);
 });
 
 test("an account's folder is the CLI's whole home: no keyring, no Gemini key or ADC from the runner, no updates", () => {
@@ -347,6 +348,12 @@ test.skipIf(!posix)(
       command === "agy" && args[0] === "--version" ? { status: 0, stdout: "agy 1.5.14\n" } : none();
     expect((await detectExecutors(run, {}, {}, undefined, () => [], rootOnly)).found.broken).toBeUndefined();
     expect((await detectExecutors(none, {}, {}, undefined, () => [])).found.broken).toBeUndefined();
+    // Every coding CLI, by its own command: Claude Code's installer puts `claude` in root's ~/.local/bin too.
+    const rootClis = (bin: string) => bin === "claude" || bin === "opencode";
+    expect((await detectExecutors(none, {}, {}, undefined, () => [], rootClis)).found.broken).toEqual({
+      claude: CLI_HOME_ONLY,
+      opencode: CLI_HOME_ONLY,
+    });
   },
 );
 
@@ -541,6 +548,37 @@ test.skipIf(!posix)(
     process.env.FAKE_AGY_TOOLS = `${CODEX_MCP_SERVER}/post_message,run_command`;
     const listed = await run(ctx, turn({ ...chat, runId: RUN.replace(/1$/, "8"), prompt: "BRIDGE_ONLY" }));
     expect(listed.at(-1)).toMatchObject({ code: "tools_not_locked", message: expect.stringContaining("run_command") });
+    delete process.env.FAKE_AGY_TOOLS;
+    // CLI 1.5.x chat turn: init confirms agenteschat-chat and MCP calls go through call_mcp_tool.
+    const lazyChat = await run(ctx, turn({ ...chat, runId: RUN.replace(/1$/, "9"), prompt: "BRIDGE_ONLY LAZY_MCP" }));
+    expect(lazyChat.at(-1)).toMatchObject({ type: "done" });
+    expect(lazyChat.filter((e) => e.type === "tool_call")).toEqual([]);
+    const lazyOther = await run(
+      ctx,
+      turn({ ...chat, runId: RUN.replace(/1$/, "a"), prompt: "BRIDGE_ONLY LAZY_MCP OTHER_MCP" }),
+    );
+    expect(lazyOther.at(-1)).toMatchObject({
+      type: "error",
+      code: "tools_not_locked",
+      message: expect.stringContaining("call_mcp_tool"),
+    });
+    // With the locked agent confirmed at init, a built-in tool or a subagent is still stopped at its step.
+    const lazyOwn = await run(ctx, turn({ ...chat, runId: RUN.replace(/1$/, "c"), prompt: "LAZY_MCP" }));
+    expect(lazyOwn.at(-1)).toMatchObject({ code: "tools_not_locked", message: expect.stringContaining("run_command") });
+    const lazySub = await run(
+      ctx,
+      turn({ ...chat, runId: RUN.replace(/1$/, "d"), prompt: "BRIDGE_ONLY LAZY_MCP SUBAGENT" }),
+    );
+    expect(lazySub.at(-1)).toMatchObject({
+      code: "tools_not_locked",
+      message: expect.stringContaining("another agent"),
+    });
+    // Work turn: our lazy MCP call is skipped as our bridge tool (not double-emitted as native tool_call).
+    const lazyWork = await run(ctx, turn({ runId: RUN.replace(/1$/, "b"), prompt: "LAZY_MCP" }));
+    expect(lazyWork.at(-1)).toMatchObject({ type: "done" });
+    expect(lazyWork.filter((e) => e.type === "tool_call").map((e) => (e as { name: string }).name)).toEqual([
+      "run_command",
+    ]);
   },
   20_000,
 );
@@ -814,15 +852,21 @@ test.skipIf(!posix)(
     // A later look can't name the account (`agy models`): the server keeps the email the sign-in said.
     const { email: _said, ...looked } = account;
     expect(await m.list()).toEqual([looked]);
-    // Its plan's usage, from its CLI in root's folder, which refreshes the sign-in in place meanwhile: a turn's copy is
+    // Its status look, from its CLI in root's folder, which refreshes the sign-in in place meanwhile: a turn's copy is
     // read once the file is whole again, never as an empty one that would sign every agent out.
     process.env.FAKE_AGY_REFRESH_MS = "500";
-    m.probeUsage([ACCOUNT]);
+    m.invalidate();
+    const looking = m.list();
     await waitFor(() => statSync(path.join(dir, AGY_SIGN_IN_FILE)).size === 0, 5000);
     const grant = (await m.grant("antigravity", ACCOUNT)) ?? undefined;
     expect(grant).toEqual({ kind: "agy_auth", auth: { ...TOKEN, home: dir }, type: "oauth-personal" });
-    await waitFor(() => m.snapshot()?.[0]?.usage !== undefined, 5000);
+    await looking;
     delete process.env.FAKE_AGY_REFRESH_MS;
+    // Its plan's usage is never read, following Google's guidance for third-party apps: no `/usage`, nothing reported.
+    m.probeUsage([ACCOUNT]);
+    await new Promise((r) => setTimeout(r, 300));
+    expect(logOf(log).some((l) => l.args.includes("/usage"))).toBe(false);
+    expect(m.snapshot()?.[0]?.usage).toBeUndefined();
     const worker = (n: number, given: typeof grant) => {
       const { ctx, home: runner } = turnContext(path.join(home, `agent-${n}`));
       const folders: AccountFolders = { accountDir: () => null, agentHome: (k, id) => agentAccountHome(runner, k, id) };

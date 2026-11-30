@@ -1541,8 +1541,8 @@ async function takeOut(
   }
   // Their routines pause at once and their work stops; the agents' owners hear it (ADR 0053 §6.2).
   // Loaded here: the routine engine builds on this module.
-  const { pauseRoutinesOfCreator } = await import("./routine-firing");
-  await pauseRoutinesOfCreator({ db, pubsub: options.pubsub }, orgId, targetUserId).catch(() => 0);
+  const { pauseRoutinesOf } = await import("./routine-firing");
+  await pauseRoutinesOf({ db, pubsub: options.pubsub }, orgId, { creatorUserId: targetUserId }).catch(() => 0);
 }
 
 /** A deleted workspace's files leave platform storage (`purgeOrgFiles`). */
@@ -2496,6 +2496,51 @@ export async function holdsInvitation(
       ),
     );
   return row !== undefined && cameByEmail(row.id, mail);
+}
+
+/**
+ * The email invitations that wait for this account, with the link that accepts each: neither accepted nor expired,
+ * into an open workspace with room that it isn't in. Only for a confirmed address: anyone can sign up with an address that isn't
+ * theirs. An invitation whose token isn't derived from its id (made before ADR 0090) has no link to give, so none.
+ */
+export async function waitingInvitations(
+  db: Executor,
+  secret: string,
+  user: { id: string; email: string },
+  now = new Date(),
+) {
+  const rows = await db
+    .select({
+      id: organizationInvitations.id,
+      orgId: organizations.id,
+      orgName: organizations.name,
+      tokenHash: organizationInvitations.tokenHash,
+    })
+    .from(organizationInvitations)
+    .innerJoin(organizations, eq(organizations.id, organizationInvitations.orgId))
+    .leftJoin(
+      organizationMembers,
+      and(eq(organizationMembers.orgId, organizationInvitations.orgId), eq(organizationMembers.userId, user.id)),
+    )
+    .where(
+      and(
+        eq(organizationInvitations.email, user.email.trim().toLowerCase()),
+        isNull(organizationInvitations.acceptedAt),
+        gt(organizationInvitations.expiresAt, now),
+        isNull(organizationMembers.userId),
+        openOrg,
+      ),
+    )
+    .orderBy(desc(organizationInvitations.createdAt));
+  const waiting = [];
+  for (const row of rows) {
+    const token = invitationToken(secret, row.id);
+    // A full workspace takes nobody: opening its invitation would only say so, over and over.
+    if (sha256(token) === row.tokenHash && !(await seatsFull(db, row.orgId))) {
+      waiting.push({ orgId: row.orgId, orgName: row.orgName, token });
+    }
+  }
+  return waiting;
 }
 
 /**

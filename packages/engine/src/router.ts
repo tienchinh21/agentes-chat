@@ -34,6 +34,7 @@ import { createAgentRuns, requesterOf } from "./dispatch";
 import { type DecidedBy, MENTION_NEEDED } from "./events";
 import { cutText, hasQuestionMark, wordCount } from "./format";
 import type { ModelGateway } from "./gateway";
+import { appAuthorOf } from "./integrations/author";
 import { PLATFORM_CAP } from "./limits";
 import type { MachineCaller } from "./machine-hub";
 import { AGENT_CHIME_IN_MAX_HOP, getMessage, type Message, type ReplyRef } from "./messages";
@@ -800,7 +801,9 @@ export { AGENT_CHIME_IN_MAX_HOP };
  * alone with it, R3 the agent of the author's own previous exchange when the
  * message names no other person. Else nobody (`mention_needed`), stored
  * with every candidate and what failed. Nothing is retried through the outbox.
- * With no AI in the organization (`hasAi`) nothing is asked: `no_ai`.
+ * With no AI in the organization (`hasAi`) nothing is asked: `no_ai`. Past its platform AI for the month with no
+ * small model of its own, no step is asked either: those rules, and the agent the person talks with (in a thread, the
+ * last agent that spoke there), decide; else `platform_cap`.
  */
 export async function routeMessage(
   deps: RouterDeps,
@@ -825,11 +828,15 @@ export async function routeMessage(
   // Waiting for its first plan: a person's message reaches the candidates, to be kept for after it (`no_ai`).
   const waitsForPlan = (await billingHold(db, input.orgId)) === "payment";
   if (refusal && !waitsForPlan) return paused;
-  const message = await getMessage(db, input.orgId, input.messageId);
-  if (!message) return { runs: [], skipped: "message_missing" };
+  const stored = await getMessage(db, input.orgId, input.messageId);
+  if (!stored) return { runs: [], skipped: "message_missing" };
+  // An integration app's message (ADR 0251) is routed as a person's, with the app as its author here (`app:<id>`,
+  // never a user id): its own earlier messages are its talk, nobody else's are, and nobody is behind it.
+  const app = stored.authorType === "app" ? appAuthorOf(stored.meta) : null;
+  const message = app ? { ...stored, authorUserId: `app:${app.id}` } : stored;
   if (waitsForPlan && message.authorType !== "person") return paused;
   const byAgent = message.authorType === "agent" && message.authorAgentId !== null;
-  if (message.authorType !== "person" && !byAgent) return { runs: [], skipped: "not_a_person" };
+  if (message.authorType !== "person" && !byAgent && !app) return { runs: [], skipped: "not_a_person" };
   if (byAgent && SYSTEM_LINE_META.some((k) => k in message.meta)) return { runs: [], skipped: "system_line" };
   if (message.mentionedAgentIds.length > 0) return { runs: [], skipped: "has_mentions" };
   if (message.hop >= deps.policy.maxHops) return { runs: [], skipped: "hop_limit" };
@@ -845,7 +852,7 @@ export async function routeMessage(
       }
     : deps.policy;
   // The person behind it (`authority.ts`): the author, or for an agent's message the person behind its run.
-  const personId = byAgent ? await requesterOf(db, message) : message.authorUserId;
+  const personId = byAgent ? await requesterOf(db, message) : app ? null : message.authorUserId;
   const [already] = await db
     .select({ id: routingDecisions.id })
     .from(routingDecisions)
@@ -936,12 +943,13 @@ export async function routeMessage(
   // never misses a key). Stored as `no_ai`, which "Responder agora" routes again once an AI is connected.
   if (waitsForPlan) return { ...(await unrouted(NO_AI, KEPT_ON_HOLD)), held: true };
   if (deps.hasAi && !(await deps.hasAi(message.orgId))) return unrouted(NO_AI);
-  // Past the workspace's platform AI for the month, its own small model still picks (the chain skips Jev).
-  if (
-    (await deps.platformCapReached?.(message.orgId)) &&
-    !(await deps.routing?.smallModel(message.orgId).catch(() => null))
-  )
-    return unrouted(PLATFORM_CAP);
+  // Past the workspace's platform AI for the month, its own small model still picks (the chain skips Jev). With none,
+  // no step reads the message, but the rules in code still answer it (a reply to an agent, the one agent here, a
+  // follow-up): they cost nothing, and the agents think on their own plans.
+  const platformCapped =
+    (await deps.platformCapReached?.(message.orgId)) === true &&
+    !(await deps.routing?.smallModel(message.orgId).catch(() => null));
+  if (platformCapped && byAgent) return unrouted(PLATFORM_CAP);
   const quietMs = byAgent ? 0 : (deps.quietMs ?? 0);
   // Decided at once, never waited on (ADR 0112): what the person adds next joins the run this starts. Only their next
   // message already here (a busy queue) decides for both.
@@ -1008,7 +1016,9 @@ export async function routeMessage(
         userName: users.name,
         agentHandle: agents.handle,
         authorAgentId: messages.authorAgentId,
-        authorUserId: messages.authorUserId,
+        // An app's as the router names its author (above).
+        authorUserId: sql<string | null>`case when ${messages.authorType} = 'app'
+          then 'app:' || (${messages.meta} -> 'app' ->> 'id') else ${messages.authorUserId} end`,
         mentionedAgentIds: messages.mentionedAgentIds,
         mentionedUserIds: messages.mentionedUserIds,
         routable,
@@ -1066,14 +1076,16 @@ export async function routeMessage(
     candidates = candidates.filter((c) => !spoke.has(c.agentId));
     if (candidates.length === 0) return { runs: [], skipped: "no_candidates" };
   }
-  const [author] = message.authorUserId
-    ? await db.select({ name: users.name }).from(users).where(eq(users.id, message.authorUserId))
-    : message.authorAgentId
-      ? await db
-          .select({ name: sql<string>`'@' || ${agents.handle}` })
-          .from(agents)
-          .where(eq(agents.id, message.authorAgentId))
-      : [];
+  const [author] = app
+    ? [{ name: app.name }]
+    : message.authorUserId
+      ? await db.select({ name: users.name }).from(users).where(eq(users.id, message.authorUserId))
+      : message.authorAgentId
+        ? await db
+            .select({ name: sql<string>`'@' || ${agents.handle}` })
+            .from(agents)
+            .where(eq(agents.id, message.authorAgentId))
+        : [];
 
   // The person's messages right before this one, here, each within the quiet period of the next and one the
   // router decides on itself (`routable`): decided with it, as one message (their own jobs stopped as `continued`).
@@ -1433,6 +1445,7 @@ export async function routeMessage(
   let result: RoutingResult | null = null;
   let failures: string[] = [];
   try {
+    if (platformCapped) throw new RouterSkip(PLATFORM_CAP);
     result = await deps.strategy.decide({
       orgId: message.orgId,
       channel,
@@ -1467,13 +1480,24 @@ export async function routeMessage(
   }
   // Nothing could read it: rules in code, for a person's message only.
   if (!result && !byAgent) {
+    // With no step to read it (the month's platform AI used up), a message with words in a conversation with an agent
+    // goes on with it: the agent the person talks with, else in a thread the last agent that spoke there.
+    const goesOn =
+      platformCapped && !namesPerson && !peopleTalking && !options.forSomeoneElse && /[\p{L}\p{N}]/u.test(saidText)
+        ? (talkingWith ??
+          (message.threadId
+            ? (conversation.find((m) => m.authorAgentId && candidateIds.has(m.authorAgentId))?.authorAgentId ?? null)
+            : null))
+        : null;
     const rule: { rule: Extract<DecidedBy, { step: "rule" }>["rule"]; agentId: string } | null = repliedAgentId
       ? { rule: "reply", agentId: repliedAgentId }
       : onlyAgentId
         ? { rule: "only_agent", agentId: onlyAgentId }
         : fromOwn && !namesPerson && !options.forSomeoneElse
           ? { rule: "follow_up", agentId: fromOwn }
-          : null;
+          : goesOn
+            ? { rule: "follow_up", agentId: goesOn }
+            : null;
     if (rule) {
       result = {
         agents: [{ agentId: rule.agentId, score: 1 }],
@@ -1504,6 +1528,7 @@ export async function routeMessage(
     }
   }
   const error = failures.length > 0 ? failures.join("; ").slice(0, 500) : null;
+  if (!result && platformCapped) return unrouted(PLATFORM_CAP);
   if (!result) {
     // Stored with every candidate, so the receipt and its reason survive a reload.
     const stored = await db

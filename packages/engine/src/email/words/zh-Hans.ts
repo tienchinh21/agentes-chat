@@ -44,6 +44,7 @@ export const words: EmailWords = {
     ],
     more: (n) => `另外${n}个`,
     what: "agentes.chat 是成员和 AI 智能体一起工作的地方。",
+    arrive: "加入后，你会创建自己的智能体：你的 AI 会找出最占用你时间的任务，并为它推荐一个智能体。",
     noteFrom: (inviter, note) => [{ b: inviter ? `${inviter}：` : "附言：" }, `“${note}”`],
     button: "接受邀请",
     small: "邀请 7 天内有效。请用这个邮箱地址接受。",
@@ -358,35 +359,6 @@ export const words: EmailWords = {
       why: () => "你收到这封邮件，是因为你在 agentes.chat 上的这个工作区中。",
     },
   },
-  computerDown: {
-    subject: "一台电脑没有响应",
-    preheader: "智能体在这台电脑上的工作正在等待。",
-    headline: "一台电脑没有响应",
-    body: (name, org, away) => [
-      { b: name },
-      "（",
-      { b: org },
-      `）已经 ${away} 没有响应。需要它的工作会等待，等它恢复后继续。`,
-    ],
-    runs: "等待中的智能体请求",
-    calls: "等待中的 Webhook 调用",
-    note: "想现在继续，可以在它的页面上把它的智能体移到另一台电脑。",
-    button: "打开电脑",
-    why: (org) => `你收到这封邮件，是因为你管理 agentes.chat 上 ${org} 的电脑。`,
-    back: {
-      subject: "一台电脑已恢复",
-      preheader: "等待它的工作现在继续。",
-      headline: "电脑已恢复",
-      runs: "曾等待的智能体请求",
-      calls: "曾等待的 Webhook 调用",
-      body: (name, org, away) => [{ b: name }, "（", { b: org }, `）在 ${away}后恢复了。等待它的工作现在继续。`],
-    },
-    personal: {
-      body: (name, _org, away) => [{ b: name }, `已经 ${away} 没有响应。需要它的工作会等待，等它恢复后继续。`],
-      why: () => "你收到这封邮件，是因为你管理 agentes.chat 个人工作区的电脑。",
-      back: { body: (name, _org, away) => [{ b: name }, `在 ${away}后恢复了。等待它的工作现在继续。`] },
-    },
-  },
   appConnected: {
     subject: "有应用连接到了你的 agentes.chat 账号",
     preheader: "它可以在一个工作区中以你的身份查看任务、给智能体发送任务。",
@@ -549,6 +521,48 @@ export const words: EmailWords = {
         return `${routines > 0 ? `${a}和${r}` : a}已就绪。只差一个 agentes.chat 套餐了。`;
       },
       why: () => "你收到这封邮件，是因为 agentes.chat 上的这个工作区是你的。此类提醒只发送两次。",
+    },
+    picked: {
+      first: {
+        subject: "你的第一个智能体已就绪，正在等你",
+        preheader: "你的 AI 找到了起点。只差招聘了。",
+        headline: "你的第一个智能体已就绪",
+        body: (ai, agent, _feminine, role, today) => [
+          `你的 ${ai ?? "AI"} 找到了起点：`,
+          { b: agent },
+          ...(role ? [`（${role}）`] : []),
+          ...(today > 0 ? [`，今天就能交付 ${today} 项成果`] : []),
+          "。只差招聘了。",
+        ],
+        button: "招聘团队",
+        personal: { subject: "你的第一个智能体已就绪，正在等你", button: "招聘你的智能体" },
+      },
+      later: {
+        subject: (today) =>
+          today > 1
+            ? `前 ${today} 项成果还没有开始`
+            : today === 1
+              ? "第一项成果还没有开始"
+              : "你的第一个智能体还没有开始工作",
+        preheader: "今天招聘，今天就开始工作。",
+        headline: (today) =>
+          today > 1
+            ? `前 ${today} 项成果还没有开始`
+            : today === 1
+              ? "第一项成果还没有开始"
+              : "你的第一个智能体还没有开始工作",
+        body: (agent, _feminine, today, org) =>
+          today > 0
+            ? [{ b: agent }, " 在 ", { b: org }, " 第一天交付的成果："]
+            : [{ b: agent }, " 还在等待 ", { b: org }, " 的套餐开始。"],
+        start: (agent) => ["今天招聘，", { b: agent }, " 今天就开始。"],
+        button: "招聘团队",
+        personal: {
+          body: (agent, _feminine, today) =>
+            today > 0 ? [{ b: agent }, " 第一天交付的成果："] : [{ b: agent }, " 还在等待你的套餐开始。"],
+          button: "招聘你的智能体",
+        },
+      },
     },
   },
   surface: {

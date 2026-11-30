@@ -369,6 +369,12 @@ test("the right hand refused a place: its own line, never ask an admin", () => {
   const t = ((key: string) => key) as unknown as TFunction;
   const refused = new ApiError(403, "agent.right_hand_permanent", "The team's right hand can't be added to a channel");
   expect(errorText(t, refused)).toBe("errors.rightHand.permanent");
+  const computer = new ApiError(
+    403,
+    "agent.right_hand_computer",
+    "The team's right hand always uses the workspace's own computer",
+  );
+  expect(errorText(t, computer)).toBe("errors.rightHand.computer");
 });
 
 test("a provider refused this server's own OAuth app: what's wrong and who fixes it, never 'try again'", () => {
@@ -403,6 +409,18 @@ test("a provider refused this server's own OAuth app: what's wrong and who fixes
  * hit goes in `KNOWN` instead.
  */
 const PLAIN_LINE = new Set([
+  // A proxy card saved twice (ADR 0262): once saved, the card shows it and has no Save left.
+  "proxy.card_saved",
+  // Integration apps (ADR 0251): refusals of the app's own public API and `/mcp`, read by a program, never by the
+  // apps (a color comes from the swatches, a new webhook secret is offered only with a webhook); a rate limit says
+  // `common.tooMany` by its status.
+  "integration.channel_post",
+  "integration.channel_read",
+  "integration.cursor",
+  "integration.color",
+  "integration.no_webhook",
+  "message.empty",
+  "rate_limited",
   // A code session (ADR 0215): the apps start one only with words in the field and rename one only to a name, build
   // its git and file requests themselves, never offer removing who must stay, and retry only a failed worktree.
   "code_session.empty",
@@ -514,6 +532,8 @@ const PLAIN_LINE = new Set([
   "endpoint.model_id",
   "endpoint.prices",
   "endpoint.style",
+  // The onboarding keeps the first delivery only of the agent it just made for the person (ADR 0264).
+  "first_delivery.not_yours",
   // The GitHub App: installing is offered only where the server has it, and the manifest's failure comes back as
   // `github_app_error=failed` on the page it returns to.
   "github_app.manifest_failed",
