@@ -34,6 +34,7 @@ import {
   MENTION_NEEDED,
   publishChannelEvent,
   publishMessageCreated,
+  publishPlaceVisited,
   publishUserEvent,
 } from "./events";
 import { cutText, inertLinks, splitMarkdown } from "./format";
@@ -47,6 +48,7 @@ import {
 import { type EveryoneAnswer, everyoneShape, type Judge, personMentionAddressees } from "./judge";
 import { PLATFORM_CAP } from "./limits";
 import { admitFileAgents, type LiveAskSelection, type LiveRef, liveRefFor, liveRefOf } from "./live/conversation";
+import { wakeForRuns } from "./machine-wake";
 import { isMediaAfterReply, isStickerMood, type MessageMedia, mediaOf, mediaSettings, type StickerMood } from "./media";
 import { type MessageMemory, memoriesFor } from "./message-memories";
 import { readableBody, voiceOf } from "./message-preview";
@@ -1547,9 +1549,20 @@ export async function postPersonMessage(
     { startRuns: true },
   );
   if (duplicate) return resendView(deps, orgId, message);
+  void wakeForRuns(
+    deps.db,
+    orgId,
+    runs.map((r) => r.agentId),
+  );
   const [view] = (await withWikiLinks(deps.db, orgId, [messageView(message)])) as [MessageView];
   // Right after the commit, before any routing: the sender's optimistic copy reconciles by `clientId`.
   await publishMessageCreated(deps.pubsub, view);
+  // Where I wrote is my newest place (`GET …/recents`): my other devices hear it. Off the send's path.
+  void publishPlaceVisited(deps.pubsub, orgId, userId, {
+    channelId,
+    threadId: message.threadId,
+    at: message.createdAt,
+  });
   // One decision per message: the named agents' when there are several, else the mention of everyone's.
   const decision = addressees ?? (message.meta.mentionsEveryone === true ? everyone : null);
   if (decision) await recordAddressees(deps.db, message, decision);

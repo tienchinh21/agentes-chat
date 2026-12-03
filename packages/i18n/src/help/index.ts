@@ -37,6 +37,7 @@ export const HELP_PAGES = {
   "apps-de-ia": "both",
   "integration-apps": "both",
   computers: "both",
+  "ai-plans": "both",
 } as const;
 
 export type HelpSlug = keyof typeof HELP_PAGES;
@@ -67,6 +68,7 @@ export const HELP: Record<AppLocale, Partial<Record<HelpSlug, HelpDocument>>> = 
   tr: helpTr,
   pl: helpPl,
   ru: helpRu,
+  vi: {},
 };
 
 /** The page in `locale` ("pt-PT" reads pt-BR), or in English where that language has none. */
