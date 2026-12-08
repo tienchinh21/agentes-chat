@@ -1,0 +1,159 @@
+{
+  "common": {
+    "back": "Quay lại",
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "continue": "Tiếp tục",
+    "done": "Xong",
+    "retry": "Thử lại",
+    "openSettings": "Mở Cài đặt",
+    "loading": "Đang tải",
+    "or": "hoặc"
+  },
+  "auth": {
+    "skyLabel": "Bầu trời cùng tác nhân",
+    "social": {
+      "failed": "Không đăng nhập được cho bạn ngay lúc này. Thử lại.",
+      "unfinished": "Đăng nhập chưa hoàn tất. Thử lại hoặc dùng email của bạn."
+    },
+    "errors": {
+      "network": "Không có kết nối. Kiểm tra internet và thử lại.",
+      "generic": "Đã có lỗi xảy ra. Vui lòng thử lại.",
+      "offlineRetry": "Hiện không có internet. Tôi sẽ tiếp tục ngay khi có mạng lại."
+    },
+    "flow": {
+      "email": "Email của bạn là gì?",
+      "emailLead": "Để đăng nhập hoặc tạo tài khoản.",
+      "signUp": "Rất vui được gặp bạn. Nhóm gọi bạn là gì?"
+    },
+    "server": {
+      "line": "Máy chủ: {{host}} ·",
+      "change": "Thay đổi",
+      "title": "agentes.chat của bạn ở đâu?",
+      "subtitle": "Địa chỉ nhóm bạn mở trong trình duyệt.",
+      "label": "Địa chỉ máy chủ",
+      "placeholder": "agentes.yourteam.ts.net",
+      "use": "Dùng máy chủ này",
+      "checking": "Đang kiểm tra…",
+      "scan": "Quét mã QR",
+      "backTo": "Quay lại {{host}}",
+      "footChange": "Thay đổi",
+      "footChoose": "Máy chủ và ngôn ngữ",
+      "footServer": "Máy chủ khác",
+      "footLanguage": "Ngôn ngữ",
+      "footCloud": "Đang đăng nhập vào agentes.chat Cloud",
+      "footOn": "Đang đăng nhập trên {{host}}",
+      "footSwitch": "Thay đổi",
+      "now": "Hiện trên {{host}}",
+      "invalid": "Kiểm tra địa chỉ, đại loại như agentes.yourteam.ts.net.",
+      "unreachable": "Chúng tôi không kết nối được tới {{host}}. Kiểm tra địa chỉ và kết nối, rồi thử lại.",
+      "unreachableTailscale": "Chúng tôi không kết nối được tới {{host}}. Nó ở trên Tailscale: mở ứng dụng Tailscale, kết nối và thử lại. Đã kết nối rồi? Máy tính chạy nó có thể đang ngủ, hoặc ứng dụng của nó đã đóng.",
+      "certificate": "Chứng chỉ của {{host}} không hợp lệ. Hãy nói với người vận hành máy chủ.",
+      "notAgentes": "{{host}} không phải máy chủ agentes.chat. Kiểm tra địa chỉ.",
+      "serverTooOld": "{{host}} cần cập nhật để làm việc với ứng dụng này.",
+      "appTooOld": "Cập nhật ứng dụng agentes để dùng {{host}}.",
+      "down": {
+        "line": "{{host}} không phản hồi.",
+        "text": "Nó có thể đang ngừng hoặc ngoài mạng của bạn. Ứng dụng tự mở khi nó trở lại.",
+        "tryNow": "Thử ngay",
+        "switchServer": "Đổi máy chủ",
+        "retryIn_other": "thử lại sau {{count}} giây"
+      }
+    },
+    "connect": {
+      "title": "Kết nối tới máy chủ này?",
+      "titleSignIn": "Đăng nhập bằng tài khoản của máy tính?",
+      "on": "Máy chủ: {{host}}",
+      "leave": "Bạn sẽ bị đăng xuất khỏi tài khoản hiện tại trên điện thoại này.",
+      "confirm": "Kết nối",
+      "notNow": "Để sau",
+      "checking": "Đang kiểm tra máy chủ…",
+      "notALink": "Liên kết này không phải từ máy chủ agentes.chat.",
+      "tokenFailed": "Mã đã hết hạn hoặc đã được dùng. Đăng nhập bằng email của bạn, hoặc hiện mã mới trên máy tính.",
+      "signInSlow": "Đăng nhập lâu hơn bình thường. Đăng nhập bằng email của bạn, hoặc hiện mã mới trên máy tính."
+    },
+    "scan": {
+      "hint": "Chĩa vào mã QR trên máy tính",
+      "typeAddress": "Nhập địa chỉ",
+      "notOurs": "Mã QR này không phải từ máy chủ agentes.chat.",
+      "cameraTitle": "Dùng camera",
+      "cameraText": "Nó chỉ được dùng để đọc mã QR.",
+      "allow": "Cho phép camera",
+      "settings": "Mở Cài đặt"
+    }
+  },
+  "org": {
+    "noneTitle": "Bạn chưa tham gia không gian làm việc nào",
+    "noneSubtitle": "Xin ai đó trong nhóm mời bạn, hoặc tạo không gian làm việc trên trang web.",
+    "openSite": "Mở trang web",
+    "signOut": "Đăng xuất"
+  },
+  "account": {
+    "deleteFailed": "Không xóa được tài khoản của bạn ngay lúc này. Thử lại.",
+    "deleted": "Tài khoản của bạn sẽ bị xóa vĩnh viễn vào {{date}}. Hãy đăng nhập trước thời điểm đó để khôi phục.",
+    "signedOut": "Bạn đã đăng xuất."
+  },
+  "theme": {
+    "system": "Giống điện thoại",
+    "light": "Sáng",
+    "dark": "Tối"
+  },
+  "push": {
+    "channel": "Có cảnh báo",
+    "channelDescription": "Những gì đang chờ bạn, lượt nhắc đến và cuộc trò chuyện.",
+    "offer": {
+      "line": "Muốn biết khi {{name}} xong không?",
+      "action": "Thông báo cho tôi"
+    },
+    "ask": {
+      "title": "Biết khi tác nhân cần bạn",
+      "text": "Chúng làm việc trong khi bạn làm việc khác. Chúng tôi sẽ báo khi chúng cần bạn đồng ý, xong việc bạn yêu cầu hoặc gọi bạn.",
+      "on": "Bật thông báo",
+      "later": "Để sau",
+      "done": "Đã bật thông báo",
+      "failed": "Không bật được thông báo trên điện thoại này.",
+      "someone": "Một tác nhân",
+      "examples": "Ví dụ về thông báo",
+      "now": "bây giờ",
+      "minutes": "{{n}} phút",
+      "approval": {
+        "title": "{{name}} cần bạn đồng ý",
+        "body": "Tôi làm tiếp điều bạn yêu cầu nhé?"
+      },
+      "finished": {
+        "title": "{{name}} đã hoàn tất",
+        "body": "Nội dung bạn yêu cầu đã sẵn sàng."
+      },
+      "mention": {
+        "title": "{{name}} đã gọi bạn",
+        "body": "Bạn xem giúp khi có phút rảnh nhé?"
+      }
+    }
+  },
+  "a11y": {
+    "agent": "{{name}}, tác nhân",
+    "agentWorking": "{{name}}, tác nhân, đang làm việc",
+    "agentPlain": "Tác nhân",
+    "person": "{{name}}",
+    "loading": "Đang tải",
+    "grabber": "Kéo xuống để đóng",
+    "closeSheet": "Đóng",
+    "send": "Gửi",
+    "attach": "Đính kèm và thêm",
+    "hold": "Giữ để xác nhận",
+    "clearSearch": "Xóa tìm kiếm"
+  },
+  "composer": {
+    "placeholder": "Viết tin nhắn",
+    "join": "Thêm vào công việc đang thực hiện",
+    "now": "Dừng và gửi",
+    "choice": "Cách gửi trong khi tác nhân làm việc",
+    "holdToStop": "Giữ để dừng và gửi"
+  },
+  "search": {
+    "placeholder": "Tìm kiếm"
+  },
+  "picker": {
+    "none": "Không có gì khớp “{{text}}”."
+  }
+}

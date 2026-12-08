@@ -1,0 +1,445 @@
+import type { Agent, Routine } from "@agenteschat/client";
+import {
+  asksPicture,
+  browserSiteUrl,
+  useAgentDetail,
+  useBrowserHandoffMutations,
+  useComputerSetup,
+  useDesktopPicture,
+  useModels,
+  useRoutines,
+  useUsage,
+} from "@agenteschat/client";
+import {
+  type EntryState,
+  entryButton,
+  entryKind,
+  entryLine,
+  entryPortrait,
+  entryState,
+  surfaceOf,
+} from "@agenteschat/client/lib/agent-computer";
+import { ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
+import { managesAgent, seesDetails } from "@agenteschat/client/lib/audience";
+import { computerName, WORKSPACE_COMPUTER_KIND } from "@agenteschat/client/lib/computer";
+import { ErrorBoundary } from "@agenteschat/client/lib/error-boundary";
+import { clockAt, formatPercent, formatUsd, relativeTime } from "@agenteschat/client/lib/format";
+import { agentGrammar } from "@agenteschat/client/lib/grammar";
+import { usageShown } from "@agenteschat/client/lib/plan-usage";
+import { isRightHand } from "@agenteschat/client/lib/right-hand";
+import { siteHost } from "@agenteschat/client/lib/secret-requests";
+import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+import { Button, type ComputerKind, ComputerPortrait, Icon, Meter, Switch } from "@agenteschat/ui";
+import { Link, useNavigate } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
+import { usd } from "@/components/AgentFields";
+import { stepText } from "@/components/browser/BrowserCard";
+import { useAgentComputer } from "@/components/computer/facts";
+import { useOpenComputer } from "@/components/computer/open";
+import { useOrg } from "@/components/org-context";
+import { RightHandMineRow, useRightHandMineHint, useRightHandNoComputer } from "@/components/RightHandSettings";
+import { RecentFiles, SideSection as Section, SideHead, useRecentFiles } from "@/components/SideColumn";
+import { SidePanel } from "@/components/SidePanel";
+import { ComputerSky, colorOf } from "@/components/Sky";
+import { useDirectory } from "@/hooks/useDirectory";
+import { useEscClose } from "@/hooks/useEscClose";
+import { useNow } from "@/hooks/useNow";
+import { useWindowActive } from "@/hooks/useWindowActive";
+import { useToast } from "@/lib/toast";
+import { hasFired, isDoneOnce, routineTitle, useRoutineControls, useWhen } from "@/pages/RoutinesPage";
+import "./agent-sidebar.css";
+
+/** While the sidebar shows, whether its screen started or stopped is asked again this often. */
+const STATUS_POLL_MS = 30_000;
+const ROWS = 3;
+
+/**
+ * The right side of a DM with an agent, where a channel's members sit: its computer, its routines, the conversation's
+ * recent files and its month's usage, in one scroll. Who it is, whose it is and how it thinks are in the header above,
+ * so they aren't said again here (the right hand's AI is each person's own, so its Como pensa stays). What the viewer
+ * may not see isn't drawn: without the details (`seesDetails`), only the files. `floating`: it floats over the chat, as
+ * the app's panels do. `onClose`: its header's ×. `channelId`: the DM's conversation, whose files it lists.
+ */
+export function AgentSidebar({
+  agent,
+  channelId,
+  floating = false,
+  onClose,
+}: { agent: Agent; channelId: string } & (
+  | { floating?: false; onClose?: (() => void) | undefined }
+  | { floating: true; onClose: () => void }
+)) {
+  const { t } = useTranslation();
+  const mineHint = useRightHandMineHint(agent);
+  const details = seesDetails(agent);
+  const files = useRecentFiles(channelId);
+  const body = (
+    <ErrorBoundary resetKey={agent} fallback={() => null}>
+      <Sections agent={agent} filesPending={files.pending}>
+        {details && (
+          <>
+            <ComputerSection agent={agent} />
+            <RoutinesSection agent={agent} />
+          </>
+        )}
+        {isRightHand(agent) && (
+          // Each person's DM with the right hand thinks with their own AI (ADR 0137 §11): the header has no model.
+          <Section id="thinks" icon="sparkle" title={t("agentSide.thinks")} hint={mineHint}>
+            <RightHandMineRow agent={agent} />
+          </Section>
+        )}
+        <RecentFiles channelId={channelId} files={files} alone={!details && !isRightHand(agent)} />
+        {details && !isRightHand(agent) && <UsageSection agent={agent} />}
+      </Sections>
+    </ErrorBoundary>
+  );
+  if (!floating || !onClose) {
+    return (
+      <aside className="members-side dm-side" aria-label={t("agentSide.label")}>
+        <SideHead onClose={onClose} />
+        <div className="side-col__scroll">{body}</div>
+      </aside>
+    );
+  }
+  return <FloatingSide onClose={onClose}>{body}</FloatingSide>;
+}
+
+/**
+ * Its computer, routines, files and usage: they show together, once each has what it draws (or failed to get it), so
+ * none pushes the next down when its data comes (laid out but unseen until then).
+ */
+function Sections({
+  agent,
+  filesPending,
+  children,
+}: {
+  agent: Agent;
+  /** The files' read (`useRecentFiles`), the one `RecentFiles` draws. */
+  filesPending: boolean;
+  children: ReactNode;
+}) {
+  const { org } = useOrg();
+  const computer = useAgentComputer(agent);
+  const setup = useComputerSetup(org.id);
+  const reads = [useRoutines(org.id), useAgentDetail(org.id, agent.id), useUsage(org.id), useModels()];
+  const computerKnown = computer.ready || computer.desktopQ.isError || setup.isError;
+  const pending = filesPending || (seesDetails(agent) && (!computerKnown || reads.some((q) => q.isPending)));
+  return (
+    <div className="dm-side__secs" data-pending={pending || undefined}>
+      {children}
+    </div>
+  );
+}
+
+function FloatingSide({ onClose, children }: { onClose: () => void; children: ReactNode }) {
+  const { t } = useTranslation();
+  useEscClose(onClose);
+  return (
+    <SidePanel className="dm-side dm-side--float" label={t("agentSide.label")} onClose={onClose}>
+      <SideHead onClose={onClose} />
+      <div className="side-col__scroll">{children}</div>
+    </SidePanel>
+  );
+}
+
+/**
+ * The agent's computer: a recent picture of its screen (`useDesktopPicture`, asked only while the window is in use),
+ * what it is using and since when, and the way in. Who may not watch it gets none of this.
+ */
+function ComputerSection({ agent }: { agent: Agent }) {
+  const { t, i18n } = useTranslation();
+  const { org, me } = useOrg();
+  const dir = useDirectory(org.id);
+  const toast = useToast();
+  const navigate = useNavigate();
+  const openComputer = useOpenComputer();
+  const actions = useBrowserHandoffMutations(org.id);
+  const active = useWindowActive();
+  const view = useAgentComputer(agent, { poll: active ? STATUS_POLL_MS : false, runs: true });
+  const f = view.facts;
+  const running = asksPicture(true, view.desktop);
+  const shot = useDesktopPicture(org.id, agent.id, { enabled: active && running, working: Boolean(f?.working) });
+  const nowMs = useNow(15_000);
+  const noneForHand = useRightHandNoComputer(isRightHand(agent) ? view.desktop?.reason : null);
+  if (view.forbidden) return null;
+  // The right hand's computer is the workspace's own, never chosen: where there is none, why, and the way to one.
+  if (noneForHand && view.ready) {
+    return (
+      <Section id="computer" icon="computer" title={t("agentComputer.button")}>
+        <ComputerCover
+          kind={f ? entryKind(f.edition, view.machine) : WORKSPACE_COMPUTER_KIND}
+          agent={agent}
+          line={noneForHand.line}
+          actions={noneForHand.action}
+        />
+      </Section>
+    );
+  }
+  // Its place is kept: the sections under it are faster, and would jump down when it comes.
+  if (!view.ready || !f) {
+    return (
+      <Section id="computer" icon="computer" title={t("agentComputer.button")}>
+        <div className="dm-side__noscreen" />
+      </Section>
+    );
+  }
+  const now = new Date(nowMs);
+  const g = agentGrammar(agent.name);
+  const state = entryState(f, nowMs);
+  const surface = surfaceOf(f);
+  const last = view.steps.at(-1);
+  const line = entryLine(t, state, {
+    edition: f.edition,
+    locale: i18n.language,
+    computer: computerName(t, org.name, view.machine, isPersonal(org)),
+    lastSeenAt: view.machine?.lastSeenAt ?? null,
+    person: (id) => dir.memberById.get(id)?.name ?? t("channel.unknownPerson"),
+    step: last ? stepText(t, last, last.screen) : null,
+    emailPromised: false,
+    now,
+  });
+  // Out of focus none is asked, and the last stays with its time on it.
+  const picture = running ? shot.data?.picture : null;
+  const fresh = picture
+    ? nowMs - Date.parse(picture.capturedAt) < 60_000
+      ? t("agentSide.pictureNow")
+      : t("agentSide.pictureAt", { time: clockAt(i18n.language, picture.capturedAt, now) })
+    : null;
+  const stopped = state.kind === "available" && view.desktop?.available === true && !view.desktop.running;
+  const using = state.kind === "working" ? last : undefined;
+  const site = using?.screen === "browser" ? browserSiteUrl(null, view.steps) : null;
+  const startedAt = view.run?.startedAt;
+  const since = startedAt ? relativeTime(t, i18n.language, new Date(startedAt).toISOString(), now) : null;
+  const usingLine = [site && siteHost(site), since].filter(Boolean).join(" · ");
+  // Under the state, quiet: where it works and since when, why the screen is off, or how fresh the picture is (a
+  // picture of the screen is never live, so its time is never a badge over it).
+  const sub = using ? usingLine || fresh : stopped ? t("agentSide.screenOffHelp") : fresh;
+  const button = entryButton(state);
+  const shows = surface === "screen" || surface === "page";
+  // Only over a screen nobody holds, asks about or paused; the dialog says why in every other state.
+  const takes =
+    surface === "screen" && view.desktop?.canControl && (state.kind === "working" || state.kind === "available");
+  const takeControl = () =>
+    actions.takeover.mutate(
+      { agentId: agent.id, screen: "desktop" },
+      {
+        onSuccess: () => openComputer(agent.id),
+        onError: (err) =>
+          toast.show(
+            (err as { status?: number }).status === 409 ? t("browser.card.busy") : t("browser.live.actionFailed"),
+            "error",
+          ),
+      },
+    );
+  const watch = t("browser.card.watch");
+  const what = using
+    ? t(using.screen === "browser" ? "agentSide.usingBrowser" : "agentSide.usingScreen")
+    : stopped
+      ? t("agentSide.screenOff")
+      : line;
+  const acts =
+    button === "help" ? (
+      <Button size="sm" variant="primary" onClick={() => openComputer(agent.id)}>
+        {t("agentComputer.help")}
+      </Button>
+    ) : button === "choose" ? (
+      !isRightHand(agent) &&
+      (managesAgent(agent) || ownsAgentAs(agent, me.user.id, dir.rolesOf(me.user.id))) && (
+        <Button
+          size="sm"
+          variant="primary"
+          onClick={() =>
+            void navigate({
+              to: "/org/$orgId/agents/$agentId",
+              params: { orgId: org.id, agentId: agent.id },
+              search: { tab: "settings", sec: "computer" },
+            })
+          }
+        >
+          {t("agentComputer.choose")}
+        </Button>
+      )
+    ) : takes ? (
+      <>
+        <Button size="sm" icon="pointer" loading={actions.takeover.isPending} onClick={takeControl}>
+          {t("desktop.takeover")}
+        </Button>
+        <Button size="sm" iconOnly icon="eye" aria-label={watch} title={watch} onClick={() => openComputer(agent.id)} />
+      </>
+    ) : shows ? (
+      <Button size="sm" icon="eye" onClick={() => openComputer(agent.id)}>
+        {watch}
+      </Button>
+    ) : (
+      // Nothing to show: the cover says why, and the computer's own cover the way out (try again, what to run there).
+      state.kind === "unavailable" && (
+        <Button size="sm" variant="primary" icon="computer" onClick={() => openComputer(agent.id)}>
+          {t("agentComputer.open")}
+        </Button>
+      )
+    );
+  // Nothing can show: the computer's cover in small, its state and the way out on it, in the picture's place.
+  if (!picture && !shows) {
+    return (
+      <Section id="computer" icon="computer" title={t("agentComputer.button")}>
+        <ComputerCover
+          kind={entryKind(f.edition, view.machine)}
+          dimmed={!RESTS_DARK.has(state.kind)}
+          agent={agent}
+          line={what}
+          sub={sub}
+          actions={acts}
+        />
+      </Section>
+    );
+  }
+  return (
+    <Section id="computer" icon="computer" title={t("agentComputer.button")}>
+      {picture ? (
+        <button
+          type="button"
+          className="dm-side__screen"
+          aria-label={t("agentComputer.openOf", g)}
+          title={t("agentComputer.openOf", g)}
+          onClick={() => openComputer(agent.id)}
+        >
+          <img src={`data:image/jpeg;base64,${picture.data}`} alt="" />
+          <span className="dm-side__open">
+            <Icon name="fullscreen" size={14} />
+          </span>
+        </button>
+      ) : (
+        <div className="dm-side__noscreen">
+          <ComputerPortrait kind={entryKind(f.edition, view.machine)} state={entryPortrait(state, f.setup)} />
+        </div>
+      )}
+      <p className="dm-side__using">
+        <span>{what}</span>
+        {sub && <span className="dm-side__sub">{sub}</span>}
+      </p>
+      <div className="dm-side__acts">{acts}</div>
+    </Section>
+  );
+}
+
+/** States where its computer can show nothing: its screen drawn dark. The rest (held, paused, moving…): dimmed. */
+const RESTS_DARK = new Set<EntryState["kind"]>(["offline", "unavailable", "noScreen", "noBrowser", "noComputer"]);
+
+/**
+ * In the picture's place when none can show (its computer off, away, without screens or a browser, or none): the
+ * computer dialog's cover in small. Its portrait on the agent's still sky, what it is (`line`, why under it) and the way
+ * out, one block on the picture's frame: never a picture alone with loose words under it.
+ */
+function ComputerCover({
+  agent,
+  kind,
+  dimmed = false,
+  line,
+  sub,
+  actions,
+}: {
+  agent: Agent;
+  kind: ComputerKind;
+  dimmed?: boolean;
+  line: ReactNode;
+  sub?: ReactNode;
+  actions?: ReactNode;
+}) {
+  return (
+    <div className="dm-side__cover">
+      <ComputerSky color={colorOf(agent)} still />
+      <div className="dm-side__cover-in">
+        <ComputerPortrait kind={kind} state={dimmed ? "paused" : "offline"} size={96} />
+        <p className="dm-side__cover-text">
+          <span className="dm-side__cover-line">{line}</span>
+          {sub && <span className="dm-side__sub">{sub}</span>}
+        </p>
+        {actions && <div className="dm-side__acts">{actions}</div>}
+      </div>
+    </div>
+  );
+}
+
+function RoutinesSection({ agent }: { agent: Agent }) {
+  const { t } = useTranslation();
+  const { org } = useOrg();
+  const routines = useRoutines(org.id);
+  // A one-off that already fired and finished is past: it stays in Routines, under its done ones, not here.
+  const mine = (routines.data ?? []).filter((r) => r.agentId === agent.id && !isDoneOnce(r));
+  if (mine.length === 0) return null;
+  return (
+    <Section
+      id="routines"
+      icon="routines"
+      title={t("agentPage.overview.routines")}
+      count={mine.length}
+      action={
+        <Link to="/org/$orgId/routines" params={{ orgId: org.id }} className="side-sec__all">
+          {t("agentSide.seeAll")}
+        </Link>
+      }
+    >
+      <ul className="side-rows">
+        {mine.slice(0, ROWS).map((r) => (
+          <RoutineLine key={r.id} routine={r} />
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+/** Its name and when it runs; its switch is the routine's own, and read-only for who may not change it. */
+function RoutineLine({ routine: r }: { routine: Routine }) {
+  const { t } = useTranslation();
+  const when = useWhen();
+  const controls = useRoutineControls(r);
+  const title = routineTitle(r);
+  return (
+    <li className="side-row">
+      <span className="side-row__text">
+        <span className="side-row__title">{title}</span>
+        <span className="side-row__sub">{when(r)}</span>
+      </span>
+      {!hasFired(r) && (
+        <span className="ac-captail">
+          <Switch
+            checked={r.active}
+            disabled={!r.canManage}
+            onCheckedChange={controls.setActive}
+            aria-label={t("routines.activeLabel", { name: title })}
+          />
+        </span>
+      )}
+    </li>
+  );
+}
+
+/**
+ * What it spent this month, on one line, where its budget shows (`usageShown`): spent of the limit for who manages it,
+ * the share for anyone else. Its model and its person are in the header above.
+ */
+function UsageSection({ agent }: { agent: Agent }) {
+  const { t, i18n } = useTranslation();
+  const { org } = useOrg();
+  const detail = useAgentDetail(org.id, agent.id);
+  const usage = useUsage(org.id);
+  const used = detail.data?.budgetUsedPercent ?? 0;
+  if (!detail.data || !usageShown(agent.brain, used).budget) return null;
+  const spent = usage.data?.find((u) => u.agentId === agent.id)?.costUsd;
+  const limit = detail.data.monthlyBudgetUsd ?? detail.data.defaultBudgetUsd;
+  const value =
+    managesAgent(agent) && spent !== undefined && limit !== undefined
+      ? t("agentSide.spentOf", { spent: formatUsd(i18n.language, spent), limit: usd(t, i18n.language, limit) })
+      : formatPercent(i18n.language, used);
+  return (
+    <Section
+      id="usage"
+      icon="chart"
+      title={t("agentSide.usage")}
+      action={<span className="side-sec__value ac-num">{value}</span>}
+    >
+      <Meter value={used} max={100} label={t("agentSide.usage")} />
+    </Section>
+  );
+}

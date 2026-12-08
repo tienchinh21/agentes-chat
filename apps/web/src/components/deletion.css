@@ -1,0 +1,79 @@
+/* The last card of Settings › General and of Sua conta: deleting the workspace or the account, its icon in the danger
+   tone. */
+.settings-danger .ac-card__key {
+  color: var(--danger);
+}
+/* Sua conta's last card: deleting the account, one fold. Closed, its title with the kit's chevron at the end and its
+   line under the title; open, what it does and its button, from the row's edge. Workspace › General's fold holds
+   resetting and deleting the workspace, each a section. */
+.danger-row > .ac-disclosure__summary {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  color: var(--ink);
+  font-size: inherit;
+  font-weight: inherit;
+}
+.danger-row__head {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.danger-row__text {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+.danger-row > .ac-disclosure__body {
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) 0 0;
+  font-size: var(--text-sm);
+}
+.danger-row > .ac-disclosure__body > .deletion-lines {
+  align-self: stretch;
+}
+@media (max-width: 640px) {
+  .danger-row > .ac-disclosure__body > .ac-btn {
+    align-self: stretch;
+  }
+}
+/* Deleting a workspace or an account: what goes as lines with their icons, the export and the proof under them. */
+.deletion-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.deletion-lines > li > :first-child {
+  color: var(--ink-muted);
+}
+.deletion-export,
+.deletion-note {
+  margin: 0;
+}
+.deletion-proof {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+/* The account's blockers: one per workspace, its two ways out under its line. */
+.deletion-blockers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Links under a line: a blocker's ways out, or where to disconnect what stays behind. */
+.deletion-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}

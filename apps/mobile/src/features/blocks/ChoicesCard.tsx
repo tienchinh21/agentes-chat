@@ -1,0 +1,233 @@
+import { useAnswerChoices, useArtifact, useChoices } from "@agenteschat/client";
+import {
+  answeredFirst,
+  type ChoiceDraft,
+  choiceLetter,
+  choiceSummary,
+  emptyDraft,
+  moveStep,
+  otherChoice,
+  pickChoice,
+} from "@agenteschat/client/lib/choices";
+import { whenAt } from "@agenteschat/client/lib/format";
+import { MAX_MESSAGE_LENGTH, tooLongRefusal } from "@agenteschat/client/lib/message-length";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { Button, Text, useToast } from "@/ui";
+import { AskButtons, AskCard, AskFoot } from "../chat/asks";
+import { AskChoices, type AskOption } from "../chat/cards";
+import { markName } from "../chat/logic";
+import { useMessageCardFrame } from "../chat/look";
+import { useRowDirectory, useRowMeId } from "../chat/row-data";
+import { useColors, useOrgId } from "../shared/hooks";
+import { PromptForm } from "../shared/PromptForm";
+import { useSheetIfAny } from "../shared/SheetHost";
+
+/**
+ * An agent asks the person to pick (ADR 0124), as an agent's question reads (`QuestionCard`): the request card with
+ * "Question" on its first line (with several, which one: "2 of 3"), the question at the conversation's size, then its
+ * options numbered as full-width rows (`AskChoices`, what one adds a muted line under its words), and "Another answer"
+ * under them, a line of words that opens a sheet to write the answer instead. One question at a time, Back and Next
+ * among those words; Close puts the card away here (Show again brings it back). A tap answers at once, as the person's
+ * own message to the agent, once every question has its pick.
+ *
+ * Answered, the same card for everyone: the questions still its words, and one line with who picked what, and when.
+ */
+export function ChoicesCard({ id, version }: { id: string; version?: number }) {
+  const card = useMessageCardFrame();
+  const { t, i18n } = useTranslation();
+  const c = useColors();
+  const orgId = useOrgId();
+  const meId = useRowMeId();
+  const dir = useRowDirectory();
+  const toast = useToast();
+  // Outside a conversation (a task's activity) there is no sheet to write in: the options alone.
+  const sheet = useSheetIfAny();
+  const artifact = useArtifact(orgId, id, version);
+  const query = useChoices(orgId, id);
+  const answer = useAnswerChoices(orgId, id);
+  const [draft, setDraft] = useState<ChoiceDraft | null>(null);
+  const [closed, setClosed] = useState(false);
+  const a = artifact.data;
+  if (a?.content.kind !== "choices" || !query.data) {
+    return (
+      <View style={[styles.card, styles.loading, card.style]}>
+        <ActivityIndicator color={c.faint} />
+        <Text variant="footnote" tone="muted">
+          {t("mobile.blocks.building")}
+        </Text>
+      </View>
+    );
+  }
+  const { questions } = a.content;
+  const answered = query.data.answer;
+
+  if (answered) {
+    const by =
+      answered.userId === meId ? null : (dir.memberById.get(answered.userId)?.name ?? t("mobile.blocks.someone"));
+    // What was picked (or written instead), question by question, in their order.
+    const said = markName(
+      choiceSummary(questions, answered.picks, answered.others)
+        .map((s) => s.label)
+        .join(" · "),
+    );
+    return (
+      <AskCard
+        id={id}
+        kind="question"
+        agentId={a.createdBy.id}
+        waitsFor={null}
+        lead={questions.map((q) => q.question).join("\n")}
+        answer={{
+          done: true,
+          words: by
+            ? t("mobile.chat.question.answered", { name: by, answer: said })
+            : t("mobile.chat.question.answeredByYou", { answer: said }),
+          time: whenAt(t, i18n.language, answered.at),
+        }}
+      />
+    );
+  }
+
+  if (closed) {
+    return (
+      <View style={styles.closed}>
+        <Text variant="footnote" tone="faint" style={styles.flex}>
+          {t("mobile.choices.closed", { title: a.title })}
+        </Text>
+        <Button variant="ghost" size="sm" label={t("mobile.choices.reopen")} onPress={() => setClosed(false)} />
+      </View>
+    );
+  }
+
+  const d = draft ?? emptyDraft(questions);
+  const q = questions[d.step];
+  if (!q) return null;
+  const other = otherChoice(q);
+  const several = questions.length > 1;
+  const pick = (option: number, written?: string) => {
+    if (answer.isPending) return;
+    const next = pickChoice(d, option, written);
+    setDraft(next.draft);
+    if (next.send)
+      answer.mutate(next.send, {
+        onError: (e) => {
+          if (!answeredFirst(e))
+            toast({
+              title: tooLongRefusal(t, i18n.language, e, t("mobile.choices.tooLongFix")) ?? t("mobile.choices.failed"),
+              icon: "x",
+            });
+          void query.refetch();
+        },
+      });
+  };
+  const write = () =>
+    sheet?.open(
+      <PromptForm
+        title={q.question}
+        placeholder={t("mobile.chat.question.placeholder")}
+        submitLabel={t("mobile.app.send")}
+        initial={d.others[d.step] ?? ""}
+        limit={{ max: MAX_MESSAGE_LENGTH, fix: t("mobile.choices.tooLongFix") }}
+        onSubmit={(text) => {
+          sheet?.close();
+          pick(other, text.trim());
+        }}
+      />,
+    );
+  // Its options numbered. Back on a question answered in words, what was written shows after them, picked; pressed,
+  // the sheet opens again with it.
+  const written = d.picks[d.step] === other ? d.others[d.step] : null;
+  const options: AskOption[] = [
+    ...q.options.map((o, i) => ({ label: o.label, detail: o.description, mark: choiceLetter(i) })),
+    ...(written ? [{ label: written, mark: choiceLetter(other) }] : []),
+  ];
+  return (
+    <AskCard
+      id={id}
+      kind="question"
+      agentId={a.createdBy.id}
+      waitsFor="you"
+      kindNote={several ? t("mobile.choices.step", { step: d.step + 1, total: questions.length }) : undefined}
+      lead={q.question}
+      foot={
+        <AskFoot>
+          {/* Not `Locked`: it closes the keyboard, and in a conversation that's the composer's. */}
+          <View style={answer.isPending && styles.sending}>
+            <AskChoices
+              options={options}
+              picked={d.picks[d.step] ?? null}
+              busy={answer.isPending}
+              onPick={(i) => (i === other ? write() : pick(i))}
+            />
+          </View>
+          {/* As a question's: "Another answer" under the options, then Back and Next with several, then Close, all
+              said as words. */}
+          <AskButtons
+            request
+            primary={
+              sheet ? (
+                <Button
+                  variant="text"
+                  size="ask"
+                  muted
+                  label={t("ask.otherAnswer")}
+                  disabled={answer.isPending}
+                  onPress={write}
+                />
+              ) : null
+            }
+            secondary={
+              <>
+                {several ? (
+                  <>
+                    <Button
+                      variant="ghost"
+                      size="ask"
+                      muted
+                      label={t("mobile.choices.back")}
+                      disabled={d.step === 0}
+                      onPress={() => setDraft(moveStep(d, -1))}
+                    />
+                    <Button
+                      variant="ghost"
+                      size="ask"
+                      muted
+                      label={t("mobile.choices.next")}
+                      disabled={d.step === questions.length - 1 || d.picks[d.step] === null}
+                      onPress={() => setDraft(moveStep(d, 1))}
+                    />
+                  </>
+                ) : null}
+                <Button
+                  variant="ghost"
+                  size="ask"
+                  muted
+                  label={t("mobile.choices.close")}
+                  onPress={() => setClosed(true)}
+                />
+              </>
+            }
+          />
+        </AskFoot>
+      }
+    />
+  );
+}
+
+const styles = StyleSheet.create({
+  // While it loads: as wide as the message, under what comes before it (the files' cards keep the same gap).
+  card: {
+    alignSelf: "stretch",
+    marginTop: 8,
+    overflow: "hidden",
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 16,
+    borderTopLeftRadius: 4,
+  },
+  loading: { flexDirection: "row", alignItems: "center", gap: 10, padding: 14 },
+  flex: { flex: 1, minWidth: 0 },
+  sending: { opacity: 0.6 },
+  closed: { flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 2 },
+});

@@ -1,0 +1,161 @@
+/* The right side of a DM with an agent (AgentSidebar.tsx): docked, the members column's place, width and surface
+   (members.css); floating (narrow windows), the panels' sheet on the same surface. Its sections are the right column's
+   (side-column.css), under the column's own header (its title and ×): nothing about who the agent is, whose it is and
+   how it thinks, which the conversation's header already shows. */
+.thread-panel.dm-side--float {
+  background: var(--pane);
+  --presence-ring: var(--pane);
+}
+/* Under this a panel is the whole screen, as a thread's is. */
+@media (min-width: 861px) {
+  .thread-panel.dm-side--float {
+    width: min(360px, calc(100vw - 16px));
+  }
+}
+.dm-side--float > .side-col__scroll {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+/* The sections (`Sections`), one block, so the scrollbar's room comes back out of its end (threads.css): laid out but
+   unseen until each has its data, then shown together. */
+.dm-side__secs[data-pending] > * {
+  visibility: hidden;
+}
+/* The picture: the screen from its top left corner, a click opens the computer. Its corner glyph shows only for a
+   pointer on it or the keyboard on it (under a finger the picture itself says it opens): unseen until then, so the
+   picture is never read as a button that is only an icon. */
+.dm-side__screen {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  background: var(--raised-2);
+  box-shadow: 0 0 0 1px var(--line);
+  cursor: pointer;
+}
+html:not([data-pointer]) .dm-side__screen:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.dm-side__screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+.dm-side__open {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  color: #fff;
+  background: rgba(9, 20, 34, 0.55);
+  opacity: 0;
+  visibility: hidden;
+}
+.dm-side__screen:hover .dm-side__open,
+html:not([data-pointer]) .dm-side__screen:focus-visible .dm-side__open {
+  opacity: 1;
+  visibility: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dm-side__open {
+    transition:
+      opacity var(--dur-fast),
+      visibility var(--dur-fast);
+  }
+}
+.dm-side__noscreen {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  background: var(--raised-2);
+  box-shadow: 0 0 0 1px var(--line);
+}
+/* Nothing can show (`ComputerCover`): the computer dialog's cover in small, on the picture's frame. The agent's sky
+   fades out under the words; its portrait, its state at 14 and why at 13, and the way out, centered. */
+.dm-side__cover {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--raised);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.dm-side__cover > .cmp-sky {
+  mask-image: linear-gradient(#000 25%, transparent 72%);
+}
+.dm-side__cover-in {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-6);
+  text-align: center;
+}
+.dm-side__cover-text {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.dm-side__cover-line {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--ink);
+}
+.dm-side__cover .dm-side__acts {
+  justify-content: center;
+  margin-top: 0;
+}
+/* Under the picture: what it is doing (14, ink), and under that, quiet, where and since when, why the screen is off,
+   or how fresh the picture is. */
+.dm-side__using {
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-2) 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.dm-side__sub {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+/* Each button as wide as its words. */
+.dm-side__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.dm-side__acts:empty {
+  display: none;
+}
+/* The right hand's AI for this person is a row that opens, as the column's other pressable rows: its plate reaches 8
+   past the section's sides, so its icon starts on the heading's edge and stays 8 inside the plate. */
+.dm-side .side-sec .ac-setrow--open {
+  width: calc(100% + 2 * var(--space-2));
+  margin: 0 calc(-1 * var(--space-2));
+  padding: var(--space-2);
+  border-top: 0;
+  border-radius: 8px;
+}
+.dm-side .side-sec .ac-setrow--open:hover {
+  background: var(--side-hover);
+}

@@ -1,0 +1,83 @@
+import type { AgentColorName } from "@agenteschat/ui/agent/engine";
+import { type SkyHour, skyHourOf, workspaceInk, workspaceTones } from "@agenteschat/ui/sky/workspace";
+import type { StyleProp, ViewStyle } from "react-native";
+import { useServer } from "@/lib/server";
+import { useTheme } from "@/ui/theme";
+import { Dither } from "./Dither";
+import { fromSurface } from "./math";
+
+export interface SkyProps {
+  color?: AgentColorName;
+  /** How far the surface goes into the agent's color (default 0.9; the home uses 0.7). */
+  depth?: number;
+  /** Fade to the bottom from this height share (default 0.55, as on the web). */
+  fade?: number;
+  /**
+   * The surface it blends into: the screen's background (default), a raised card,
+   * or the grouped gray.
+   */
+  surface?: "bg" | "raised" | "grouped";
+  style?: StyleProp<ViewStyle>;
+}
+
+/** The pixel sky (home greeting, agent cover, auth): a glow low in the middle and a few stars. */
+export function Sky({ color = "sky", depth = 0.9, fade = 0.55, surface = "bg", style }: SkyProps) {
+  const { colors } = useTheme();
+  return <Dither kind="sky" tones={fromSurface(colors[surface], depth, color)} pixel={4} fade={fade} style={style} />;
+}
+
+/** The host of a server's address ("" when it isn't one). */
+function hostOf(url: string): string {
+  try {
+    return new URL(url).host;
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * The workspace sky's palette as its shader takes it: the field's tones (0 to `top`), the deepest again to fill the
+ * palette, then what is drawn over the field (6 and 7: a cloud's body and lit top, or a dim and a bright star). Another
+ * server's (`host`), or the current one's.
+ */
+export function useWorkspaceTones(host?: string): { hour: SkyHour; top: number; tones: string[] } {
+  const { colors } = useTheme();
+  const current = useServer();
+  const hour = skyHourOf(host ?? hostOf(current));
+  const tones = workspaceTones(hour, colors.bg);
+  const ink = workspaceInk(hour, colors.bg);
+  const deepest = tones[tones.length - 1] ?? colors.bg;
+  return { hour, top: tones.length - 1, tones: [...tones, deepest, deepest, ink.dim, ink.bright] };
+}
+
+/**
+ * The workspace's sky behind Conversas' title (as behind its header on the web): the Cloud's is day with pixel
+ * clouds drifting by, a server of one's own the same sky at dusk with a few stars (`@agenteschat/ui` sky/workspace,
+ * drawn by the `workspace` shader). Tones 0..3 are the field's, 6 and 7 what is drawn over it.
+ */
+export function WorkspaceSky({
+  fade = 0.55,
+  fadeTop = 0,
+  host,
+  style,
+}: {
+  fade?: number;
+  /** Comes in from nothing down to this height share (a band mid-screen, never a hard top line); 0 = none. */
+  fadeTop?: number;
+  /** Another server's sky (where a connection leads, a workspace elsewhere: ADR 0154); the current server's by default. */
+  host?: string;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const sky = useWorkspaceTones(host);
+  return (
+    <Dither
+      kind="workspace"
+      tones={sky.tones}
+      pixel={4}
+      fade={fade}
+      fadeTop={fadeTop}
+      extra={{ hour: sky.hour === "day" ? 0 : 1, top: sky.top }}
+      style={style}
+    />
+  );
+}

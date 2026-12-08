@@ -1,0 +1,1351 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "agentes.chat chat surface bridge",
+    "version": "test",
+    "description": "For the separate service that carries linked people's messages between an outside chat surface and their DM with the workspace's right hand (ADR 0187). Every call is recorded (route, answer, whom it touched; never content)."
+  },
+  "servers": [
+    {
+      "url": "/api/surface/v1"
+    }
+  ],
+  "security": [
+    {
+      "surface": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "surface": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "This server's `SURFACE_BRIDGE_TOKEN`. It opens only these routes; the operator API's tokens are refused here."
+      }
+    },
+    "schemas": {
+      "SurfaceHealth": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "enum": [true]
+          },
+          "surface": {
+            "type": "string",
+            "description": "This server's `SURFACE_NAME`."
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": ["ok", "surface", "version"]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "example": "invalid_request",
+                "description": "Stable: the app translates it."
+              },
+              "message": {
+                "type": "string",
+                "example": "name: Required",
+                "description": "English fallback."
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": {},
+                "description": "Values for the translated message (names, limits…)."
+              }
+            },
+            "required": ["code", "message"]
+          }
+        },
+        "required": ["error"]
+      },
+      "SurfaceClaimed": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["pending"]
+          },
+          "linkId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expiresAt": {
+            "type": "string",
+            "description": "The person confirms in the app before this."
+          },
+          "locale": {
+            "type": "string",
+            "description": "The account's app language, for the service's own words."
+          }
+        },
+        "required": ["status", "linkId", "expiresAt", "locale"]
+      },
+      "SurfaceClaim": {
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "The surface's stable, opaque id for the sender. Never a phone number or any address that can change hands."
+          },
+          "display": {
+            "type": ["string", "null"],
+            "maxLength": 64,
+            "description": "What the surface shows of the sender (a number, a handle). Shown only."
+          },
+          "profileName": {
+            "type": ["string", "null"],
+            "maxLength": 64,
+            "description": "The sender's own name there. Untrusted."
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "As typed: case, spaces and dashes don't matter."
+          }
+        },
+        "required": ["externalId", "display", "profileName", "code"],
+        "additionalProperties": false
+      },
+      "SurfaceLinkRequested": {
+        "type": "object",
+        "properties": {
+          "digits": {
+            "type": "string",
+            "description": "Two digits to show the person in the chat, and nowhere else. They type them in the app, signed in, to confirm."
+          },
+          "expiresAt": {
+            "type": "string",
+            "description": "The digits stop working then."
+          }
+        },
+        "required": ["digits", "expiresAt"]
+      },
+      "SurfaceLinkRequest": {
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "The surface's stable, opaque id for the sender. Never a phone number or any address that can change hands."
+          },
+          "display": {
+            "type": ["string", "null"],
+            "maxLength": 64,
+            "description": "What the surface shows of the sender (a number, a handle). Shown only."
+          },
+          "profileName": {
+            "type": ["string", "null"],
+            "maxLength": 64,
+            "description": "The sender's own name there. Untrusted."
+          },
+          "email": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "The address as the person typed it in the surface's own form. Pass it on in this call and keep it nowhere: not in a row, a log or a queue."
+          }
+        },
+        "required": ["externalId", "display", "profileName", "email"],
+        "additionalProperties": false
+      },
+      "SurfaceUnlinked": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["unlinked", "none"]
+          }
+        },
+        "required": ["status"]
+      },
+      "SurfaceUnlink": {
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "The surface's stable, opaque id for the sender. Never a phone number or any address that can change hands."
+          },
+          "reason": {
+            "type": "string",
+            "enum": ["asked", "identity_changed"]
+          }
+        },
+        "required": ["externalId", "reason"],
+        "additionalProperties": false
+      },
+      "SurfaceWorkspaces": {
+        "type": "object",
+        "properties": {
+          "linkId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The sender's link: what `PUT /links/{linkId}/workspace` moves."
+          },
+          "locale": {
+            "type": "string",
+            "description": "The account's app language, for the service's own words."
+          },
+          "workspaces": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "orgId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "As its owner named it. Untrusted."
+                },
+                "current": {
+                  "type": "boolean",
+                  "description": "The one the link answers in now."
+                },
+                "unread": {
+                  "type": "integer",
+                  "description": "What waits unread for the person there now."
+                },
+                "waiting": {
+                  "type": "integer",
+                  "description": "Of those, what blocks someone: an approval, a question."
+                }
+              },
+              "required": ["orgId", "name", "current", "unread", "waiting"]
+            }
+          }
+        },
+        "required": ["linkId", "locale", "workspaces"]
+      },
+      "SurfaceSwitched": {
+        "type": "object",
+        "properties": {
+          "linkId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "orgId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "orgName": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string"
+          },
+          "workspaces": {
+            "type": "integer",
+            "description": "How many workspaces the account can be answered in. Past one, head what you send with the workspace's name (`orgName`), so the person always reads which one speaks."
+          }
+        },
+        "required": ["linkId", "orgId", "orgName", "locale", "workspaces"]
+      },
+      "SurfaceSwitch": {
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "The surface's stable, opaque id for the sender. Never a phone number or any address that can change hands."
+          },
+          "orgId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "One of `GET /senders/{externalId}/workspaces`."
+          }
+        },
+        "required": ["externalId", "orgId"],
+        "additionalProperties": false
+      },
+      "SurfacePosted": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["posted", "duplicate", "queued"],
+            "description": "`queued`: a voice note, posted when its words are ready."
+          },
+          "messageId": {
+            "type": ["string", "null"],
+            "format": "uuid"
+          },
+          "voiceAsFile": {
+            "type": "boolean",
+            "description": "The voice note went in as a file."
+          },
+          "orgId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "orgName": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string"
+          },
+          "workspaces": {
+            "type": "integer",
+            "description": "How many workspaces the account can be answered in. Past one, head what you send with the workspace's name (`orgName`), so the person always reads which one speaks."
+          }
+        },
+        "required": ["status", "messageId", "voiceAsFile", "orgId", "orgName", "locale", "workspaces"]
+      },
+      "SurfaceMessage": {
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "The surface's stable, opaque id for the sender. Never a phone number or any address that can change hands."
+          },
+          "inboundId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "description": "The surface's own message id (for grouped media, the first one's): a resend posts nothing new."
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 100000
+          },
+          "forwarded": {
+            "type": "string",
+            "enum": ["true"],
+            "description": "Forwarded from another chat: the agent reads it as quoted text, not a request. Set it when any part of the post (a grouped file's caption too) wasn't written by the sender: anything unmarked counts as the sender's own words, which may keep a rule or a memory in their name."
+          },
+          "replyTo": {
+            "type": "string",
+            "format": "uuid",
+            "description": "One of our message ids the sender quoted; ignored outside the DM."
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "binary"
+            },
+            "description": "Repeated, at most 10, each with a file name and at most 50 MB."
+          },
+          "voice": {
+            "type": "string",
+            "format": "binary",
+            "description": "One voice note, never with `files`."
+          },
+          "voiceDurationMs": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "description": "Required with `voice`."
+          }
+        },
+        "required": ["externalId", "inboundId"],
+        "additionalProperties": false
+      },
+      "SurfaceDeliveries": {
+        "type": "object",
+        "properties": {
+          "deliveries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SurfaceDelivery"
+            }
+          }
+        },
+        "required": ["deliveries"]
+      },
+      "SurfaceDelivery": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["reply", "linked", "nudge"],
+            "description": "`linked`: say in your own words that the link is active. `nudge` (only with `nudges=true`): tell the person something waits unread in the app, by `nudge`'s counts."
+          },
+          "linkId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "externalId": {
+            "type": "string"
+          },
+          "orgId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workspace the delivery is from. A reply's is the one its turn was asked in, which may no longer be the one the link answers in."
+          },
+          "orgName": {
+            "type": "string"
+          },
+          "workspaces": {
+            "type": "integer",
+            "description": "How many workspaces the account can be answered in. Past one, head what you send with the workspace's name (`orgName`), so the person always reads which one speaks."
+          },
+          "locale": {
+            "type": "string",
+            "description": "The account's app language, for the service's own words."
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "messageId": {
+            "type": ["string", "null"],
+            "format": "uuid",
+            "description": "The right hand's message; null for `linked`."
+          },
+          "inReplyTo": {
+            "type": ["string", "null"],
+            "format": "uuid",
+            "description": "The person's surface message the run read last."
+          },
+          "unprompted": {
+            "type": "boolean",
+            "description": "`true` (only with `unprompted=true`): the message answers no message from the surface (a result that came later, a follow-up the right hand posts by itself, while the person's last message in the conversation came from the surface within a day). Treat it as a first message: refuse it for a person who told you to stop and outside your chat app's own window (report it unsent, so the app tells them), quote nothing, and count it like any reply. Absent or false: an answer."
+          },
+          "text": {
+            "type": "string",
+            "description": "The message's Markdown as stored. For an approval's card, the request in one line in the person's language."
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "contentType": {
+                  "type": "string"
+                },
+                "size": {
+                  "type": "integer"
+                }
+              },
+              "required": ["id", "name", "contentType", "size"],
+              "description": "Read the bytes from `GET /files/{artifactId}?delivery={id}`."
+            }
+          },
+          "media": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": ["gif"]
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  }
+                },
+                "required": ["kind", "id", "title"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": ["sticker"]
+                  },
+                  "mood": {
+                    "type": "string"
+                  }
+                },
+                "required": ["kind", "mood"]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "card": {
+            "type": ["object", "null"],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": ["question", "approval", "secret", "block", "poll", "choices", "artifact"]
+              },
+              "url": {
+                "type": "string",
+                "description": "Where the card opens in the app."
+              }
+            },
+            "required": ["kind", "url"]
+          },
+          "approval": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "What `POST /approvals/{approvalId}/decision` takes."
+              },
+              "title": {
+                "type": "string",
+                "description": "What will happen, in the person's language: a first line that names the act, then every value it runs with, a line each (an email's recipients, subject and text). At most 900 characters. Show all of it: the person decides by what they read here."
+              }
+            },
+            "required": ["id", "title"],
+            "description": "Only on a card of an approval the linked person may decide from here: theirs to decide now, the only request waiting on its card, and short enough for `title` to say everything it will do. Send `title`, whole, with two reply buttons of your chat app, approve and refuse, in place of `text`, and pass the tap to `POST /approvals/{approvalId}/decision`. Absent: nothing to decide here (no approval, one that waits on someone else, several at once, or one too long to show whole). Send it as any card, with `card.url`, so the person decides in the app."
+          },
+          "choices": {
+            "type": ["array", "null"],
+            "items": {
+              "type": "string"
+            },
+            "description": "A question's choices, to list in words."
+          },
+          "nudge": {
+            "type": ["object", "null"],
+            "properties": {
+              "unread": {
+                "type": "integer",
+                "description": "What waits unread in `orgName` now."
+              },
+              "waiting": {
+                "type": "integer",
+                "description": "Of those, what blocks someone: an approval, a question."
+              }
+            },
+            "required": ["unread", "waiting"],
+            "description": "A nudge's counts; null for every other kind. Core already checked the person's settings, quiet hours, the day's one nudge and their phone's pushes: send it or report it unsent, never in-app."
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "linkId",
+          "externalId",
+          "orgId",
+          "orgName",
+          "workspaces",
+          "locale",
+          "createdAt",
+          "messageId",
+          "inReplyTo",
+          "text",
+          "files",
+          "media",
+          "card",
+          "choices",
+          "nudge"
+        ]
+      },
+      "SurfaceDecided": {
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "enum": ["approved", "refused", "already_decided", "expired"],
+            "description": "`already_decided`: a second tap, or someone else who may decide it did. `expired`: it ran out or was withdrawn before the tap. Say either in your own words: nothing was done by this call."
+          }
+        },
+        "required": ["outcome"]
+      },
+      "SurfaceDecision": {
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "The surface's stable, opaque id for the sender. Never a phone number or any address that can change hands."
+          },
+          "decision": {
+            "type": "string",
+            "enum": ["approve", "refuse"]
+          }
+        },
+        "required": ["externalId", "decision"],
+        "additionalProperties": false
+      },
+      "SurfaceTakenAnswer": {
+        "type": "object",
+        "properties": {
+          "sent": {
+            "type": "integer"
+          },
+          "unsent": {
+            "type": "integer"
+          },
+          "late": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "required": ["sent", "unsent", "late"]
+      },
+      "SurfaceTaken": {
+        "type": "object",
+        "properties": {
+          "sent": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxItems": 100,
+            "description": "Sent on the surface: the person's DM reads as read up to each reply."
+          },
+          "unsent": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxItems": 100,
+            "description": "Couldn't be sent: the person is notified in the app instead."
+          }
+        },
+        "required": ["sent", "unsent"],
+        "additionalProperties": false
+      }
+    },
+    "parameters": {}
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": ["Surface"],
+        "summary": "Whether the bridge answers, and for which surface",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SurfaceHealth"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong bridge token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/links/claim": {
+      "post": {
+        "tags": ["Surface"],
+        "summary": "A link code typed on the surface: a pending link the person confirms in the app",
+        "description": "Never makes a link active. Wrong, used and expired codes all answer `surface.code_gone`; each try counts against the sender's 5 an hour.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SurfaceClaim"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SurfaceClaimed"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong bridge token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Wrong, used or expired code (`surface.code_gone`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The sender is linked to another account (`surface.taken`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`surface.claim_limit` (this sender) or `surface.busy` (all senders), with `retryIn`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/link-requests": {
+      "post": {
+        "tags": ["Surface"],
+        "summary": "A sender asks, from the surface's own form, to link the account of an email address",
+        "description": "Never makes a link active, and never tells whether the address has an account. The answer is the same for an address with an account, without one, with one that may not link, with a request of this sender already waiting, and past a limit (5 tries an hour per sender, shared with typed codes, and 3 requests a day per sender): digits that may confirm nothing. Say one fixed line to the person whatever the answer: look at your email, open the app and type these digits. When an account can be linked, it gets an email (at most 3 a day per address, whoever asks: past them the request still waits in the app), and its signed-in owner confirms in the app with the digits, in one try, within 10 minutes. Keep nothing of the call but this answer, and the answer only until it is shown.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SurfaceLinkRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SurfaceLinkRequested"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong bridge token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`surface.busy` (all senders, whatever the address), with `retryIn`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/links/unlink": {
+      "post": {
+        "tags": ["Surface"],
+        "summary": "End a sender's link: they asked, or their identity on the surface changed",
+        "description": "Pending links of the sender go too. A second call answers `none`.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SurfaceUnlink"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SurfaceUnlinked"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong bridge token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/senders/{externalId}/workspaces": {
+      "get": {
+        "tags": ["Surface"],
+        "summary": "The workspaces a linked sender's account can be answered in, and what waits unread in each",
+        "description": "Names and counts only. The person asks for it with `/workspaces`, the one command core's assistant points them to: answer it yourself, in your own words, never through `POST /messages`.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "description": "The surface's stable, opaque id for the sender. Never a phone number or any address that can change hands."
+            },
+            "required": true,
+            "description": "The surface's stable, opaque id for the sender. Never a phone number or any address that can change hands.",
+            "name": "externalId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SurfaceWorkspaces"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong bridge token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No active link for this sender (`surface.unlinked`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/links/{linkId}/workspace": {
+      "put": {
+        "tags": ["Surface"],
+        "summary": "Move a sender's link to another workspace of their account",
+        "description": "In place: the link keeps its id and its settings. Only when the person asked for it in words of their own on the surface: a quoted message or a tap on an older one never moves it. Messages posted after it go to the new workspace. Replies still on their way from the one before arrive as deliveries of that workspace.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "linkId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SurfaceSwitch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SurfaceSwitched"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong bridge token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No active link for this sender (`surface.unlinked`), or `linkId` isn't its link (`surface.link_gone`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not a member there (`surface.no_workspace`), or its assistant can't talk to them (`surface.no_assistant`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/messages": {
+      "post": {
+        "tags": ["Surface"],
+        "summary": "A linked sender's message, posted as them in their DM with the workspace's right hand",
+        "description": "Posted in the workspace the sender's link answers in, which the answer names: core chooses it, and nothing in the message does. At least one of `text`, `files`, `voice`. A voice note that isn't one core takes (type, size, bytes over 8 KB a second of its length, voice off) goes in as a file named `voice.<ext>`. The DM is marked read up to the message.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/SurfaceMessage"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SurfacePosted"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong bridge token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No active link for this sender (`surface.unlinked`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`surface.no_workspace` or `surface.no_assistant`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Over 100 MiB, or a file over 50 MB (`surface.too_large`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`surface.rate_limited` (this person, with `retryIn` and `window`) or `surface.busy`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/deliveries": {
+      "get": {
+        "tags": ["Surface"],
+        "summary": "What to send now: replies of the right hand to linked people, and links just made",
+        "description": "Oldest first, only rows not yet taken and younger than 5 minutes: anything older already reached the person in the app. A reply marked `unprompted` answers no message from the surface: the right hand posted it by itself, and it is listed only with `unprompted=true`. A reply with `approval` asks the person to approve or refuse something, with two buttons. Close each with `POST /deliveries/taken`.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": ["true", "false"],
+              "default": "false",
+              "description": "`true`: list `nudge` deliveries too (ADR 0234). Without it none is listed."
+            },
+            "required": false,
+            "description": "`true`: list `nudge` deliveries too (ADR 0234). Without it none is listed.",
+            "name": "nudges",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": ["true", "false"],
+              "default": "false",
+              "description": "`true`: list replies marked `unprompted` too. Ask only if you treat each as a first message. Without it none is listed: each falls back to the app, as a delivery that is not taken does."
+            },
+            "required": false,
+            "description": "`true`: list replies marked `unprompted` too. Ask only if you treat each as a first message. Without it none is listed: each falls back to the app, as a delivery that is not taken does.",
+            "name": "unprompted",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SurfaceDeliveries"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong bridge token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/approvals/{approvalId}/decision": {
+      "post": {
+        "tags": ["Surface"],
+        "summary": "A linked sender approves or refuses a request a delivery showed them",
+        "description": "The tap on one of the two buttons sent with a delivery's `approval`. Who may decide is the app's own rule, checked again here: the sender's linked account, a member of the approval's workspace, and one who may decide it there. Recorded as that person's decision, marked as made on the surface. What follows (the agent's answer once it has acted, or was told no) is posted in their DM and arrives as a delivery like any reply. Only for a tap of the sender's own: never for a quoted message, a forwarded one or words that only sound like a yes.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "approvalId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SurfaceDecision"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SurfaceDecided"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong bridge token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No active link for this sender (`surface.unlinked`), or no such approval, one that is not this sender's to decide, or one whose workspace takes no change now (`surface.approval_gone`, the same answer for each)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/deliveries/taken": {
+      "post": {
+        "tags": ["Surface"],
+        "summary": "Close listed deliveries: sent on the surface, or not",
+        "description": "Idempotent: ids closed before (by an earlier call, or by the fall back to the app after 5 minutes) come back in `late` and change nothing.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SurfaceTaken"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SurfaceTakenAnswer"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong bridge token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/files/{artifactId}": {
+      "get": {
+        "tags": ["Surface"],
+        "summary": "The bytes of one file of a delivery's reply",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "artifactId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "delivery",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The file, as an attachment",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong bridge token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown delivery, a file not on its message, or bytes gone (`surface.file_gone`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {}
+}
