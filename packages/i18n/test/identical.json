@@ -4647,6 +4647,7 @@
     "vi": [
       "agent.builtinName",
       "aiAccounts.connect.cursor",
+      "aiAccounts.connect.devin",
       "aiAccounts.connect.opencode",
       "aiAccounts.usage.short.seven_day_opus",
       "aiAccounts.usage.short.seven_day_sonnet",
@@ -4655,6 +4656,7 @@
       "approval.email.cc",
       "appsDownload.googlePlay",
       "appsDownload.testFlight",
+      "arrival.welcome.ready.word",
       "artifacts.formatDocx",
       "artifacts.formatPdf",
       "artifacts.kind.canvas",
@@ -4667,6 +4669,7 @@
       "brain.card.claude_code",
       "brain.card.codex",
       "brain.card.cursor",
+      "brain.card.devin",
       "brain.card.grok",
       "brain.card.opencode",
       "brain.line.zenAuto",
@@ -4675,6 +4678,7 @@
       "brain.summary.claude_code",
       "brain.summary.codex",
       "brain.summary.cursor",
+      "brain.summary.devin",
       "brain.summary.grok",
       "brain.summary.opencode",
       "browser.live.keys.Enter",
@@ -4683,6 +4687,7 @@
       "codeSessions.gitTab.label",
       "codeSessions.state.pr",
       "codeSessions.tabs.terminalN",
+      "composer.add.tipAgent",
       "composer.pc",
       "composer.report",
       "composer.routine",
@@ -4693,6 +4698,11 @@
       "connectFlow.ownClient.redirectUri",
       "connectors.category.email",
       "connectors.names.cloudflare_bindings",
+      "connectors.names.datadog_ap1",
+      "connectors.names.datadog_ap2",
+      "connectors.names.datadog_eu",
+      "connectors.names.datadog_us3",
+      "connectors.names.datadog_us5",
       "database.provider.neon",
       "database.provider.railway",
       "database.provider.rds",
@@ -4757,6 +4767,7 @@
       "machines.access.tool.claude",
       "machines.access.tool.codex",
       "machines.access.tool.cursor",
+      "machines.access.tool.devin",
       "machines.access.tool.grok",
       "machines.access.tool.opencode",
       "machines.download.sha",
@@ -4764,6 +4775,7 @@
       "machines.oneClick.tools.claude",
       "machines.oneClick.tools.codex",
       "machines.oneClick.tools.cursor",
+      "machines.oneClick.tools.devin",
       "machines.oneClick.tools.grok",
       "machines.oneClick.tools.opencode",
       "machines.os.darwin",
@@ -4805,6 +4817,9 @@
       "newAgent.roles.sales.agent",
       "newAgent.roles.support.agent",
       "notifications.composer.escKey",
+      "onboarding.celebrate.photoFile",
+      "onboarding.celebrate.photoFileAny",
+      "onboarding.celebrate.photoFilePersonal",
       "onboarding.import.choose.step.video",
       "onboarding.import.sheet.os.windows",
       "onboarding.presets.ada.name",
@@ -4824,8 +4839,12 @@
       "portrait.options.hair.undercut",
       "routines.form.kind.email",
       "routines.form.kind.webhook",
+      "routines.github.authorsPlaceholder",
+      "routines.github.pathsPlaceholder",
+      "routines.github.reposPlaceholder",
       "shell.email.label",
       "shell.soundPixel",
+      "sidebarDms.agentTag",
       "skills.version",
       "storage.bucket",
       "storage.connect.awsRegion.il-central-1",
@@ -4849,11 +4868,32 @@
     ]
   },
   "mobile-base": {
-    "pt-BR": ["auth.server.placeholder", "push.ask.minutes"],
-    "es": ["auth.server.placeholder", "push.ask.minutes"],
-    "fr": ["a11y.agent", "a11y.agentPlain", "auth.server.placeholder", "push.ask.minutes"],
-    "de": ["a11y.agentPlain", "auth.connect.on", "auth.server.line", "auth.server.placeholder"],
-    "it": ["auth.connect.on", "auth.server.line", "auth.server.placeholder", "push.ask.minutes"],
+    "pt-BR": [
+      "auth.server.placeholder",
+      "push.ask.minutes"
+    ],
+    "es": [
+      "auth.server.placeholder",
+      "push.ask.minutes"
+    ],
+    "fr": [
+      "a11y.agent",
+      "a11y.agentPlain",
+      "auth.server.placeholder",
+      "push.ask.minutes"
+    ],
+    "de": [
+      "a11y.agentPlain",
+      "auth.connect.on",
+      "auth.server.line",
+      "auth.server.placeholder"
+    ],
+    "it": [
+      "auth.connect.on",
+      "auth.server.line",
+      "auth.server.placeholder",
+      "push.ask.minutes"
+    ],
     "nl": [
       "a11y.agent",
       "a11y.agentPlain",
@@ -4862,14 +4902,35 @@
       "auth.server.placeholder",
       "push.ask.minutes"
     ],
-    "ja": ["auth.server.placeholder"],
-    "ko": ["auth.server.placeholder"],
-    "zh-Hans": ["auth.server.placeholder"],
-    "id": ["auth.connect.on", "auth.server.line", "auth.server.placeholder"],
-    "pl": ["a11y.agent", "a11y.agentPlain", "auth.server.placeholder", "push.ask.minutes"],
-    "ru": ["auth.server.placeholder"],
-    "tr": ["auth.server.placeholder"],
-    "vi": ["auth.server.placeholder"]
+    "ja": [
+      "auth.server.placeholder"
+    ],
+    "ko": [
+      "auth.server.placeholder"
+    ],
+    "zh-Hans": [
+      "auth.server.placeholder"
+    ],
+    "id": [
+      "auth.connect.on",
+      "auth.server.line",
+      "auth.server.placeholder"
+    ],
+    "pl": [
+      "a11y.agent",
+      "a11y.agentPlain",
+      "auth.server.placeholder",
+      "push.ask.minutes"
+    ],
+    "ru": [
+      "auth.server.placeholder"
+    ],
+    "tr": [
+      "auth.server.placeholder"
+    ],
+    "vi": [
+      "auth.server.placeholder"
+    ]
   },
   "mobile-features": {
     "pt-BR": [
