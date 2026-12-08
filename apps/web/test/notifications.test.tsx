@@ -9,7 +9,7 @@ import { act, cleanup, fireEvent, within } from "@testing-library/react";
 import { dispatchPushOpen, pushOpenPath } from "../src/lib/push-open";
 import { ADA_ID, ATLAS_ID, createFakeApi, ENG_ID, type FakeState, fakeMachinesOf, ORG_ID, seedState } from "./fake-api";
 import { notification } from "./fakes/notifications";
-import { renderApp, screen, settle } from "./render";
+import { moreItems as entriesOf, renderApp, screen, settle } from "./render";
 
 afterEach(() => cleanup());
 
@@ -212,13 +212,17 @@ describe("Notificações", () => {
     expect(meta?.textContent).toBe("1 coisa esperando você");
   });
 
-  test("a long count line wraps beside the filter: nothing in it hides behind a hover", async () => {
+  test("the count line keeps one line, the filter going under it when both don't fit; nothing hides behind a hover", async () => {
     const css = (
       await Bun.file(new URL("../../../packages/ui/src/styles/components.css", import.meta.url).pathname).text()
     ).replace(/\/\*[\s\S]*?\*\//g, "");
     const rule = /\n\.ac-pagehead__metaline > \.ac-pagehead__meta \{([^}]*)\}/.exec(css)?.[1];
     expect(rule).toBeDefined();
     expect(rule).not.toMatch(/nowrap|ellipsis|overflow: hidden/);
+    // Sized by its words (a basis of 0 or a contained width would wrap them beside the filter, word by word).
+    expect(rule).toMatch(/flex: 1 1 auto;/);
+    expect(rule).toMatch(/contain: none;/);
+    expect(/\n\.ac-pagehead__metaline \{([^}]*)\}/.exec(css)?.[1]).toMatch(/flex-wrap: wrap;/);
   });
 
   test("a compact header: the title and Marcar tudo como lido on one row, the count and the filter on the next", async () => {
@@ -482,8 +486,10 @@ describe("Notificações", () => {
     // Remind me later and Done are the open item's menu, for an approval as for anything else.
     expect(card.querySelector(".nt-tail")).toBeNull();
     expect(await moreItems()).toEqual(MORE);
-    // Who decides it and manages agents can change when Atlas asks, right on the item.
-    expect(within(card).getByRole("button", { name: "Mudar quando perguntar" })).toBeTruthy();
+    // Who decides it and manages agents can change when Atlas asks, right on the item: its decision's ⋯.
+    expect((await entriesOf(card.querySelector(".rqp__acts") as HTMLElement)).map((e) => e.name)).toContain(
+      "Mudar quando perguntar",
+    );
     await click(within(card).getByRole("button", { name: "Recusar" }));
     expect(card.querySelector("textarea")).toBeTruthy();
   });
@@ -1255,11 +1261,12 @@ describe("its computer is ready: what comes next", () => {
       new RegExp(`\\n *${selector.replace(/[.()>:]/g, "\\$&")} \\{([^}]*)\\}`).exec(css)?.[1] ?? "";
     // The face, the words, the time: three columns, the words taking what is left.
     expect(body(".ib-row")).toContain("grid-template-columns: auto minmax(0, 1fr) auto");
-    // One line each, cut with an ellipsis: the open item says them whole.
-    for (const line of [".ib-row__line", ".ib-row__sub"]) {
-      expect(body(line)).toContain("white-space: nowrap");
-      expect(body(line)).toContain("text-overflow: ellipsis");
-    }
+    // What happened wraps whole; the excerpt under it is a one-line preview (the open item says it whole).
+    expect(body(".ib-row__line")).not.toContain("white-space: nowrap");
+    expect(body(".ib-row__line")).not.toContain("text-overflow");
+    expect(body(".ib-row__line")).toContain("overflow-wrap: anywhere");
+    expect(body(".ib-row__sub")).toContain("white-space: nowrap");
+    expect(body(".ib-row__sub")).toContain("text-overflow: ellipsis");
     expect(css).not.toContain(".nt-who");
     // One face size in the list: a person, the workspace's own tile, two faces or two emoji.
     for (const face of [".nt-av24", ".nt-sys", ".nt-stk", ".nt-emo"]) expect(body(face)).toContain("height: 24px");

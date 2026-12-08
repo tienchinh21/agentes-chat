@@ -14,7 +14,7 @@ import {
   sql,
 } from "@agenteschat/db";
 import { outageIn, waitSinceIn, workStateOf } from "./agent-work";
-import { decidableBySql } from "./approvals";
+import { askedOfSql } from "./approvals";
 import { recordAudit } from "./audit";
 import { caches } from "./cache";
 import { type Channel, requireChannelAccess } from "./channels";
@@ -1190,10 +1190,11 @@ async function queryThreads(
               and aq.expires_at > now()
               and (aq.requested_for_user_id = ${userId} or (aq.requested_for_user_id is null and ${participated}))
             union all
-            -- Who decides by the one rule of decides(): a role, the agent's owner, the people it names, a cover.
+            -- Whom it was asked of, as its inbox item (askedOfSql): the people it names, the agent's owner, a cover;
+            -- the admins only for an agent nobody answers for.
             select ${schema.approvals.createdAt} from ${schema.approvals} where ${schema.approvals.orgId} = ${orgId}::uuid
               and ${schema.approvals.status} = 'pending' and ${schema.approvals.threadRootId} = root.id
-              and ${decidableBySql(userId)}
+              and ${askedOfSql(userId)}
           ) y) as needs_you_since,
           -- The model's "resolved?" holds while no message came after the one it read.
           (coalesce(t.state, 'open') = 'open' and t.resolved_suggested_at is not null
@@ -1565,6 +1566,50 @@ export async function countUnreadThreads(db: Database, userId: string, orgId: st
     await db.execute(
       sql`select count(*)::int as n from (${unreadFollowedThreadsSql(orgId, userId)} limit ${MAX_THREAD_UNREAD}) x`,
     ),
+  );
+  return Number(row?.n ?? 0);
+}
+
+/**
+ * How many threads wait on me (the Threads entry's red count), at most `MAX_THREAD_UNREAD`: in my channels and DMs, not
+ * archived, with an agent's open question for me (as "Precisa de você" reads it), an approval I may decide, or a reply
+ * that mentions me I haven't read. A mission's thread is left out: the mission list counts what waits there.
+ */
+export async function countWaitingThreads(db: Database, userId: string, orgId: string): Promise<number> {
+  await requirePermission(db, userId, orgId, "read");
+  const took = sql`(exists (select 1 from ${messages} pr where pr.org_id = ${orgId}::uuid
+      and pr.id = aq.thread_id and pr.author_user_id = ${userId})
+    or exists (select 1 from ${messages} pm where pm.org_id = ${orgId}::uuid and pm.thread_id = aq.thread_id
+      and pm.author_user_id = ${userId} and pm.deleted_at is null))`;
+  const [row] = rowsOf<{ n: number | string }>(
+    await db.execute(sql`with visible as (
+        select c.id, cm.created_at as joined_at from ${channelMembers} cm
+        join ${channels} c on c.id = cm.channel_id and c.org_id = ${orgId}::uuid and c.archived_at is null
+          and c.kind in ('channel', 'dm')
+        where cm.org_id = ${orgId}::uuid and cm.user_id = ${userId}
+      ), waiting as (
+        select aq.thread_id as root_id from ${schema.agentQuestions} aq
+        where aq.org_id = ${orgId}::uuid and aq.status = 'open' and aq.expires_at > now() and aq.thread_id is not null
+          and aq.channel_id in (select id from visible)
+          and (aq.requested_for_user_id = ${userId} or (aq.requested_for_user_id is null and ${took}))
+        union
+        select ${schema.approvals.threadRootId} from ${schema.approvals}
+        where ${schema.approvals.orgId} = ${orgId}::uuid and ${schema.approvals.status} = 'pending'
+          and ${schema.approvals.threadRootId} is not null and ${askedOfSql(userId)}
+        union
+        select ur.thread_id from visible v
+        join ${messages} ur on ur.channel_id = v.id and ${userId} = any(ur.mentioned_user_ids)
+          and ${unreadReplySql(orgId, userId, sql`ur.thread_id`, sql`v.joined_at`)}
+      )
+      select count(*)::int as n from (select w.root_id from waiting w
+        join ${messages} root on root.id = w.root_id and root.org_id = ${orgId}::uuid and root.thread_id is null
+          and root.deleted_at is null
+        join visible v on v.id = root.channel_id
+        left join ${threads} t on t.org_id = ${orgId}::uuid and t.root_message_id = root.id
+        where coalesce(t.state, 'open') <> 'archived'
+          and not exists (select 1 from ${schema.missions} mi where mi.org_id = ${orgId}::uuid
+            and mi.thread_root_id = root.id)
+        limit ${MAX_THREAD_UNREAD}) x`),
   );
   return Number(row?.n ?? 0);
 }

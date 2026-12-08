@@ -686,6 +686,24 @@ describe("Drive", () => {
     expect(screen().getByRole("button", { name: `Canal: #${home?.name}` })).toBeTruthy();
   });
 
+  test("a conversation's See all: ?in= opens the Drive on that channel's files, or a DM's, each with its chip", async () => {
+    const api = createFakeApi(seedState(), { seed: true });
+    const home = (await api.artifacts.list(ORG_ID))[0]?.channelId ?? "";
+    const channel = (await api.chat.channels(ORG_ID)).find((c) => c.id === home);
+    await goDrive({ api, path: `?in=${home}` });
+    expect(names().length).toBeGreaterThan(0);
+    expect(screen().getByRole("button", { name: `Canal: #${channel?.name}` })).toBeTruthy();
+    cleanup();
+    // A DM isn't a channel to pick in the menu: its chip names who it is with.
+    const dmApi = createFakeApi(seedState(), { seed: true });
+    const dm = (await dmApi.dms.open(ORG_ID, { agentId: ATLAS_ID })).channelId;
+    const content = { kind: "document" as const, markdown: "x" };
+    await dmApi.artifacts.create(ORG_ID, { title: "Notas da DM", channelId: dm, content });
+    await goDrive({ api: dmApi, path: `?in=${dm}` });
+    expect(names()).toEqual(["Notas da DM"]);
+    expect(screen().getByRole("button", { name: "Mensagem direta: Atlas" })).toBeTruthy();
+  });
+
   // The worst case for CI's geometry check (the capture keeps each of these screens): German words, a long channel,
   // a chip for every kind of filter, the filter menu open, then Japanese. One toolbar, on two rows only where one
   // can't hold it.
@@ -877,10 +895,10 @@ describe("Drive", () => {
     const bar = () => screen().getByRole("toolbar", { name: "Seleção" });
     expect(bar().textContent).toContain("3 selecionados");
     expect(boxes().map((b) => b.getAttribute("aria-checked"))).toEqual(["true", "true", "true", "false", "false"]);
-    await click(within(bar()).getByRole("button", { name: "Selecionar os 5" }));
+    await click(within(bar()).getByRole("checkbox", { name: "Selecionar os 5" }));
     expect(bar().textContent).toContain("5 selecionados");
-    // Everything picked: the button goes.
-    expect(within(bar()).queryByRole("button", { name: "Selecionar os 5" })).toBeNull();
+    // Everything picked: the box is checked.
+    expect(within(bar()).getByRole("checkbox", { name: "Selecionar os 5" }).getAttribute("aria-checked")).toBe("true");
   });
 
   test("the list's head checkbox: all, some (a dash) and none", async () => {

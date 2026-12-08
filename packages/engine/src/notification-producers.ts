@@ -152,6 +152,13 @@ export const quietForPeople = (meta: Record<string, unknown>) =>
   isQuietNotice(meta) || Boolean(meta.workUpdate) || Boolean(meta.sayNow);
 
 /**
+ * A card of one of the agent's own flows that waits on a person (a question, an approval, a secret request): told by
+ * that flow, never as a message.
+ */
+export const waitsOnPerson = (meta: Record<string, unknown>) =>
+  Boolean(meta.questionId || meta.approvalId || meta.secretRequestId);
+
+/**
  * Job `notifications.message` (enqueued in the message's own statement):
  * people mentioned (`mention`), the other person of a DM (`dm`), the person
  * an agent answers (`agent_reply`, merged per conversation, ADR 0071), and
@@ -167,7 +174,7 @@ export async function notifyMessage(deps: NotificationDeps, orgId: string, messa
     .where(and(eq(messages.orgId, orgId), eq(messages.id, messageId)));
   if (!message || message.deletedAt) return;
   const meta = message.meta;
-  if (meta.questionId || meta.approvalId || meta.secretRequestId) return;
+  if (waitsOnPerson(meta)) return;
   // An agent's sticker or GIF after its own reply (ADR 0091) is silent: the reply already told whoever it was for.
   if (isMediaAfterReply(meta)) return;
   if (quietForPeople(meta)) return;
@@ -1519,18 +1526,20 @@ export async function notifyComputerDiskFull(
 /**
  * A computer said it has no Google Chrome for its agents' browsers (ADR 0133: a runner that updated itself drives the
  * computer's own Chrome): who connected it hears it, since it is theirs to install, else who configures the workspace.
- * Once each time it goes missing (the caller compares with the last `hello`).
+ * Once each time it goes missing (the caller compares with the last `hello`), and once a day while an agent's browser
+ * fails on it for that (`daily`): a routine that needs the browser would otherwise fail unseen day after day.
  */
 export async function notifyComputerNoChrome(
   deps: NotificationDeps,
   machine: { id: string; orgId: string; name: string; pairedByUserId: string | null },
   at: Date,
+  daily = false,
 ) {
   await notify(deps, {
     orgId: machine.orgId,
     userIds: machine.pairedByUserId ? [machine.pairedByUserId] : await adminsOf(deps, machine.orgId, "configure"),
     kind: "computer_no_chrome",
-    groupKey: `computer_no_chrome:${machine.id}:${at.getTime()}`,
+    groupKey: `computer_no_chrome:${machine.id}:${daily ? at.toISOString().slice(0, 10) : at.getTime()}`,
     source: { machineId: machine.id, label: machine.name },
     latest: { title: machine.name },
   });
@@ -1894,5 +1903,31 @@ export async function recordNewSignIn(
       os: input.os ?? undefined,
       ip: input.ip ?? undefined,
     },
+  });
+}
+
+/**
+ * A GitHub account linked to the person (`linkGitHubAccount`) on a server that sends no email: the `new_sign_in` row
+ * (`latest.reason` `github`, the login in `latest.title`) in their first workspace, where Sua conta unlinks it.
+ * Nothing for an account in no workspace.
+ */
+export async function recordGitHubLinked(
+  deps: NotificationDeps,
+  input: { userId: string; accountId: string; login: string },
+) {
+  const [first] = await deps.db
+    .select({ orgId: schema.organizationMembers.orgId })
+    .from(schema.organizationMembers)
+    .where(eq(schema.organizationMembers.userId, input.userId))
+    .orderBy(asc(schema.organizationMembers.createdAt))
+    .limit(1);
+  if (!first) return;
+  await notify(deps, {
+    orgId: first.orgId,
+    userIds: [input.userId],
+    kind: "new_sign_in",
+    groupKey: `github_linked:${input.accountId}:${Date.now()}`,
+    source: {},
+    latest: { reason: "github", title: input.login },
   });
 }

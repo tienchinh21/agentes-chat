@@ -127,6 +127,8 @@ export const SHOWN_ONLY: Record<Condition, readonly string[]> = {
     "aiAccounts.connect.noComputer",
     // A connector of ours whose developer app this server lacks: the listing marks it off the Cloud only (`needsApp`).
     "connectors.needsApp",
+    // The server's own GitHub App lacks its callback URL: an app made from Settings, which the Cloud never has.
+    "githubApp.callback.",
     "brain.reasons.no_computer",
     "browser.inCard.noComputer",
     "browser.live.noComputer",
@@ -199,6 +201,8 @@ export const SHOWN_ONLY: Record<Condition, readonly string[]> = {
     "voice.local.",
     // The right hand's card to turn voice on: it asks only where voice doesn't become text (never on the Cloud).
     "voice.offer.askOwner",
+    // What turns voice into text, and Settings › Voice: only a self-hosted server shows them (ADR 0100).
+    "voiceSetup.",
     // Deleting: computers people connected, and the person who set up the server, only a self-hosted server has.
     "deleteOrg.goes.computers",
     "deleteAccount.computers_one",
@@ -249,11 +253,6 @@ export const SHOWN_ONLY: Record<Condition, readonly string[]> = {
     // An address never confirmed holds anything back only where the server sends e-mail (`emailConfirmation`).
     "auth.confirm.",
     "errors.org.createUnconfirmed",
-    // A link to choose the PIN is emailed only where the server sends email (ADR 0226).
-    "surface.page.emailed",
-    "surface.page.emailMe",
-    "surface.page.setFirstLeadEmail",
-    "errors.surface.emailUnverified",
   ],
   apiKey: [],
   // A message nobody mentions still gets an agent: routing.mine (the chip and its help line), routing.by (Settings),

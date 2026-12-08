@@ -1,3 +1,4 @@
+import type { TrackerSend } from "@agenteschat/analytics";
 import type { AppLocale } from "@agenteschat/i18n/locale";
 import type { PlanModel } from "@agenteschat/providers/plans";
 import type { CodeApi } from "../code/api";
@@ -8,6 +9,7 @@ import type { LegacyPrefsPatch, LodiPrefs, LodiPrefsPatch } from "../lib/right-h
 import type { Seat } from "../lib/seat";
 import type { ServerRelease } from "../lib/server-release";
 import type { TeamWeekAct } from "../lib/team-week";
+import type { UnreadThreads } from "../lib/unread";
 import type { Wallpaper } from "../lib/wallpaper";
 import type { AudienceChoice } from "../lib/who-sees";
 import type { WikiAccess } from "../lib/wiki";
@@ -63,6 +65,7 @@ import type {
   AgentMailboxInput,
   AgentOwnMcp,
   AgentOwnMcpChange,
+  AgentPerformance,
   AgentPlanUsage,
   AgentProposal,
   AgentProxies,
@@ -222,6 +225,7 @@ import type {
   JoinClaim,
   JoinRequest,
   LearnedSkill,
+  LinkPreview,
   LiveActivityInput,
   LocalSpeech,
   Machine,
@@ -341,12 +345,15 @@ import type {
   SeriesScope,
   ServerTelemetry,
   SetupStep,
+  SharedLocationInput,
   SidebarItem,
   SidebarItems,
   SidebarPlace,
   SidebarSection,
   SidebarView,
+  SignInMethod,
   SignInOptions,
+  SignInProvider,
   Skill,
   SkillDetail,
   SkillDraft,
@@ -371,7 +378,6 @@ import type {
   SurfaceLinkCode,
   SurfaceLinks,
   SurfaceNudge,
-  SurfacePage,
   TalkAsk,
   TaskManagerView,
   TaskOutput,
@@ -545,6 +551,13 @@ export interface ApiClient {
     updateMe(input: { locale: AppLocale; auto?: boolean }): Promise<void>;
     /** My own area, asked once during the onboarding, or `skipped` (`PUT /me/work-area`). */
     setWorkArea(area: WorkAreaAnswer): Promise<void>;
+    /** Whether the server sends product analytics about me (`PUT /me/product-analytics`), on every device. */
+    setProductAnalytics(on: boolean): Promise<void>;
+    /**
+     * One call of product analytics' tracker (`POST /t/{call}`, ADR 0274, `@agenteschat/analytics`): sent even as the
+     * page closes. The answer's JSON (`i` reads it), or nothing.
+     */
+    track: TrackerSend;
     /** A one-time sign-in for the phone app, shown as a QR code. */
     phoneSignIn(): Promise<PhoneSignIn>;
     /**
@@ -552,6 +565,10 @@ export interface ApiClient {
      * `reauth.sign_in` (403) without a sign-in in the last 10 minutes.
      */
     addPassword(password: string): Promise<void>;
+    /** The providers I sign in with, and the ones I may link. */
+    signIns(): Promise<{ providers: SignInMethod[] }>;
+    /** Unlinks one; `sign_in.last` (409) when nothing else would sign me in. */
+    unlinkSignIn(provider: SignInProvider): Promise<void>;
     /** What deleting my account would close, leave and remove. */
     deletionPlan(): Promise<AccountDeletionPlan>;
     /**
@@ -588,31 +605,23 @@ export interface ApiClient {
      * or `forbidden` (403), `surface.no_assistant` (409), `rate_limited` (429).
      */
     mintCode(orgId: string): Promise<SurfaceLinkCode>;
-    /** The pending link's sender is me. `surface.link_gone` (404), `surface.taken` and the workspace's refusals (409). */
-    confirm(linkId: string): Promise<SurfaceLink>;
+    /**
+     * The pending link's sender is me. An `asked` link takes `digits`, the two the surface's chat shows: wrong ones end
+     * the request (`surface.digits_wrong`, 403). `surface.link_gone` (404), `surface.taken`, `surface.digits_needed`
+     * and the workspace's refusals (409).
+     */
+    confirm(linkId: string, digits?: string): Promise<SurfaceLink>;
     /** Cancels a pending link or unlinks an active one. `surface.link_gone` (404). */
     remove(linkId: string): Promise<void>;
+    /**
+     * The workspace my active link answers in: one of mine whose assistant may talk to me. The link stays as it is.
+     * `surface.link_gone` (404), `surface.not_allowed` (403), `surface.no_workspace` or `surface.no_assistant` (409).
+     */
+    setWorkspace(linkId: string, orgId: string): Promise<SurfaceLink>;
     /** My unread nudge on an active link. `surface.link_gone` (404). */
     setNudge(linkId: string, input: Partial<SurfaceNudge>): Promise<SurfaceNudge>;
-    /** Chooses my PIN (ADR 0226), replacing any. `surface.pin_shape` (400), `surface.link_gone` (404), `rate_limited`. */
-    setPin(linkId: string, pin: string): Promise<void>;
     /** "Not you? Unlink it" from the "linked" email: no session needed. `surface.undo_gone` (404), `rate_limited` (429). */
     undo(token: string): Promise<{ unlinked: boolean; surface: string; display: string | null }>;
-    /**
-     * A page the surface linked to (ADR 0226), no session needed: the first open binds it to this browser.
-     * `surface.page_gone` (404), `surface.page_elsewhere` (403), `rate_limited` (429).
-     */
-    openPage(token: string): Promise<SurfacePage>;
-    /**
-     * Approve (with the PIN; choosing it only where `pin.canChoose`) or refuse the page's action. `surface.pin_unset`
-     * (409), `surface.pin_wrong` (403, `left`), `surface.pin_locked` (429, `until`), `surface.pin_shape` (400), and
-     * `openPage`'s.
-     */
-    decidePage(token: string, decision: "approve" | "refuse", pin?: string): Promise<SurfacePage>;
-    /** Emails a link to choose the PIN. `surface.email_unverified` (403), `rate_limited` (429). */
-    emailPin(token: string): Promise<void>;
-    /** The emailed link chooses the PIN. `surface.pin_shape` (400), `surface.pin_reset_gone` (404). */
-    pinFromEmail(token: string, pin: string): Promise<{ surface: string }>;
   };
   /** Where my pushes go: phones (ADR 0035) and browsers (ADR 0071). Per person, not per organization. */
   push: {
@@ -742,6 +751,12 @@ export interface ApiClient {
       plan?: string,
     ): Promise<{ url: string; expiresAt: string }>;
     /**
+     * The sealed address of what the billing service takes off the workspace's plans for you (owners and admins; ADR
+     * 0079): the browser reads it with its own cookies, adding `locale`, within 5 minutes. `billing.off` 404 on a
+     * server without billing.
+     */
+    billingOffer(orgId: string): Promise<{ url: string; expiresAt: string }>;
+    /**
      * Its payer moves the workspace's plan to `to`, another workspace where they manage billing that has no plan in
      * force (ADR 0079): the billing service moves it within a minute. `billing.off` 404 on a server without billing.
      */
@@ -870,6 +885,8 @@ export interface ApiClient {
     list(orgId: string): Promise<Agent[]>;
     /** Its month by account and day, and the account it thinks with now (ADR 0063). */
     planUsage(orgId: string, agentId: string): Promise<AgentPlanUsage>;
+    /** Its last seven days against its usual week (its owner or an admin). */
+    performance(orgId: string, agentId: string): Promise<AgentPerformance>;
     /** The agents as a team: grouped by person, with who consulted whom in the last day. */
     team(orgId: string): Promise<Team>;
     /**
@@ -1200,6 +1217,8 @@ export interface ApiClient {
          * another file or another conversation.
          */
         liveRef?: LiveRefInput;
+        /** "Citar": the passages quoted in `body`, in order, each with its message or file. Stored as `meta.quotes`. */
+        quotes?: { text: string; messageId?: string; artifactId?: string }[];
       },
     ): Promise<Message>;
     reactions(orgId: string, messageId: string): Promise<ReactionCount[]>;
@@ -1327,9 +1346,15 @@ export interface ApiClient {
      * The server's owner: this server's page that sends the manifest to GitHub, to open. `handover`: it opens in a
      * browser without this session (the desktop app, the phone), so it carries a one-time sign-in.
      */
-    startManifest(returnTo: string, handover?: boolean): Promise<string>;
+    startManifest(returnTo: string, handover?: boolean, owner?: { org?: string; name?: string }): Promise<string>;
+    /** This server's page that sends the person to GitHub to link their GitHub account through the app. */
+    startLink(returnTo: string, handover?: boolean): Promise<string>;
+    /** "This wasn't me" from the "linked" email, by its token; works signed out. */
+    undoLink(token: string): Promise<{ unlinked: boolean; login: string }>;
     /** The server's owner: removes the app made from Settings. */
     removeSettings(): Promise<GitHubAppSetup>;
+    /** The server's owner: this server's callback URL was added in the app's settings on GitHub. */
+    addCallback(): Promise<GitHubAppSetup>;
     /** Repositories the organization's GitHub reaches, by account. */
     repositories(orgId: string): Promise<GitHubRepositories>;
     /** The organizations the GitHub connection reaches now, and GitHub's page to grant more (admins). */
@@ -1518,6 +1543,8 @@ export interface ApiClient {
     moveAccountInOrder(orgId: string, accountId: string, index: number): Promise<AccountOrderGroup>;
     /** Its owner names it (1 to 40 characters). */
     renameAccount(orgId: string, machineId: string, accountId: string, label: string): Promise<MachineAccount>;
+    /** Whoever manages it lifts its provider's hold (`MachineAccount.hold`): the next turn tries it again. */
+    retryAccount(orgId: string, machineId: string, accountId: string): Promise<MachineAccount>;
     /** Its owner (or whoever connected the computer) disconnects it; the computer signs it out and deletes it. */
     removeAccount(orgId: string, machineId: string, accountId: string): Promise<void>;
     /**
@@ -1755,6 +1782,8 @@ export interface ApiClient {
     answer(orgId: string, questionId: string, input: { choice?: string; text?: string }): Promise<AgentQuestion>;
     /** Skips it: the agent goes on without an answer. */
     dismiss(orgId: string, questionId: string): Promise<AgentQuestion>;
+    /** Shares the person's location once, for a location question (`kind: "location"`): the agent continues. */
+    shareLocation(orgId: string, questionId: string, input: SharedLocationInput): Promise<AgentQuestion>;
   };
   /** Secrets agents ask for (ADR 0027): only the person asked answers; the value goes sealed. */
   secrets: {
@@ -2352,8 +2381,8 @@ export interface ApiClient {
   reads?: {
     mute(orgId: string, channelId: string, muted: boolean): Promise<void>;
     markThreadRead(orgId: string, threadId: string): Promise<void>;
-    /** How many threads I follow have a reply I haven't read (at most 100). */
-    unreadThreads(orgId: string): Promise<number>;
+    /** How many threads I follow have a reply I haven't read, and how many wait on me (at most 100 each). */
+    unreadThreads(orgId: string): Promise<UnreadThreads>;
     /** "Marcar tudo como lido" on Threads: every thread that count counts, read now; how many it read. */
     markAllThreadsRead?(orgId: string): Promise<number>;
     /** The tasks whose conversation has a reply I haven't read, with the ones that mention me (ADR 0145). */
@@ -2560,6 +2589,14 @@ export interface ApiClient {
   gifs?: {
     /** Free text (`q`), a category, or neither (what is trending), at the workspace's rating. */
     search(orgId: string, query: GifQuery): Promise<GifPage>;
+  };
+  /**
+   * Link previews (ADR 0278): what a page says about itself, read by our server for the card under an address in a
+   * message (`messageId`). Every member; rate limited per person (429). `preview` null: nothing to show, or an address
+   * an agent made up.
+   */
+  links?: {
+    preview(orgId: string, url: string, messageId: string): Promise<{ preview: LinkPreview | null }>;
   };
   /**
    * AI apps (ADR 0119): the consent page an app's sign-in opens (`/autorizar?req=`), and Settings → AI apps. A
