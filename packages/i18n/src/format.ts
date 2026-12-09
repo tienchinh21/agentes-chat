@@ -35,6 +35,7 @@ const LIST_WORDS: Record<AppLocale, readonly [string, string, string, string, st
   tr: [", ", " ve ", " ve ", " veya ", " veya "],
   pl: [", ", " i ", " i ", " lub ", " lub "],
   ru: [", ", " и ", " и ", " или ", " или "],
+  vi: [", ", " và ", " và ", " hoặc ", " hoặc "],
 };
 
 /** A list in pieces, as Intl.ListFormat's `formatToParts` gives it: each item an element, the words between literals. */
@@ -234,6 +235,15 @@ export const formatPhone = (value: string) => printPhone(value, false);
  * phone number comes back as given, unmasked: the caller masks it some other way.
  */
 export const maskPhone = (value: string) => printPhone(value, true);
+
+/**
+ * "a•••@example.com": the first character of an address's name, dots, and its domain whole, so a person tells their
+ * own addresses apart where none may be spelled out. A value that isn't an address comes back as dots alone.
+ */
+export const maskEmail = (value: string) => {
+  const at = value.lastIndexOf("@");
+  return at > 0 ? `${[...value][0]}•••${value.slice(at)}` : "•••";
+};
 
 /**
  * The app's own starter names (`newAgent.roles.*.agent`, the onboarding's work agents) that are feminine without ending
