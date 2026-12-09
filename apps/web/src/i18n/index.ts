@@ -7,7 +7,6 @@ import {
   DEFAULT_LOCALE,
   isAppLocale,
   LOCALE_CODES,
-  localeInfo,
   readyLocales,
 } from "@agenteschat/i18n/locale";
 import i18n, { type i18n as I18n, type InitOptions } from "i18next";

@@ -238,6 +238,7 @@ const RELATIVE_DAYS: Record<AppLocale, readonly [string, string, string]> = {
   tr: ["dün", "bugün", "yarın"],
   pl: ["wczoraj", "dzisiaj", "jutro"],
   ru: ["вчера", "сегодня", "завтра"],
+  vi: ["Hôm qua", "Hôm nay", "Ngày mai"],
 };
 
 const relativeFormats = new Map<string, Intl.RelativeTimeFormat>();
