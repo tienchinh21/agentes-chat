@@ -2850,6 +2850,76 @@
       "when": 1796717460353,
       "tag": "0411_agent_plugins",
       "breakpoints": true
+    },
+    {
+      "idx": 412,
+      "version": "7",
+      "when": 1796775366121,
+      "tag": "0412_approval_decided_via_app",
+      "breakpoints": true
+    },
+    {
+      "idx": 413,
+      "version": "7",
+      "when": 1796785366121,
+      "tag": "0413_video_generation",
+      "breakpoints": true
+    },
+    {
+      "idx": 414,
+      "version": "7",
+      "when": 1796833998299,
+      "tag": "0414_codex_credits_switch",
+      "breakpoints": true
+    },
+    {
+      "idx": 415,
+      "version": "7",
+      "when": 1796843998299,
+      "tag": "0415_custom_tools_level_on_arrival",
+      "breakpoints": true
+    },
+    {
+      "idx": 416,
+      "version": "7",
+      "when": 1796853998299,
+      "tag": "0416_secret_request_vault",
+      "breakpoints": true
+    },
+    {
+      "idx": 417,
+      "version": "7",
+      "when": 1796863998299,
+      "tag": "0417_agent_pictures",
+      "breakpoints": true
+    },
+    {
+      "idx": 418,
+      "version": "7",
+      "when": 1796873998299,
+      "tag": "0418_widget_grid_sizes",
+      "breakpoints": true
+    },
+    {
+      "idx": 419,
+      "version": "7",
+      "when": 1796905002114,
+      "tag": "0419_trusted_webhook_routines",
+      "breakpoints": true
+    },
+    {
+      "idx": 420,
+      "version": "7",
+      "when": 1796914405746,
+      "tag": "0420_egress_stalled_at",
+      "breakpoints": true
+    },
+    {
+      "idx": 421,
+      "version": "7",
+      "when": 1796921927797,
+      "tag": "0421_search_fold",
+      "breakpoints": true
     }
   ]
 }

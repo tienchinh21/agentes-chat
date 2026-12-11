@@ -411,11 +411,12 @@ export {
   ListRow,
   type ListRowProps,
   Meter,
+  Notice,
   OptionCard,
   Steps,
   settleOnNextFrame,
 } from "./components/Surfaces";
-export { type TabItem, TabPanel, Tabs } from "./components/Tabs";
+export { type TabItem, TabPanel, Tabs, type TabsMore } from "./components/Tabs";
 export { normalizeTime, TimeSelect, type TimeSelectProps, timeOptions } from "./components/TimeSelect";
 export { TimezoneSelect, type TimezoneSelectLabels, type TimezoneSelectProps } from "./components/TimezoneSelect";
 export { TIP_HOLD_MS, Tip, type TipProps } from "./components/Tip";
@@ -436,9 +437,7 @@ export {
   Toolbar,
 } from "./components/Toolbar";
 export {
-  AskPixels,
   HappyAgent,
-  SuggestSpark,
   TOOL_LEVEL_ORDER,
   ToolLevelBar,
   type ToolLevelKind,
@@ -500,6 +499,7 @@ export {
   type TextEdit,
   wrapSelection,
 } from "./format";
+export { useCentreCurrent } from "./hooks/useCentreCurrent";
 export { useDarkTheme } from "./hooks/useDarkTheme";
 export { DAWN_MS, useDawn } from "./hooks/useDawn";
 export { useDragScroll } from "./hooks/useDragScroll";
@@ -580,7 +580,7 @@ export {
 } from "./sky/engine";
 export { FORMING_LOOP_S, formingField } from "./sky/forming";
 export { selectionSkyUrl } from "./sky/selection";
-export { teamSky } from "./sky/team";
+export { teamGround, teamSky } from "./sky/team";
 export {
   agentTones,
   EYE,
@@ -651,4 +651,4 @@ export {
   type WidgetCardProps,
   type WidgetOrganize,
 } from "./widgets/WidgetCard";
-export { WidgetGlyph } from "./widgets/WidgetGlyph";
+export { WidgetGlyph, WidgetSizeGlyph } from "./widgets/WidgetGlyph";
