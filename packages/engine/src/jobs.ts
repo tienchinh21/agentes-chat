@@ -115,6 +115,7 @@ import { onMissionTaskEnded, syncMissionFiles } from "./mission-sync";
 import { afterMachineTaskEnded, afterMissionRunEnded, startQueuedMissionTasks } from "./mission-worktree";
 import { type MissionDeps, missionOfThread, missionRole, reactivateMission } from "./missions";
 import { KEEP_GOING_JOB, keepMissionGoing, type MissionEngine } from "./missions-engine";
+import { NO_INTERNET_NOTICE_JOB, noticeAgentsNoInternet } from "./no-internet-notice";
 import { notifyMessage } from "./notification-producers";
 import { ORG_FILES_PURGE_ATTEMPTS, ORG_FILES_PURGE_JOB, USER_FILES_PURGE_JOB } from "./organizations";
 import { outOfOfficeIds } from "./out-of-office";
@@ -154,12 +155,19 @@ import type { SiteIcons } from "./site-icons";
 import { describeSkill, SKILL_DESCRIBE_JOB } from "./skill-library";
 import { runSkillUpdates, SKILL_UPDATES_JOB } from "./skill-updates";
 import type { SkillDeps } from "./skills";
-import { FIRST_DELIVERY_JOB, TEAM_HELLO_JOB } from "./standing";
+import { FIRST_DELIVERY_JOB, SURFACE_PLAN_JOB, TEAM_HELLO_JOB } from "./standing";
 import { ROUTE_RELEASED_JOB } from "./steering";
 import { purgeOrgFiles, purgeUserFiles, runMigration, type StorageDeps } from "./storage";
 import { postStretchCard, STRETCH_JOB, type StretchHold } from "./stretch";
 import { forgetReplyWords } from "./support-requests";
-import { fallBack, queueSurfaceDelivery, SURFACE_FALLBACK_JOB } from "./surfaces/deliveries";
+import {
+  fallBack,
+  queueSurfaceDelivery,
+  SURFACE_ANSWER_JOB,
+  SURFACE_FALLBACK_JOB,
+  surfaceAnswerKept,
+  surfacePlanStarted,
+} from "./surfaces/deliveries";
 import { sayTeamHello } from "./team-templates";
 import {
   postTeamWeek,
@@ -172,6 +180,7 @@ import { createWeekLeadWriter } from "./team-week-lead";
 import { isAgentesCloud } from "./telemetry";
 import { assessThread } from "./thread-assess";
 import { runVaultSync, VAULT_SYNC_JOB, type VaultDeps } from "./vault";
+import { videoJobHandlers } from "./videos";
 import { transcribeVoiceClip, VOICE_JOB, type VoiceDeps } from "./voice";
 import { saveWaitlistContact } from "./waitlist";
 import { CHANNEL_LEAD_JOB, checkInWork, followUpWork, WORK_CHECK_IN_JOB, WORK_FOLLOW_UP_JOB } from "./works";
@@ -1176,6 +1185,15 @@ export function createJobHandlers(deps: JobDeps): JobHandlers {
     [FIRST_DELIVERY_JOB]: async (job) => {
       await fireFirstDeliveries(deps, orgOf(job));
     },
+    // A billing hold lifted: the outside chat hears it and its kept messages are answered (ADR 0187 §11).
+    [SURFACE_PLAN_JOB]: async (job) => {
+      await surfacePlanStarted({ ...deps, router: messageRouter(deps) }, orgOf(job), job.payload.first === true);
+    },
+    // A connect page of the outside chat connected an AI: the message its no-AI card kept is answered there.
+    [SURFACE_ANSWER_JOB]: async (job) => {
+      const { linkId, userId, cardId } = job.payload as { linkId: string; userId: string; cardId: string };
+      await surfaceAnswerKept({ ...deps, router: messageRouter(deps) }, orgOf(job), { linkId, userId, cardId });
+    },
     [FEEDBACK_JOB]: async (job) => {
       if (isFeedbackRelay((job.payload.feedback as Feedback | undefined)?.to)) {
         await relayQueuedFeedback(deps.feedbackFetch ?? fetch, job.payload, deps.feedbackBlobs);
@@ -1289,6 +1307,16 @@ export function createJobHandlers(deps: JobDeps): JobHandlers {
       // A job queued with `stage: "email"` before computer notices stopped mailing is one more "down" check.
       await noticeComputerDown({ db: deps.db, pubsub: deps.pubsub }, String(job.payload.machineId));
     },
+    // A run still waits on a computer's internet a while later: who can fix it hears it (ADR 0237).
+    [NO_INTERNET_NOTICE_JOB]: async (job) => {
+      if (!job.orgId) return;
+      await noticeAgentsNoInternet(
+        { db: deps.db, pubsub: deps.pubsub },
+        job.orgId,
+        String(job.payload.machineId),
+        String(job.payload.key),
+      );
+    },
     // A computer in standby wanted awake a grace ago: still asleep, people see it down (ADR 0161).
     [WAKE_OVERDUE_JOB]: async (job) => {
       await wakeOverdue({ db: deps.db, pubsub: deps.pubsub }, String(job.payload.machineId));
@@ -1346,6 +1374,14 @@ export function createJobHandlers(deps: JobDeps): JobHandlers {
     ...liveJobHandlers({ artifacts: deps.artifacts, pubsub: deps.pubsub, log: deps.log }),
     // Pictures asked for on a canvas (ADR 0197): made through the gateway, placed where their placeholders wait.
     ...liveImageJobHandlers({ artifacts: deps.artifacts, live: deps.live, gateway: deps.gateway, log: deps.log }),
+    // Clips agents asked for (ADR 0293): their provider asked after them until they are posted or failed.
+    ...videoJobHandlers({
+      db: deps.db,
+      artifacts: deps.artifacts,
+      gateway: deps.gateway,
+      pubsub: deps.pubsub,
+      log: deps.log,
+    }),
     // A person's monthly AI limit neared or reached (ADR 0141): the person hears 80%, who decides hears 100%.
     [PERSON_LIMIT_JOB]: async (job) => {
       await notifyPersonLimit({ db: deps.db, pubsub: deps.pubsub }, orgOf(job), {
