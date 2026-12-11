@@ -697,6 +697,15 @@
       "ownerWaitsLead": "Mở this server's owner link (it ends in /owner#claim=…), on this computer or on your phone.",
       "noPassword": "Tài khoản này đăng nhập từ ứng dụng agentes.chat.",
       "noPasswordLead": "Trên máy tính chạy máy chủ này, hãy mở ứng dụng và chọn Thêm mật khẩu trong Cài đặt › Tài khoản của bạn.",
+      "noPasswordEmail": "Tài khoản này chưa có mật khẩu.",
+      "noPasswordEmailLead": "Tôi sẽ gửi mã đăng nhập qua email cho bạn.",
+      "sendCode": "Gửi mã",
+      "codeInstead": "Thay vào đó, gửi mã qua email",
+      "emailCode": "Nhập mã tôi đã gửi qua email.",
+      "emailCodeLead": "Mã có 6 chữ số và dùng được trong 10 phút. Sau một phút không thấy? Hãy kiểm tra thư rác.",
+      "emailCodeLabel": "Mã từ email",
+      "resendCode": "Gửi mã khác",
+      "codeResent": "Đã gửi mã khác. Hãy kiểm tra lại email.",
       "backToSignIn": "Quay lại đăng nhập",
       "backToAccount": "Quay lại {{name}}",
       "toAuthorizeApp": "Để kết nối ứng dụng với agentes.chat."
@@ -767,8 +776,8 @@
       "done": "Đã lưu mật khẩu mới.",
       "doneLead": "Các phiên đăng nhập khác của bạn đã được đăng xuất.",
       "expired": "Liên kết này đã hết hạn.",
-      "expiredLead": "Liên kết có hiệu lực trong 1 giờ.",
-      "askAgain": "Hỏi for another link"
+      "askAgain": "Hỏi for another link",
+      "expiredLead": "Liên kết có hiệu lực trong 1 giờ."
     },
     "owner": {
       "title": "Thiết lập máy chủ này",
@@ -793,7 +802,6 @@
     "signedInAs": "Bạn đang đăng nhập bằng {{email}}.",
     "wrongAccount": "This invitation was sent to {{email}}. Đăng xuất and sign in with that email to accept it.",
     "expiredTitle": "Lời mời này đã hết hạn",
-    "expiredText": "Lời mời có hiệu lực trong 7 ngày.",
     "askNew": "Hỏi for a new invitation",
     "askedNew": "Đã gửi yêu cầu",
     "askNewFailed": "Chúng tôi không hỏi được từ đây. Ai đó có thể đã hủy liên kết này hoặc gửi lời mời mới hơn. Tìm email mời mới nhất, hoặc hỏi người đã mời bạn.",
@@ -820,7 +828,6 @@
     "switch": "Đăng nhập as {{email}}",
     "fullTitle": "{{org}} hiện đã hết chỗ.",
     "fullLead": "Lời mời của bạn vẫn còn hiệu lực. Hãy nhờ người mời mở thêm chỗ rồi tham gia qua chính liên kết này.",
-    "fullFine": "Chưa có tài khoản nào được tạo. Bạn không cần làm gì cho đến khi có chỗ trống.",
     "usedTitle": "Bạn đã ở trong {{org}} rồi.",
     "usedLead": "Lời mời này đã được dùng vào {{date}}. Chỉ cần mở lên.",
     "open": "Mở {{org}}",
@@ -922,7 +929,9 @@
       "openPersonal": "Mở",
       "approvedInPersonal": "Đã phê duyệt. Bạn đã vào.",
       "deniedTextPersonal": "Nếu bạn cho rằng đây là nhầm lẫn, hãy nhờ người đã gửi liên kết mời lại bạn."
-    }
+    },
+    "expiredText": "Lời mời có hiệu lực trong 7 ngày.",
+    "fullFine": "Chưa có tài khoản nào được tạo. Bạn không cần làm gì cho đến khi có chỗ trống."
   },
   "onboarding": {
     "deleteLink": "Xóa không gian làm việc này",
@@ -1378,7 +1387,7 @@
       "fileLabel": "Tệp cần nhập",
       "folderLabel": "Thư mục cần nhập",
       "paste": "Hoặc dán liên kết GitHub hay câu trả lời của ứng dụng kia",
-      "pastePlaceholder": "https://github.com/… hoặc JSON từ câu trả lời",
+      "pastePlaceholder": "https://github.com/… hoặc JSON",
       "readPasted": "Đọc",
       "privacy": "Đọc ngay trong trình duyệt của bạn. Các tệp khóa và đăng nhập không bao giờ bị mở.",
       "privacyLabel": "Quyền riêng tư",
@@ -2801,17 +2810,21 @@
     "view": {
       "title": {
         "screen": "Màn hình của {{name}}",
-        "board": "Nhiệm vụ"
+        "board": "Nhiệm vụ",
+        "plan": "Gói cho {{org}}",
+        "secret": "Nhập {{title}} riêng tư",
+        "connect": "Kết nối {{name}}",
+        "approval": "Chấp thuận hoặc từ chối: {{title}}",
+        "approvalSealed": "Chấp thuận hoặc từ chối yêu cầu"
       },
-      "closes": "Đóng lúc {{time}}",
+      "closes": "Hoạt động đến {{when}}",
       "opening": "Đang mở trang",
       "gone": {
         "title": "Liên kết này đã hết hạn",
         "lead": "Liên kết chỉ mở được một lần, trong vòng 10 phút. Hãy yêu cầu liên kết mới trong chat."
       },
-      "opened": {
-        "title": "Liên kết này đã được mở rồi",
-        "lead": "Liên kết chỉ mở được một lần. Hãy yêu cầu liên kết mới trong chat."
+      "done": {
+        "title": "Việc này đã được thực hiện ở đây rồi"
       },
       "closed": {
         "title": "Trang này đã đóng",
@@ -2826,9 +2839,69 @@
       "task": {
         "all": "Tất cả nhiệm vụ"
       },
+      "plan": {
+        "lead": "Chọn gói cho {{org}}. Bạn thanh toán trên trang thanh toán của chúng tôi rồi quay lại đây.",
+        "choose": "Chọn gói",
+        "paid": {
+          "title": "Đã nhận thanh toán",
+          "waiting": "Đang khởi động {{org}}",
+          "ready": "{{org}} đã sẵn sàng. Tôi sẽ trả lời bạn trong {{surface}}."
+        },
+        "back": "Quay lại {{surface}}",
+        "has": "{{org}} đã có gói.",
+        "paidNoSession": "Đã nhận thanh toán. Bạn có thể quay lại cuộc trò chuyện."
+      },
+      "secret": {
+        "lead": {
+          "vault": "Nó đi thẳng vào Vault, không bao giờ qua cuộc trò chuyện. Các agent dùng nó mà không thấy.",
+          "request": "{{agent}} đã yêu cầu. Nó được gửi thẳng đến máy của agent, không qua cuộc trò chuyện."
+        },
+        "usedBy": "Được dùng bởi {{agents}}",
+        "replaces": "Giá trị này thay thế giá trị đã có trong Vault. Quyền sử dụng vẫn giữ nguyên.",
+        "scope": {
+          "personal": "Chỉ tôi",
+          "team": "Nhóm của tôi"
+        },
+        "keep": "Lưu cả vào Vault",
+        "save": "Lưu",
+        "send": "Gửi",
+        "notNow": "Để sau",
+        "done": {
+          "saved": "Đã lưu vào Vault",
+          "sent": "Đã gửi đến {{agent}}",
+          "notSaved": "Không lưu được vào Vault."
+        },
+        "back": "Quay lại {{surface}}"
+      },
+      "connected": {
+        "lead": "Bạn có thể quay lại cuộc trò chuyện ngay."
+      },
+      "connectAi": {
+        "lead": "Đăng nhập bằng gói AI của bạn hoặc thêm khóa API.",
+        "forAgents": "{{agents}} sẽ dùng nó để suy nghĩ. Đăng nhập bằng gói AI của bạn hoặc thêm khóa API."
+      },
+      "connect": {
+        "lead": {
+          "personal": "Kết nối riêng của bạn. Các agent dùng khi bạn yêu cầu.",
+          "team": "Dành cho cả nhóm. Các agent dùng trong phạm vi quyền của chúng."
+        },
+        "signIn": "Đăng nhập vào {{name}}",
+        "failed": "Đăng nhập vào {{name}} chưa hoàn tất. Hãy thử lại.",
+        "notYet": "{{name}} chưa được kết nối. Hãy thử lại.",
+        "database": {
+          "empty": "Hãy dán chuỗi kết nối trước."
+        }
+      },
+      "approval": {
+        "lead": "Một agent đang chờ bạn trả lời"
+      },
       "screen": {
         "hint": "Kéo để di chuyển. Chạm để nhấp. Giữ để kéo. Hai ngón tay để cuộn.",
         "pasteFailed": "Không đọc được nội dung bạn đã sao chép. Hãy dán vào ô nhập."
+      },
+      "opened": {
+        "title": "Liên kết này đã được mở rồi",
+        "lead": "Liên kết chỉ mở được một lần. Hãy yêu cầu liên kết mới trong chat."
       }
     },
     "link": {
@@ -3366,6 +3439,8 @@
     "outage_other": "{{names}}: AI không trả lời · tự động thử lại",
     "queued_other": "{{names}} đang trong hàng",
     "away_other": "{{names}} đang chờ máy tính",
+    "offline_other": "{{names}} không có internet · sẽ trả lời khi có lại",
+    "reconnecting_other": "{{names}} đang kết nối lại · sẽ trả lời khi có kết nối",
     "plan_other": "{{names}} đang chờ gói",
     "budget_other": "{{names}} sẽ trả lời khi ngân sách được làm mới",
     "line_other": "{{names}} sẽ bắt đầu khi công việc khác kết thúc",
@@ -3380,6 +3455,8 @@
       "outage": "AI không trả lời · tự động thử lại",
       "queued": "Đang chờ",
       "away": "Đang chờ máy tính",
+      "offline": "Không có internet · sẽ trả lời khi có lại",
+      "reconnecting": "Đang kết nối lại · sẽ trả lời khi kết nối trở lại",
       "plan": "Đang chờ gói",
       "budget": "Trả lời khi ngân sách được làm mới",
       "line": "Bắt đầu khi công việc khác kết thúc",
@@ -3619,7 +3696,12 @@
       "look": "Giao diện",
       "group": "Phòng ban",
       "reports_to": "Reports đến",
-      "skill": "Kỹ năng {{name}}"
+      "skill": "Kỹ năng {{name}}",
+      "handle": "Trong chat",
+      "owner_role": "Chủ sở hữu",
+      "editors": "Ai có thể chỉnh sửa",
+      "media_replies": "GIF và nhãn dán",
+      "learns_skills": "Tự học"
     },
     "value": {
       "lookDefault": "Giao diện mặc định",
@@ -3729,6 +3811,7 @@
       "set_agent_approvals_level": "Đặt phê duyệt của <b>{{agent}}</b> thành <b>{{level}}</b>",
       "set_agent_approvals_level_workspace": "Cho <b>{{agent}}</b> tuân theo phê duyệt của không gian làm việc",
       "approve_always": "Luôn phê duyệt <b>{{actions}}</b> cho <b>{{agent}}</b>",
+      "approve_always_off": "Hỏi lại trước khi <b>{{actions}}</b> cho <b>{{agent}}</b>",
       "invite_people": "Invite <b>{{emails}}</b> đến the workspace.",
       "invite_roles_other": "Với vai trò {{roles}}.",
       "invite_people_sent_other": "Invitations sent đến <b>{{emails}}</b>.",
@@ -3738,7 +3821,85 @@
       "kpiWidget": "{{name}}, từ tiện ích {{source}}",
       "kpiRoutine": "{{name}}, từ báo cáo của {{source}}",
       "kpiDatabase": "{{name}}, từ truy vấn trên {{source}}",
-      "kpiLower": "thấp hơn là tốt hơn"
+      "kpiLower": "thấp hơn là tốt hơn",
+      "department": "Thay đổi phòng ban <b>{{name}}</b>",
+      "department_create": "Tạo phòng ban <b>{{name}}</b>",
+      "department_delete": "Xóa vĩnh viễn phòng ban <b>{{name}}</b>",
+      "duplicate_channel": "Nhân bản <b>#{{channel}}</b>, không kèm tin nhắn",
+      "my_channel_join": "Tham gia <b>#{{channel}}</b>",
+      "my_channel_leave": "Rời <b>#{{channel}}</b>",
+      "my_channel_mute": "Tắt thông báo <b>#{{channel}}</b>",
+      "my_channel_unmute": "Bật thông báo <b>#{{channel}}</b>",
+      "my_channel_pin": "Ghim tin nhắn trong <b>#{{channel}}</b>",
+      "my_channel_unpin": "Bỏ ghim tin nhắn trong <b>#{{channel}}</b>",
+      "follow_thread_on": "Theo dõi chuỗi",
+      "follow_thread_off": "Ngừng theo dõi chuỗi",
+      "routine_run_duplicate": "Nhân bản quy trình <b>{{name}}</b>",
+      "routine_run_stop": "Dừng việc quy trình <b>{{name}}</b> đang làm",
+      "routine_run_continue": "Cho quy trình <b>{{name}}</b> tiếp tục",
+      "routine_run_take_over": "Tiếp quản quy trình <b>{{name}}</b>",
+      "routine_webhook_new_address": "Cấp địa chỉ mới cho quy trình <b>{{name}}</b> và ngừng địa chỉ cũ",
+      "routine_webhook_signature_off": "Tắt chữ ký của quy trình <b>{{name}}</b>",
+      "routine_webhook_test": "Gửi lệnh gọi thử đến quy trình <b>{{name}}</b>",
+      "update_connection": "Đổi tên <b>{{name}}</b> thành <b>{{to}}</b>",
+      "update_connection_team": "Chuyển vĩnh viễn kết nối <b>{{name}}</b> của bạn sang nhóm",
+      "disconnect_connection": "Ngắt kết nối <b>{{name}}</b>",
+      "disconnect_mailbox": "Ngắt kết nối hộp thư <b>{{name}}</b>",
+      "disconnect_database": "Ngắt kết nối cơ sở dữ liệu <b>{{name}}</b>",
+      "set_connector_tools": "Thay đổi những gì agent có thể làm với <b>{{name}}</b>: {{tools}}",
+      "mailbox": "Thay đổi hộp thư <b>{{name}}</b>",
+      "database": "Thay đổi cơ sở dữ liệu <b>{{name}}</b>",
+      "browser_profile_rename": "Đổi tên hồ sơ trình duyệt <b>{{name}}</b>",
+      "browser_profile_agents": "Thay đổi agent sử dụng hồ sơ trình duyệt <b>{{name}}</b>",
+      "browser_profile_delete": "Xóa vĩnh viễn hồ sơ trình duyệt <b>{{name}}</b>",
+      "integration_app_rename": "Đổi tên ứng dụng <b>{{name}}</b>",
+      "integration_app_delete": "Xóa vĩnh viễn ứng dụng <b>{{name}}</b>, tin nhắn vẫn được giữ",
+      "remove_oauth_client": "Xóa OAuth client của không gian làm việc cho <b>{{name}}</b>",
+      "ai_key": "Đặt <b>{{name}}</b> làm khóa mặc định của không gian làm việc",
+      "plan_settings_serves_everyone": "Cho mọi người trong không gian làm việc dùng gói <b>{{name}}</b> của bạn",
+      "plan_settings_serves_owner": "Giữ gói <b>{{name}}</b> của bạn chỉ cho riêng bạn",
+      "plan_settings_take_back": "Thu hồi gói <b>{{name}}</b> của bạn khỏi agent của người khác",
+      "plan_settings_release": "Gỡ các agent khỏi gói <b>{{name}}</b> của bạn",
+      "plan_settings_fallback_on": "Cho agent tiếp tục bằng khóa của không gian làm việc khi gói của chúng đạt giới hạn",
+      "plan_settings_fallback_off": "Dừng agent khi gói của chúng đạt giới hạn, không dùng khóa của không gian làm việc",
+      "approval_cancel": "Thu hồi phê duyệt <b>{{tool}}</b>",
+      "approval_run_now": "Chạy <b>{{tool}}</b> ngay, trước lượt của nó",
+      "my_cover": "Cho <b>{{name}}</b> phê duyệt thay bạn",
+      "my_cover_end": "Không để ai phê duyệt thay bạn",
+      "right_hand_approvals": "Thay đổi những gì tôi tạo và điều chỉnh thay bạn",
+      "right_hand_approvals_off": "Dừng việc tôi tạo và chỉnh sửa agent cho bạn",
+      "invite_link_renew": "Gia hạn liên kết mời thêm 30 ngày",
+      "invite_link_off": "Tắt liên kết mời",
+      "suggest_person": "Đề xuất mời <b>{{email}}</b>",
+      "suggest_person_cancel": "Rút lại đề xuất mời <b>{{email}}</b>",
+      "workspace_accent": "Đặt màu nhấn của không gian làm việc thành <b>{{color}}</b>",
+      "workspace_accent_default": "Đặt màu nhấn của không gian làm việc về mặc định",
+      "usage_limits": "Thay đổi giới hạn chi tiêu AI hàng tháng của mọi người",
+      "sandbox_settings": "Thay đổi sandbox mã của không gian làm việc",
+      "computer_rename": "Đổi tên máy tính <b>{{name}}</b>",
+      "computer_pause": "Tạm dừng máy tính <b>{{name}}</b>",
+      "computer_resume": "Tiếp tục máy tính <b>{{name}}</b>",
+      "computer_remove": "Xóa máy tính <b>{{name}}</b> khỏi không gian làm việc",
+      "set_my_profile": "Thay đổi hồ sơ của bạn",
+      "wiki_page_rename": "Đổi tên trang wiki <b>{{title}}</b>",
+      "wiki_page_move": "Chuyển trang wiki <b>{{title}}</b> sang thư mục khác",
+      "wiki_page_delete": "Chuyển trang wiki <b>{{title}}</b> vào thùng rác",
+      "wiki_page_restore": "Khôi phục trang wiki <b>{{title}}</b>",
+      "drive_file_rename": "Đổi tên tệp <b>{{title}}</b>",
+      "drive_file_delete": "Xóa tệp <b>{{title}}</b>",
+      "drive_file_restore": "Khôi phục tệp <b>{{title}}</b>",
+      "skill_admin_delete": "Xóa kỹ năng <b>{{name}}</b>",
+      "skill_admin_restore": "Khôi phục kỹ năng <b>{{name}}</b>",
+      "skill_admin_lock": "Khóa kỹ năng <b>{{name}}</b>",
+      "skill_admin_unlock": "Mở khóa kỹ năng <b>{{name}}</b>",
+      "skill_admin_auto_update_on": "Cho phép kỹ năng <b>{{name}}</b> tự cập nhật",
+      "skill_admin_auto_update_off": "Dừng việc kỹ năng <b>{{name}}</b> tự cập nhật",
+      "dashboard_delete": "Xóa vĩnh viễn bảng điều khiển <b>{{name}}</b> cùng các widget",
+      "dashboard_remove_widget": "Gỡ <b>{{widget}}</b> khỏi bảng điều khiển <b>{{name}}</b> cùng lịch sử của nó",
+      "delete_issue": "Xóa vĩnh viễn tác vụ <b>#{{number}} {{title}}</b> cùng cuộc trò chuyện của nó",
+      "calendar_event_create": "Tạo sự kiện <b>{{title}}</b> trên lịch của bạn",
+      "calendar_event_update": "Thay đổi sự kiện <b>{{title}}</b>",
+      "calendar_event_delete": "Xóa vĩnh viễn sự kiện <b>{{title}}</b>"
     },
     "newDot": "Mới",
     "composerHint": "không có gì thay đổi nếu không có bạn"
@@ -4314,7 +4475,7 @@
     },
     "never": {
       "title": "Không bao giờ hỏi",
-      "text": "Không bao giờ hỏi, kể cả khi gộp mã, triển khai, thanh toán và chạy quy trình.",
+      "text": "Không bao giờ hỏi, kể cả hợp nhất, triển khai và thanh toán. Một ngoại lệ: trong một lượt chạy do webhook của routine hoặc ứng dụng tích hợp khởi tạo, nó không chạy lệnh trên máy tính hoặc thay đổi các ứng dụng đã kết nối ngoài các hành động của chính routine, trừ khi webhook đến từ một trong các hệ thống của chính bạn.",
       "when": "Không bao giờ"
     },
     "change": "Đổi lúc cần hỏi",
@@ -4669,10 +4830,89 @@
       "changed_set_agent_approvals_level": "Đã đặt mức phê duyệt của <b>{{agent}}</b> thành <b>{{level}}</b>",
       "changed_set_agent_approvals_level_workspace": "<b>{{agent}}</b> lại tuân theo mức phê duyệt của không gian làm việc",
       "changed_approve_always": "<b>{{agent}}</b> thực hiện <b>{{actions}}</b> mà không cần hỏi",
+      "changed_approve_always_off": "<b>{{agent}}</b> sẽ hỏi lại trước khi <b>{{actions}}</b>",
       "changed_invite_people": "Đã mời <b>{{invited}}</b> vào không gian làm việc",
       "changed_remove_ai_key": "Đã xóa khóa API <b>{{name}}</b>",
       "changed_track_kpi": "Thẻ hàng tuần của bạn giờ đặt <b>{{names}}</b> lên đầu",
-      "changed_stop_kpi": "Đã ngừng theo dõi <b>{{name}}</b>"
+      "changed_stop_kpi": "Đã ngừng theo dõi <b>{{name}}</b>",
+      "changed_department": "Đã thay đổi phòng ban <b>{{name}}</b>",
+      "changed_department_create": "Đã tạo phòng ban <b>{{name}}</b>",
+      "changed_department_delete": "Đã xóa phòng ban <b>{{name}}</b>",
+      "changed_duplicate_channel": "Đã nhân bản <b>#{{channel}}</b>",
+      "changed_my_channel_join": "Đã thêm bạn vào <b>#{{channel}}</b>",
+      "changed_my_channel_leave": "Đã đưa bạn ra khỏi <b>#{{channel}}</b>",
+      "changed_my_channel_mute": "Đã tắt tiếng <b>#{{channel}}</b> cho bạn",
+      "changed_my_channel_unmute": "Đã bật tiếng <b>#{{channel}}</b> cho bạn",
+      "changed_my_channel_pin": "Đã ghim tin nhắn trong <b>#{{channel}}</b>",
+      "changed_my_channel_unpin": "Đã bỏ ghim tin nhắn trong <b>#{{channel}}</b>",
+      "changed_follow_thread_on": "Bạn hiện đang theo dõi chuỗi hội thoại",
+      "changed_follow_thread_off": "Bạn không còn theo dõi chuỗi hội thoại",
+      "changed_routine_run_duplicate": "Đã nhân bản quy trình thành <b>{{name}}</b>, đang tạm dừng",
+      "changed_routine_run_stop": "Đã dừng những gì quy trình <b>{{name}}</b> đang thực hiện",
+      "changed_routine_run_continue": "Cho quy trình <b>{{name}}</b> tiếp tục chạy",
+      "changed_routine_run_take_over": "Quy trình <b>{{name}}</b> giờ là của bạn",
+      "changed_routine_webhook_new_address": "Đã cấp địa chỉ mới cho quy trình <b>{{name}}</b>",
+      "changed_routine_webhook_signature_off": "Đã tắt chữ ký của quy trình <b>{{name}}</b>",
+      "changed_routine_webhook_test": "Đã gửi lệnh gọi thử đến quy trình <b>{{name}}</b>",
+      "changed_update_connection": "Đã đổi tên <b>{{name}}</b> thành <b>{{to}}</b>",
+      "changed_update_connection_team": "Đã chuyển kết nối <b>{{name}}</b> của bạn sang nhóm",
+      "changed_disconnect_connection": "Đã ngắt kết nối <b>{{name}}</b>",
+      "changed_disconnect_mailbox": "Đã ngắt kết nối hộp thư <b>{{name}}</b>",
+      "changed_disconnect_database": "Đã ngắt kết nối cơ sở dữ liệu <b>{{name}}</b>",
+      "changed_set_connector_tools": "Đã thay đổi những gì agent có thể làm với <b>{{name}}</b>: {{tools}}",
+      "changed_mailbox": "Đã thay đổi hộp thư <b>{{name}}</b>",
+      "changed_database": "Đã thay đổi cơ sở dữ liệu <b>{{name}}</b>",
+      "changed_browser_profile_rename": "Đã đổi tên hồ sơ trình duyệt <b>{{name}}</b>",
+      "changed_browser_profile_agents": "Đã thay đổi agent sử dụng hồ sơ trình duyệt <b>{{name}}</b>",
+      "changed_browser_profile_delete": "Đã xóa hồ sơ trình duyệt <b>{{name}}</b>",
+      "changed_integration_app_rename": "Đã đổi tên ứng dụng <b>{{name}}</b>",
+      "changed_integration_app_delete": "Đã xóa ứng dụng <b>{{name}}</b>",
+      "changed_remove_oauth_client": "Đã xóa OAuth client của không gian làm việc cho <b>{{name}}</b>",
+      "changed_ai_key": "Đã đặt <b>{{name}}</b> làm khóa mặc định của không gian làm việc",
+      "changed_plan_settings_serves_everyone": "Mọi người trong không gian làm việc giờ đều dùng gói <b>{{name}}</b> của bạn",
+      "changed_plan_settings_serves_owner": "Giờ chỉ bạn dùng gói <b>{{name}}</b> của mình",
+      "changed_plan_settings_take_back": "Đã thu hồi gói <b>{{name}}</b> của bạn khỏi agent của người khác",
+      "changed_plan_settings_release": "Đã gỡ agent khỏi gói <b>{{name}}</b> của bạn",
+      "changed_plan_settings_fallback_on": "Agent giờ tiếp tục bằng khóa của không gian làm việc khi gói của họ đạt giới hạn",
+      "changed_plan_settings_fallback_off": "Agent giờ dừng khi gói của họ đạt giới hạn",
+      "changed_approval_cancel": "Đã thu hồi phê duyệt của <b>{{tool}}</b>",
+      "changed_approval_run_now": "Đã chạy <b>{{tool}}</b> trước lượt của nó",
+      "changed_my_cover": "<b>{{name}}</b> giờ phê duyệt thay bạn",
+      "changed_my_cover_end": "Giờ không ai phê duyệt thay bạn",
+      "changed_right_hand_approvals": "Đã thay đổi những gì tôi tạo và điều chỉnh cho bạn",
+      "changed_right_hand_approvals_off": "Tôi không còn tạo hoặc điều chỉnh agent cho bạn",
+      "changed_invite_link_renew": "Đã gia hạn liên kết mời thêm 30 ngày",
+      "changed_invite_link_off": "Đã tắt liên kết mời",
+      "changed_suggest_person": "Đã gợi ý mời <b>{{email}}</b>",
+      "changed_suggest_person_cancel": "Đã rút lại gợi ý mời <b>{{email}}</b>",
+      "changed_workspace_accent": "Đã đặt màu nhấn của không gian làm việc thành <b>{{color}}</b>",
+      "changed_workspace_accent_default": "Màu nhấn của không gian làm việc đã trở lại mặc định",
+      "changed_usage_limits": "Đã thay đổi giới hạn chi tiêu AI hàng tháng của mọi người",
+      "changed_sandbox_settings": "Đã thay đổi sandbox mã của không gian làm việc",
+      "changed_computer_rename": "Đã đổi tên máy tính <b>{{name}}</b>",
+      "changed_computer_pause": "Đã tạm dừng máy tính <b>{{name}}</b>",
+      "changed_computer_resume": "Đã tiếp tục máy tính <b>{{name}}</b>",
+      "changed_computer_remove": "Đã xóa máy tính <b>{{name}}</b> khỏi không gian làm việc",
+      "changed_set_my_profile": "Đã thay đổi hồ sơ của bạn",
+      "changed_wiki_page_rename": "Đã đổi tên trang wiki <b>{{title}}</b>",
+      "changed_wiki_page_move": "Đã di chuyển trang wiki <b>{{title}}</b>",
+      "changed_wiki_page_delete": "Đã chuyển trang wiki <b>{{title}}</b> vào thùng rác",
+      "changed_wiki_page_restore": "Đã khôi phục trang wiki <b>{{title}}</b>",
+      "changed_drive_file_rename": "Đã đổi tên tệp <b>{{title}}</b>",
+      "changed_drive_file_delete": "Đã xóa tệp <b>{{title}}</b>",
+      "changed_drive_file_restore": "Đã khôi phục tệp <b>{{title}}</b>",
+      "changed_skill_admin_delete": "Đã xóa kỹ năng <b>{{name}}</b>",
+      "changed_skill_admin_restore": "Đã khôi phục kỹ năng <b>{{name}}</b>",
+      "changed_skill_admin_lock": "Đã khóa kỹ năng <b>{{name}}</b>",
+      "changed_skill_admin_unlock": "Đã mở khóa kỹ năng <b>{{name}}</b>",
+      "changed_skill_admin_auto_update_on": "Kỹ năng <b>{{name}}</b> giờ tự cập nhật",
+      "changed_skill_admin_auto_update_off": "Kỹ năng <b>{{name}}</b> không còn tự cập nhật",
+      "changed_dashboard_delete": "Đã xóa bảng điều khiển <b>{{name}}</b>",
+      "changed_dashboard_remove_widget": "Đã gỡ tiện ích khỏi bảng điều khiển <b>{{name}}</b>",
+      "changed_delete_issue": "Đã xóa nhiệm vụ <b>#{{number}} {{title}}</b>",
+      "changed_calendar_event_create": "Đã tạo sự kiện <b>{{title}}</b> trên lịch của bạn",
+      "changed_calendar_event_update": "Đã thay đổi sự kiện <b>{{title}}</b>",
+      "changed_calendar_event_delete": "Đã xóa sự kiện <b>{{title}}</b>"
     },
     "other": "Đã thực hiện một thay đổi",
     "copyWebhook": "Sao chép địa chỉ webhook",
@@ -5523,6 +5763,8 @@
     },
     "card": {
       "save": "Lưu vào Két bảo mật",
+      "already": "Đã có trong Vault. Chia sẻ với {{agent}}:",
+      "another": "Nhập một mục khác",
       "saveFor": "Lưu vào Vault cho {{agent}}",
       "saveText": "Lần sau các tác nhân sẽ dùng mà không cần hỏi bạn.",
       "scope": "Lưu dưới dạng",
@@ -5760,6 +6002,7 @@
     "outcomeRefusedByYouCovering": "Bạn đã từ chối thay cho {{for}}",
     "outcomeApprovedCoveringYou": "{{name}} đã phê duyệt thay cho bạn",
     "outcomeRefusedCoveringYou": "{{name}} đã từ chối thay cho bạn",
+    "outcomeViaApp": "{{outcome}} qua {{app}}",
     "refusedByYou": "Bạn đã từ chối · {{when}}",
     "expiresIn": "Hết hạn sau {{time}}",
     "expired": "Đã hết hạn",
@@ -5813,6 +6056,7 @@
         "send": "Gửi tin nhắn ra bên ngoài",
         "draft": "Lưu bản nháp"
       },
+      "deleteNamed": "Xóa {{target}}",
       "vault_make_password": "Tạo mật khẩu",
       "pg_query": "Truy vấn {{target}}",
       "request_approval": {
@@ -7606,7 +7850,7 @@
       "role": {
         "name": "Vai trò",
         "title": "Agent sẽ đảm nhận vai trò gì?",
-        "lead": "Chọn một điểm khởi đầu: chúng tôi sẽ điền phần còn lại."
+        "lead": "Chọn điểm khởi đầu. Chúng tôi điền phần còn lại."
       },
       "identity": {
         "name": "Danh tính",
@@ -9306,6 +9550,10 @@
       "newShort": "Lịch trình có địa chỉ riêng của nó.",
       "hidden": "Chỉ những ai có quyền thay đổi lịch trình mới thấy địa chỉ của nó.",
       "nobody": "Các lần chạy do một lệnh gọi khởi động sẽ hoạt động mà không có email, Vault và bộ nhớ của người tạo.",
+      "trusted": "Lệnh gọi đến từ hệ thống riêng của không gian làm việc: các lần chạy do chúng khởi tạo sẽ dùng mail, Vault và bộ nhớ của người tạo.",
+      "trustedSwitch": "Đến từ một hệ thống của chúng tôi",
+      "trustedSwitchHelp": "Chỉ bật nếu nguồn gọi địa chỉ này là hệ thống của chính nhóm bạn, như cảnh báo hoặc triển khai. Khi đó routine sẽ chạy lệnh trên máy như trong các lần chạy khác. Tắt nếu văn bản có thể đến từ khách hàng hoặc bên ngoài.",
+      "trustedCreatorOnly": "Chỉ người tạo routine mới có thể bật tính năng này.",
       "methods": "Các phương thức được chấp nhận",
       "methodsHelp": "Địa chỉ chỉ phản hồi các phương thức được chọn. Với GET, các tham số truy vấn trong URL là dữ liệu của lượt gọi.",
       "methodsLine": "Chấp nhận {{methods}}.",
@@ -11552,6 +11800,11 @@
       "fallback": "Tiếp tục bằng khóa API khi mọi gói đều chạm giới hạn",
       "fallbackHint": "Tắt: tác nhân chờ gói đầu tiên được gia hạn. Bật: chúng tiếp tục bằng khóa API của không gian làm việc, tính phí theo lượt dùng. Nhiệm vụ thì không bao giờ."
     },
+    "credits": {
+      "label": "Dùng tín dụng ChatGPT sau khi hết hạn mức",
+      "hint": "Khi hạn mức Codex của gói đã dùng hết, agent sẽ tiếp tục làm việc bằng tín dụng ChatGPT. Nếu Tự động nạp lại đang bật trong ChatGPT, việc này có thể tính phí vào thẻ đã lưu. Tắt: agent sẽ chờ hạn mức được đặt lại.",
+      "ownerOnly": "Chỉ người đã kết nối mới có thể thay đổi điều này."
+    },
     "detail": {
       "limits": "Giới hạn",
       "noLimits": "Chưa đọc được giới hạn nào.",
@@ -11790,6 +12043,15 @@
       "almost": "Gần đạt hạn mức",
       "limited": "Đã đạt hạn mức",
       "limitedUntil": "Đã đạt hạn mức đến {{when}}",
+      "paid": {
+        "credits": "Đang dùng tín dụng",
+        "extra": "Đang dùng hạn mức bổ sung"
+      },
+      "credits": {
+        "name": "Tín dụng",
+        "unlimited": "Không giới hạn",
+        "some": "Có sẵn"
+      },
       "updated": "Đã cập nhật {{ago}}",
       "ago": "cập nhật {{ago}}",
       "stale": "số liệu cũ, cập nhật {{ago}}",
@@ -12237,6 +12499,7 @@
     "agentKeywords": "tác nhân agent tùy chọn options cài đặt settings",
     "settingsKeywords": "cài đặt settings tùy chọn preferences options",
     "keysKeywords": "mô hình model ai api key khóa gói plan claude codex chatgpt nhà cung cấp provider",
+    "vaultKeywords": "mật khẩu đăng nhập khóa bí mật thông tin xác thực vault password login key secret credential cofre senha",
     "themeOption": "Giao diện: {{theme}}",
     "themeKeywords": "giao diện theme diện mạo appearance sáng light tối dark ban đêm night mode",
     "accountKeywords": "giao diện theme diện mạo appearance sáng light tối dark ban đêm night mode ngôn ngữ language idioma",
@@ -12329,7 +12592,7 @@
       "closeDirty_other": "{{count}} tệp đang mở có thay đổi bạn chưa lưu. Chúng sẽ bị mất khi phiên đóng.",
       "failed": "Không chuẩn bị được worktree.",
       "retry": "Thử lại",
-      "githubAccess": "Không gian làm việc này không có quyền truy cập kho lưu trữ này. Kết nối nơi nó nằm (GitHub, GitLab hoặc Bitbucket) trong Cài đặt › Connector, hoặc bắt đầu một phiên trên một dự án trên máy tính (chỉ cần một tên)."
+      "githubAccess": "Workspace này không có quyền truy cập kho lưu trữ này. Hãy kết nối nó trong Cài đặt › Trình kết nối."
     },
     "leave": {
       "title": "Rời khỏi mà không lưu?",
@@ -12337,7 +12600,7 @@
     },
     "writer": {
       "main": "{{agent}} đang thay đổi tệp trong cuộc trò chuyện chính. Tại đây, nó chỉ đọc cho đến khi việc đó hoàn tất.",
-      "other": "{{agent}} đang thay đổi tệp trong Cuộc trò chuyện {{n}}. Tại đây, nó chỉ đọc cho đến khi việc đó hoàn tất.",
+      "other": "{{agent}} đang thay đổi tệp trong “{{name}}”. Ở đây chỉ đọc cho đến khi hoàn tất.",
       "task": "Tác vụ “{{title}}” đang thay đổi tệp. Ở đây {{agent}} chỉ đọc cho đến khi tác vụ kết thúc."
     },
     "panel": {
@@ -12393,7 +12656,20 @@
       "phone": "trên {{host}} · {{status}}",
       "terminalClosed": "Mở shell trong thư mục của phiên",
       "terminalOpen": "{{name}} · đang mở",
-      "open": "đang mở"
+      "open": "đang mở",
+      "running": "đang chạy"
+    },
+    "commands": {
+      "title": "Lệnh",
+      "label": "Lệnh của {{name}}",
+      "empty": "Các lệnh {{name}} chạy sẽ xuất hiện ở đây, theo thời gian thực.",
+      "running": "đang chạy {{time}}",
+      "runningLabel": "Đang chạy",
+      "passed_other": "{{count}} đạt",
+      "failedTests_other": "{{count}} thất bại",
+      "exit": "kết thúc với mã {{code}}",
+      "failed": "thất bại",
+      "count_other": "{{count}} lệnh"
     },
     "gitTab": {
       "openFile": "Mở tệp",
@@ -12458,6 +12734,11 @@
       "label": "Các tab của phiên",
       "talk": "Hội thoại",
       "conversationN": "Cuộc trò chuyện {{n}}",
+      "rename": "Đổi tên",
+      "nameLabel": "Tên cuộc trò chuyện",
+      "closeWorking": "{{name}} đang làm việc trong cuộc trò chuyện này.",
+      "stopAndClose": "Dừng và đóng",
+      "closedTalks": "Cuộc trò chuyện đã đóng",
       "terminalN": "Terminal {{n}}",
       "inOverview": "{{name}} (trong tổng quan)",
       "close": "Đóng {{name}}",
@@ -14895,12 +15176,8 @@
     "toolsCount_other": "{{count}} công cụ",
     "active": "Hoạt động",
     "noToolsNow": "Hiện không có công cụ nào",
-    "notReviewed": "Đang chờ xem xét",
-    "toReview_other": "{{count}} công cụ mới cần xem xét",
     "usedBy_other": "{{count}} trong {{total}} tác nhân",
     "usedByNone": "Chưa có tác nhân nào",
-    "review": "Xem xét",
-    "reviewName": "Xem xét {{name}}",
     "who": "Ai đang dùng",
     "whoName": "Ai đang dùng {{name}}",
     "tools": "Công cụ",
@@ -15042,6 +15319,10 @@
       "tiktok": "Hồ sơ và video TikTok của bạn, và video gửi vào bản nháp."
     },
     "needsApp": "Máy chủ này chưa có ứng dụng {{name}}: người vận hành cần đăng ký một ứng dụng với {{name}} và đặt các biến của nó (docs/social-apps-checklist.md).",
+    "notReviewed": "Đang chờ xem xét",
+    "toReview_other": "{{count}} công cụ mới cần xem xét",
+    "review": "Xem xét",
+    "reviewName": "Xem xét {{name}}",
     "renamed": "Hiện có tên là {{name}}."
   },
   "toolNames": {
@@ -15921,7 +16202,7 @@
   },
   "toolReview": {
     "title": "Xem xét những gì tác nhân có thể tự làm",
-    "lead_other": "Chúng tôi đã phân loại {{count}} công cụ của {{name}}. Chỉ cần kiểm tra những mục cần bạn.",
+    "lead_other": "Chúng tôi đã sắp xếp {{count}} công cụ của {{name}}. Những gì chúng tôi không thể xác định sẽ yêu cầu bạn phê duyệt.",
     "catalogLead": "Các công cụ của {{name}} mà tác nhân có thể dùng. Mọi thao tác nhạy cảm luôn yêu cầu phê duyệt.",
     "all_other": "Tất cả {{count}} công cụ, theo chủ đề",
     "search": "Tìm công cụ",
@@ -15930,14 +16211,8 @@
     "noTools": "Máy chủ không cung cấp công cụ nào.",
     "unreadable": "Không thể đọc công cụ của trình kết nối: {{reason}}",
     "refresh": "Tìm công cụ mới",
-    "decideTitle": "Cần bạn quyết định · {{count}}",
-    "decideHelp": "Tên của chúng không cho biết chức năng. Hãy xác nhận gợi ý hoặc chọn mức khác.",
-    "acceptAll": "Chấp nhận các gợi ý",
-    "accepted_other": "Đã chấp nhận {{count}} gợi ý",
-    "suggestion": "Gợi ý: <b>{{level}}</b> ({{reason}})",
-    "ok": "OK",
-    "confirm": "Xác nhận {{name}}",
-    "moved": "“{{name}}” đã được chuyển sang {{subject}}",
+    "new": "Mới",
+    "newCount_other": "{{count}} mới",
     "levelOf": "Mức độ của {{name}}",
     "otherSubject": "Khác",
     "short": {
@@ -15958,12 +16233,6 @@
       "approval": "Hỏi phê duyệt: hỏi trong cuộc trò chuyện trước",
       "off": "Tắt: tác nhân không được dùng"
     },
-    "one": {
-      "read": "chỉ xem",
-      "write": "thay đổi",
-      "approval": "hỏi phê duyệt",
-      "off": "tắt"
-    },
     "many": {
       "read_other": "{{count}} chỉ xem",
       "write_other": "{{count}} thay đổi",
@@ -15978,10 +16247,8 @@
     },
     "subjectCount_other": "{{count}} công cụ",
     "subjectHits": "{{hits}} trên {{count}} công cụ",
-    "doneTitle": "Xong. Đã xem xét tất cả.",
+    "doneTitle": "Xong. Nó đã hoạt động rồi.",
     "doneSub": "Tác nhân đã biết nó có thể tự làm gì trong {{name}}.",
-    "review_other": "Xem lại {{count}} gợi ý",
-    "missing_other": "Còn {{count}} quyết định. Nếu tiếp tục, các gợi ý sẽ được áp dụng.",
     "later": "Bạn có thể đổi lại tất cả sau.",
     "sensitive": "Hành động nhạy cảm: chỉ có thể hỏi phê duyệt hoặc tắt.",
     "reason": {
@@ -16013,7 +16280,23 @@
       "cut": "Cắt ở {{max}} ký tự",
       "off": "Tác nhân không nhận văn bản này.",
       "none": "Máy chủ không gửi hướng dẫn nào."
-    }
+    },
+    "decideTitle": "Cần bạn quyết định · {{count}}",
+    "decideHelp": "Tên của chúng không cho biết chức năng. Hãy xác nhận gợi ý hoặc chọn mức khác.",
+    "acceptAll": "Chấp nhận các gợi ý",
+    "accepted_other": "Đã chấp nhận {{count}} gợi ý",
+    "suggestion": "Gợi ý: <b>{{level}}</b> ({{reason}})",
+    "ok": "OK",
+    "confirm": "Xác nhận {{name}}",
+    "moved": "“{{name}}” đã được chuyển sang {{subject}}",
+    "one": {
+      "read": "chỉ xem",
+      "write": "thay đổi",
+      "approval": "hỏi phê duyệt",
+      "off": "tắt"
+    },
+    "review_other": "Xem lại {{count}} gợi ý",
+    "missing_other": "Còn {{count}} quyết định. Nếu tiếp tục, các gợi ý sẽ được áp dụng."
   },
   "connectFlow": {
     "steps": "Các bước",
@@ -16132,10 +16415,10 @@
     "done": {
       "title": "Đã kết nối {{name}}",
       "everyone": "Mọi tác nhân đều có thể dùng.",
-      "waiting": "Tác nhân chỉ nhận được công cụ khi bạn tiếp tục, theo các mức chúng tôi gợi ý.",
       "asks_other": "{{count}} hành động sẽ hỏi phê duyệt trong cuộc trò chuyện.",
       "adjust": "Điều chỉnh",
-      "ok": "Xong"
+      "ok": "Xong",
+      "waiting": "Tác nhân chỉ nhận được công cụ khi bạn tiếp tục, theo các mức chúng tôi gợi ý."
     },
     "routine": {
       "inbox": "{{name}} đọc email của bạn và gửi cho bạn qua tin nhắn trực tiếp những gì cần trả lời, kèm bản nháp.",
@@ -16809,6 +17092,7 @@
       "codeGone": "Mã này sai, đã dùng hoặc hết hạn sau 10 phút. Tạo mã mới và gửi lại.",
       "digitsWrong": "Các chữ số đó không đúng nên yêu cầu đã bị hủy. Hãy yêu cầu lại từ ứng dụng chat hoặc tạo mã tại đây.",
       "digitsNeeded": "Nhập hai chữ số ứng dụng chat hiển thị rồi xác nhận.",
+      "digitsShared": "Một yêu cầu khác đang chờ có cùng dãy số, nên các yêu cầu đã bị hủy. Hãy yêu cầu lại từ ứng dụng trò chuyện hoặc tạo mã ở đây.",
       "taken": "Người gửi đó đã liên kết với một tài khoản agentes.chat khác. Bỏ liên kết ở đó, rồi gửi mã mới.",
       "pageGone": "Liên kết này đã hết hạn. Nhờ trợ lý của bạn trong cuộc trò chuyện tạo cái mới.",
       "pageElsewhere": "Liên kết này đã được mở trên thiết bị khác. Nhờ trợ lý của bạn trong cuộc trò chuyện tạo cái mới.",
@@ -16907,7 +17191,9 @@
       "deviceGone": "Điện thoại này không còn trong không gian làm việc.",
       "terminalNotYours": "Chỉ người đã mở terminal này, người đã mở phiên hoặc quản trị viên mới có thể đóng terminal.",
       "terminalGone": "Terminal này đã được đóng.",
-      "tooManyConversations": "Phiên này đã có số cuộc hội thoại tối đa."
+      "tooManyConversations": "Phiên này đã có số cuộc hội thoại tối đa.",
+      "mainConversation": "Cuộc trò chuyện chính sẽ đóng cùng phiên làm việc.",
+      "conversationWorking": "Agent vẫn đang làm việc trong cuộc trò chuyện này. Hãy dừng nó trước khi đóng."
     },
     "webhook": {
       "githubNoAccess": "GitHub của không gian làm việc này không thể thêm webhook vào {{repo}}. Làm theo các bước dưới đây để thêm thủ công.",
@@ -17113,6 +17399,7 @@
       "tooMany": "Tác nhân này đã có 20 quy trình đang hoạt động. Hãy tạm dừng hoặc xóa bớt một quy trình trước.",
       "creatorCannotPost": "Người tạo quy trình phải có mặt trong cuộc trò chuyện và có quyền gửi tin nhắn tại đó.",
       "actTakeOver": "Hãy tiếp quản quy trình trước khi thay đổi hướng dẫn hoặc tác nhân của nó.",
+      "trustCreatorOnly": "Chỉ người tạo routine mới có thể bật \"Đến từ một trong các hệ thống của chúng ta\". Hãy hỏi họ, hoặc tiếp nhận routine trước.",
       "takeOverNoAccess": "Hãy tham gia cuộc trò chuyện của quy trình trước khi tiếp quản.",
       "agentNotInChannel": "Hãy thêm tác nhân vào cuộc trò chuyện trước.",
       "githubRepoInvalid": "Ghi mỗi kho lưu trữ dưới dạng owner/name ({{repo}} không đúng định dạng).",
@@ -17386,7 +17673,15 @@
       "via": "Tác nhân dùng internet của {{name}}",
       "viaHint": "Các trang web thấy vị trí của máy tính đó. Chủ sở hữu có thể tắt trên trang của nó.",
       "offline": "Agent không có internet: {{name}} đang ngoại tuyến",
+      "stalled": "Agent không có internet: {{name}} hiện không chia sẻ internet của máy",
+      "lenderStalled": "Hiện không chia sẻ internet. Agent không có internet.",
+      "own": "Máy tính này không có internet. Agent chờ đến khi có lại.",
       "viaBy": "Tác nhân dùng internet của {{name}} ({{person}})"
+    },
+    "noInternetNotice": {
+      "lent_offline": "Agent không có internet. Chúng chỉ dùng internet của {{name}}, mà máy đó đang offline.",
+      "lent_stalled": "Agent không có internet. Chúng chỉ dùng internet của {{name}}, mà máy đó hiện không chia sẻ.",
+      "own": "Agent không có internet. {{name}} không có internet. Hãy kiểm tra kết nối của máy."
     },
     "maintenance": {
       "short": {
@@ -18428,6 +18723,8 @@
     },
     "sidebar": {
       "tip": "Đang chờ {{name}}",
+      "noInternet": "Hiện không có internet",
+      "reconnecting": "Đang kết nối lại",
       "waiting": "đang chờ"
     },
     "titleCloud": "{{name}} đã ngừng phản hồi {{ago}}",
@@ -18701,20 +18998,20 @@
     },
     "consent": {
       "title": {
-        "verified": "<b>{{name}}</b> muốn truy cập tài khoản của bạn",
+        "named": "<b>{{name}}</b> muốn truy cập tài khoản của bạn",
         "https": "Một ứng dụng tại <b>{{name}}</b> muốn truy cập tài khoản của bạn",
         "loopback": "Chương trình <b>{{name}}</b> muốn truy cập tài khoản của bạn",
+        "verified": "<b>{{name}}</b> muốn truy cập tài khoản của bạn",
         "app_scheme": "<b>{{name}}</b> muốn truy cập tài khoản của bạn"
       },
       "thisComputer": "trên máy tính này",
       "second": {
         "verified": "Đã xác nhận danh tính tại {{host}}",
         "https": "Tự xưng là {{name}}, chưa xác minh",
-        "loopback": "Tự xưng là {{name}}",
+        "loopback": "Một chương trình trên máy tính này",
         "app_scheme": "Quay lại ứng dụng Cursor trên máy tính này"
       },
       "reservedName": "Tên này chưa được xác nhận. Hãy kiểm tra địa chỉ ở trên.",
-      "reservedNameLoopback": "Tên này chưa được xác nhận. Không có gì chứng minh chương trình này thực sự là {{name}}.",
       "signedInAs": "Đã đăng nhập bằng {{name}} ({{email}})",
       "switchAccount": "Đổi tài khoản",
       "workspace": "Không gian làm việc",
@@ -18722,35 +19019,37 @@
       "access": "Quyền truy cập",
       "write": "Đọc và gửi tác vụ cho tác nhân",
       "writeHelp": "Gửi tin nhắn dưới tên bạn và đọc các phản hồi.",
-      "manage": "Tạo và chỉnh sửa tác nhân, quy trình và kỹ năng",
-      "manageHelp": "Cũng tạo tác nhân, routine, kỹ năng và ký ức cũng như viết trang wiki cho bạn, với quyền của bạn.",
+      "manage": "Mọi thứ bạn có thể làm",
+      "manageHelp": "Cũng thay đổi agent, routine, kênh và cài đặt thay bạn, chỉ ở những nơi quyền của bạn cho phép.",
       "read": "Chỉ đọc",
       "readHelp": "Thấy tác nhân, kênh, trang wiki và trả lời, mà không gửi gì.",
       "can": "Có thể",
       "canSee": "Thấy các tác nhân, kênh và trang wiki mà bạn thấy.",
       "canSend": "Gửi tin nhắn dưới tên bạn, được gắn nhãn qua {{app}}.",
+      "canSendNameless": "Gửi tin nhắn dưới danh nghĩa bạn.",
       "canRead": "Đọc các phản hồi và những gì tác nhân đang làm.",
-      "canManage": "Tạo và chỉnh sửa tác nhân, routine và kỹ năng với tư cách bạn, kèm thông báo về những gì nó tạo. Viết trang wiki và chuyển vào thùng rác với tư cách bạn.",
+      "canManage": "Thực hiện các thay đổi bạn có thể làm trong agentes.chat với tư cách chính bạn: agent, routine, kênh, trình kết nối và cài đặt, mỗi thay đổi được ghi lại bằng tên ứng dụng này.",
       "never": "Không bao giờ",
-      "neverApprove": "Phê duyệt hành động của tác nhân. Quyền phê duyệt luôn thuộc về thành viên trong agentes.chat.",
-      "neverSettings": "Thay đổi cài đặt, thành viên hoặc quyền.",
+      "neverApprove": "Quyết định một phê duyệt mà bạn không thể tự quyết định.",
+      "neverSettings": "Thay đổi bất cứ thứ gì quyền của bạn không cho phép.",
       "neverHidden": "Xem những gì bạn không thấy được.",
-      "loopbackWarning": "Mọi chương trình trên máy tính này đều có thể nhận quyền truy cập này. Chỉ tiếp tục nếu bạn vừa bắt đầu thao tác này trong Claude Code hoặc một ứng dụng khác trên máy tính này.",
       "startedNow": "Chỉ tiếp tục nếu bạn vừa mới bắt đầu kết nối này.",
+      "startedIn": "Chỉ tiếp tục nếu bạn vừa khởi động việc này trong {{app}}.",
       "returnsTo": "Quay lại {{place}}",
       "allow": "Cho phép",
       "cancel": "Hủy",
-      "footer": "Bạn có thể ngắt kết nối trong Cài đặt › Ứng dụng AI.",
       "loading": "Đang tải yêu cầu",
       "doneTitle": "Xong",
       "done": "Bạn có thể quay lại {{app}}.",
+      "doneNameless": "Bạn có thể quay lại chương trình.",
       "cancelledTitle": "Đã hủy kết nối",
       "cancelled": "Chưa có gì được chia sẻ.",
       "goHome": "Đi tới agentes.chat",
       "language": "Ngôn ngữ",
       "error": {
         "app_desconhecido": "Chúng tôi không nhận ra ứng dụng này",
-        "app_desconhecidoText": "Ứng dụng đã lưu một thông tin đăng ký không còn hợp lệ. Hãy xóa kết nối đã lưu rồi kết nối lại. Trong Claude Code, nhập /mcp, chọn agentes rồi chọn Clear authentication. Trong Cursor, đăng xuất khỏi máy chủ agentes trong Cài đặt › MCP.",
+        "app_desconhecidoText": "Ứng dụng giữ một đăng ký không còn hợp lệ. Xóa kết nối đã lưu của ứng dụng và kết nối lại.",
+        "app_desconhecidoHow": "Trong Claude Code, gõ /mcp, chọn agentes rồi chọn Clear authentication. Trong Cursor, đăng xuất khỏi máy chủ agentes trong Settings › MCP.",
         "endereco_de_retorno": "Địa chỉ quay lại chưa được đăng ký",
         "endereco_de_retornoText": "Ứng dụng này yêu cầu quay lại một địa chỉ chưa đăng ký. Để đảm bảo an toàn, chúng tôi đã dừng tại đây.",
         "pedido_invalido": "Không thể sử dụng yêu cầu này",
@@ -18769,7 +19068,10 @@
         "noWorkspace": "Bạn chưa tham gia không gian làm việc nào",
         "noWorkspaceText": "Hãy tạo một không gian làm việc, rồi quay lại ứng dụng để kết nối.",
         "createWorkspace": "Tạo không gian làm việc"
-      }
+      },
+      "reservedNameLoopback": "Tên này chưa được xác nhận. Không có gì chứng minh chương trình này thực sự là {{name}}.",
+      "loopbackWarning": "Mọi chương trình trên máy tính này đều có thể nhận quyền truy cập này. Chỉ tiếp tục nếu bạn vừa bắt đầu thao tác này trong Claude Code hoặc một ứng dụng khác trên máy tính này.",
+      "footer": "Bạn có thể ngắt kết nối trong Cài đặt › Ứng dụng AI."
     },
     "via": "qua {{name}}",
     "viaTip": "Được gửi bởi {{person}} qua {{name}}, một ứng dụng đã kết nối"
@@ -19328,12 +19630,12 @@
     },
     "saveKey": "Lưu khóa",
     "rotate": "Thay thế khóa",
-    "rotateTitle": "Thay thế khóa {{label}}",
+    "rotateTitle": "Thay thế {{label}}",
     "rotateHelp": "Các agent đang sử dụng khóa này sẽ chuyển sang khóa mới ngay lập tức.",
     "rotated": "Đã thay thế khóa.",
     "revoke": "Thu hồi",
     "remove": "Xóa",
-    "removeTitle": "Xóa khóa {{label}}",
+    "removeTitle": "Xóa {{label}}?",
     "removeText": "Khóa sẽ bị xóa vĩnh viễn. Nếu một agent vẫn đang sử dụng nó, máy chủ sẽ từ chối: hãy đổi khóa của những agent đó trước.",
     "removeUnused": "Khóa sẽ bị xóa vĩnh viễn. Không có agent nào đang suy nghĩ bằng khóa này.",
     "removeUsedOther_other": "{{agents}} suy nghĩ bằng khóa này. Sau khi xóa, chúng sẽ chuyển sang khóa khác hoặc yêu cầu một AI nếu không có khóa nào phù hợp với mô hình của chúng.",
@@ -19354,7 +19656,8 @@
       "router": "Bộ định tuyến",
       "embedding": "Tìm kiếm",
       "summary": "Tóm tắt",
-      "image": "Hình ảnh"
+      "image": "Hình ảnh",
+      "video": "Video"
     },
     "usageCalls_other": "{{count}} lượt gọi",
     "usageHidden": "Chỉ quản trị viên mới thấy mức sử dụng của không gian làm việc.",
@@ -19827,6 +20130,15 @@
       "cant": "Đã trả lời bằng {{via}}: {{plan}} hiện không thể suy luận.",
       "change": "Đổi"
     },
+    "noInternet": {
+      "back": "Đã có mạng lại · {{time}}",
+      "useUsual": "Dùng kết nối thông thường",
+      "usedUsual": "Agent lại dùng kết nối thông thường.",
+      "ownerTurnsOn": "{{owner}} có thể bật lại từ trang của {{computer}}.",
+      "undo": "Hoàn tác"
+    },
+    "automatic": "Tự động",
+    "automaticTip": "Do agentes.chat viết, không phải AI của agent",
     "spilled": {
       "full": "Suy nghĩ trên {{to}}: {{from}} đã đầy.",
       "away": "Suy nghĩ trên {{to}}: {{from}} không sẵn sàng.",
@@ -20064,6 +20376,7 @@
         "rules": "Vượt ngoài phạm vi tác nhân được tự ý thực hiện",
         "noAccess": "Tác nhân không có quyền truy cập vào nội dung này",
         "policy": "Không được phép trong loại công việc này",
+        "outsideFed": "Do webhook hoặc tin nhắn của ứng dụng khởi động, nên không thể làm việc này",
         "credential": "Thao tác gửi dữ liệu trông giống như một khóa bí mật",
         "repo": "Kho lưu trữ đó không có trong danh sách của tác nhân"
       },
@@ -20078,6 +20391,7 @@
         "every": "các máy chủ MCP của chủ máy tính",
         "why": {
           "app": "lần chạy này do tin nhắn từ ứng dụng tích hợp khởi chạy",
+          "webhook": "một lệnh gọi webhook đã khởi động lượt chạy này",
           "notLent": "quy trình không cho mượn {{keys}}",
           "computer": "máy tính không thể nhận khóa Vault của nó",
           "vaultOff": "Xem Vault đang tắt với agent này",
@@ -20119,6 +20433,7 @@
         "browsing": "Đã dùng trình duyệt",
         "pcFiles": "Đã thao tác với các tệp trên máy tính",
         "creatingImage": "Đã tạo một hình ảnh",
+        "creatingVideo": "Đã bắt đầu tạo video",
         "exportingFile": "Đã lưu tệp vào Drive",
         "importingFile": "Đã lấy tệp từ Drive",
         "runningSkillScript": "Đã chạy tập lệnh của kỹ năng {{app}}",
@@ -20245,6 +20560,7 @@
       "browsing": "đang dùng trình duyệt",
       "pcFiles": "đang thao tác với các tệp trên máy tính",
       "creatingImage": "đang tạo hình ảnh",
+      "creatingVideo": "đang bắt đầu tạo video",
       "exportingFile": "đang lưu tệp vào Drive",
       "importingFile": "đang lấy tệp từ Drive",
       "runningSkillScript": "đang chạy tập lệnh từ kỹ năng {{app}}",
@@ -20424,6 +20740,11 @@
       "brain_unavailable_plan_owner": "{{brain}} sẽ suy nghĩ bằng gói dịch vụ không thuộc về chủ sở hữu của tôi, nên tôi sẽ không sử dụng gói này. Hãy kết nối tài khoản của chủ sở hữu trên trang của tôi.",
       "brain_unavailable_shared_login": "Máy tính của tôi hiện không thể chạy đăng nhập Claude cho tất cả agent. Tôi sẽ trả lời khi có thể. Nếu vẫn tiếp tục lỗi, hãy kết nối lại Claude trong tài khoản AI.",
       "brain_unavailable_lent_offline": "Tôi hiện không có internet: {{computer}} đang ngoại tuyến, và các agent của không gian làm việc này chỉ dùng internet của máy đó. Tôi sẽ trả lời khi máy trở lại, hoặc khi tùy chọn “Chỉ dùng internet của máy tính này” được tắt trên trang của máy.",
+      "brain_unavailable_lent_stalled": "Hiện tôi không có internet: {{computer}} đang online nhưng không chia sẻ kết nối, và các agent của không gian làm việc này chỉ dùng internet của máy đó. Tôi sẽ trả lời khi máy đó chia sẻ lại, hoặc khi “Chỉ dùng internet của máy tính này” được tắt trên trang của máy.",
+      "no_internet_lent": "Tôi không có internet. Tôi chỉ dùng internet của {{computer}}, mà máy đó hiện không chia sẻ. Tôi sẽ trả lời khi có lại, hoặc ngay khi tôi quay lại kết nối thông thường.",
+      "no_internet_ours": "Kết nối của tôi bị ngắt và đang tự kết nối lại. Tôi sẽ trả lời ngay khi có lại.",
+      "no_internet_own": "{{computer}} không có internet nên tôi không thể kết nối tới AI của mình. Hãy kiểm tra kết nối của máy. Tôi sẽ trả lời ngay khi có lại.",
+      "no_internet_gave_up": "Tôi không có internet trong 24 giờ và đã không trả lời. Hãy hỏi lại khi có mạng.",
       "provider_unavailable": "Nhà cung cấp AI của tôi hiện không phản hồi. Tôi sẽ trả lời ngay khi hoạt động trở lại.",
       "provider_wait_rate_limit": "{{provider}} hiện đang giới hạn số yêu cầu trên khóa này. Tôi sẽ trả lời ngay khi được cho phép.",
       "provider_wait_down": "{{provider}} hiện đang gặp sự cố hoặc quá tải. Tôi sẽ trả lời ngay khi hoạt động trở lại.",
@@ -20453,6 +20774,7 @@
       "plan_model_off_wait": "OpenCode đã từ chối {{model}} với khóa này: mô hình hoặc tài khoản đã bị tắt tại đó. Hãy bật lên trong OpenCode hoặc thay đổi mô hình của {{agent}}.",
       "plan_inactive_wait": "OpenCode Go không hoạt động trên tài khoản OpenCode của khóa này, do đó không có mô hình nào phản hồi. Hãy kiểm tra gói đăng ký Go trong OpenCode hoặc kết nối khóa từ tài khoản đang sử dụng gói này.",
       "budget_wait": "Ngân sách tháng này của tôi đã hết. Tôi sẽ tiếp tục {{when}}, hoặc sớm hơn nếu quản trị viên nâng hạn mức.",
+      "usage_credits_ended": "Tín dụng của gói {{plan}} cũng đã hết.",
       "usage_wait_canceled": "Đã hủy. Tác vụ sẽ không chạy khi hạn mức được khôi phục.",
       "usage_wait_archived": "Tác vụ sẽ không chạy: tác nhân đã được lưu trữ.",
       "usage_wait_closed_solved": "Tôi không trả lời: {{name}} đã xử lý xong việc này.",
@@ -20526,6 +20848,14 @@
       "surfaceShared": "{{surface}} của bạn vừa được liên kết với một tài khoản agentes.chat khác nữa. Liên kết của riêng bạn vẫn hoạt động như trước. Nếu không phải bạn, hãy hủy liên kết trong Cài đặt.",
       "surfaceRelay": "{{name}} nhờ tôi nói với bạn:",
       "surfaceVoiceDropped": "Tôi không nghe rõ đoạn ghi âm đó. Bạn gửi lại, hoặc gõ ra được không?",
+      "surfacePlanHold": "Tôi đã giữ tin nhắn của bạn. Hãy chọn gói cho {{org}} và tôi sẽ trả lời ngay tại đây.",
+      "surfacePlanHoldAsk": "Tôi đã giữ tin nhắn của bạn. Tôi sẽ trả lời tại đây khi chủ sở hữu hoặc quản trị viên chọn gói cho {{org}} trong ứng dụng.",
+      "surfacePlanStarted": "{{org}} đã sẵn sàng.",
+      "surfacePlanNoAi": "Hãy kết nối AI với {{org}} và tôi sẽ trả lời tại đây.",
+      "surfacePlanNoAiApp": "Hãy kết nối AI với {{org}} trong ứng dụng và tôi sẽ trả lời tại đây: {{url}}",
+      "surfaceAnswerAgain": "Tôi không thể trả lời tin nhắn trước đó của bạn. Hãy gửi lại và tôi sẽ trả lời tại đây.",
+      "surfaceSecretSaved": "Đã lưu {{title}} vào Vault. Giá trị không hề đi qua cuộc trò chuyện này.",
+      "surfaceConnected": "{{name}} đã được kết nối. Những gì bạn nhập ở đó không đi qua cuộc trò chuyện này.",
       "done": "Hoàn thành.",
       "no_reply": "AI kết thúc lượt mà không viết trả lời. Những gì nó thay đổi ở bên dưới. Hỏi lại để có câu trả lời.",
       "no_reply_limit": "AI chạm giới hạn đầu ra trước khi viết trả lời. Những gì nó thay đổi ở bên dưới. Hỏi lại để có câu trả lời.",
@@ -20692,6 +21022,10 @@
     "generate_image": {
       "label": "Tạo hình ảnh",
       "description": "Tạo hình ảnh bằng AI tạo hình của không gian làm việc, trong cuộc trò chuyện hoặc trên canvas. Trả từ ngân sách của nó."
+    },
+    "generate_video": {
+      "label": "Tạo video",
+      "description": "Tạo các đoạn video ngắn bằng AI video của không gian làm việc và đăng vào cuộc trò chuyện. Chi phí trừ vào ngân sách."
     },
     "list_issues": {
       "label": "Xem tác vụ",
@@ -21246,10 +21580,6 @@
       "noRole": "Vai trò của bạn không có quyền xem trình duyệt của các tác nhân.",
       "tooMany": "Quá nhiều trình duyệt đang mở cùng lúc. Trình duyệt này sẽ hiển thị khi một trình duyệt khác đóng lại.",
       "unavailable": "Hiện không thể hiển thị trình duyệt. Đang thử lại…",
-      "closed": "Trình duyệt của {{name}} đã đóng.",
-      "closedHelp": "Thông tin đăng nhập vẫn được lưu cho lần sau.",
-      "closedControl": "Nhập địa chỉ ở trên để mở trang web.",
-      "subClosed": "Đã đóng",
       "subStuck": "Không mở được · thử lại",
       "openBrowser": "Mở trình duyệt",
       "hiddenHelp": "Để bảo mật riêng tư, màn hình sẽ ẩn cho đến khi quay lại với {{name}}.",
@@ -21283,11 +21613,24 @@
       "typeHint": "Mã và mật khẩu được nhập thẳng vào trường trên trang.",
       "noteSecret": "Đây có vẻ là mã hoặc mật khẩu. Ghi chú sẽ không được đưa vào trường: hãy nhập ngay tại đó.",
       "typeInPage": "Nhập vào trang",
-      "sendAnyway": "Vẫn gửi"
+      "sendAnyway": "Vẫn gửi",
+      "closed": "Trình duyệt của {{name}} đã đóng.",
+      "closedHelp": "Thông tin đăng nhập vẫn được lưu cho lần sau.",
+      "closedControl": "Nhập địa chỉ ở trên để mở trang web.",
+      "subClosed": "Đã đóng"
     },
     "now": {
       "ready": "Sẵn sàng trên {{computer}}",
       "handedBack": "Đã trao lại cho {{name}}."
+    },
+    "cursor": {
+      "click": "Đang nhấp",
+      "double": "Đang nhấp đúp",
+      "type": "Đang gõ",
+      "scroll": "Đang cuộn",
+      "drag": "Đang kéo",
+      "wait": "Đang chờ",
+      "open": "Đang mở một trang web"
     },
     "watch": {
       "title": "Trong trình duyệt",
@@ -21433,10 +21776,10 @@
   },
   "emailUndo": {
     "title": "Khôi phục email của bạn",
-    "lead": "Địa chỉ nhận liên kết này sẽ trở lại làm email tài khoản của bạn. Mọi phiên đăng nhập sẽ bị đăng xuất, các ứng dụng AI bị ngắt kết nối và các phương thức đăng nhập được thêm sau khi thay đổi sẽ ngừng hoạt động. Mật khẩu cũng bị xóa, và bạn có thể dùng “Quên mật khẩu” để đặt mật khẩu mới.",
+    "lead": "Địa chỉ mà liên kết này trỏ tới sẽ lại trở thành email của tài khoản bạn. Việc này đăng xuất mọi phiên, ngắt kết nối các ứng dụng AI và xóa mật khẩu cùng mọi cách đăng nhập đã thêm kể từ sau thay đổi.",
     "button": "Không phải tôi",
     "done": "Email của bạn đã được khôi phục",
-    "doneLead": "{{email}} đã trở lại làm email tài khoản của bạn. Mọi phiên đăng nhập đã bị đăng xuất, các phương thức đăng nhập được thêm sau khi thay đổi không còn hoạt động và mật khẩu đã bị xóa: hãy dùng “Quên mật khẩu” để đặt mật khẩu mới khi đăng nhập.",
+    "doneLead": "{{email}} lại là email của tài khoản bạn. Để đăng nhập, hãy đặt mật khẩu mới bằng “Quên mật khẩu”.",
     "gone": "Liên kết này không còn hiệu lực",
     "goneLead": "Liên kết đã được sử dụng hoặc đã hết hạn 7 ngày.",
     "taken": "Một tài khoản khác đang dùng email này",
@@ -22204,19 +22547,16 @@
     },
     "sizes": {
       "label": "Kích thước",
+      "wide": {
+        "quarter": "Một phần tư chiều rộng",
+        "half": "Một nửa chiều rộng",
+        "full": "Toàn bộ chiều rộng"
+      },
+      "rows_other": "{{count}} hàng",
+      "hint": "{{wide}} · {{rows}}",
       "s": "T7",
       "m": "T2",
       "l": "L"
-    },
-    "sizeNames": {
-      "s": "Nhỏ",
-      "m": "Vừa",
-      "l": "Lớn"
-    },
-    "sizeHints": {
-      "s": "Một cột",
-      "m": "Hai cột",
-      "l": "Hai cột, biểu đồ lớn hơn"
     },
     "status": {
       "building": "{{name}} đang tạo tiện ích và quy trình cập nhật tiện ích đó…",
@@ -22235,6 +22575,8 @@
     },
     "failure": {
       "resolve": "Xử lý",
+      "said": "Tôi không thể cập nhật mục này",
+      "saidNoAi": "Tôi cần AI để cập nhật mục này",
       "agent_reported": "{{detail}}",
       "no_update": "Lần cập nhật gần nhất kết thúc mà không có dữ liệu.",
       "error": "Lần cập nhật gần nhất đã thất bại.",
@@ -22399,6 +22741,16 @@
       "textRoutine": "Quy trình cập nhật tiện ích của {{name}} sẽ dừng lại và lịch sử cập nhật cũng sẽ bị xóa theo.",
       "textManual": "Lịch sử cập nhật cũng sẽ bị xóa theo.",
       "confirm": "Gỡ"
+    },
+    "sizeNames": {
+      "s": "Nhỏ",
+      "m": "Vừa",
+      "l": "Lớn"
+    },
+    "sizeHints": {
+      "s": "Một cột",
+      "m": "Hai cột",
+      "l": "Hai cột, biểu đồ lớn hơn"
     }
   },
   "agentPicker": {
