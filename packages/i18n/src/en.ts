@@ -8,9 +8,9 @@ import type { Widen } from "./widen";
  */
 export const en = {
   app: {
-    name: "agentes",
+    name: "Incom Agents Chat",
     /** The browser tab's title on every screen that doesn't set its own. */
-    tabTitle: "agentes.chat · Your team and your agents, in the same conversation",
+    tabTitle: "Incom Agents Chat · Your team and your agents, in the same conversation",
   },
   common: {
     close: "Close",
@@ -47,7 +47,7 @@ export const en = {
     /** A server error (a 5xx of its own): nothing the person did, and nothing they can fix. */
     ourSide: "Something went wrong on our side. Try again in a little while.",
     signedOut: "Your session ended. Sign in again to continue.",
-    newVersion: "A new version of agentes.chat is out.",
+    newVersion: "A new version of Incom Agents Chat is out.",
     reload: "Reload",
     copy: "Copy",
     copied: "Copied",
@@ -82,7 +82,7 @@ export const en = {
     notAllowed: "You don't have permission for this.",
     tooMany: "Too many tries. Try again later.",
     offline: "You're offline. Check your connection and try again.",
-    unreachable: "Can't reach agentes.chat right now. Try again in a moment.",
+    unreachable: "Can't reach Incom Agents Chat right now. Try again in a moment.",
   },
   /** The pill a dropped live connection shows after two quiet minutes: its cause and one way out. */
   reconnect: {
@@ -566,7 +566,7 @@ export const en = {
     recommended: "Recommended",
     free: "Free · open source",
     cloud: {
-      name: "agentes.chat Cloud",
+      name: "Incom Agents Chat Cloud",
       short: "Always on, nothing to install.",
       on: "The agents' computer always on",
       care: "Updates and backups are on us",
@@ -585,8 +585,8 @@ export const en = {
       continue: "Continue on my server",
       address: "Server address",
       connect: "Connect",
-      invalid: "That isn't an address. Write it as in the browser, for example agentes.example.com.",
-      unreachable: "We didn't find agentes.chat at {{host}}. Check the address and that the server is on.",
+      invalid: "That isn't an address. Write it as in the browser, for example chat.incom.vn.",
+      unreachable: "We didn't find Incom Agents Chat at {{host}}. Check the address and that the server is on.",
       none: "Don't have one yet?",
       noneLink: "See how to get yours, free",
     },
@@ -610,7 +610,7 @@ export const en = {
     },
     whyPaid: "Why pay?",
     whyPaidText:
-      "Cloud includes the agents' always-on computer and someone who keeps the server running. A computer of yours connected to a Cloud workspace doesn't replace the plan. Running agentes.chat on your own server or computer is free.",
+      "Cloud includes the agents' always-on computer and someone who keeps the server running. A computer of yours connected to a Cloud workspace doesn't replace the plan. Running Incom Agents Chat on your own server or computer is free.",
   },
   auth: {
     email: "Email",
@@ -678,7 +678,7 @@ export const en = {
     privacy: "Privacy policy",
     termsAfter: ".",
     // Under the sign-in on a registered host (ADR 0194): "agentes.chat" is the product's name, never translated.
-    poweredBy: "Powered by agentes.chat",
+    poweredBy: "Powered by Incom Agents Chat",
     signOut: "Sign out",
     earlyAccess: {
       otherEmail: "This invitation is for another address. Sign up with the address it was sent to.",
@@ -727,7 +727,7 @@ export const en = {
       openMail: "Open {{app}}",
       ownerWaits: "This server waits for its owner.",
       ownerWaitsLead: "Open this server's owner link (it ends in /owner#claim=…), on this computer or on your phone.",
-      noPassword: "This account signs in from the agentes.chat app.",
+      noPassword: "This account signs in from the Incom Agents Chat app.",
       noPasswordLead:
         "On the computer that runs this server, open the app and choose Add a password in Settings\u00a0›\u00a0Your account.",
       /** An account with no password (made from an outside chat or by a provider), on a server that sends email. */
@@ -744,7 +744,7 @@ export const en = {
       backToSignIn: "Back to sign in",
       /** Under the sign-in opened by "Add account": back to the account still signed in. */
       backToAccount: "Back to {{name}}",
-      toAuthorizeApp: "To connect an app to agentes.chat.",
+      toAuthorizeApp: "To connect an app to Incom Agents Chat.",
     },
     desktop: {
       browser: "Continue in your browser",
@@ -759,11 +759,11 @@ export const en = {
       otherServer: "Use another server",
       opening: "Opening {{provider}}…",
       confirm: "Is this your app?",
-      confirmLead: "This code should match the one shown by the agentes.chat app on your computer.",
+      confirmLead: "This code should match the one shown by the Incom Agents Chat app on your computer.",
       confirmYes: "Yes, sign the app in",
       confirmNo: "This wasn't me",
       done: "All set.",
-      doneLead: "You're signed in to the agentes app. You can close this tab.",
+      doneLead: "You're signed in to the Incom Agents Chat app. You can close this tab.",
       /** Under "All set." once the browser hands the person back to the desktop app (and alone after a connector's sign-in). */
       back: "Going back to the app.",
       /** The button that opens the desktop app when the browser didn't, or the person dismissed its question. */
@@ -794,24 +794,24 @@ export const en = {
     },
     desktopOwner: {
       continue: "Continue on this {{device}}",
-      text: "You set up agentes.chat on this {{device}}: no password needed.",
+      text: "You set up Incom Agents Chat on this {{device}}: no password needed.",
       /** Continue on this Mac refused: the server's owner deleted their account, while others still have one. */
       gone: "This server's owner deleted their account, so Continue on this {{device}} can't sign anyone in. Sign in with your own email instead.",
       /** Continue on this Mac refused: no account is left, and the app opened its window to make the new owner. */
-      none: "No account is left on the agentes.chat on this {{device}}. Make its new owner in the window that opened.",
+      none: "No account is left on the Incom Agents Chat on this {{device}}. Make its new owner in the window that opened.",
     },
     /** The line under every sign-in: which server it signs in to (ADR 0158). */
     server: {
       into: "Signing in to <b>{{server}}</b>",
-      intoHere: "Signing in to the agentes.chat <b>on this {{device}}</b>",
-      intoCloud: "Signing in to <b>agentes.chat Cloud</b>",
+      intoHere: "Signing in to the Incom Agents Chat <b>on this {{device}}</b>",
+      intoCloud: "Signing in to <b>Incom Agents Chat Cloud</b>",
       /** Change's name for screen readers: the email's Change sits on the same screen. */
       change: "Change server",
     },
     /** "Forgot password" on a server that sends no email (ADR 0158). */
     forgotHere: {
       ownerTitle: "You don't need a password here.",
-      ownerLead: "You set up agentes.chat on this {{device}}. Sign in here, then create a new password.",
+      ownerLead: "You set up Incom Agents Chat on this {{device}}. Sign in here, then create a new password.",
       notOwner: "Not the account of whoever set it up? Ask an owner of your workspace for a new-password link.",
       title: "This server doesn't send email.",
       lead: "Ask an owner of your workspace for a new-password link. They make it in Members, and it works for 1 hour.",
@@ -1056,7 +1056,7 @@ export const en = {
       },
       plan: {
         title: "Turn your team on",
-        generic: "An agentes.chat plan",
+        generic: "An Incom Agents Chat plan",
         all: "See all plans",
         /** "Not now" asks first: without a plan the agent doesn't start. `{{agent}}`: the first agent, as `hire.the`. */
         skipTitle: "Continue without a plan?",
@@ -1111,10 +1111,10 @@ export const en = {
     yourCompany: "your company",
     /** The first question (ADR 0159): who the workspace is for. "For me" makes a personal one at once. */
     purpose: {
-      title: "What will you use agentes.chat for?",
+      title: "What will you use Incom Agents Chat for?",
       lead: "You can switch the workspace mode anytime in Settings, without losing anything.",
       /** The web's lead, short: the note under the answers says the choice can change (`switchTitle`, `switchText`). */
-      pick: "Choose how you want to see agentes.chat.",
+      pick: "Choose how you want to see Incom Agents Chat.",
       switchTitle: "Switch anytime.",
       switchText: "The workspace mode changes in Settings, and nothing is lost.",
       personal: "For me",
@@ -1199,7 +1199,7 @@ export const en = {
         howTo: "How to connect, app by app",
         paste: "Paste this request into the app:",
         prompt:
-          "Use the agentes.chat MCP server you just connected ({{url}}) to move what you have to agentes.chat. First call import_summary to see what is already there, so nothing is duplicated. Then, for every agent, instruction, skill and routine you have, create the equivalent with create_agent, create_skill and create_routine, and save what each agent should remember with add_memory.",
+          "Use the Incom Agents Chat MCP server you just connected ({{url}}) to move what you have to Incom Agents Chat. First call import_summary to see what is already there, so nothing is duplicated. Then, for every agent, instruction, skill and routine you have, create the equivalent with create_agent, create_skill and create_routine, and save what each agent should remember with add_memory.",
         promptLabel: "Request for your AI app",
         copy: "Copy the request",
         copied: "Now paste it into your AI app.",
@@ -1730,15 +1730,15 @@ export const en = {
     keyStep: {
       title: "Which AI will they use?",
       lead: "Sign in with your AI plan: no\u00a0API\u00a0key needed.",
-      paid: "Your agentes.chat plan is active. Their computer is on its way.",
+      paid: "Your Incom Agents Chat plan is active. Their computer is on its way.",
       /** Back from paying, for a minute at most, until the billing service lifts the workspace's hold (ADR 0079). */
-      confirming: "Confirming the payment for this workspace's agentes.chat plan.",
+      confirming: "Confirming the payment for this workspace's Incom Agents Chat plan.",
       leadNoComputer: "Your agents think with an API\u00a0key, or with your AI plan on a computer you connect.",
     },
     /** Jev's step, for a self-hosted server's owner with no key (ADR 0073 §10). */
     jev: {
       title: "Help your agents work as a team",
-      lead: "agentes.chat works best with Jev, a fast model from TypeSafe that makes the team's small decisions.",
+      lead: "Incom Agents Chat works best with Jev, a fast model from TypeSafe that makes the team's small decisions.",
       without: "Without it the agents keep working, and you call each one with @.",
       viaOpenRouter: "I'd rather use OpenRouter",
       viaTypesafe: "I'd rather use TypeSafe",
@@ -1749,7 +1749,7 @@ export const en = {
       label: "Monthly limit per agent, in dollars",
       perMonth: "/month",
       noteKey:
-        "Only for API usage, charged by the key's provider, not by agentes.chat. When an agent reaches it, it stops and tells you. Plans don't count here.",
+        "Only for API usage, charged by the key's provider, not by Incom Agents Chat. When an agent reaches it, it stops and tells you. Plans don't count here.",
       notePlatform: "Only for API usage. When an agent reaches it, it stops and tells you.",
     },
     keySite: "Create the key at {{site}}.",
@@ -1807,7 +1807,7 @@ export const en = {
     },
     team: {
       title: "Who else works with you?",
-      payment: "You can invite your team once you choose an agentes.chat plan.",
+      payment: "You can invite your team once you choose an Incom Agents Chat plan.",
       lead: "Invite them by email, or share the link.",
       leadLink: "Share the invitation link with them.",
       emails: "Emails",
@@ -1865,12 +1865,12 @@ export const en = {
     ask: {
       title: "Ask for your first agent",
       titleMember: "Ask for your agent",
-      lead: "Your AI already knows your work. With agentes.chat connected, it finds the tasks you repeat the most and proposes an agent for each one. You pick where to start.",
+      lead: "Your AI already knows your work. With Incom Agents Chat connected, it finds the tasks you repeat the most and proposes an agent for each one. You pick where to start.",
       leadPersonal:
-        "Your AI already knows your routine. With agentes.chat connected, it finds the tasks you repeat the most, at work or outside it, and proposes an agent for each one. You pick where to start.",
+        "Your AI already knows your routine. With Incom Agents Chat connected, it finds the tasks you repeat the most, at work or outside it, and proposes an agent for each one. You pick where to start.",
       /** The row of assistants, for screen readers. */
       apps: "Your assistant",
-      connect: "Connect agentes.chat",
+      connect: "Connect Incom Agents Chat",
       connected: "Connected",
       paste: "Paste this request into a new conversation",
       pasteJson: "Paste this request into a new conversation with {{app}}",
@@ -1895,30 +1895,30 @@ export const en = {
        */
       prompt: {
         team: {
-          open: "I want to start using agentes.chat, which I just connected here, with an AI agent that takes a repetitive piece of work off my day.",
+          open: "I want to start using Incom Agents Chat, which I just connected here, with an AI agent that takes a repetitive piece of work off my day.",
           know: "1. Before asking me anything, use what you already know about me: our past conversations, your memory and the files and apps you can access. Understand what {{org}} does, for whom, which apps we use and which tasks I repeat every week.",
-          send: "4. Send the 3 options with the propose_first_agents tool of agentes.chat, along with a two or three sentence summary of what {{org}} does. Don't create anything: I'll pick where to start.",
+          send: "4. Send the 3 options with the propose_first_agents tool of Incom Agents Chat, along with a two or three sentence summary of what {{org}} does. Don't create anything: I'll pick where to start.",
         },
         member: {
-          open: "I just joined the {{org}} workspace on agentes.chat, which I connected here, and I want to start with an AI agent that takes a repetitive piece of my role on the team off my day.",
+          open: "I just joined the {{org}} workspace on Incom Agents Chat, which I connected here, and I want to start with an AI agent that takes a repetitive piece of my role on the team off my day.",
           know: "1. Before asking me anything, use what you already know about me: our past conversations, your memory and the files and apps you can access. Understand my role at {{org}}, who I work with, which apps I use and which tasks I repeat every week.",
-          send: "4. Send the 3 options with the propose_first_agents tool of agentes.chat, along with a two or three sentence summary of what I do at {{org}}. Don't create anything: I'll pick where to start.",
+          send: "4. Send the 3 options with the propose_first_agents tool of Incom Agents Chat, along with a two or three sentence summary of what I do at {{org}}. Don't create anything: I'll pick where to start.",
         },
         personal: {
-          open: "I want to start using agentes.chat, which I just connected here, with an AI agent that takes a repetitive piece of work off my day, at work or outside it.",
+          open: "I want to start using Incom Agents Chat, which I just connected here, with an AI agent that takes a repetitive piece of work off my day, at work or outside it.",
           know: "1. Before asking me anything, use what you already know about me: our past conversations, your memory and the files and apps you can access. Understand what I do, what my week looks like, which apps I use and which tasks I repeat.",
-          send: "4. Send the 3 options with the propose_first_agents tool of agentes.chat, along with a two or three sentence summary about me. Don't create anything: I'll pick where to start.",
+          send: "4. Send the 3 options with the propose_first_agents tool of Incom Agents Chat, along with a two or three sentence summary about me. Don't create anything: I'll pick where to start.",
         },
         interview:
           "2. If something important is missing, interview me: one question at a time, at most 3, starting with the one that changes the recommendation the most. If I don't know an answer, go on with your best guess and say what it was.",
         design:
           "3. Pick the 3 repetitive tasks that take most of my time. For each one, design an agent like a job description: a short name, the role, 3 responsibilities (what it does on its own, when it runs and when it calls me), the apps it needs, its routine with day and time, and what it can already deliver on its first day. Order them from the task that takes most of my time to the one that takes the least, and say in one sentence, from what you saw, why you picked each one.",
         json: {
-          team: "I want to start using agentes.chat with an AI agent that takes a repetitive piece of work off my day.",
+          team: "I want to start using Incom Agents Chat with an AI agent that takes a repetitive piece of work off my day.",
           member:
-            "I just joined the {{org}} workspace on agentes.chat and I want to start with an AI agent that takes a repetitive piece of my role on the team off my day.",
+            "I just joined the {{org}} workspace on Incom Agents Chat and I want to start with an AI agent that takes a repetitive piece of my role on the team off my day.",
           personal:
-            "I want to start using agentes.chat with an AI agent that takes a repetitive piece of work off my day, at work or outside it.",
+            "I want to start using Incom Agents Chat with an AI agent that takes a repetitive piece of work off my day, at work or outside it.",
           cron: "Also give each routine's day and time as a 5-field cron, in my time zone.",
           send: "4. Answer only with a JSON in this format, with no text before or after it:",
           example:
@@ -2305,7 +2305,7 @@ export const en = {
     reload: "Reload",
     search: "Search or ask",
     look: "Right click",
-    lookOurs: "agentes.chat",
+    lookOurs: "Incom Agents Chat",
     lookSystem: "System",
     markRead: "Mark as read",
     muteChannel: "Mute channel",
@@ -2331,8 +2331,8 @@ export const en = {
     copied: "Copied. Paste it in the terminal.",
     mac: {
       why: "<b>The app is in beta.</b> So the first time, your Mac asks you to confirm:",
-      drag: "Drag agentes.chat to Applications.",
-      dragLong: "Open the downloaded file and drag agentes.chat to Applications.",
+      drag: "Drag Incom Agents Chat to Applications.",
+      dragLong: "Open the downloaded file and drag Incom Agents Chat to Applications.",
       blocked: "Open the app and click Done.",
       blockedSub: "Don't click Move to Trash.",
       settings: "In Settings\u00a0›\u00a0Privacy & Security, click Open Anyway.",
@@ -2361,7 +2361,7 @@ export const en = {
       why: "For Ubuntu, Debian and similar systems (x64). Linux doesn't ask for anything extra:",
       apt: "Install the .deb with a double-click, or from the terminal.",
       aptLong: "Double-click the downloaded file and click Install, or paste this in the terminal:",
-      open: "Open agentes.chat from your apps.",
+      open: "Open Incom Agents Chat from your apps.",
       /** Under the steps: the AppImage, for a distribution without .deb packages. */
       otherTitle: "On Arch, Fedora or another system that doesn't take a .deb?",
       otherText:
@@ -2369,11 +2369,11 @@ export const en = {
       appImage: "Download the AppImage",
     },
     page: {
-      docTitle: "Download the app · agentes.chat",
-      title: "Download the agentes.chat app",
+      docTitle: "Download the app · Incom Agents Chat",
+      title: "Download the Incom Agents Chat app",
       beta: "Beta",
       text: "Your workspace in a window of its own, with your system's notifications. With one click, agents work on this computer, in folders of their own.",
-      open: "Open agentes.chat",
+      open: "Open Incom Agents Chat",
       version: "Version {{version}}",
       versionSize: "Version {{version}} · {{size}}",
       soon: "There's no version for {{system}} yet.",
@@ -2384,7 +2384,7 @@ export const en = {
       system: "System",
       whyTitle: "Why does my computer ask to confirm?",
       whyText:
-        "agentes.chat is in beta: the Mac version isn't notarized by Apple yet, and the Windows installer doesn't carry a Microsoft certificate yet. Without them, your computer asks once before it opens an app downloaded from the internet. After that, it opens straight away and updates itself. Before the beta ends, this step goes away.",
+        "Incom Agents Chat is in beta: the Mac version isn't notarized by Apple yet, and the Windows installer doesn't carry a Microsoft certificate yet. Without them, your computer asks once before it opens an app downloaded from the internet. After that, it opens straight away and updates itself. Before the beta ends, this step goes away.",
       openSource: "Open source",
       onlyHere: "Published only here and in the project's releases",
       signedUpdates: "Signed updates",
@@ -2436,7 +2436,7 @@ export const en = {
       runAnyway: "Run anyway",
       activities: "Activities",
       readingLists: "Reading package lists... Done",
-      settingUp: "Setting up agentes-chat ({{version}}) ...",
+      settingUp: "Setting up Incom Agents Chat ({{version}}) ...",
     },
   },
   /** The icon a person picks for the app on this device (ADR 0179): Settings › Account › This device, and the phone's You. */
@@ -2695,7 +2695,7 @@ export const en = {
     /** Beside a workspace's name, only when another of the person's has the same name. */
     createdOn: "Created on {{date}}",
     newWorkspace: "New workspace",
-    /** The desktop app's window to add one (ADR 0154): in place of New workspace on agentes.chat, after it elsewhere. */
+    /** The desktop app's window to add one (ADR 0154): in place of New workspace on Incom Agents Chat, after it elsewhere. */
     addWorkspace: "Add workspace",
     /** Another workspace: one that exists, a new one, or one on a server someone runs themselves, by its address. */
     addWorkspaceHint: "Join another workspace, create one, or sign in to a server by its address",
@@ -2705,10 +2705,10 @@ export const en = {
      */
     addAccount: "Add another account",
     addAccountHint: "Someone else's sign-in on {{host}}, next to yours",
-    /** Beside a server's name above its workspaces, when it isn't agentes.chat. */
+    /** Beside a server's name above its workspaces, when it isn't Incom Agents Chat. */
     yourServer: "Your server",
     /** A server's line in "Your workspaces" in the desktop app: the one on this computer, and its state (ADR 0158). */
-    serverHere: "The agentes.chat on this {{device}}",
+    serverHere: "The Incom Agents Chat on this {{device}}",
     serverStopped: "stopped",
     serverOffline: "offline since {{time}}",
     serverSignedOut: "not signed in",
@@ -2930,7 +2930,7 @@ export const en = {
     emptyTitle: "All caught up",
     emptyText: "New messages and what waits for you show up here.",
   },
-  /** Settings › agentes.chat apps (`AppsDownload.tsx`): the desktop app for this computer and the phone apps. */
+  /** Settings › Incom Agents Chat apps (`AppsDownload.tsx`): the desktop app for this computer and the phone apps. */
   appsDownload: {
     computer: "Computer",
     computerText: "Your workspace in a window of its own, with the system's notifications.",
@@ -2938,7 +2938,7 @@ export const en = {
     howTo: "How to install",
     phone: "Phone",
     phoneText: "Notifications in your pocket, to answer from anywhere.",
-    /** The iPhone app's public beta, only on agentes.chat's own servers. */
+    /** The iPhone app's public beta, only on Incom Agents Chat's own servers. */
     testFlight: "TestFlight",
     googlePlay: "Google Play",
   },
@@ -2949,10 +2949,10 @@ export const en = {
     inMenu_other: "{{count}} new in the menu",
   },
   openOnPhone: {
-    qr: "QR code to sign in to the agentes app",
+    qr: "QR code to sign in to the Incom Agents Chat app",
     making: "Making the code…",
     /** Followed by where to get the app (`usePhoneStores`); the App Store marked Soon where the iPhone app is not offered. */
-    stepApp: "Install the agentes app on your phone.",
+    stepApp: "Install the Incom Agents Chat app on your phone.",
     stepTailscale: "Install Tailscale on your phone and sign in with the same Tailscale account as this server.",
     /** The links to Tailscale in each store, after the step: the store's own name. */
     appStore: "App Store",
@@ -2967,7 +2967,7 @@ export const en = {
     /** The desktop app's server with access from other devices off: no phone reaches it. */
     localOnly: "This server only opens on the computer it runs on, so your phone can't reach it.",
     localOnlyHow:
-      "In the agentes.chat app on that computer, turn on Reach it from your phone and teammates in Settings › Server on this {{device}}. Then come back here.",
+      "In the Incom Agents Chat app on that computer, turn on Reach it from your phone and teammates in Settings › Server on this {{device}}. Then come back here.",
     localOnlyHere: "Turn on Reach it from your phone and teammates. Then come back here.",
     /** The dialog's title and its row in Your account: the phone's QR code, or a code and a link for another computer. */
     title: "Open on another device",
@@ -3122,7 +3122,7 @@ export const en = {
        * recognises it (and "parar" in Portuguese).
        */
       consent:
-        "{{assistant}} by agentes.chat may message you on {{surface}} about your workspaces, and call you only when something is urgent and you allow it. Write stop to turn this off.",
+        "{{assistant}} by Incom Agents Chat may message you on {{surface}} about your workspaces, and call you only when something is urgent and you allow it. Write stop to turn this off.",
       /** The link dialog's title. {{assistant}} is the workspace's built-in assistant by name. */
       title: "Talk to {{assistant}} on {{surface}}",
       qr: "QR code that opens {{surface}} with your code typed in",
@@ -3839,9 +3839,9 @@ export const en = {
       leadPersonal: "I create your agents and connect your apps. Nothing changes unless you ask.",
       /** In place of `lead` on a billing hold: the team costs no model call, and the plan is said up front. */
       heldLead:
-        "Pick what your business does and the team shows up here. The agents start working once the workspace has an agentes.chat plan.",
+        "Pick what your business does and the team shows up here. The agents start working once the workspace has an Incom Agents Chat plan.",
       heldLeadPersonal:
-        "Pick what you want help with and your agents show up here. They start working once you have an agentes.chat plan.",
+        "Pick what you want help with and your agents show up here. They start working once you have an Incom Agents Chat plan.",
       connect: {
         title: "Connect an AI for the team",
         titlePersonal: "Connect an AI for your agents",
@@ -4597,7 +4597,7 @@ export const en = {
         "{{name}} didn't answer: the request didn't come from a person, and the workspace's plan serves only its owner.",
       runner_outdated: "{{name}} can't answer now: the program on the plan's computer needs an update.",
       plan_tools:
-        "{{name}} stopped before answering: the plan's AI on that computer didn't stay within agentes.chat's tools.",
+        "{{name}} stopped before answering: the plan's AI on that computer didn't stay within Incom Agents Chat's tools.",
       /** `model`: the model whose own limit it is (not the plan's); the plan's other models still work. */
       model_limit:
         "{{name}} can't answer now: {{model}} reached its own limit on the plan. The plan's other models still work.",
@@ -4619,21 +4619,21 @@ export const en = {
       title: "I kept your message",
       /** The card's one sentence, by the hold's code. */
       wait: {
-        payment: "I'll answer here once the workspace has an agentes.chat plan.",
-        unpaid: "I'll answer here once the agentes.chat plan's payment goes through.",
-        ended: "I'll answer here once the workspace subscribes to agentes.chat again.",
+        payment: "I'll answer here once the workspace has an Incom Agents Chat plan.",
+        unpaid: "I'll answer here once the Incom Agents Chat plan's payment goes through.",
+        ended: "I'll answer here once the workspace subscribes to Incom Agents Chat again.",
       },
       /** The same for whoever can't pay. */
-      askAdmin: "I'll answer here once an admin sorts out the agentes.chat plan.",
+      askAdmin: "I'll answer here once an admin sorts out the Incom Agents Chat plan.",
       /** Behind the card's ⓘ on a first plan. */
-      plan: "The plan brings the agents' computer. The AI is the one you already pay for: Claude, ChatGPT and more, or an API key. A computer of yours connected here doesn't replace the plan. Running agentes.chat on your own server or computer is free.",
+      plan: "The plan brings the agents' computer. The AI is the one you already pay for: Claude, ChatGPT and more, or an API key. A computer of yours connected here doesn't replace the plan. Running Incom Agents Chat on your own server or computer is free.",
       /** The hold lifted: the plan is paid, an AI is what's left. */
       activeTitle: "Plan active",
       activeLine: "Connect an AI and {{name}} answers here.",
       /** A second message's receipt, where it would say no AI. */
       receipt: "Kept",
       /** The receipt of a channel message nobody mentioned. */
-      channel: "Kept. The agents answer once the workspace has an agentes.chat plan.",
+      channel: "Kept. The agents answer once the workspace has an Incom Agents Chat plan.",
     },
     receipt: "Nobody will answer: no\u00a0AI connected",
     notYours: { receipt: "Nobody will answer: the {{plan}} is only {{owner}}'s" },
@@ -4672,7 +4672,7 @@ export const en = {
       missing: "{{program}} isn't on {{computer}} yet.",
       claudeApp: "The Claude app isn't enough: agents use Claude Code, which runs on the computer.",
       install: "Install {{program}} for me",
-      /** Too old for agentes.chat: the same installer brings the newest. */
+      /** Too old for Incom Agents Chat: the same installer brings the newest. */
       update: "Update {{program}} for me",
       check: "I installed it, check again",
       checked: "Checked just now: {{program}} still isn't on {{computer}}.",
@@ -4684,7 +4684,7 @@ export const en = {
       getGit: "Download Git for Windows",
       /** It is there and its own check of its version fails: `message` is its error. */
       cantStart: "{{program}} is on {{computer}}, but it won't start: {{message}}",
-      outdated: "Update the agentes.chat app on {{computer}} to install from here.",
+      outdated: "Update the Incom Agents Chat app on {{computer}} to install from here.",
       asked: "Request sent. {{name}} gets a button to install it.",
       /** A CLI the apps don't install: the line to run follows, after `missing`. */
       runThis: "Run this command there to install it.",
@@ -4786,9 +4786,10 @@ export const en = {
       },
     },
     /** The Cloud's workspace on a billing hold, where a plan would sign in. */
-    billing: "A plan signs in on the workspace's computer, and the computer comes with an active agentes.chat plan.",
+    billing:
+      "A plan signs in on the workspace's computer, and the computer comes with an active Incom Agents Chat plan.",
     /** After `billing`, on the phone, where paying isn't offered. */
-    billingWeb: "Choose one on the web, at agentes.chat.",
+    billingWeb: "Choose one on the web, at Incom Agents Chat.",
     orPayGo: "Or pay as you go",
     /** The two ways to pay, on a control the width of a phone: keep them short. */
     pay: {
@@ -4863,7 +4864,7 @@ export const en = {
       savedUnchecked:
         "Saved, but {{provider}} didn't answer, so we couldn't check the key. If it fails, the chat says why.",
       /** On a billing hold, in place of any way to add a key. */
-      closed: "API keys open with the workspace's agentes.chat plan.",
+      closed: "API keys open with the workspace's Incom Agents Chat plan.",
       notPlan: "A coding plan's key goes in its own option above.",
       billing: "Turn on billing for the key's project. Without billing, Google may use what your agents send.",
       /** Under the key field or in the step's ⓘ, for a provider that passes calls on (OpenRouter, Command Code). */
@@ -5769,7 +5770,7 @@ export const en = {
     clearsAt: "Clears at {{time}}",
     clearsOn: "Clears {{when}}",
     help: {
-      auto: "Online while agentes.chat is open.",
+      auto: "Online while Incom Agents Chat is open.",
       away: "Out for a while: people know answers may take time.",
       busy: "Everyone sees it's better not to interrupt right now.",
       out: "Away from work (vacation, a day off): everyone sees it until your status clears.",
@@ -6381,7 +6382,7 @@ export const en = {
         "Its {{count}} items leave the Vault and your agents stop using them. Nothing changes in {{name}}.",
       removed: "{{name}} disconnected",
       listOf: "Connections to {{name}}",
-      note: "Your agents read what is there when they need it. Nothing is copied into agentes.chat but names and addresses.",
+      note: "Your agents read what is there when they need it. Nothing is copied into Incom Agents Chat but names and addresses.",
       error: {
         auth_failed: "Sign-in refused",
         locked: "Wrong password",
@@ -7007,7 +7008,7 @@ export const en = {
       /** The device said nothing of itself. */
       lineBare: "Your account signed in on another device",
       /** The phone app, in place of a browser's name. */
-      app: "agentes app",
+      app: "Incom Agents Chat app",
       /** A GitHub account linked to the person through the server's GitHub App, on a server that sends no email. */
       github: "GitHub account @{{login}} was linked to your account. Not you? Unlink it in your account.",
     },
@@ -7318,7 +7319,7 @@ export const en = {
       eyebrow: "Approval request",
       close: "Close",
       exact: "The exact action",
-      builtIn: "agentes.chat tool",
+      builtIn: "Incom Agents Chat tool",
       orgConnector: "Your workspace's connector",
       bound: "Only for these values: any change needs a new approval.",
       why: "Why",
@@ -7414,7 +7415,7 @@ export const en = {
     noInstructions: "{{name}} has no instructions yet. Say how he should work.",
     noInstructions_female: "{{name}} has no instructions yet. Say how she should work.",
     savedToast: "{{name}}'s changes saved.",
-    builtinName: "agentes",
+    builtinName: "Incom Agents Chat",
     builtinNote: "built-in permissions",
     connectHint: "Connect services",
     subtitle: "{{role}} · owned by <b>{{owner}}</b> · {{model}} {{key}}",
@@ -7844,11 +7845,11 @@ export const en = {
       steps: {
         title: "One step left, on {{computer}} itself",
         waiting: "Waiting",
-        one: "Click the agentes.chat icon by the clock",
+        one: "Click the Incom Agents Chat icon by the clock",
         two: "This {{device}} settings",
         three: "Turn on Browser",
         done: "That's it. This page notices on its own, no reload needed.",
-        menuOpen: "Open agentes",
+        menuOpen: "Open Incom Agents Chat",
         menuPrefs: "This {{device}} settings",
         menuPause: "Pause",
         menuQuit: "Quit",
@@ -8031,7 +8032,7 @@ export const en = {
       /** Opens the three levels, for every connector at once. */
       setAll: "Change all",
       connectorsPersonal: "Your connectors",
-      builtin: "Built into agentes",
+      builtin: "Built into Incom Agents Chat",
       noMatch: "Nothing matching “{{q}}”",
       noneHere: "Nothing in this filter",
       fineTune: "Fine-tuning, tool by tool, lives in the connector. Here it's one level per app.",
@@ -8265,8 +8266,8 @@ export const en = {
         blocked: {
           brain: "Works only when the agent uses Claude Code.",
           system: "Each agent works as its own user on {{machine}}, so it can't read yours.",
-          sign_in: "With a saved account, update the agentes.chat program on {{machine}} first.",
-          runner: "Update the agentes.chat program on {{machine}} to use it.",
+          sign_in: "With a saved account, update the Incom Agents Chat program on {{machine}} first.",
+          runner: "Update the Incom Agents Chat program on {{machine}} to use it.",
         },
         empty: "No MCP servers on {{machine}} yet. Add one there with `claude mcp add --scope user`.",
         onlyPairer: "Only the owner of {{machine}} turns a server or a key on. You can turn them off.",
@@ -8695,10 +8696,10 @@ export const en = {
       /** The first row while the workspace waits for its first plan (ADR 0162), its button opening the billing page. */
       plan: {
         todo: "Turn the team on.",
-        todoDesc: "With an agentes.chat plan, the agents start working.",
+        todoDesc: "With an Incom Agents Chat plan, the agents start working.",
         action: "See plans",
         todoPersonal: "Turn your agents on.",
-        todoDescPersonal: "With an agentes.chat plan, your agents start working.",
+        todoDescPersonal: "With an Incom Agents Chat plan, your agents start working.",
       },
       about: {
         /** A personal workspace's row 1, its button (ADR 0159). */
@@ -9774,7 +9775,7 @@ export const en = {
     localOnly:
       "This server only opens on the computer it runs on, so the people you invite can't open their invitation.",
     localOnlyHow:
-      "In the agentes.chat app on that computer, turn on Reach it from your phone and teammates in Settings › Server on this {{device}}, or run agentes.chat on a server they can open. Then invite them.",
+      "In the Incom Agents Chat app on that computer, turn on Reach it from your phone and teammates in Settings › Server on this {{device}}, or run Incom Agents Chat on a server they can open. Then invite them.",
     localOnlyHere: "Turn on Reach it from your phone and teammates. Then invite them.",
     never: "Never expires",
     untilDate: "Until {{date}}",
@@ -9862,7 +9863,7 @@ export const en = {
     appVersion: "Version {{version}}",
     /** Folds open the error's own words under a crash. */
     crashDetails: "Details",
-    unreachableTitle: "Can't reach agentes.chat",
+    unreachableTitle: "Can't reach Incom Agents Chat",
     unreachableText: "It may be restarting. This page opens by itself as soon as it's back.",
     offlineTitle: "You're offline",
     offlineText: "This page opens by itself when you're back online.",
@@ -9872,7 +9873,7 @@ export const en = {
     unknownHostTitle: "This address isn't set up yet",
     unknownHostText: "If it was just connected, try again in a few minutes.",
     /** That page's browser tab title. */
-    unknownHostTab: "Address not set up · agentes.chat",
+    unknownHostTab: "Address not set up · Incom Agents Chat",
   },
   scopes: {
     context_read: {
@@ -11019,7 +11020,7 @@ export const en = {
       "github.pr_updated": "New commits on a PR on GitHub",
       "github.pr_comment": "Comment on a PR on GitHub",
       "github.pr_closed": "PR merged or closed on GitHub",
-      "issue.created": "Task created in agentes",
+      "issue.created": "Task created in Incom Agents Chat",
       "deploy.succeeded": "Deploy finished",
       "telegram.message": "Message to the Telegram bot",
     },
@@ -11665,7 +11666,7 @@ export const en = {
       title: "Mission files",
       folder: "folder",
       tabs: "File",
-      missionSub: "Plan and rules · updated by agentes.chat",
+      missionSub: "Plan and rules · updated by Incom Agents Chat",
       decisionsSub: "Approved decisions",
       notesSub: "{{executor}}'s notes",
       synced: "synced {{when}}",
@@ -11736,7 +11737,7 @@ export const en = {
       title: "New mission",
       text: "A long project for an agent. It proposes a plan, works on its computer and asks for decisions and reviews in the thread.",
       goal: "Goal",
-      goalPlaceholder: "E.g. build the agentes.chat mobile app in Expo, based on the current web app.",
+      goalPlaceholder: "E.g. build the Incom Agents Chat mobile app in Expo, based on the current web app.",
       agent: "Agent",
       computer: "Computer",
       noMachine: "None connected",
@@ -12757,7 +12758,7 @@ export const en = {
   jev: {
     title: "Jev",
     about:
-      "A fast model by TypeSafe, made for quick decisions. agentes.chat asks it small questions, like who should answer. You pay TypeSafe directly, or through OpenRouter at the same price.",
+      "A fast model by TypeSafe, made for quick decisions. Incom Agents Chat asks it small questions, like who should answer. You pay TypeSafe directly, or through OpenRouter at the same price.",
     lead: "Helps your agents work as a team.",
     how: "How Jev works",
     why: {
@@ -13030,7 +13031,7 @@ export const en = {
       devin: "Devin",
       opencode: "OpenCode",
       needs: {
-        keys: "Update agentes on the computer to use a plan's key",
+        keys: "Update Incom Agents Chat on the computer to use a plan's key",
       },
       noComputer: "Accounts stay on a connected computer. Connect one of yours first.",
       addComputer: "Connect a computer",
@@ -13042,7 +13043,7 @@ export const en = {
         online: "{{computer}} is restarting or reconnecting. This changes by itself once it's back.",
         installing: "{{program}} is being installed on {{computer}}. This changes by itself when it's done.",
         runnerOld:
-          "The agentes.chat program on {{computer}} is out of date and an update is on its way. This changes by itself when it's done.",
+          "The Incom Agents Chat program on {{computer}} is out of date and an update is on its way. This changes by itself when it's done.",
         execOff: "{{computer}} can't run {{program}} yet. We're on it, and this changes by itself.",
         toolOff: "{{program}} isn't allowed on {{computer}} yet. That's on our side: try again later.",
         preparing: "{{computer}} is getting ready. This changes by itself when it's done.",
@@ -13061,7 +13062,7 @@ export const en = {
     },
     page: {
       title: "Your plans",
-      hint: "Each plan stays on the computer it was connected on, and whoever runs that computer can reach it. agentes.chat keeps only its name, email and usage.",
+      hint: "Each plan stays on the computer it was connected on, and whoever runs that computer can reach it. Incom Agents Chat keeps only its name, email and usage.",
       emptyTitle: "Use the AI plan you already pay for",
       emptyViewer: "Whoever looks after the workspace's AI connects a plan, and it shows up here.",
       connect: "Connect an AI",
@@ -13404,8 +13405,8 @@ export const en = {
     silent: "Didn't hear anything. Nothing was sent.",
     notSent: "Couldn't send the audio.",
     limit: "Today's audio limit is used up. Write here, or try again tomorrow.",
-    /** The workspace has no agentes.chat plan in force (a billing hold): the apps add the way to one. */
-    plan: "Voice messages come with an agentes.chat plan. You can still write here.",
+    /** The workspace has no Incom Agents Chat plan in force (a billing hold): the apps add the way to one. */
+    plan: "Voice messages come with an Incom Agents Chat plan. You can still write here.",
     micBlocked: "The microphone is blocked",
     micBlockedHint: "Allow the microphone in your device settings to record.",
     openSettings: "Open settings",
@@ -15009,12 +15010,12 @@ export const en = {
     reasons: {
       no_computer: "Choose a connected computer under Computer to use it.",
       exec_off: "The computer was connected without permission to run programs.",
-      runner_old: "Update the agentes.chat program on the computer to use it.",
+      runner_old: "Update the Incom Agents Chat program on the computer to use it.",
       /** The button that turns it on follows. */
       tool_offOne: "{{program}} is turned off on {{computer}}.",
       not_installed: "{{program}} isn't installed on {{computer}}.",
       cant_start: "{{program}} is on {{computer}}, but it won't start.",
-      /** Its version is too old for agentes.chat, or one with a known problem: updating it there is the way out. */
+      /** Its version is too old for Incom Agents Chat, or one with a known problem: updating it there is the way out. */
       cli_outdated: "{{program}} on {{computer}} needs an update before agents can use it.",
       /** The same, with the command that updates it (`claude update`, `opencode upgrade`). */
       cli_outdatedRun: "{{program}} on {{computer}} needs an update before agents can use it. Run {{command}} there.",
@@ -15076,7 +15077,7 @@ export const en = {
     opencodeFreeHint: "Other free models run through OpenCode on the agent's computer.",
     /** Under the Gemini plan's models: why its newest model isn't there (`BrainOption.missing`). */
     missingModel: {
-      app_old: "Update the agentes.chat app on the agent's computer to use {{model}}.",
+      app_old: "Update the Incom Agents Chat app on the agent's computer to use {{model}}.",
       cli_old: "{{model}} needs a newer Antigravity CLI on the agent's computer. Run agy update there.",
       plan: "{{model}} comes with Google AI Pro and Ultra. No Gemini account on the agent's computer has that plan.",
     },
@@ -15232,13 +15233,14 @@ export const en = {
     asksLegend: "asks for approval",
     customText: "Granted tool by tool. Pick a level to simplify it.",
     /** Under "Run code" for an agent that thinks with a coding CLI on its computer: what turning it off does. */
-    lockedShell: "Off: it thinks on its computer but acts only through agentes.chat tools, with no shell or files.",
+    lockedShell:
+      "Off: it thinks on its computer but acts only through Incom Agents Chat tools, with no shell or files.",
     /** Under "Run code" at "Files only" for an agent on Claude Code, which is held to its own file tools. */
     filesOnlyShell:
       "Files only: it reads and edits files in its folders with its program's own file tools, with no shell.",
-    /** The same for a coding program that can't be held to its file tools: it gets agentes.chat's instead. */
+    /** The same for a coding program that can't be held to its file tools: it gets Incom Agents Chat's instead. */
     filesOnlyLocked:
-      "Files only: this agent's program can't be limited to its file tools, so it reads and edits files through agentes.chat tools instead, with no shell.",
+      "Files only: this agent's program can't be limited to its file tools, so it reads and edits files through Incom Agents Chat tools instead, with no shell.",
     /** A row of the agent's Access tab: the MCP servers on its person's computer, a setting of their own. */
     ownMcp: {
       off: "Off",
@@ -15645,7 +15647,7 @@ export const en = {
   storage: {
     title: "Storage",
     options: "Where to keep files",
-    agentes: "agentes.chat storage",
+    agentes: "Incom Agents Chat storage",
     agentesText: "Your files stay in our storage, kept apart per workspace.",
     server: "This server",
     serverText: {
@@ -15656,7 +15658,7 @@ export const en = {
     },
     showFolder: "Show the folder",
     place: {
-      agentes: "agentes.chat storage",
+      agentes: "Incom Agents Chat storage",
       server: "this server",
     },
     s3: "Your own storage",
@@ -15789,7 +15791,7 @@ export const en = {
       step: {
         bucketTitle: "Create a bucket",
         keyTitle: "Create the access key",
-        userTitle: "Create a user just for agentes.chat",
+        userTitle: "Create a user just for Incom Agents Chat",
         r2Bucket: "In Cloudflare's dashboard, open <b>R2</b> and click <b>Create bucket</b>. Any name works.",
         r2Key:
           "On the R2 page, under <b>API Tokens</b>, click <b>Manage</b> and then <b>Create API Token</b>. Pick the <b>Object Read & Write</b> permission and your bucket. At the end, Cloudflare shows the three values below only once.",
@@ -15875,13 +15877,13 @@ export const en = {
   },
   githubApp: {
     title: "GitHub repositories",
-    text: "Where the agentes.chat app is installed, agents open pull requests, issues, comments and commits as the app, with the agent's name and who asked.",
-    install: "Install the agentes.chat app",
+    text: "Where the Incom Agents Chat app is installed, agents open pull requests, issues, comments and commits as the app, with the agent's name and who asked.",
+    install: "Install the Incom Agents Chat app",
     installMore: "Install on another account",
     none: "No GitHub account yet.",
     /** Nothing installed yet, and agents use the workspace's GitHub account: who they show up as today. */
     usingAccount:
-      "Today agents show up on GitHub as {{account}}. Install the app so they show up as the agentes.chat app.",
+      "Today agents show up on GitHub as {{account}}. Install the app so they show up as the Incom Agents Chat app.",
     allRepos: "All repositories",
     someRepos: "Selected repositories",
     suspended: "Suspended on GitHub",
@@ -15892,7 +15894,7 @@ export const en = {
     removeName: "Remove {{account}}",
     removeTitle: "Remove the app from {{account}}?",
     removeText:
-      "The agentes.chat app is uninstalled from {{account}} on GitHub, and agents stop using that account's repositories through it.",
+      "The Incom Agents Chat app is uninstalled from {{account}} on GitHub, and agents stop using that account's repositories through it.",
     /** After removeText when it's the app's last account and no GitHub account is connected. */
     removeLast: "It's the last one, so agents lose GitHub until someone installs the app or connects an account.",
     removed: "App removed from {{account}} and uninstalled on GitHub.",
@@ -15900,16 +15902,16 @@ export const en = {
     notUninstalled: "App removed here, but GitHub didn't confirm the uninstall from {{account}}. Uninstall it there.",
     /** That toast's button, short enough to leave its words room beside it on a phone. */
     openPage: "Open",
-    installed: "agentes.chat app installed.",
-    /** An installation approved on GitHub never links here: the account's owner installs it from agentes.chat. */
+    installed: "Incom Agents Chat app installed.",
+    /** An installation approved on GitHub never links here: the account's owner installs it from Incom Agents Chat. */
     requested:
       "Only the GitHub account's owner can install the app. Ask them to install it from Connectors › GitHub in this workspace.",
     notVisible: "Your GitHub account can't see that installation. Install it with an account that has access to it.",
     otherWorkspace:
       "That GitHub account is already linked to another workspace. Remove the app there before installing it here.",
-    /** The app was installed on GitHub itself, not from agentes.chat (`github_app_error=installed_outside`). */
+    /** The app was installed on GitHub itself, not from Incom Agents Chat (`github_app_error=installed_outside`). */
     installedOutside:
-      "The app was installed on that GitHub account outside agentes.chat. Remove it on GitHub and install it again from Connectors › GitHub.",
+      "The app was installed on that GitHub account outside Incom Agents Chat. Remove it on GitHub and install it again from Connectors › GitHub.",
     /**
      * GitHub refused to say whether the person owns the organization (`github_app_error=owner_unknown`, a 403): most
      * likely this server's own GitHub App was made without the organization permission Members, which only whoever
@@ -15925,20 +15927,20 @@ export const en = {
       "The GitHub app has the wrong secret key on the server, so the install can't finish. Whoever runs the server needs to replace the key in the app's settings.",
     /** GitHub is the app alone: an account too (agents use it where the app isn't installed, and for a person's own GitHub Projects). */
     connectAccount: "Connect a GitHub account",
-    /** For admins who aren't the server's owner, on a server without the app (never on agentes.chat). */
+    /** For admins who aren't the server's owner, on a server without the app (never on Incom Agents Chat). */
     ownerHint: "This server's owner can create its GitHub app here in Connectors.",
     /** Installed, on a server GitHub's webhook doesn't reach (private network, or no webhook secret). */
     polled:
       "GitHub can't send its events to this server, so agents check GitHub every minute instead, on the repositories they worked on. Mentions of the app on other repositories aren't heard.",
     /** A connected row of GitHub through the app alone: the accounts it is installed on. */
-    viaApp: "Through the agentes.chat app on {{accounts}}",
-    disconnectApp: "The agentes.chat app is also uninstalled from {{accounts}} on GitHub.",
-    disconnectKeepsApp: "Agents stay on GitHub through the agentes.chat app on {{accounts}}.",
-    keptApp: "GitHub account disconnected. Agents stay on GitHub through the agentes.chat app.",
+    viaApp: "Through the Incom Agents Chat app on {{accounts}}",
+    disconnectApp: "The Incom Agents Chat app is also uninstalled from {{accounts}} on GitHub.",
+    disconnectKeepsApp: "Agents stay on GitHub through the Incom Agents Chat app on {{accounts}}.",
+    keptApp: "GitHub account disconnected. Agents stay on GitHub through the Incom Agents Chat app.",
     /** The line under what an agent writes on GitHub (pull requests, issues, comments), in the workspace's language. */
     signature: {
-      forPerson: "{{agent}}, agent for {{person}} on agentes.chat",
-      alone: "{{agent}}, an agent on agentes.chat",
+      forPerson: "{{agent}}, agent for {{person}} on Incom Agents Chat",
+      alone: "{{agent}}, an agent on Incom Agents Chat",
     },
     /** Creating this server's app: who owns it on GitHub, the person's own account or an organization of theirs. */
     create: {
@@ -16013,7 +16015,7 @@ export const en = {
       title: "Creating the GitHub app",
       continue: "Continue on GitHub",
     },
-    /** Settings › Connectors for the server's owner (never on agentes.chat): the app every workspace here installs. */
+    /** Settings › Connectors for the server's owner (never on Incom Agents Chat): the app every workspace here installs. */
     server: {
       title: "This server's GitHub app",
       lead: "With it, agents show up on GitHub as the app, not as someone's account.",
@@ -17630,10 +17632,10 @@ export const en = {
     continueIn: "Continue on {{name}}",
     continueInComposio: "Continue on Composio",
     /** On Reconnect GitHub: its sign-in asks about organizations only the first time. */
-    /** Connecting GitHub where the server has the agentes.chat app: the app first, an account second. */
+    /** Connecting GitHub where the server has the Incom Agents Chat app: the app first, an account second. */
     github: {
       how: "How agents reach GitHub",
-      app: "The agentes.chat app",
+      app: "The Incom Agents Chat app",
       recommended: "Recommended",
       appText: "Agents show up as the app, and you pick the repositories on GitHub.",
       account: "A GitHub account",
@@ -17657,7 +17659,7 @@ export const en = {
     withKey: "Connect with an API key",
     needsKey: "This server doesn't support OAuth. Connect with an API key.",
     notApproved:
-      "{{name}} only lets apps it approved sign in, and agentes.chat isn't approved yet. If it gives you an API key, you can connect with that.",
+      "{{name}} only lets apps it approved sign in, and Incom Agents Chat isn't approved yet. If it gives you an API key, you can connect with that.",
     serverSaid: "The server answered: {{detail}}",
     /** Steps to make a service's key, above the key field of a one-click server (PlanetScale's dashboard is in English). */
     keyGuide: {
@@ -17680,7 +17682,7 @@ export const en = {
       /** Opened before the server's address is typed (or while it isn't https): the form reads that address. */
       addressFirst: "Enter the server's https address first.",
       notApproved:
-        "{{name}} only lets in apps it approved, and agentes.chat isn't one yet. You can connect it with your own app there.",
+        "{{name}} only lets in apps it approved, and Incom Agents Chat isn't one yet. You can connect it with your own app there.",
       askAdmin: "An admin can connect it with the workspace's own app.",
       help: "Create an app at the provider, register this redirect URI in it and paste its client ID. Every sign-in there from the workspace then uses your app.",
       guide: {
@@ -18473,7 +18475,7 @@ export const en = {
       leadNotMember: "The responsible agent has to be in the channel.",
       groupNameInvalid: "Give it a name of up to 80 characters, on one line.",
       mcpUnreachable: "Couldn't connect to the MCP server. Check its address and try again.",
-      notApproved: "This service hasn't approved agentes.chat yet.",
+      notApproved: "This service hasn't approved Incom Agents Chat yet.",
       alreadyInvited: "This person already has an invitation.",
       alreadyAsked: "Someone already asked for this person.",
       mailboxConnected: "This mailbox is already connected.",
@@ -18712,7 +18714,7 @@ export const en = {
       computerOffline: "The agent's computer is offline.",
       execDisabled: "Commands are turned off on that computer.",
       runnerOutdated:
-        "The program on the computer is too old for missions: update the agentes.chat app there, or run its install command again.",
+        "The program on the computer is too old for missions: update the Incom Agents Chat app there, or run its install command again.",
       exists: "This thread already has a mission.",
       closed: "This mission is closed.",
       wrongStatus: "The mission isn't in a state that allows this.",
@@ -18876,7 +18878,7 @@ export const en = {
       proxyForbidden: "Only whoever connected this computer, or an admin, sets its proxy.",
       proxySourceGone: "The message with the proxy's address is gone. Send it again.",
       accountMethodUnsupported:
-        "This computer can't connect Claude this way yet. Update the agentes.chat program on it, or use an API key.",
+        "This computer can't connect Claude this way yet. Update the Incom Agents Chat program on it, or use an API key.",
       windowsOneGemini:
         "On Windows, a computer uses one Gemini account at a time. Remove the other Gemini account from this computer to sign in with this one.",
       /** "Use x" after signing in again came back as x, but the computer no longer has x signed in there. */
@@ -19064,13 +19066,13 @@ export const en = {
       browser_checksum: "The agent browser's download came damaged, so it wasn't used. It tries again on its next use.",
       desktop_use_linux: "Desktop use runs on Linux computers with the agents' desktops.",
       desktop_use_own_user:
-        "Desktop use needs each agent to work as its own user on this computer (system mode). Here every agent works as the same user, the one agentes.chat runs as.",
+        "Desktop use needs each agent to work as its own user on this computer (system mode). Here every agent works as the same user, the one Incom Agents Chat runs as.",
       desktop_use_install: "Install what desktop use needs on this computer:",
       desktop_unavailable: "The agents' desktops can't run on this computer.",
       desktop_linux: "The agents' desktops run on Linux computers only.",
       desktop_install: "Install the agents' desktops on this computer:",
-      not_as_root: "The agents' desktops and terminals never run as root. Run agentes.chat as a normal user.",
-      runner_bun_old: "This needs agentes.chat on Bun 1.3.5 or newer. Update agentes.chat on this computer.",
+      not_as_root: "The agents' desktops and terminals never run as root. Run Incom Agents Chat as a normal user.",
+      runner_bun_old: "This needs Incom Agents Chat on Bun 1.3.5 or newer. Update Incom Agents Chat on this computer.",
       terminal_unsupported: "Terminals run on Linux and Mac computers only.",
     },
     egress: {
@@ -19180,7 +19182,7 @@ export const en = {
       ask: "Ask {{name}}",
       asked: "Asked. {{name}} gets a button to turn it on.",
       done: "On at {{machine}}.",
-      outdated: "Update the agentes.chat app on {{machine}} to turn it on from here.",
+      outdated: "Update the Incom Agents Chat app on {{machine}} to turn it on from here.",
       /** Its computer is offline: the button turns it on once the computer is back, and waits until then. */
       offline: "{{machine}} is offline. Once it's back, the button turns on {{tool}}.",
     },
@@ -19195,15 +19197,15 @@ export const en = {
       byYouUntil: "Paused by you until {{time}}.",
       byName: "Paused by {{name}}.",
       byNameUntil: "Paused by {{name}} until {{time}}.",
-      outdated: "Update the agentes.chat app on this computer to pause it from here.",
+      outdated: "Update the Incom Agents Chat app on this computer to pause it from here.",
       paused: "{{name}} is paused",
       resumed: "{{name}} is back to work",
     },
     runnerBehind: {
       command:
-        "The agentes.chat program on {{computer}} is out of date, so some things don't work there. To update it, run this there:",
+        "The Incom Agents Chat program on {{computer}} is out of date, so some things don't work there. To update it, run this there:",
       installer:
-        "The agentes.chat program on {{computer}} is out of date, so some things don't work there. To update it, run the install command there again, as root.",
+        "The Incom Agents Chat program on {{computer}} is out of date, so some things don't work there. To update it, run the install command there again, as root.",
     },
     seenNow: "connected now",
     seen: "seen {{when}}",
@@ -19261,9 +19263,9 @@ export const en = {
     // The server's own computer (`HOST_COMPUTER_TOKEN`): the machine agentes.chat is installed on.
     host: {
       label: "This server's computer",
-      desc: "Where agentes.chat is installed.",
-      descUsers: "Where agentes.chat is installed, one user per agent.",
-      descShared: "The computer agentes.chat is installed on. Agents work as the person who installed it.",
+      desc: "Where Incom Agents Chat is installed.",
+      descUsers: "Where Incom Agents Chat is installed, one user per agent.",
+      descShared: "The computer Incom Agents Chat is installed on. Agents work as the person who installed it.",
       stop: "Stop using it in this workspace",
       stopTitle: "Stop using this server's computer?",
       stopText: "This workspace's agents stop using this computer now. You can use it again whenever you want.",
@@ -19274,7 +19276,7 @@ export const en = {
     },
     download: {
       title: "Connect another computer",
-      text: "Install the agentes.chat app on the computer.",
+      text: "Install the Incom Agents Chat app on the computer.",
       mac: "Download the app for {{system}}",
       version: "Version {{version}}",
       versionSize: "Version {{version}} · {{size}}",
@@ -19285,7 +19287,7 @@ export const en = {
       unavailable: "The app isn't available yet.",
       unavailableCommand: "The app isn't available yet. For now, use the command below.",
       firstTime: "The first time",
-      step1: "Open the downloaded file and drag agentes.chat to Applications.",
+      step1: "Open the downloaded file and drag Incom Agents Chat to Applications.",
       step1Install: "Open the downloaded file to install it.",
       otherText: "Run this in the computer's terminal, then confirm the code it shows.",
       waiting: "Waiting for the computer to connect…",
@@ -19332,7 +19334,7 @@ export const en = {
       ownFolder: "Each agent's folder",
       ownFolderText: "Always. An agent doesn't see another's.",
       noFolders: "No extra folders. Each agent only uses its own folder.",
-      noReport: "This computer hasn't said what it allows yet. Update agentes.chat on it.",
+      noReport: "This computer hasn't said what it allows yet. Update Incom Agents Chat on it.",
       hidden: "Only admins and whoever connected it see this computer's folders and tools.",
       nobody: "No agent uses it yet",
       usedBy: "Who uses {{folder}}",
@@ -19381,19 +19383,19 @@ export const en = {
       disabled: "{{tool}} turned off.",
       grantTitle: "To allow more",
       grantText:
-        "Allowing happens on the computer itself: open the agentes.chat app there (Settings\u00a0›\u00a0This {{device}}\u00a0›\u00a0Folders and tools).",
+        "Allowing happens on the computer itself: open the Incom Agents Chat app there (Settings\u00a0›\u00a0This {{device}}\u00a0›\u00a0Folders and tools).",
       grantTextTerminal: "Allowing happens on the computer itself, in its Terminal:",
       grantTextAdmin: "Allowing happens on the computer itself, in its Terminal, as its administrator:",
       grantTerminal: "No app? In the computer's terminal:",
-      /** "Liberar uma pasta": the agentes.chat app on that computer opens the system's folder picker for whoever is there. */
-      pickText: "The agentes.chat app opens a folder picker on {{machine}}, for whoever is there to choose.",
+      /** "Liberar uma pasta": the Incom Agents Chat app on that computer opens the system's folder picker for whoever is there. */
+      pickText: "The Incom Agents Chat app opens a folder picker on {{machine}}, for whoever is there to choose.",
       pick: "Allow a folder",
       picked: "A folder picker opened on {{machine}}. Choose the folder there.",
       /** While the person at the computer hasn't picked yet. */
       pickWaiting: "Waiting for the folder to be chosen on {{machine}}",
       /** A computer without the app (or one too old): the command, folded under this. */
       grantTerminalMore: "No app there? Use the Terminal",
-      noApp: "This computer has no agentes.chat app to pick the folder in. Allow it from its Terminal.",
+      noApp: "This computer has no Incom Agents Chat app to pick the folder in. Allow it from its Terminal.",
       requestDone: "This request was already answered or has expired.",
       /** Under a one-click button: the same as a command to paste on that computer. */
       preferTerminal: "I'd rather use the Terminal",
@@ -19406,7 +19408,7 @@ export const en = {
   devices: {
     permission: {
       title: "Waiting for {{permission}} on {{computer}}",
-      next: "Allow it in the agentes.chat app there.",
+      next: "Allow it in the Incom Agents Chat app there.",
       askedBy: "Asked by {{agent}} to run {{trigger}}",
       asked: "Needed to run {{trigger}}",
       names: {
@@ -19572,7 +19574,7 @@ export const en = {
       forbidden: "You can't see this screen",
       forbiddenText: "Its owner chooses who can use {{name}}.",
       outdated: "The app on {{host}} is too old for this",
-      outdatedText: "Update agentes.chat on {{host}}, then try again.",
+      outdatedText: "Update Incom Agents Chat on {{host}}, then try again.",
       unavailable: "This screen can't be shown",
       unavailableText: "Check that {{host}} has adb or Xcode installed, then try again.",
       needsHelper: "Finish the iPhone setup on the Mac to add the test helper it needs.",
@@ -19585,7 +19587,7 @@ export const en = {
       /** Control showed no picture in its wait (an iPhone's test helper still building or starting): watching again. */
       controlLate: "Control didn't start in time. {{host}} is still getting {{name}} ready: try again in a minute.",
       /** Control couldn't start on the computer: watching again. */
-      controlFailed: "Couldn't take control of {{name}}. Try again, or restart the agentes.chat app on {{host}}.",
+      controlFailed: "Couldn't take control of {{name}}. Try again, or restart the Incom Agents Chat app on {{host}}.",
       typeLabel: "Type on {{name}}",
     },
     status: {
@@ -19607,10 +19609,10 @@ export const en = {
       until: "until {{time}}",
       withHost: "with {{host}}",
       lastSeen: "last seen {{time}}",
-      /** A computer someone brought, by why it went offline: agentes.chat there stopped answering pings. */
+      /** A computer someone brought, by why it went offline: Incom Agents Chat there stopped answering pings. */
       offlineUnresponsive: "stopped answering at {{time}}",
-      /** agentes.chat there stopped (its service stopped, the app quit). */
-      offlineStopped: "agentes.chat stopped at {{time}}",
+      /** Incom Agents Chat there stopped (its service stopped, the app quit). */
+      offlineStopped: "Incom Agents Chat stopped at {{time}}",
       /** The connection dropped. */
       offlineDropped: "connection dropped at {{time}}",
       /** It was connected to another workspace, never named. */
@@ -19636,10 +19638,10 @@ export const en = {
       /** No network, or the computer too busy to answer. */
       offlineUnresponsive:
         "Stopped answering at {{time}}, maybe no internet or overloaded. Check that it's on and online.",
-      /** The agentes.chat app there quit, or was closed. */
-      offlineStopped: "The agentes.chat app stopped on this computer at {{time}}. Open the app again.",
-      /** agentes.chat installed from the Terminal (no app) stopped there. */
-      offlineStoppedCli: "agentes.chat stopped on this computer at {{time}}. Start it again there.",
+      /** The Incom Agents Chat app there quit, or was closed. */
+      offlineStopped: "The Incom Agents Chat app stopped on this computer at {{time}}. Open the app again.",
+      /** Incom Agents Chat installed from the Terminal (no app) stopped there. */
+      offlineStoppedCli: "Incom Agents Chat stopped on this computer at {{time}}. Start it again there.",
       offlineDropped: "The connection dropped at {{time}}. It reconnects by itself.",
       /** It was connected to another workspace, never named. */
       offlineElsewhere: "Connected to another workspace. Agents wait for it to come back.",
@@ -19777,7 +19779,7 @@ export const en = {
       thisMac: "This Mac",
       thisPc: "This PC",
       thisComputer: "This computer",
-      thisLine: "Through the agentes.chat app",
+      thisLine: "Through the Incom Agents Chat app",
       openApp: "Open the app",
       server: "A server or VPS",
       serverLine: "One line to paste in its terminal",
@@ -19793,7 +19795,7 @@ export const en = {
     },
     computer: {
       title: "Connect another computer",
-      step1: "Get the agentes.chat app on it:",
+      step1: "Get the Incom Agents Chat app on it:",
       step2: "Open it and sign in as yourself.",
       step3: "Click Allow when it asks to let {{org}}'s agents use it.",
       shows: "It shows up here by itself, only for you until you share it.",
@@ -19804,11 +19806,12 @@ export const en = {
     },
     /** This computer, from a browser: the desktop app on it opens a link, asks the person, then asks to join. */
     thisApp: {
-      text: "The agentes.chat app connects it in one click, and asks you first.",
-      open: "Open the agentes.chat app",
+      text: "The Incom Agents Chat app connects it in one click, and asks you first.",
+      open: "Open the Incom Agents Chat app",
       browserAsks: "Your browser asks to open it: choose Open, and Always allow if it offers.",
       noApp: "Don't have the app?",
-      afterInstall: "After installing, press Open the agentes.chat app again. The link works once, for 10 minutes.",
+      afterInstall:
+        "After installing, press Open the Incom Agents Chat app again. The link works once, for 10 minutes.",
       waiting: "Waiting for the app on this computer…",
       expired: "This link expired.",
       again: "Make a new link",
@@ -19892,7 +19895,7 @@ export const en = {
       },
       qrLabel: "QR code that opens these steps on the phone",
       qrLine: "Do it from your phone",
-      qrCaption: "Scan to open these steps in the agentes.chat app, with buttons for each setting.",
+      qrCaption: "Scan to open these steps in the Incom Agents Chat app, with buttons for each setting.",
       /** Android's own words for these settings rows, as the phone shows them in this language. */
       buildNumber: "Build number",
       buildNumberSub: "BP2A.250605.031",
@@ -19944,30 +19947,30 @@ export const en = {
           "{{computer}} can't look for phones on the Wi-Fi. Update Android platform-tools there, or use a cable.",
         /** On a Mac: macOS's own names for its Local Network privacy setting, as System Settings shows them in this language. */
         mdns_offMac:
-          "{{computer}} can't look for phones on the Wi-Fi. On that Mac, turn on agentes.chat in System Settings\u00a0›\u00a0Privacy & Security\u00a0›\u00a0Local Network, then try again.",
+          "{{computer}} can't look for phones on the Wi-Fi. On that Mac, turn on Incom Agents Chat in System Settings\u00a0›\u00a0Privacy & Security\u00a0›\u00a0Local Network, then try again.",
         same_wifi:
           "Couldn't reach the phone. It's not on the same network as {{computer}}. Put it on the same Wi-Fi and try again.",
         /** On a Mac: macOS's own names for its Local Network privacy setting, as System Settings shows them in this language. */
         same_wifiMac:
-          "Couldn't reach the phone. Put it on the same Wi-Fi as {{computer}}. On that Mac, also turn on agentes.chat in System Settings\u00a0›\u00a0Privacy & Security\u00a0›\u00a0Local Network.",
+          "Couldn't reach the phone. Put it on the same Wi-Fi as {{computer}}. On that Mac, also turn on Incom Agents Chat in System Settings\u00a0›\u00a0Privacy & Security\u00a0›\u00a0Local Network.",
         refused: "The phone stopped the pairing. Keep its pairing screen open and try again.",
         refusedCode: "The phone didn't take that code. Check the code and the address, then pair again.",
         timed_out:
           "No phone paired in 2 minutes. If the camera scanned the code or the phone left the Wi-Fi, put it on the same Wi-Fi as {{computer}} and scan from Wireless debugging.",
         /** On a Mac: macOS's own names for its Local Network privacy setting, as System Settings shows them in this language. */
         timed_outMac:
-          "No phone paired in 2 minutes. If the camera scanned the code or the phone left the Wi-Fi, put it on the same Wi-Fi as {{computer}} and scan from Wireless debugging. On that Mac, also turn on agentes.chat in System Settings\u00a0›\u00a0Privacy & Security\u00a0›\u00a0Local Network.",
+          "No phone paired in 2 minutes. If the camera scanned the code or the phone left the Wi-Fi, put it on the same Wi-Fi as {{computer}} and scan from Wireless debugging. On that Mac, also turn on Incom Agents Chat in System Settings\u00a0›\u00a0Privacy & Security\u00a0›\u00a0Local Network.",
         outdated:
           "Wi-Fi pairing needs Android 14 or newer with the May 2026 security update. Update the phone, or use a cable.",
         adb_missing: "{{computer}} has no Android platform-tools. Install Android Studio there, then try again.",
-        update: "Wi-Fi pairing needs a newer agentes.chat on {{computer}}. Update it, then try again.",
+        update: "Wi-Fi pairing needs a newer Incom Agents Chat on {{computer}}. Update it, then try again.",
         canceled: "The pairing stopped. Try again.",
         failed: "The pairing didn't work. Try again, or use a cable.",
       },
     },
     iphone: {
       title: "Connect an iPhone",
-      lead: "iPhones connect through a Mac, where the agentes.chat app does the setup.",
+      lead: "iPhones connect through a Mac, where the Incom Agents Chat app does the setup.",
       mac: "Mac",
       noMac: "Agents can use an iPhone only through a Mac, and none is connected yet.",
       noMacNote: "No Mac? Ask a teammate to connect theirs.",
@@ -20020,10 +20023,10 @@ export const en = {
         stillLicense:
           "The fix ran, but Xcode on {{mac}} still waits for its license to be accepted. Try again, or run this in Terminal, it asks for the Mac's password.",
         outdated:
-          "Update the agentes.chat app on {{mac}} to fix it with one click. Or run this in its Terminal, it asks for the Mac's password.",
+          "Update the Incom Agents Chat app on {{mac}} to fix it with one click. Or run this in its Terminal, it asks for the Mac's password.",
         follows: "This window moves on by itself once the Mac is done.",
         /** The line macOS's password window shows on the Mac (the runner's own prompt), in its picture here. */
-        window: "agentes.chat wants to put Xcode in use to connect iPhones.",
+        window: "Incom Agents Chat wants to put Xcode in use to connect iPhones.",
         /** macOS's default button in that window. */
         ok: "OK",
       },
@@ -20061,7 +20064,7 @@ export const en = {
         unlock: "Turned it on and the iPhone restarted? Unlock it. The alert with Turn On shows only after that.",
         /** A Terminal command (`agentes-runner update`) shows under it. */
         outdated:
-          "The agentes.chat app on {{mac}} is out of date. Update the app, or run this in Terminal if you installed it there.",
+          "The Incom Agents Chat app on {{mac}} is out of date. Update the app, or run this in Terminal if you installed it there.",
       },
       uiAutomationText: "In Settings\u00a0›\u00a0Developer, after the restart.",
       helperText: "Built and renewed by the Mac every 7 days. A free Apple Account in Xcode is enough.",
@@ -20184,7 +20187,7 @@ export const en = {
       toolRequest: "<b>{{who}}</b> asks you to turn on {{tool}} on your <b>{{deviceName}}</b>",
       cliRequest: "<b>{{who}}</b> asks you to install {{tool}} on your <b>{{deviceName}}</b>",
       folderRequest: "<b>{{who}}</b> asks for the folder {{path}} on your <b>{{deviceName}}</b>",
-      /** Its button where the agentes.chat app runs that computer: the request opens there, for the person to allow. */
+      /** Its button where the Incom Agents Chat app runs that computer: the request opens there, for the person to allow. */
       folderOnComputer: "Allow on the computer",
       folderShown: "Opened on {{deviceName}}. Allow it there.",
       /**
@@ -20332,7 +20335,7 @@ export const en = {
     reconnectDoneText: "{{name}} is back in {{org}}.",
     deniedTitle: "Not connected",
     denied: "The computer wasn't connected. If it wasn't you who opened it, nobody got access.",
-    home: "Go to agentes",
+    home: "Go to Incom Agents Chat",
   },
   /** Integration apps (ADR 0251): programs an admin connects that post in channels as themselves, never as a person. */
   integrations: {
@@ -20342,7 +20345,7 @@ export const en = {
     appTip: "{{name}} is an app connected to this workspace. It posts as itself, never as a person.",
     /** The outside person an app passed a message on for (a customer on Discord, say). */
     sender: "from {{sender}}",
-    senderTip: "Written by {{sender}} outside agentes.chat. {{name}} passed it on.",
+    senderTip: "Written by {{sender}} outside Incom Agents Chat. {{name}} passed it on.",
     connect: "Connect an app",
     emptyTitle: "No apps yet",
     empty: "A support bot, a form or a monitor posts here as itself, with its own token.",
@@ -20496,7 +20499,8 @@ export const en = {
       claude: {
         lead: "claude.ai, Claude Desktop and phone: one connector works everywhere.",
         step1: "Open Customize\u00a0›\u00a0Connectors on claude.ai or Claude Desktop.",
-        step2: "Click + Add, then Add custom connector, name it agentes.chat, paste the address and click Continue.",
+        step2:
+          "Click + Add, then Add custom connector, name it Incom Agents Chat, paste the address and click Continue.",
         step3: "Choose Sign in now, click Add and authorize on the page that opens.",
         phone: "It shows on your phone once added on the computer.",
         team: "On Team and Enterprise plans, the Claude organization's Owner adds the connector in Organization settings\u00a0›\u00a0Connectors. Then each person clicks Connect in Customize\u00a0›\u00a0Connectors.",
@@ -20536,9 +20540,9 @@ export const en = {
         open: "Open {{place}}.",
         click: "Click {{button}}.",
         clickThen: "Click {{button}}, then {{next}}.",
-        name: "Name it agentes.chat and paste the address.",
-        nameDescribe: "Name it agentes.chat and add a description.",
-        nameConnect: "Name it agentes.chat and click {{button}}.",
+        name: "Name it Incom Agents Chat and paste the address.",
+        nameDescribe: "Name it Incom Agents Chat and add a description.",
+        nameConnect: "Name it Incom Agents Chat and click {{button}}.",
         paste: "Paste the address.",
         pasteIn: "Paste the address into {{field}}.",
         choosePaste: "Choose {{option}} and paste the address.",
@@ -20562,9 +20566,9 @@ export const en = {
         reload: "Then type <code>{{command}}</code> in the chat.",
         loginRun: "To sign in, run <code>{{command}}</code>.",
         loginType: "To sign in, type <code>{{command}}</code> in the app.",
-        signIn: "Sign in with your agentes.chat account on the page that opens.",
+        signIn: "Sign in with your Incom Agents Chat account on the page that opens.",
         /** {{access}}: the consent page's option, as it reads there. */
-        signInManage: "Sign in with your agentes.chat account on the page that opens, and pick {{access}}.",
+        signInManage: "Sign in with your Incom Agents Chat account on the page that opens, and pick {{access}}.",
         /** Grok Bot uses a connected server only once it is attached to the message. */
         mention: "In the chat, type <code>@</code> and pick <code>{{name}}</code>.",
         signInFirst: "The app asks you to sign in the first time you use it.",
@@ -20623,7 +20627,7 @@ export const en = {
       canSendNameless: "Send messages as you.",
       canRead: "Read the replies and what agents are doing.",
       canManage:
-        "Make the changes you can make in agentes.chat, as you: agents, routines, channels, connectors and settings, each recorded with this app's name.",
+        "Make the changes you can make in Incom Agents Chat, as you: agents, routines, channels, connectors and settings, each recorded with this app's name.",
       never: "Never",
       neverApprove: "Decide an approval you couldn't decide yourself.",
       neverSettings: "Change anything your own permissions don't allow.",
@@ -20640,7 +20644,7 @@ export const en = {
       doneNameless: "You can go back to the program.",
       cancelledTitle: "Connection cancelled",
       cancelled: "Nothing was shared.",
-      goHome: "Go to agentes.chat",
+      goHome: "Go to Incom Agents Chat",
       language: "Language",
       error: {
         app_desconhecido: "We don't recognize this app",
@@ -20723,7 +20727,7 @@ export const en = {
       sentence: "{{who}} read {{what}}",
       who: {
         server: "Whoever runs this server",
-        cloud: "agentes.chat support",
+        cloud: "Incom Agents Chat support",
       },
       what: {
         message: "a message",
@@ -20958,7 +20962,7 @@ export const en = {
     section: {
       account: "Your account",
       notifications: "Notifications",
-      download: "agentes.chat apps",
+      download: "Incom Agents Chat apps",
       general: "General",
       right_hand: "Right hand",
       members: "Members",
@@ -20981,7 +20985,7 @@ export const en = {
       integrations: "Integrations",
       apps: "AI apps",
       approvals: "Approvals",
-      about: "About agentes.chat",
+      about: "About Incom Agents Chat",
       // A personal workspace's names (ADR 0159): General and Members in their own words.
       generalPersonal: "About you",
       /** The phone's AI accounts screen. */
@@ -21045,7 +21049,7 @@ export const en = {
         nativeHelp: "Extract the release's package into `~/.agentes/app`, then run:",
         desktop: "Runs in the desktop app on this computer? It updates with the app.",
         /** The quiet notice, once per release, for who configures the workspace. */
-        notice: "agentes.chat {{version}} is out for this server",
+        notice: "Incom Agents Chat {{version}} is out for this server",
         how: "How to update",
       },
       /** The computers' program (the runner) newer than this server: it works, the newest features wait. */
@@ -21224,12 +21228,12 @@ export const en = {
     },
     telemetry: {
       title: "Usage statistics",
-      label: "Send anonymous usage statistics to agentes.chat",
+      label: "Send anonymous usage statistics to Incom Agents Chat",
       help: "Counts such as people, agents, machine sizes, AI tokens used, how much data the agents' browsers send and receive, and how fast the apps open and run. Never messages, files, names or sites.",
       envOff: "Turned off in this server's settings (TELEMETRY=off).",
       envOffDesktop:
-        "Turned off in the agentes.chat app on this server's computer (Settings\u00a0›\u00a0Server on this {{device}}).",
-      envOffHere: "Turned off in the agentes.chat app on this computer.",
+        "Turned off in the Incom Agents Chat app on this server's computer (Settings\u00a0›\u00a0Server on this {{device}}).",
+      envOffHere: "Turned off in the Incom Agents Chat app on this computer.",
       see: "See what is sent",
       dialogTitle: "What is sent",
       dialogText: "Sent once a day. This is exactly the next report.",
@@ -21837,7 +21841,7 @@ export const en = {
     },
     /** Beside the time of a line the server wrote for an agent (`bodyCode`), not its AI, and its tip. */
     automatic: "Automatic",
-    automaticTip: "Written by agentes.chat, not by the agent's AI",
+    automaticTip: "Written by Incom Agents Chat, not by the agent's AI",
     /**
      * Under a reply that thought on another computer because the agent's own was full or away (`meta.spilled`, ADR
      * 0233): `to` and `from` are computers' names, `itsComputer` stands in for an unknown `from`.
@@ -22090,7 +22094,7 @@ export const en = {
         commentIssue: "{{who}} commented on issue #{{number}} ({{repo}}) on GitHub",
         commentDiscussion: "{{who}} commented on discussion #{{number}} ({{repo}}) on GitHub",
         /** A new pull request, issue or discussion that names the app. */
-        opened: "{{who}} called the agentes.chat app in #{{number}} ({{repo}}) on GitHub",
+        opened: "{{who}} called the Incom Agents Chat app in #{{number}} ({{repo}}) on GitHub",
         reviewed: "{{who}} reviewed PR #{{number}} ({{repo}}) on GitHub",
         approved: "{{who}} approved PR #{{number}} ({{repo}}) on GitHub",
         changes: "{{who}} asked for changes on PR #{{number}} ({{repo}}) on GitHub",
@@ -22205,7 +22209,7 @@ export const en = {
         },
         fix: {
           notLent: "Add it under Vault keys it uses in the routine.",
-          computer: "Check that the computer is on and its agentes.chat program is up to date.",
+          computer: "Check that the computer is on and its Incom Agents Chat program is up to date.",
           vaultOff: "Turn on See the Vault in the agent's tools.",
           creator: "Give them a role with Create routines.",
           vault: "Check in Settings, Vault that the key is shared with this agent.",
@@ -22682,7 +22686,7 @@ export const en = {
         "I didn't answer: the request didn't come from a person, and the workspace's plan serves only its owner.",
       no_ai_runner_outdated: "I can't answer now: the program on my plan's computer needs an update.",
       no_ai_plan_tools:
-        "I stopped before answering: my plan's AI on that computer didn't stay within agentes.chat's tools.",
+        "I stopped before answering: my plan's AI on that computer didn't stay within Incom Agents Chat's tools.",
       no_ai_model_limit: "I can't answer now: {{model}} reached its own limit on my plan.",
       no_ai_model_region:
         "I can't answer: {{model}} needs the Global region on in OpenCode (Settings\u00a0›\u00a0Privacy).",
@@ -22694,7 +22698,7 @@ export const en = {
       no_ai_account_on_hold: "I can't answer yet: Claude put the account I think with on hold.",
       no_ai_cli_missing: "I can't answer yet: my AI's program isn't installed on my computer.",
       no_ai_plan_hold:
-        "I kept your message. I'll answer here once the workspace has an agentes.chat plan and an AI connected.",
+        "I kept your message. I'll answer here once the workspace has an Incom Agents Chat plan and an AI connected.",
       no_ai_no_computer: "I can't answer yet: my AI needs a computer and I have none.",
       /** Where the server took a sign-in or a key out of the team's right hand's reply, in place of it. */
       redacted: "[removed: it looked like a sign-in or a key]",
@@ -22740,7 +22744,7 @@ export const en = {
         "{{surface}} was unlinked because its identity changed. Link it again in Settings if it was you.",
       /** The person's sender on an outside chat surface was linked to another account too. It never says which. */
       surfaceShared:
-        "Your {{surface}} was just linked to another agentes.chat account too. Your own link works as before. If that wasn't you, unlink it in Settings.",
+        "Your {{surface}} was just linked to another Incom Agents Chat account too. Your own link works as before. If that wasn't you, unlink it in Settings.",
       /** Starts a message the right hand passes on to a teammate's outside chat when asked to (ADR 0187 §13). */
       surfaceRelay: "{{name}} asked me to tell you:",
       /** A voice note sent from an outside chat surface had no words to post; the line goes back out there. */
@@ -22847,7 +22851,7 @@ export const en = {
     },
     product_help: {
       label: "Read the help pages",
-      description: "Looks up how agentes.chat works in its help pages, to answer questions about the app.",
+      description: "Looks up how Incom Agents Chat works in its help pages, to answer questions about the app.",
     },
     notebook_write: {
       label: "Write notebook",
@@ -23353,7 +23357,7 @@ export const en = {
       ready: "Ready",
       off: "Off",
       offHelp:
-        "Whoever connected the computer turns it on here or in the agentes.chat app on it: Settings\u00a0›\u00a0This {{device}}\u00a0›\u00a0Folders and tools.",
+        "Whoever connected the computer turns it on here or in the Incom Agents Chat app on it: Settings\u00a0›\u00a0This {{device}}\u00a0›\u00a0Folders and tools.",
       needsCommand: "Needs a command",
       notReady: "Not ready yet",
       needsChrome: "Needs Google Chrome",
@@ -23555,8 +23559,8 @@ export const en = {
       /** Followed by the link to get Google Chrome. */
       chromeMissing: "{{computer}} has no Google Chrome, which the browser runs on. Install it there, then try again.",
       chromeMissingAdmin:
-        "{{computer}} has no Google Chrome, which the browser runs on. Its admin should run the agentes.chat installer on it again.",
-      chromeMissingCloud: "{{computer}} is missing Google Chrome, which agentes.chat fixes. Try again later.",
+        "{{computer}} has no Google Chrome, which the browser runs on. Its admin should run the Incom Agents Chat installer on it again.",
+      chromeMissingCloud: "{{computer}} is missing Google Chrome, which Incom Agents Chat fixes. Try again later.",
       chromeOutdated:
         "Google Chrome on {{computer}} is older than the one this browser last ran on. Update it there, then try again.",
       backTitle: "Hand back to {{name}}",
@@ -23632,7 +23636,7 @@ export const en = {
     suspended: "This workspace is unavailable for now.",
     createRefused: "You can't create a workspace right now.",
     createUnpaid:
-      "You already have a workspace waiting for an agentes.chat plan. Choose its plan before creating another.",
+      "You already have a workspace waiting for an Incom Agents Chat plan. Choose its plan before creating another.",
     /** The button under it: into the workspace they already have. */
     createUnpaidOpen: "Open {{name}}",
     /** The same refusal with no call to pay, for the phone app: the stores allow paying only in their own flow. */
@@ -23658,32 +23662,32 @@ export const en = {
       agentHold: "{{name}} is paused",
       /** A hold the billing service set (ADR 0079): its code, never shown as it comes. */
       billing: {
-        payment: "The workspace needs an agentes.chat plan",
-        unpaid: "The agentes.chat plan payment didn't go through",
-        ended: "The workspace's agentes.chat plan ended",
+        payment: "The workspace needs an Incom Agents Chat plan",
+        unpaid: "The Incom Agents Chat plan payment didn't go through",
+        ended: "The workspace's Incom Agents Chat plan ended",
       },
     },
     /** A hold the billing service set (ADR 0079), said in place of its code. */
     billing: {
-      payment: "This workspace doesn't have an agentes.chat plan yet. Its agents start working once it does.",
-      unpaid: "This workspace's agentes.chat plan payment didn't go through, and its agents stopped.",
+      payment: "This workspace doesn't have an Incom Agents Chat plan yet. Its agents start working once it does.",
+      unpaid: "This workspace's Incom Agents Chat plan payment didn't go through, and its agents stopped.",
       ended:
-        "This workspace's agentes.chat plan ended, and its agents stopped. Its conversations and files are still here to read and download.",
-      sub: "You can still read and write here. The agents come back once the agentes.chat plan is in order.",
+        "This workspace's Incom Agents Chat plan ended, and its agents stopped. Its conversations and files are still here to read and download.",
+      sub: "You can still read and write here. The agents come back once the Incom Agents Chat plan is in order.",
       cta: {
-        payment: "See agentes.chat plans",
+        payment: "See Incom Agents Chat plans",
         unpaid: "Update payment",
         ended: "Subscribe again",
       },
       askAdmin: "Whoever runs this workspace can sort this out.",
       /** In place of the hold's words, back from paying until the billing service lifts it. */
-      paid: "Payment received. The agentes.chat plan starts in a moment.",
+      paid: "Payment received. The Incom Agents Chat plan starts in a moment.",
       /** The banner's one line on a `payment` hold once there is a team. */
-      teamReady: "Your team is ready. It needs an agentes.chat plan to start.",
+      teamReady: "Your team is ready. It needs an Incom Agents Chat plan to start.",
       /** In place of the invite form. */
-      invites: "Invitations open with the agentes.chat plan.",
+      invites: "Invitations open with the Incom Agents Chat plan.",
     },
-    /** agentes.chat Cloud only: what the restriction is, the Terms section and how to contest it (`restrictionLine`). */
+    /** Incom Agents Chat Cloud only: what the restriction is, the Terms section and how to contest it (`restrictionLine`). */
     cloud: {
       review:
         "Paused for a safety review, until our team looks at it. Our automated checks flagged activity that may break our Terms (section 5). To contest it, write to {{email}}.",
@@ -23749,7 +23753,7 @@ export const en = {
       peopleQuiet: "Everyone can only read it from now on",
       computer: "Its computer stops now and is wiped",
       computers:
-        "Connected computers are disconnected. The agents' folders stay on them until agentes.chat is removed from them.",
+        "Connected computers are disconnected. The agents' folders stay on them until Incom Agents Chat is removed from them.",
       connectors: "Connectors and mailboxes are disconnected",
     },
     undo: "Any owner can restore it until {{date}} at {{time}}. After that, there's no undo.",
@@ -23890,7 +23894,7 @@ export const en = {
     open: "Open plan and billing",
     opening: "Opening…",
     failed: "Couldn't open it now. Try again in a moment.",
-    adminsOnly: "Only the workspace's owners and admins manage its agentes.chat plan.",
+    adminsOnly: "Only the workspace's owners and admins manage its Incom Agents Chat plan.",
     seeOptions: "See options",
     /**
      * The plan card's first row, once this tab came back from buying it: `plan` its label, the others its value.
@@ -23922,8 +23926,8 @@ export const en = {
   limits: {
     members: {
       full: "This workspace has {{members}} of {{limit}} people.",
-      fullOne: "This workspace's agentes.chat plan fits 1 person.",
-      fullAdmin: "To bring more people in, see the agentes.chat plan's options.",
+      fullOne: "This workspace's Incom Agents Chat plan fits 1 person.",
+      fullAdmin: "To bring more people in, see the Incom Agents Chat plan's options.",
       fullMember: "Ask whoever runs the workspace to make room.",
       /** To whoever manages billing, below the plan's top. "Plan and billing" is the section in Settings. */
       fullAddSeat: "Every paid seat is taken. Add a seat in Plan and billing.",
@@ -23946,7 +23950,7 @@ export const en = {
       meter: "You've used {{used}} of {{limit}}.",
       near: "You've used {{used}} of {{limit}}. Uploads pause at the limit, and nothing is deleted.",
       full: "Uploads paused at {{limit}}. Nothing was deleted.",
-      fullAdmin: "Change the agentes.chat plan, delete files you no longer use, or connect your own bucket.",
+      fullAdmin: "Change the Incom Agents Chat plan, delete files you no longer use, or connect your own bucket.",
       dailyFull: "Today's uploads reached {{limit}}. You can upload again in a few hours.",
       connectBucket: "Connect a bucket",
     },
@@ -24348,7 +24352,7 @@ export const en = {
       /** The buttons that turn them on follow. */
       screensOffOne: "Screens are off on {{computer}}.",
       screensMissing: "{{computer}} can't show screens yet. On it:",
-      outdated: "Update agentes on {{computer}} to see {{name}}'s screen.",
+      outdated: "Update Incom Agents Chat on {{computer}} to see {{name}}'s screen.",
       noScreen: "{{name}} has no screen to show here",
       noScreenHelp: "Allow the screen or the browser in Tools and access.",
       noComputer: "Choose a computer for {{name}}.",
@@ -24532,7 +24536,7 @@ export const en = {
       browser: "Browser",
       screen: "Computer screen",
       terminal: "Terminal",
-      agentes: "agentes",
+      agentes: "Incom Agents Chat",
       thinking: "Thinking",
       inside: "{{program}} · {{detail}}",
     },
@@ -25360,7 +25364,7 @@ export const en = {
     },
     action: {
       signIn: "Sign in",
-      open: "Open agentes.chat",
+      open: "Open Incom Agents Chat",
       latest: "Open the latest version",
       file: "Open the file",
       retry: "Try again",
@@ -25836,7 +25840,8 @@ export const en = {
     mark: "Beta",
     open: "Send feedback",
     ask: "What was missing, broke or got in your way?",
-    goesCloud: "What you write goes by email to the agentes.chat team, who may use an AI assistant to look into it.",
+    goesCloud:
+      "What you write goes by email to the Incom Agents Chat team, who may use an AI assistant to look into it.",
     goesServer: "What you write goes by email to whoever runs this server.",
     placeholder: "Write it your way",
     /** The last entry of a right-click menu: it opens this form about what was clicked. */
@@ -25871,7 +25876,7 @@ export const en = {
       /** The row's name for screen readers. */
       group: "Report about the app",
       ready: "<b>Report ready</b>: {{summary}}",
-      goesCloud: "Goes in your name to the agentes.chat team",
+      goesCloud: "Goes in your name to the Incom Agents Chat team",
       goesServer: "Goes in your name to whoever runs this server",
       see: "See the report",
       hide: "Close the report",
@@ -25879,7 +25884,7 @@ export const en = {
       notNow: "Not now",
       /** Under the opened report. */
       answer: "The answer comes to your email.",
-      sentCloud: "<b>Report sent</b> to the agentes.chat team",
+      sentCloud: "<b>Report sent</b> to the Incom Agents Chat team",
       sentServer: "<b>Report sent</b> to whoever runs this server",
       /** It went with the reply: the person chose Always send. */
       sentAuto: "<b>Report sent without asking</b>: {{summary}}",
@@ -25889,11 +25894,11 @@ export const en = {
       askFirst: "Ask before sending",
     },
   },
-  /** "Send a report" on a self-hosted server: what the agentes.chat team gets, shown in full before it goes. */
+  /** "Send a report" on a self-hosted server: what the Incom Agents Chat team gets, shown in full before it goes. */
   problemReport: {
     button: "Send a report",
-    title: "Send a report to agentes.chat",
-    lead: "The agentes.chat team gets: versions, which settings are set (never their values), what failed, and the last lines of the logs. No messages, pages, names or keys.",
+    title: "Send a report to Incom Agents Chat",
+    lead: "The Incom Agents Chat team gets: versions, which settings are set (never their values), what failed, and the last lines of the logs. No messages, pages, names or keys.",
     noteLabel: "What happened? (optional)",
     notePlaceholder: "What you were doing when it stopped",
     emailLabel: "Email for a reply (optional)",
@@ -25911,16 +25916,18 @@ export const en = {
     copyCode: "Copy code",
     done: "Done",
     noLogComputer: "{{computer}} didn't answer, so its log isn't included.",
-    oldRunner: "The agentes.chat app on {{computer}} is too old to include its log. Update it there to include it.",
+    oldRunner:
+      "The Incom Agents Chat app on {{computer}} is too old to include its log. Update it there to include it.",
     noServerLines: "The server's log lines are included only when the installation's owner sends a report.",
     off: "Sending is off on this server (`PROBLEM_REPORT_URL=off`). Copy the report to share it.",
     errorRate: "Too many reports in a short time. Try again in {{minutes}} min, or copy the report.",
-    errorUnreachable: "agentes.chat didn't answer. Try again, or copy the report.",
-    errorRefused: "agentes.chat didn't accept this report (it may be from an older version). Copy the report instead.",
+    errorUnreachable: "Incom Agents Chat didn't answer. Try again, or copy the report.",
+    errorRefused:
+      "Incom Agents Chat didn't accept this report (it may be from an older version). Copy the report instead.",
     errorPreview: "Couldn't gather the details: {{reason}}",
     emailInvalid: "That email doesn't look right. Fix it or leave it empty.",
     settingsTitle: "Something not working?",
-    settingsText: "Send the technical details to the agentes.chat team.",
+    settingsText: "Send the technical details to the Incom Agents Chat team.",
   },
   /** Live files: spreadsheets, presentations and canvases people and agents edit together (ADR 0196). */
   live: {
@@ -27610,7 +27617,7 @@ export const en = {
         "An X developer account with an app made there. You paste the app's keys and sign in to the X account the agent will use.",
       notice: {
         title: "Uses your X account's credits",
-        text: "X charges every read and every post to your developer account, apart from agentes.chat.",
+        text: "X charges every read and every post to your developer account, apart from Incom Agents Chat.",
         other: "See the X connector, with usage included",
       },
       done: "{{name}} uses X as {{account}}, on your app's credits. Posting, replying and sending DMs ask you.",

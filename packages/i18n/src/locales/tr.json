@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "agentes",
-    "tabTitle": "agentes.chat · Ekibin ve ajanların aynı sohbette"
+    "tabTitle": "Incom Agents Chat · Ekibin ve ajanların aynı sohbette"
   },
   "common": {
     "close": "Kapat",
@@ -33,7 +33,7 @@
     "overLimit": "Metin {{length}} karakter, sınır ise {{max}}. Kısalt.",
     "ourSide": "Bizim tarafımızda bir şeyler ters gitti. Birazdan tekrar deneyin.",
     "signedOut": "Oturumunuz sona erdi. Devam etmek için tekrar giriş yapın.",
-    "newVersion": "agentes.chat'in yeni bir sürümü çıktı.",
+    "newVersion": "Incom Agents Chat'in yeni bir sürümü çıktı.",
     "reload": "Yeniden yükle",
     "copy": "Kopyala",
     "copied": "Kopyalandı",
@@ -62,7 +62,7 @@
     "notAllowed": "Bunun için izniniz yok.",
     "tooMany": "Çok fazla deneme yapıldı. Daha sonra tekrar deneyin.",
     "offline": "Çevrimdışısınız. Bağlantınızı kontrol edip tekrar deneyin.",
-    "unreachable": "agentes.chat'e şu anda ulaşılamıyor. Birazdan tekrar deneyin."
+    "unreachable": "Incom Agents Chat'e şu anda ulaşılamıyor. Birazdan tekrar deneyin."
   },
   "reconnect": {
     "device": "Yeniden bağlanıyor… Bu cihazda internet yok.",
@@ -528,7 +528,7 @@
     "recommended": "Önerilen",
     "free": "Ücretsiz · açık kaynak",
     "cloud": {
-      "name": "agentes.chat Cloud",
+      "name": "Incom Agents Chat Cloud",
       "short": "Her zaman açık, kurulacak bir şey yok.",
       "on": "Ajanların bilgisayarı her zaman açık",
       "care": "Güncellemeler ve yedekler bizden",
@@ -548,7 +548,7 @@
       "address": "Sunucu adresi",
       "connect": "Bağlan",
       "invalid": "Bu bir adres değil. Tarayıcıdaki gibi yazın, örneğin agentes.example.com.",
-      "unreachable": "{{host}} adresinde agentes.chat bulunamadı. Adresi ve sunucunun açık olduğunu kontrol edin.",
+      "unreachable": "{{host}} adresinde Incom Agents Chat bulunamadı. Adresi ve sunucunun açık olduğunu kontrol edin.",
       "none": "Henüz yok mu?",
       "noneLink": "Nasıl ücretsiz edineceğinizi görün"
     },
@@ -570,7 +570,7 @@
       "here": "Bu bilgisayarda"
     },
     "whyPaid": "Neden ödüyorum?",
-    "whyPaidText": "Cloud, ajanların her zaman açık bilgisayarını ve sunucuyu ayakta tutan birini içerir. Bir Cloud workspace'ine bağladığınız kendi bilgisayarınız planın yerini tutmaz. agentes.chat'i kendi sunucunuzda veya bilgisayarınızda çalıştırmak ücretsiz."
+    "whyPaidText": "Cloud, ajanların her zaman açık bilgisayarını ve sunucuyu ayakta tutan birini içerir. Bir Cloud workspace'ine bağladığınız kendi bilgisayarınız planın yerini tutmaz. Incom Agents Chat'i kendi sunucunuzda veya bilgisayarınızda çalıştırmak ücretsiz."
   },
   "auth": {
     "email": "E-posta",
@@ -634,7 +634,7 @@
     "termsMiddle": " ve ",
     "privacy": "Gizlilik politikası",
     "termsAfter": ".",
-    "poweredBy": "agentes.chat ile çalışır",
+    "poweredBy": "Incom Agents Chat ile çalışır",
     "signOut": "Çıkış yap",
     "earlyAccess": {
       "otherEmail": "Bu davet başka bir adres için. Davetin gönderildiği adresle kaydolun.",
@@ -681,7 +681,7 @@
       "openMail": "{{app}} aç",
       "ownerWaits": "Bu sunucu sahibini bekliyor.",
       "ownerWaitsLead": "Bu sunucunun sahip bağlantısını (/owner#claim=… ile biter) bu bilgisayarda veya telefonunuzda açın.",
-      "noPassword": "Bu hesap agentes.chat uygulamasından giriş yapar.",
+      "noPassword": "Bu hesap Incom Agents Chat uygulamasından giriş yapar.",
       "noPasswordLead": "Bu sunucuyu çalıştıran bilgisayarda uygulamayı açın ve Ayarlar › Hesabınız bölümünde Şifre ekle'yi seçin.",
       "noPasswordEmail": "Bu hesabın henüz şifresi yok.",
       "noPasswordEmailLead": "Giriş yapman için e-postana bir kod gönderiyorum.",
@@ -694,7 +694,7 @@
       "codeResent": "Yenisini gönderdim. E-postana tekrar bak.",
       "backToSignIn": "Girişe dön",
       "backToAccount": "{{name}} hesabına dön",
-      "toAuthorizeApp": "agentes.chat'e bir uygulama bağlamak için."
+      "toAuthorizeApp": "Incom Agents Chat'e bir uygulama bağlamak için."
     },
     "desktop": {
       "browser": "Tarayıcınızda devam edin",
@@ -708,7 +708,7 @@
       "otherServer": "Başka bir sunucu kullan",
       "opening": "{{provider}} açılıyor…",
       "confirm": "Bu sizin uygulamanız mı?",
-      "confirmLead": "Bu kod, bilgisayarınızdaki agentes.chat uygulamasının gösterdiği kodla aynı olmalı.",
+      "confirmLead": "Bu kod, bilgisayarınızdaki Incom Agents Chat uygulamasının gösterdiği kodla aynı olmalı.",
       "confirmYes": "Evet, uygulamada giriş yap",
       "confirmNo": "Bu ben değildim",
       "done": "Her şey hazır.",
@@ -738,19 +738,19 @@
     },
     "desktopOwner": {
       "continue": "Bu {{device}} üzerinde devam et",
-      "text": "agentes.chat'i bu {{device}} üzerinde kurdunuz: şifre gerekmez.",
+      "text": "Incom Agents Chat'i bu {{device}} üzerinde kurdunuz: şifre gerekmez.",
       "gone": "Bu sunucunun sahibi hesabını sildi, bu yüzden Bu {{device}} üzerinde devam et kimsenin girişini yapamaz. Bunun yerine kendi e-postanızla giriş yapın.",
-      "none": "Bu {{device}} üzerindeki agentes.chat'te hiç hesap kalmadı. Yeni sahibini açılan pencerede oluşturun."
+      "none": "Bu {{device}} üzerindeki Incom Agents Chat'te hiç hesap kalmadı. Yeni sahibini açılan pencerede oluşturun."
     },
     "server": {
       "into": "<b>{{server}}</b> sunucusuna giriş",
-      "intoHere": "Bu {{device}} üzerindeki <b>agentes.chat</b>'e giriş",
-      "intoCloud": "<b>agentes.chat Cloud</b> hesabına giriliyor",
+      "intoHere": "Bu {{device}} üzerindeki <b>Incom Agents Chat</b>'e giriş",
+      "intoCloud": "<b>Incom Agents Chat Cloud</b> hesabına giriliyor",
       "change": "Sunucuyu değiştir"
     },
     "forgotHere": {
       "ownerTitle": "Burada şifreye ihtiyacın yok.",
-      "ownerLead": "agentes.chat'i bu {{device}} üzerine sen kurdun. Buradan gir, ardından yeni bir şifre oluştur.",
+      "ownerLead": "Incom Agents Chat'i bu {{device}} üzerine sen kurdun. Buradan gir, ardından yeni bir şifre oluştur.",
       "notOwner": "Kuran kişinin hesabı değil mi? Çalışma alanının bir sahibinden yeni şifre bağlantısı iste.",
       "title": "Bu sunucu e-posta göndermiyor.",
       "lead": "Çalışma alanının bir sahibinden yeni şifre bağlantısı iste. Üyeler bölümünde oluşturur ve bağlantı 1 saat geçerlidir.",
@@ -972,7 +972,7 @@
       },
       "plan": {
         "title": "Ekibini başlat",
-        "generic": "Bir agentes.chat planı",
+        "generic": "Bir Incom Agents Chat planı",
         "all": "Tüm planları gör",
         "skipTitle": "Plan olmadan devam edilsin mi?",
         "skipText": "Plan olmadan {{agent}} çalışmaya başlamaz ve ilk teslim bekler. Daha sonra çalışma alanından abone olabilirsiniz.",
@@ -1011,9 +1011,9 @@
     },
     "yourCompany": "şirketiniz",
     "purpose": {
-      "title": "agentes.chat'i ne için kullanacaksınız?",
+      "title": "Incom Agents Chat'i ne için kullanacaksınız?",
       "lead": "Çalışma alanı modunu Ayarlar'dan istediğiniz zaman değiştirebilirsiniz, hiçbir şey kaybolmaz.",
-      "pick": "agentes.chat'i nasıl görmek istediğinizi seçin.",
+      "pick": "Incom Agents Chat'i nasıl görmek istediğinizi seçin.",
       "switchTitle": "İstediğiniz zaman değiştirin.",
       "switchText": "Çalışma alanı modu Ayarlar'dan değişir ve hiçbir şey kaybolmaz.",
       "personal": "Kendim için",
@@ -1097,7 +1097,7 @@
         "leadDots": "MCP, dot'unuzun ChatGPT'de eklediğiniz bir eklenti üzerinden bu çalışma alanına erişmesini sağlar, böylece ajanları burada kendisi oluşturur.",
         "howTo": "Uygulama uygulama nasıl bağlanır",
         "paste": "Bu isteği uygulamaya yapıştırın:",
-        "prompt": "Az önce bağladığın agentes.chat MCP sunucusunu ({{url}}) kullanarak sahip olduklarını agentes.chat'e taşı. Önce orada zaten ne olduğunu görmek ve hiçbir şeyi çoğaltmamak için import_summary'yi çağır. Sonra sahip olduğun her ajan, talimat, beceri ve rutin için create_agent, create_skill ve create_routine ile karşılığını oluştur ve her ajanın hatırlaması gerekenleri add_memory ile kaydet.",
+        "prompt": "Az önce bağladığın Incom Agents Chat MCP sunucusunu ({{url}}) kullanarak sahip olduklarını Incom Agents Chat'e taşı. Önce orada zaten ne olduğunu görmek ve hiçbir şeyi çoğaltmamak için import_summary'yi çağır. Sonra sahip olduğun her ajan, talimat, beceri ve rutin için create_agent, create_skill ve create_routine ile karşılığını oluştur ve her ajanın hatırlaması gerekenleri add_memory ile kaydet.",
         "promptLabel": "Yapay zeka uygulamanız için istek",
         "copy": "İsteği kopyala",
         "copied": "Şimdi yapay zeka uygulamanıza yapıştırın.",
@@ -1605,13 +1605,13 @@
     "keyStep": {
       "title": "Hangi yapay zekayı kullanacaklar?",
       "lead": "Yapay zeka planınızla giriş yapın: API anahtarı gerekmez.",
-      "paid": "agentes.chat planınız etkin. Bilgisayarları yolda.",
-      "confirming": "Bu çalışma alanının agentes.chat planı için ödeme onaylanıyor.",
+      "paid": "Incom Agents Chat planınız etkin. Bilgisayarları yolda.",
+      "confirming": "Bu çalışma alanının Incom Agents Chat planı için ödeme onaylanıyor.",
       "leadNoComputer": "Ajanlarınız bir API anahtarıyla ya da bağladığınız bir bilgisayarda yapay zeka planınızla düşünür."
     },
     "jev": {
       "title": "Ajanlarınızın ekip olarak çalışmasına yardım edin",
-      "lead": "agentes.chat en iyi Jev ile çalışır. Jev, TypeSafe'in ekibin küçük kararlarını veren hızlı bir modelidir.",
+      "lead": "Incom Agents Chat en iyi Jev ile çalışır. Jev, TypeSafe'in ekibin küçük kararlarını veren hızlı bir modelidir.",
       "without": "O olmadan da ajanlar çalışmaya devam eder, her birini @ ile çağırırsınız.",
       "viaOpenRouter": "OpenRouter'ı tercih ederim",
       "viaTypesafe": "TypeSafe'i tercih ederim",
@@ -1621,7 +1621,7 @@
       "title": "Ajan başına harcama sınırı",
       "label": "Ajan başına aylık sınır, dolar olarak",
       "perMonth": "/ay",
-      "noteKey": "Yalnızca API kullanımı için, agentes.chat değil anahtarın sağlayıcısı ücretlendirir. Bir ajan sınıra ulaşınca durur ve size haber verir. Planlar burada sayılmaz.",
+      "noteKey": "Yalnızca API kullanımı için, Incom Agents Chat değil anahtarın sağlayıcısı ücretlendirir. Bir ajan sınıra ulaşınca durur ve size haber verir. Planlar burada sayılmaz.",
       "notePlatform": "Yalnızca API kullanımı için. Bir ajan sınıra ulaşınca durur ve size haber verir."
     },
     "keySite": "Anahtarı {{site}} üzerinde oluşturun.",
@@ -1676,7 +1676,7 @@
     },
     "team": {
       "title": "Sizinle başka kim çalışıyor?",
-      "payment": "Bir agentes.chat planı seçtiğinizde ekibinizi davet edebilirsiniz.",
+      "payment": "Bir Incom Agents Chat planı seçtiğinizde ekibinizi davet edebilirsiniz.",
       "lead": "E-postayla davet edin ya da bağlantıyı paylaşın.",
       "leadLink": "Davet bağlantısını onlarla paylaşın.",
       "emails": "E-postalar",
@@ -1730,10 +1730,10 @@
     "ask": {
       "title": "İlk ajanınızı isteyin",
       "titleMember": "Ajanınızı isteyin",
-      "lead": "Yapay zekanız işinizi zaten biliyor. agentes.chat bağlıyken en çok tekrarladığınız görevleri bulur ve her biri için bir ajan önerir. Nereden başlayacağınızı siz seçersiniz.",
-      "leadPersonal": "Yapay zekanız rutininizi zaten biliyor. agentes.chat bağlıyken iş ya da iş dışı fark etmeden en çok tekrarladığınız görevleri bulur ve her biri için bir ajan önerir. Nereden başlayacağınızı siz seçersiniz.",
+      "lead": "Yapay zekanız işinizi zaten biliyor. Incom Agents Chat bağlıyken en çok tekrarladığınız görevleri bulur ve her biri için bir ajan önerir. Nereden başlayacağınızı siz seçersiniz.",
+      "leadPersonal": "Yapay zekanız rutininizi zaten biliyor. Incom Agents Chat bağlıyken iş ya da iş dışı fark etmeden en çok tekrarladığınız görevleri bulur ve her biri için bir ajan önerir. Nereden başlayacağınızı siz seçersiniz.",
       "apps": "Sizin asistanınız",
-      "connect": "agentes.chat'i bağlayın",
+      "connect": "Incom Agents Chat'i bağlayın",
       "connected": "Bağlandı",
       "paste": "Bu isteği yeni bir sohbete yapıştırın",
       "pasteJson": "Bu isteği {{app}} ile yeni bir sohbete yapıştırın",
@@ -1750,26 +1750,26 @@
       "stuck": "Birkaç dakika sonra hâlâ bir şey yok mu? O sohbette bağlayıcının açık olduğunu kontrol edip isteği yeniden gönderin.",
       "prompt": {
         "team": {
-          "open": "Buraya az önce bağladığım agentes.chat'i, günümden tekrar eden bir işi alacak bir yapay zeka ajanıyla kullanmaya başlamak istiyorum.",
+          "open": "Buraya az önce bağladığım Incom Agents Chat'i, günümden tekrar eden bir işi alacak bir yapay zeka ajanıyla kullanmaya başlamak istiyorum.",
           "know": "1. Bana bir şey sormadan önce hakkımda zaten bildiklerini kullan: önceki sohbetlerimiz, belleğin ve erişebildiğin dosyalar ve uygulamalar. {{org}} ne yapıyor, kimin için yapıyor, hangi uygulamaları kullanıyoruz ve her hafta hangi görevleri tekrarlıyorum, anla.",
-          "send": "4. 3 seçeneği agentes.chat'in propose_first_agents aracıyla gönder, yanına {{org}} ne yapıyor diye iki üç cümlelik bir özet ekle. Hiçbir şey oluşturma: nereden başlayacağımı ben seçeceğim."
+          "send": "4. 3 seçeneği Incom Agents Chat'in propose_first_agents aracıyla gönder, yanına {{org}} ne yapıyor diye iki üç cümlelik bir özet ekle. Hiçbir şey oluşturma: nereden başlayacağımı ben seçeceğim."
         },
         "member": {
-          "open": "Buraya bağladığım agentes.chat'te {{org}} çalışma alanına az önce katıldım ve ekipteki rolümden tekrar eden bir işi günümden alacak bir yapay zeka ajanıyla başlamak istiyorum.",
+          "open": "Buraya bağladığım Incom Agents Chat'te {{org}} çalışma alanına az önce katıldım ve ekipteki rolümden tekrar eden bir işi günümden alacak bir yapay zeka ajanıyla başlamak istiyorum.",
           "know": "1. Bana bir şey sormadan önce hakkımda zaten bildiklerini kullan: önceki sohbetlerimiz, belleğin ve erişebildiğin dosyalar ve uygulamalar. {{org}} çalışma alanındaki rolümü, kimlerle çalıştığımı, hangi uygulamaları kullandığımı ve her hafta hangi görevleri tekrarladığımı anla.",
-          "send": "4. 3 seçeneği agentes.chat'in propose_first_agents aracıyla gönder, yanına {{org}} bünyesinde ne yaptığıma dair iki üç cümlelik bir özet ekle. Hiçbir şey oluşturma: nereden başlayacağımı ben seçeceğim."
+          "send": "4. 3 seçeneği Incom Agents Chat'in propose_first_agents aracıyla gönder, yanına {{org}} bünyesinde ne yaptığıma dair iki üç cümlelik bir özet ekle. Hiçbir şey oluşturma: nereden başlayacağımı ben seçeceğim."
         },
         "personal": {
-          "open": "Buraya az önce bağladığım agentes.chat'i, iş ya da iş dışı fark etmeden günümden tekrar eden bir işi alacak bir yapay zeka ajanıyla kullanmaya başlamak istiyorum.",
+          "open": "Buraya az önce bağladığım Incom Agents Chat'i, iş ya da iş dışı fark etmeden günümden tekrar eden bir işi alacak bir yapay zeka ajanıyla kullanmaya başlamak istiyorum.",
           "know": "1. Bana bir şey sormadan önce hakkımda zaten bildiklerini kullan: önceki sohbetlerimiz, belleğin ve erişebildiğin dosyalar ve uygulamalar. Ne yaptığımı, haftamın nasıl geçtiğini, hangi uygulamaları kullandığımı ve hangi görevleri tekrarladığımı anla.",
-          "send": "4. 3 seçeneği agentes.chat'in propose_first_agents aracıyla gönder, yanına benim hakkımda iki üç cümlelik bir özet ekle. Hiçbir şey oluşturma: nereden başlayacağımı ben seçeceğim."
+          "send": "4. 3 seçeneği Incom Agents Chat'in propose_first_agents aracıyla gönder, yanına benim hakkımda iki üç cümlelik bir özet ekle. Hiçbir şey oluşturma: nereden başlayacağımı ben seçeceğim."
         },
         "interview": "2. Önemli bir şey eksikse benimle görüşme yap: her seferinde tek soru, en fazla 3, öneriyi en çok değiştirecek sorudan başlayarak. Bir yanıtı bilmiyorsam en iyi tahmininle devam et ve tahminin ne olduğunu söyle.",
         "design": "3. Vaktimi en çok alan 3 tekrarlayan görevi seç. Her biri için bir iş ilanı gibi bir ajan tasarla: kısa bir ad, rol, 3 sorumluluk (kendi başına ne yapar, ne zaman çalışır, beni ne zaman çağırır), ihtiyaç duyduğu uygulamalar, gün ve saatiyle rutini ve ilk gününde teslim edebileceği şeyler. Vaktimi en çok alandan en az alana doğru sırala ve gördüklerine dayanarak her birini neden seçtiğini tek cümleyle söyle.",
         "json": {
-          "team": "agentes.chat'i, günümden tekrar eden bir işi alacak bir yapay zeka ajanıyla kullanmaya başlamak istiyorum.",
-          "member": "agentes.chat'te {{org}} çalışma alanına az önce katıldım ve ekipteki rolümden tekrar eden bir işi günümden alacak bir yapay zeka ajanıyla başlamak istiyorum.",
-          "personal": "agentes.chat'i, iş ya da iş dışı fark etmeden günümden tekrar eden bir işi alacak bir yapay zeka ajanıyla kullanmaya başlamak istiyorum.",
+          "team": "Incom Agents Chat'i, günümden tekrar eden bir işi alacak bir yapay zeka ajanıyla kullanmaya başlamak istiyorum.",
+          "member": "Incom Agents Chat'te {{org}} çalışma alanına az önce katıldım ve ekipteki rolümden tekrar eden bir işi günümden alacak bir yapay zeka ajanıyla başlamak istiyorum.",
+          "personal": "Incom Agents Chat'i, iş ya da iş dışı fark etmeden günümden tekrar eden bir işi alacak bir yapay zeka ajanıyla kullanmaya başlamak istiyorum.",
           "cron": "Her rutinin gününü ve saatini de benim saat dilimimde 5 alanlı bir cron olarak ver.",
           "send": "4. Yalnızca bu biçimde bir JSON ile yanıt ver, öncesinde ya da sonrasında metin olmasın:",
           "example": "{\"about\":\"…\",\"options\":[{\"name\":\"…\",\"role\":\"…\",\"why\":\"…\",\"tasks\":[\"…\",\"…\",\"…\"],\"apps\":[\"…\"],\"routine\":{\"title\":\"…\",\"schedule\":\"her pazartesi 8:00\",\"cron\":\"0 8 * * 1\",\"prompt\":\"…\"},\"today\":[\"…\",\"…\"],\"instructions\":\"…\"}]}"
@@ -2082,7 +2082,7 @@
     "reload": "Yeniden yükle",
     "search": "Arayın veya sorun",
     "look": "Sağ tık",
-    "lookOurs": "agentes.chat",
+    "lookOurs": "Incom Agents Chat",
     "lookSystem": "Sistem",
     "markRead": "Okundu olarak işaretle",
     "muteChannel": "Kanalı sessize al",
@@ -2107,8 +2107,8 @@
     "copied": "Kopyalandı. Terminale yapıştırın.",
     "mac": {
       "why": "<b>Uygulama beta aşamasında.</b> Bu yüzden ilk seferde Mac'iniz onay ister:",
-      "drag": "agentes.chat'i Uygulamalar'a sürükleyin.",
-      "dragLong": "İndirilen dosyayı açın ve agentes.chat'i Uygulamalar'a sürükleyin.",
+      "drag": "Incom Agents Chat'i Uygulamalar'a sürükleyin.",
+      "dragLong": "İndirilen dosyayı açın ve Incom Agents Chat'i Uygulamalar'a sürükleyin.",
       "blocked": "Uygulamayı açın ve Bitti'ye tıklayın.",
       "blockedSub": "Çöp Sepeti'ne Taşı'ya tıklamayın.",
       "settings": "Ayarlar › Gizlilik ve Güvenlik bölümünde Yine de Aç'a tıklayın.",
@@ -2135,17 +2135,17 @@
       "why": "Ubuntu, Debian ve benzeri sistemler için (x64). Linux fazladan bir şey sormaz:",
       "apt": ".deb dosyasını çift tıklayarak ya da terminalden kurun.",
       "aptLong": "İndirilen dosyaya çift tıklayıp Yükle'ye tıklayın ya da bunu terminale yapıştırın:",
-      "open": "agentes.chat'i uygulamalarınızdan açın.",
+      "open": "Incom Agents Chat'i uygulamalarınızdan açın.",
       "otherTitle": "Arch, Fedora veya .deb kabul etmeyen başka bir sistem mi kullanıyorsunuz?",
       "otherText": "AppImage'ı indirin: her dağıtımda çalışır ve kendini günceller. Ardından bunu, kaydettiğiniz klasörde terminale yapıştırın:",
       "appImage": "AppImage'ı indir"
     },
     "page": {
-      "docTitle": "Uygulamayı indirin · agentes.chat",
-      "title": "agentes.chat uygulamasını indirin",
+      "docTitle": "Uygulamayı indirin · Incom Agents Chat",
+      "title": "Incom Agents Chat uygulamasını indirin",
       "beta": "Beta",
       "text": "Workspace'iniz kendi penceresinde, sisteminizin bildirimleriyle. Tek tıkla ajanlar bu bilgisayarda, kendilerine ait klasörlerde çalışır.",
-      "open": "agentes.chat'i aç",
+      "open": "Incom Agents Chat'i aç",
       "version": "Sürüm {{version}}",
       "versionSize": "Sürüm {{version}} · {{size}}",
       "soon": "{{system}} için henüz bir sürüm yok.",
@@ -2155,7 +2155,7 @@
       "installOn": "{{system}} için kur",
       "system": "Sistem",
       "whyTitle": "Bilgisayarım neden onay istiyor?",
-      "whyText": "agentes.chat beta aşamasında: Mac sürümü henüz Apple tarafından onaylanmadı (notarize edilmedi) ve Windows yükleyicisi henüz bir Microsoft sertifikası taşımıyor. Bunlar olmadan bilgisayarınız, internetten indirilen bir uygulamayı açmadan önce bir kez sorar. Sonrasında doğrudan açılır ve kendini günceller. Beta bitmeden bu adım kalkacak.",
+      "whyText": "Incom Agents Chat beta aşamasında: Mac sürümü henüz Apple tarafından onaylanmadı (notarize edilmedi) ve Windows yükleyicisi henüz bir Microsoft sertifikası taşımıyor. Bunlar olmadan bilgisayarınız, internetten indirilen bir uygulamayı açmadan önce bir kez sorar. Sonrasında doğrudan açılır ve kendini günceller. Beta bitmeden bu adım kalkacak.",
       "openSource": "Açık kaynak",
       "onlyHere": "Yalnızca burada ve projenin sürümlerinde yayımlanır",
       "signedUpdates": "İmzalı güncellemeler"
@@ -2474,7 +2474,7 @@
     "addAccount": "Başka bir hesap ekle",
     "addAccountHint": "Başka birinin {{host}} üzerindeki girişi, sizinkinin yanında",
     "yourServer": "Sunucunuz",
-    "serverHere": "Bu {{device}} üzerindeki agentes.chat",
+    "serverHere": "Bu {{device}} üzerindeki Incom Agents Chat",
     "serverStopped": "durduruldu",
     "serverOffline": "{{time}} saatinden beri çevrim dışı",
     "serverSignedOut": "giriş yapılmadı",
@@ -2691,7 +2691,7 @@
     "tooMany_one": "Son bir saatte çok fazla giriş kodu oluşturuldu. {{count}} dakika sonra yenisini oluşturabilirsiniz.",
     "tooMany_other": "Son bir saatte çok fazla giriş kodu oluşturuldu. {{count}} dakika sonra yenisini oluşturabilirsiniz.",
     "localOnly": "Bu sunucu yalnızca çalıştığı bilgisayarda açılıyor, bu yüzden telefonunuz ona ulaşamıyor.",
-    "localOnlyHow": "O bilgisayardaki agentes.chat uygulamasında Ayarlar › Bu {{device}} üzerindeki sunucu bölümünden Telefonunuzdan ve ekip arkadaşlarınızdan erişin seçeneğini açın. Sonra buraya dönün.",
+    "localOnlyHow": "O bilgisayardaki Incom Agents Chat uygulamasında Ayarlar › Bu {{device}} üzerindeki sunucu bölümünden Telefonunuzdan ve ekip arkadaşlarınızdan erişin seçeneğini açın. Sonra buraya dönün.",
     "localOnlyHere": "Telefonunuzdan ve ekip arkadaşlarınızdan erişin seçeneğini açın. Sonra buraya dönün.",
     "title": "Başka bir cihazda aç",
     "rowHint": "Telefonunuzda ya da başka bir bilgisayarda oturum açın",
@@ -2797,7 +2797,7 @@
       }
     },
     "link": {
-      "consent": "agentes.chat'ten {{assistant}}, çalışma alanlarınız hakkında size {{surface}} üzerinden mesaj gönderebilir ve sizi yalnızca acil bir durum olduğunda ve siz izin verdiğinizde arar. Kapatmak için stop yazın.",
+      "consent": "Incom Agents Chat'ten {{assistant}}, çalışma alanlarınız hakkında size {{surface}} üzerinden mesaj gönderebilir ve sizi yalnızca acil bir durum olduğunda ve siz izin verdiğinizde arar. Kapatmak için stop yazın.",
       "title": "{{surface}} üzerinden {{assistant}} ile konuşun",
       "qr": "Kodunuz yazılı olarak {{surface}} uygulamasını açan QR kod",
       "making": "Kodunuz oluşturuluyor",
@@ -3422,8 +3422,8 @@
       "greetingPersonal": "Merhaba, ben {{name}}. Ajanlarını seninle birlikte kuruyorum.",
       "lead": "Ajanları oluşturur, uygulamaları bağlar ve kişileri davet ederim. Sen istemeden hiçbir şey değişmez ve yalnızca senin yapabildiklerini yaparım.",
       "leadPersonal": "Ajanlarını oluşturur, uygulamalarını bağlarım. Sen istemeden hiçbir şey değişmez.",
-      "heldLead": "İşletmenin ne yaptığını seç, ekip burada belirsin. Çalışma alanının agentes.chat planı olunca ajanlar çalışmaya başlar.",
-      "heldLeadPersonal": "Neyle ilgili yardım istediğini seç, ajanların burada belirsin. agentes.chat planın olunca çalışmaya başlarlar.",
+      "heldLead": "İşletmenin ne yaptığını seç, ekip burada belirsin. Çalışma alanının Incom Agents Chat planı olunca ajanlar çalışmaya başlar.",
+      "heldLeadPersonal": "Neyle ilgili yardım istediğini seç, ajanların burada belirsin. Incom Agents Chat planın olunca çalışmaya başlarlar.",
       "connect": {
         "title": "Ekip için bir yapay zeka bağla",
         "titlePersonal": "Ajanların için bir yapay zeka bağla",
@@ -4048,7 +4048,7 @@
       "plans_not_yours": "Buradaki {{plan}} yalnızca {{owner}} için. Kendininkini bağla, yanıt vereyim.",
       "plan_unattended": "{{name}} yanıt vermedi: istek bir kişiden gelmedi ve çalışma alanının planı yalnızca sahibine yanıt verir.",
       "runner_outdated": "{{name}} şu an yanıt veremiyor: planın bilgisayarındaki programın güncellenmesi gerekiyor.",
-      "plan_tools": "{{name}} yanıt vermeden durdu: o bilgisayardaki planın yapay zekâsı agentes.chat araçlarıyla sınırlı kalmadı.",
+      "plan_tools": "{{name}} yanıt vermeden durdu: o bilgisayardaki planın yapay zekâsı Incom Agents Chat araçlarıyla sınırlı kalmadı.",
       "model_limit": "{{name}} şu an yanıt veremiyor: {{model}} plandaki kendi sınırına ulaştı. Planın diğer modelleri çalışmaya devam ediyor.",
       "model_region": "{{name}} yanıt veremiyor: {{model}} için OpenCode'da Global bölgesinin açık olması gerekiyor (Settings › Privacy).",
       "model_off": "{{name}} yanıt veremiyor: OpenCode bu anahtarla {{model}} modelini reddetti. Modeli ya da hesabı OpenCode'da açın veya başka bir model seçin.",
@@ -4059,16 +4059,16 @@
     "kept": {
       "title": "Mesajını sakladım",
       "wait": {
-        "payment": "Çalışma alanının agentes.chat planı olunca burada yanıtlayacağım.",
-        "unpaid": "agentes.chat planının ödemesi geçince burada yanıtlayacağım.",
-        "ended": "Çalışma alanı agentes.chat'e yeniden abone olunca burada yanıtlayacağım."
+        "payment": "Çalışma alanının Incom Agents Chat planı olunca burada yanıtlayacağım.",
+        "unpaid": "Incom Agents Chat planının ödemesi geçince burada yanıtlayacağım.",
+        "ended": "Çalışma alanı Incom Agents Chat'e yeniden abone olunca burada yanıtlayacağım."
       },
-      "askAdmin": "Bir yönetici agentes.chat planını çözünce burada yanıtlayacağım.",
-      "plan": "Plan, ajanların bilgisayarını getirir. Yapay zeka zaten ödediğindir: Claude, ChatGPT ve diğerleri ya da bir API anahtarı. Buraya bağladığınız kendi bilgisayarınız planın yerini tutmaz. agentes.chat'i kendi sunucunuzda veya bilgisayarınızda çalıştırmak ücretsiz.",
+      "askAdmin": "Bir yönetici Incom Agents Chat planını çözünce burada yanıtlayacağım.",
+      "plan": "Plan, ajanların bilgisayarını getirir. Yapay zeka zaten ödediğindir: Claude, ChatGPT ve diğerleri ya da bir API anahtarı. Buraya bağladığınız kendi bilgisayarınız planın yerini tutmaz. Incom Agents Chat'i kendi sunucunuzda veya bilgisayarınızda çalıştırmak ücretsiz.",
       "activeTitle": "Plan etkin",
       "activeLine": "Bir yapay zeka bağla, {{name}} burada yanıtlasın.",
       "receipt": "Saklandı",
-      "channel": "Saklandı. Çalışma alanının agentes.chat planı olunca ajanlar yanıtlar."
+      "channel": "Saklandı. Çalışma alanının Incom Agents Chat planı olunca ajanlar yanıtlar."
     },
     "receipt": "Kimse yanıt vermeyecek: bağlı yapay zeka yok",
     "notYours": {
@@ -4112,7 +4112,7 @@
       "gitMissing": "{{program}}, {{computer}} üzerinde Git for Windows gerektirir.",
       "getGit": "Git for Windows'u indir",
       "cantStart": "{{program}}, {{computer}} üzerinde var ama açılmıyor: {{message}}",
-      "outdated": "Buradan kurmak için {{computer}} üzerindeki agentes.chat uygulamasını güncelleyin.",
+      "outdated": "Buradan kurmak için {{computer}} üzerindeki Incom Agents Chat uygulamasını güncelleyin.",
       "asked": "İstek gönderildi. {{name}} kurmak için bir düğme alır.",
       "runThis": "Kurmak için bu komutu orada çalıştırın.",
       "missingSystem": "{{program}}, {{computer}} üzerinde her biri kendi kullanıcısıyla çalışan ajanlar için henüz yok. Hepsine kurmak için bu komutu orada çalıştırın.",
@@ -4188,8 +4188,8 @@
         "unshare": "Yalnızca ben"
       }
     },
-    "billing": "Plan, çalışma alanının bilgisayarında oturum açar ve bilgisayar etkin bir agentes.chat planıyla gelir.",
-    "billingWeb": "Web'de, agentes.chat'te bir plan seç.",
+    "billing": "Plan, çalışma alanının bilgisayarında oturum açar ve bilgisayar etkin bir Incom Agents Chat planıyla gelir.",
+    "billingWeb": "Web'de, Incom Agents Chat'te bir plan seç.",
     "orPayGo": "Ya da kullandıkça ödeyin",
     "pay": {
       "label": "Nasıl ödersiniz?",
@@ -4269,7 +4269,7 @@
       "untested": "{{name}} modellerinden hiçbiri henüz testi geçmedi.",
       "testModels": "Modelleri test et",
       "savedUnchecked": "Kaydedildi, ama {{provider}} yanıt vermedi, bu yüzden anahtarı kontrol edemedik. Başarısız olursa nedenini sohbet söyler.",
-      "closed": "API anahtarları çalışma alanının agentes.chat planıyla açılır.",
+      "closed": "API anahtarları çalışma alanının Incom Agents Chat planıyla açılır.",
       "notPlan": "Bir kodlama planının anahtarı yukarıdaki kendi seçeneğine girilir.",
       "billing": "Anahtarın projesi için faturalandırmayı açın. Faturalandırma olmadan Google, ajanlarınızın gönderdiklerini kullanabilir.",
       "privacy": "{{provider}}, ajanlarınızın gönderdiklerini modeli yapan veya barındıran şirkete iletir. Bu, {{provider}} gizlilik koşullarına ve ayarlarına göre olur."
@@ -5088,7 +5088,7 @@
     "clearsAt": "{{time}} saatinde temizlenir",
     "clearsOn": "{{when}} temizlenir",
     "help": {
-      "auto": "agentes.chat açıkken çevrimiçi.",
+      "auto": "Incom Agents Chat açıkken çevrimiçi.",
       "away": "Bir süreliğine dışarıdasınız: kişiler yanıtların gecikebileceğini bilir.",
       "busy": "Herkes şu anda rahatsız etmemenin daha iyi olduğunu görür.",
       "out": "İşten uzakta (tatil, izin günü): durumun kaybolana kadar herkes görür.",
@@ -5656,7 +5656,7 @@
       "removeText_other": "{{count}} öğesi Vault'tan çıkar ve ajanlarınız onları kullanmayı bırakır. {{name}} içinde hiçbir şey değişmez.",
       "removed": "{{name}} bağlantısı kesildi",
       "listOf": "{{name}} bağlantıları",
-      "note": "Ajanlarınız ihtiyaç duyduklarında oradakileri okur. agentes.chat'e adlar ve adresler dışında hiçbir şey kopyalanmaz.",
+      "note": "Ajanlarınız ihtiyaç duyduklarında oradakileri okur. Incom Agents Chat'e adlar ve adresler dışında hiçbir şey kopyalanmaz.",
       "error": {
         "auth_failed": "Giriş reddedildi",
         "locked": "Yanlış şifre",
@@ -6530,7 +6530,7 @@
       "eyebrow": "Onay isteği",
       "close": "Kapat",
       "exact": "Tam olarak yapılacak işlem",
-      "builtIn": "agentes.chat aracı",
+      "builtIn": "Incom Agents Chat aracı",
       "orgConnector": "Çalışma alanınızın bağlayıcısı",
       "bound": "Yalnızca bu değerler için: her değişiklik yeni bir onay gerektirir.",
       "why": "Neden",
@@ -6988,7 +6988,7 @@
       "steps": {
         "title": "Bir adım kaldı, {{computer}} bilgisayarının kendisinde",
         "waiting": "Bekleniyor",
-        "one": "Saatin yanındaki agentes.chat simgesine tıklayın",
+        "one": "Saatin yanındaki Incom Agents Chat simgesine tıklayın",
         "two": "Bu {{device}} ayarları",
         "three": "Tarayıcıyı açın",
         "done": "Hepsi bu. Bu sayfa bunu kendisi fark eder, yenilemeye gerek yok.",
@@ -7350,8 +7350,8 @@
         "blocked": {
           "brain": "Yalnızca ajan Claude Code kullandığında çalışır.",
           "system": "{{machine}} üzerinde her ajan kendi kullanıcısı olarak çalışır, bu yüzden sizinkileri okuyamaz.",
-          "sign_in": "Kayıtlı bir hesapla önce {{machine}} üzerindeki agentes.chat programını güncelleyin.",
-          "runner": "Kullanmak için {{machine}} üzerindeki agentes.chat programını güncelleyin."
+          "sign_in": "Kayıtlı bir hesapla önce {{machine}} üzerindeki Incom Agents Chat programını güncelleyin.",
+          "runner": "Kullanmak için {{machine}} üzerindeki Incom Agents Chat programını güncelleyin."
         },
         "empty": "{{machine}} üzerinde henüz MCP sunucusu yok. Orada `claude mcp add --scope user` ile bir tane ekleyin.",
         "onlyPairer": "Bir sunucuyu veya anahtarı yalnızca {{machine}} cihazının sahibi açar. Siz kapatabilirsiniz.",
@@ -7763,10 +7763,10 @@
       "afterPlanNext": "Plandan sonraki adım bu.",
       "plan": {
         "todo": "Ekibi başlat.",
-        "todoDesc": "Bir agentes.chat planıyla ajanlar çalışmaya başlar.",
+        "todoDesc": "Bir Incom Agents Chat planıyla ajanlar çalışmaya başlar.",
         "action": "Planları gör",
         "todoPersonal": "Ajanlarını başlat.",
-        "todoDescPersonal": "Bir agentes.chat planıyla ajanların çalışmaya başlar."
+        "todoDescPersonal": "Bir Incom Agents Chat planıyla ajanların çalışmaya başlar."
       },
       "about": {
         "action": "Anlat",
@@ -8785,7 +8785,7 @@
     "linkEmpty": "Kopyalamak için bağlantıyı oluşturun",
     "linkFailed": "Bağlantı oluşturulamadı. {{cause}}",
     "localOnly": "Bu sunucu yalnızca çalıştığı bilgisayarda açılıyor, bu yüzden davet ettiğiniz kişiler davetlerini açamıyor.",
-    "localOnlyHow": "O bilgisayardaki agentes.chat uygulamasında Ayarlar › Bu {{device}} üzerindeki sunucu bölümünden Telefonunuzdan ve ekip arkadaşlarınızdan erişin seçeneğini açın ya da agentes.chat'i onların açabileceği bir sunucuda çalıştırın. Sonra onları davet edin.",
+    "localOnlyHow": "O bilgisayardaki Incom Agents Chat uygulamasında Ayarlar › Bu {{device}} üzerindeki sunucu bölümünden Telefonunuzdan ve ekip arkadaşlarınızdan erişin seçeneğini açın ya da Incom Agents Chat'i onların açabileceği bir sunucuda çalıştırın. Sonra onları davet edin.",
     "localOnlyHere": "Telefonunuzdan ve ekip arkadaşlarınızdan erişin seçeneğini açın. Sonra onları davet edin.",
     "never": "Süresi dolmaz",
     "untilDate": "{{date}} tarihine kadar",
@@ -8874,14 +8874,14 @@
     "supportCode": "Destek kodu",
     "appVersion": "Sürüm {{version}}",
     "crashDetails": "Ayrıntılar",
-    "unreachableTitle": "agentes.chat'e ulaşılamıyor",
+    "unreachableTitle": "Incom Agents Chat'e ulaşılamıyor",
     "unreachableText": "Yeniden başlatılıyor olabilir. Geri döner dönmez bu sayfa kendiliğinden açılır.",
     "offlineTitle": "Çevrimdışısınız",
     "offlineText": "Yeniden çevrimiçi olduğunuzda bu sayfa kendiliğinden açılır.",
     "waitingConnection": "Bağlantının geri gelmesi bekleniyor",
     "unknownHostTitle": "Bu adres henüz ayarlanmadı",
     "unknownHostText": "Yeni bağlandıysa birkaç dakika sonra tekrar deneyin.",
-    "unknownHostTab": "Adres ayarlanmadı · agentes.chat"
+    "unknownHostTab": "Adres ayarlanmadı · Incom Agents Chat"
   },
   "scopes": {
     "context_read": {
@@ -10691,7 +10691,7 @@
       "title": "Misyon dosyaları",
       "folder": "klasör",
       "tabs": "Dosya",
-      "missionSub": "Plan ve kurallar · agentes.chat günceller",
+      "missionSub": "Plan ve kurallar · Incom Agents Chat günceller",
       "decisionsSub": "Onaylanan kararlar",
       "notesSub": "{{executor}} notları",
       "synced": "eşitlendi: {{when}}",
@@ -10766,7 +10766,7 @@
       "title": "Yeni misyon",
       "text": "Bir ajan için uzun bir proje. Ajan bir plan önerir, kendi bilgisayarında çalışır ve ileti dizisinde karar ve inceleme ister.",
       "goal": "Hedef",
-      "goalPlaceholder": "Örn. mevcut web uygulamasını temel alarak Expo ile agentes.chat mobil uygulamasını geliştir.",
+      "goalPlaceholder": "Örn. mevcut web uygulamasını temel alarak Expo ile Incom Agents Chat mobil uygulamasını geliştir.",
       "agent": "Ajan",
       "computer": "Bilgisayar",
       "noMachine": "Bağlı bilgisayar yok",
@@ -11841,7 +11841,7 @@
   },
   "jev": {
     "title": "Jev",
-    "about": "TypeSafe'in hızlı kararlar için yaptığı hızlı bir model. agentes.chat ona kimin yanıt vereceği gibi küçük sorular sorar. Ücreti doğrudan TypeSafe'e ya da aynı fiyatla OpenRouter üzerinden ödersiniz.",
+    "about": "TypeSafe'in hızlı kararlar için yaptığı hızlı bir model. Incom Agents Chat ona kimin yanıt vereceği gibi küçük sorular sorar. Ücreti doğrudan TypeSafe'e ya da aynı fiyatla OpenRouter üzerinden ödersiniz.",
     "lead": "Ajanlarınızın ekip olarak çalışmasına yardım eder.",
     "how": "Jev nasıl çalışır",
     "why": {
@@ -12093,7 +12093,7 @@
       "needsCloud": {
         "online": "{{computer}} yeniden başlıyor ya da yeniden bağlanıyor. Geri döndüğünde bu kendiliğinden değişir.",
         "installing": "{{program}}, {{computer}} üzerine kuruluyor. Bittiğinde bu kendiliğinden değişir.",
-        "runnerOld": "{{computer}} üzerindeki agentes.chat programı eski ve güncelleme yolda. Bittiğinde bu kendiliğinden değişir.",
+        "runnerOld": "{{computer}} üzerindeki Incom Agents Chat programı eski ve güncelleme yolda. Bittiğinde bu kendiliğinden değişir.",
         "execOff": "{{computer}} henüz {{program}} çalıştıramıyor. İlgileniyoruz, bu kendiliğinden değişir.",
         "toolOff": "{{program}}, {{computer}} üzerinde henüz izinli değil. Bu bizim tarafımızda: daha sonra yeniden dene.",
         "preparing": "{{computer}} hazırlanıyor. Bittiğinde bu kendiliğinden değişir.",
@@ -12108,7 +12108,7 @@
     },
     "page": {
       "title": "Planlarınız",
-      "hint": "Her plan bağlandığı bilgisayarda kalır ve o bilgisayarı kullanan kişi ona erişebilir. agentes.chat yalnızca adını, e-postasını ve kullanımını saklar.",
+      "hint": "Her plan bağlandığı bilgisayarda kalır ve o bilgisayarı kullanan kişi ona erişebilir. Incom Agents Chat yalnızca adını, e-postasını ve kullanımını saklar.",
       "emptyTitle": "Zaten ödediğiniz yapay zeka planını kullanın",
       "emptyViewer": "Çalışma alanının yapay zekasıyla ilgilenen kişi bir plan bağlar ve burada görünür.",
       "connect": "Yapay zeka bağla",
@@ -12402,7 +12402,7 @@
     "silent": "Hiçbir şey duyulmadı. Hiçbir şey gönderilmedi.",
     "notSent": "Ses gönderilemedi.",
     "limit": "Bugünkü ses sınırı doldu. Buraya yazın ya da yarın tekrar deneyin.",
-    "plan": "Sesli mesajlar bir agentes.chat planıyla gelir. Buraya yazmaya devam edebilirsiniz.",
+    "plan": "Sesli mesajlar bir Incom Agents Chat planıyla gelir. Buraya yazmaya devam edebilirsiniz.",
     "micBlocked": "Mikrofon engellendi",
     "micBlockedHint": "Kayıt yapmak için cihaz ayarlarınızdan mikrofona izin verin.",
     "openSettings": "Ayarları aç",
@@ -13896,7 +13896,7 @@
     "reasons": {
       "no_computer": "Kullanmak için Bilgisayar bölümünden bağlı bir bilgisayar seçin.",
       "exec_off": "Bilgisayar, program çalıştırma izni olmadan bağlandı.",
-      "runner_old": "Kullanmak için bilgisayardaki agentes.chat programını güncelleyin.",
+      "runner_old": "Kullanmak için bilgisayardaki Incom Agents Chat programını güncelleyin.",
       "tool_offOne": "{{program}}, {{computer}} üzerinde kapalı.",
       "not_installed": "{{program}}, {{computer}} üzerinde yüklü değil.",
       "cant_start": "{{program}}, {{computer}} üzerinde var ama açılmıyor.",
@@ -13937,7 +13937,7 @@
     "free": "Ücretsiz",
     "opencodeFreeHint": "Diğer ücretsiz modeller ajanın bilgisayarındaki OpenCode ile çalışır.",
     "missingModel": {
-      "app_old": "{{model}} kullanmak için ajanın bilgisayarındaki agentes.chat uygulamasını güncelleyin.",
+      "app_old": "{{model}} kullanmak için ajanın bilgisayarındaki Incom Agents Chat uygulamasını güncelleyin.",
       "cli_old": "{{model}} için ajanın bilgisayarında daha yeni bir Antigravity CLI sürümü gerekir. Orada agy update çalıştırın.",
       "plan": "{{model}}, Google AI Pro ve Ultra ile gelir. Ajanın bilgisayarındaki hiçbir Gemini hesabında bu plan yok."
     },
@@ -14081,9 +14081,9 @@
     "asksMore_other": "ve {{count}} tane daha",
     "asksLegend": "onay ister",
     "customText": "Araç araç verildi. Sadeleştirmek için bir düzey seçin.",
-    "lockedShell": "Kapalı: bilgisayarında düşünür ama yalnızca agentes.chat araçlarıyla çalışır, terminal ya da dosya kullanmaz.",
+    "lockedShell": "Kapalı: bilgisayarında düşünür ama yalnızca Incom Agents Chat araçlarıyla çalışır, terminal ya da dosya kullanmaz.",
     "filesOnlyShell": "Yalnızca dosyalar: klasörlerindeki dosyaları kendi programının dosya araçlarıyla okur ve düzenler, terminal kullanmaz.",
-    "filesOnlyLocked": "Yalnızca dosyalar: bu ajanın programı dosya araçlarıyla sınırlanamıyor, bu yüzden dosyaları agentes.chat araçlarıyla okur ve düzenler, terminal kullanmaz.",
+    "filesOnlyLocked": "Yalnızca dosyalar: bu ajanın programı dosya araçlarıyla sınırlanamıyor, bu yüzden dosyaları Incom Agents Chat araçlarıyla okur ve düzenler, terminal kullanmaz.",
     "ownMcp": {
       "off": "Kapalı",
       "every": "Oradaki tüm sunucular",
@@ -14485,7 +14485,7 @@
   "storage": {
     "title": "Depolama",
     "options": "Dosyalar nerede saklansın",
-    "agentes": "agentes.chat depolama alanı",
+    "agentes": "Incom Agents Chat depolama alanı",
     "agentesText": "Dosyalarınız, her çalışma alanı için ayrı tutularak bizim depolama alanımızda kalır.",
     "server": "Bu sunucu",
     "serverText": {
@@ -14496,7 +14496,7 @@
     },
     "showFolder": "Klasörü göster",
     "place": {
-      "agentes": "agentes.chat depolama alanı",
+      "agentes": "Incom Agents Chat depolama alanı",
       "server": "bu sunucu"
     },
     "s3": "Kendi depolama alanınız",
@@ -14625,7 +14625,7 @@
       "step": {
         "bucketTitle": "Bir bucket oluşturun",
         "keyTitle": "Erişim anahtarını oluşturun",
-        "userTitle": "Sadece agentes.chat için bir kullanıcı oluşturun",
+        "userTitle": "Sadece Incom Agents Chat için bir kullanıcı oluşturun",
         "r2Bucket": "Cloudflare panelinde <b>R2</b> bölümünü açın ve <b>Create bucket</b> düğmesine tıklayın. Herhangi bir ad olur.",
         "r2Key": "R2 sayfasında, <b>API Tokens</b> altında <b>Manage</b>, ardından <b>Create API Token</b> düğmesine tıklayın. <b>Object Read & Write</b> iznini ve bucket'ınızı seçin. Sonunda Cloudflare aşağıdaki üç değeri yalnızca bir kez gösterir.",
         "s3Bucket": "AWS konsolunda <b>S3</b> hizmetini açın ve <b>Create bucket</b> düğmesine tıklayın. Seçtiğiniz bölgeyi not edin.",
@@ -14703,11 +14703,11 @@
   },
   "githubApp": {
     "title": "GitHub depoları",
-    "text": "agentes.chat uygulamasının yüklü olduğu yerlerde ajanlar çekme isteklerini, sorun kayıtlarını, yorumları ve commit'leri uygulama olarak açar, ajanın adı ve isteyen kişiyle birlikte.",
-    "install": "agentes.chat uygulamasını yükle",
+    "text": "Incom Agents Chat uygulamasının yüklü olduğu yerlerde ajanlar çekme isteklerini, sorun kayıtlarını, yorumları ve commit'leri uygulama olarak açar, ajanın adı ve isteyen kişiyle birlikte.",
+    "install": "Incom Agents Chat uygulamasını yükle",
     "installMore": "Başka bir hesaba yükle",
     "none": "Henüz GitHub hesabı yok.",
-    "usingAccount": "Şu anda ajanlar GitHub'da {{account}} olarak görünüyor. Uygulamayı yükleyin, ajanlar agentes.chat uygulaması olarak görünsün.",
+    "usingAccount": "Şu anda ajanlar GitHub'da {{account}} olarak görünüyor. Uygulamayı yükleyin, ajanlar Incom Agents Chat uygulaması olarak görünsün.",
     "allRepos": "Tüm depolar",
     "someRepos": "Seçilen depolar",
     "suspended": "GitHub'da askıya alındı",
@@ -14716,28 +14716,28 @@
     "remove": "Kaldır",
     "removeName": "Kaldır: {{account}}",
     "removeTitle": "Uygulama {{account}} hesabından kaldırılsın mı?",
-    "removeText": "agentes.chat uygulaması GitHub'da {{account}} hesabından kaldırılır ve ajanlar bu hesabın depolarını onun üzerinden kullanmayı bırakır.",
+    "removeText": "Incom Agents Chat uygulaması GitHub'da {{account}} hesabından kaldırılır ve ajanlar bu hesabın depolarını onun üzerinden kullanmayı bırakır.",
     "removeLast": "Bu sonuncusu, bu yüzden biri uygulamayı yükleyene ya da bir hesap bağlayana kadar ajanlar GitHub'ı kullanamaz.",
     "removed": "Uygulama {{account}} hesabından kaldırıldı ve GitHub'da da kaldırıldı.",
     "notUninstalled": "Uygulama burada kaldırıldı ama GitHub, {{account}} hesabından kaldırmayı onaylamadı. Oradan kaldırın.",
     "openPage": "Aç",
-    "installed": "agentes.chat uygulaması yüklendi.",
+    "installed": "Incom Agents Chat uygulaması yüklendi.",
     "requested": "Uygulamayı yalnızca GitHub hesabının sahibi yükleyebilir. Bu çalışma alanında Bağlayıcılar › GitHub bölümünden yüklemesini isteyin.",
     "notVisible": "GitHub hesabınız o kurulumu göremiyor. Ona erişimi olan bir hesapla yükleyin.",
     "otherWorkspace": "Bu GitHub hesabı zaten başka bir çalışma alanına bağlı. Buraya yüklemeden önce uygulamayı oradan kaldırın.",
-    "installedOutside": "Uygulama bu GitHub hesabına agentes.chat dışında yüklendi. GitHub'da kaldırın ve Bağlayıcılar › GitHub bölümünden yeniden yükleyin.",
+    "installedOutside": "Uygulama bu GitHub hesabına Incom Agents Chat dışında yüklendi. GitHub'da kaldırın ve Bağlayıcılar › GitHub bölümünden yeniden yükleyin.",
     "ownerUnknown": "GitHub bu kuruluşun sahibinin kim olduğunu söylemedi. Sunucuyu yöneten kişinin GitHub uygulamasına Members (salt okunur) kuruluş iznini eklemesi gerekiyor, ardından uygulamayı yeniden yükleyin.",
     "misconfigured": "Sunucudaki GitHub uygulamasının gizli anahtarı yanlış, bu yüzden yükleme tamamlanamıyor. Sunucuyu yöneten kişinin anahtarı uygulamanın ayarlarında değiştirmesi gerekiyor.",
     "connectAccount": "GitHub hesabı bağla",
     "ownerHint": "Bu sunucunun sahibi GitHub uygulamasını burada, Bağlayıcılar bölümünde oluşturabilir.",
     "polled": "GitHub bu sunucuya olaylarını gönderemiyor, bu yüzden ajanlar üzerinde çalıştıkları depolarda GitHub'ı her dakika kontrol ediyor. Uygulamanın diğer depolardaki anılmaları ulaşmaz.",
-    "viaApp": "{{accounts}} üzerindeki agentes.chat uygulamasıyla",
-    "disconnectApp": "agentes.chat uygulaması GitHub'da {{accounts}} hesaplarından da kaldırılır.",
-    "disconnectKeepsApp": "Ajanlar {{accounts}} üzerindeki agentes.chat uygulamasıyla GitHub'da kalır.",
-    "keptApp": "GitHub hesabının bağlantısı kesildi. Ajanlar agentes.chat uygulamasıyla GitHub'da kalır.",
+    "viaApp": "{{accounts}} üzerindeki Incom Agents Chat uygulamasıyla",
+    "disconnectApp": "Incom Agents Chat uygulaması GitHub'da {{accounts}} hesaplarından da kaldırılır.",
+    "disconnectKeepsApp": "Ajanlar {{accounts}} üzerindeki Incom Agents Chat uygulamasıyla GitHub'da kalır.",
+    "keptApp": "GitHub hesabının bağlantısı kesildi. Ajanlar Incom Agents Chat uygulamasıyla GitHub'da kalır.",
     "signature": {
-      "forPerson": "{{agent}}, agentes.chat üzerinde {{person}} için çalışan ajan",
-      "alone": "{{agent}}, agentes.chat üzerinde bir ajan"
+      "forPerson": "{{agent}}, Incom Agents Chat üzerinde {{person}} için çalışan ajan",
+      "alone": "{{agent}}, Incom Agents Chat üzerinde bir ajan"
     },
     "create": {
       "title": "GitHub uygulamasını oluştur",
@@ -16565,7 +16565,7 @@
     "continueInComposio": "Composio ile devam et",
     "github": {
       "how": "Ajanlar GitHub'a nasıl erişir",
-      "app": "agentes.chat uygulaması",
+      "app": "Incom Agents Chat uygulaması",
       "recommended": "Önerilen",
       "appText": "Ajanlar uygulama olarak görünür ve depoları GitHub'da siz seçersiniz.",
       "account": "Bir GitHub hesabı",
@@ -16586,7 +16586,7 @@
     "composioHelp": "Composio sayfasında İngilizce olarak giriş yapıp buraya dönersiniz. {{name}} izni “Composio” olarak gösterir.",
     "withKey": "API anahtarıyla bağla",
     "needsKey": "Bu sunucu OAuth desteklemiyor. API anahtarıyla bağlayın.",
-    "notApproved": "{{name}} yalnızca onayladığı uygulamaların giriş yapmasına izin veriyor ve agentes.chat henüz onaylanmadı. Size bir API anahtarı veriyorsa onunla bağlanabilirsiniz.",
+    "notApproved": "{{name}} yalnızca onayladığı uygulamaların giriş yapmasına izin veriyor ve Incom Agents Chat henüz onaylanmadı. Size bir API anahtarı veriyorsa onunla bağlanabilirsiniz.",
     "serverSaid": "Sunucunun yanıtı: {{detail}}",
     "keyGuide": {
       "title": "API anahtarı nasıl alınır",
@@ -16601,7 +16601,7 @@
     "ownClient": {
       "title": "Kendi OAuth uygulamanı kullan",
       "addressFirst": "Önce sunucunun https adresini gir.",
-      "notApproved": "{{name}} yalnızca onayladığı uygulamaları kabul ediyor ve agentes.chat henüz bunlardan biri değil. Orada kendi uygulamanla bağlayabilirsin.",
+      "notApproved": "{{name}} yalnızca onayladığı uygulamaları kabul ediyor ve Incom Agents Chat henüz bunlardan biri değil. Orada kendi uygulamanla bağlayabilirsin.",
       "askAdmin": "Bir yönetici, çalışma alanının kendi uygulamasıyla bağlayabilir.",
       "help": "Sağlayıcıda bir uygulama oluştur, bu yönlendirme URI'sini oraya kaydet ve istemci kimliğini buraya yapıştır. Bundan sonra çalışma alanından oraya her giriş senin uygulamanı kullanır.",
       "guide": {
@@ -17415,7 +17415,7 @@
       "leadNotMember": "Sorumlu ajan kanalda olmalı.",
       "groupNameInvalid": "Tek satırda, en fazla 80 karakterlik bir ad verin.",
       "mcpUnreachable": "MCP sunucusuna bağlanılamadı. Adresini kontrol edip tekrar deneyin.",
-      "notApproved": "Bu hizmet henüz agentes.chat için onay vermedi.",
+      "notApproved": "Bu hizmet henüz Incom Agents Chat için onay vermedi.",
       "alreadyInvited": "Bu kişinin zaten bir daveti var.",
       "alreadyAsked": "Bu kişi için zaten biri istekte bulundu.",
       "mailboxConnected": "Bu posta kutusu zaten bağlı.",
@@ -17611,7 +17611,7 @@
       "noComputer": "Bu ajanın henüz misyonlar için bir bilgisayarı yok.",
       "computerOffline": "Ajanın bilgisayarı çevrimdışı.",
       "execDisabled": "O bilgisayarda komutlar kapalı.",
-      "runnerOutdated": "Bilgisayardaki program misyonlar için çok eski: oradaki agentes.chat uygulamasını güncelleyin ya da kurulum komutunu yeniden çalıştırın.",
+      "runnerOutdated": "Bilgisayardaki program misyonlar için çok eski: oradaki Incom Agents Chat uygulamasını güncelleyin ya da kurulum komutunu yeniden çalıştırın.",
       "exists": "Bu ileti dizisinin zaten bir misyonu var.",
       "closed": "Bu misyon kapandı.",
       "wrongStatus": "Misyon buna izin veren bir durumda değil.",
@@ -17758,7 +17758,7 @@
       "proxyInvalid": "socks5://kullanici:sifre@host:1080 ya da http://host:3128 gibi bir proxy adresi kullan.",
       "proxyForbidden": "Bu bilgisayarın proxy'sini yalnızca onu bağlayan kişi ya da bir admin ayarlar.",
       "proxySourceGone": "Proxy adresinin olduğu mesaj artık yok. Yeniden gönder.",
-      "accountMethodUnsupported": "Bu bilgisayar Claude'u henüz bu şekilde bağlayamıyor. Üzerindeki agentes.chat programını güncelleyin ya da bir API anahtarı kullanın.",
+      "accountMethodUnsupported": "Bu bilgisayar Claude'u henüz bu şekilde bağlayamıyor. Üzerindeki Incom Agents Chat programını güncelleyin ya da bir API anahtarı kullanın.",
       "windowsOneGemini": "Windows'ta bir bilgisayar aynı anda tek bir Gemini hesabı kullanır. Bu hesapla giriş yapmak için diğer Gemini hesabını bu bilgisayardan kaldırın.",
       "signedInAsGone": "{{email}} o bilgisayarda artık oturum açık değil. Yeniden oturum açın.",
       "brainUnavailable": "Bu yapay zekâ {{computer}} üzerinde henüz kurulmadı. Orada kurun ya da başka birini seçin.",
@@ -17916,13 +17916,13 @@
       "browser_download": "Ajanların tarayıcısı indirilemedi. Bu bilgisayarın bağlantısını kontrol edin, bir sonraki kullanımda yeniden denenir.",
       "browser_checksum": "Ajanların tarayıcısının indirmesi bozuk geldi, bu yüzden kullanılmadı. Bir sonraki kullanımda yeniden denenir.",
       "desktop_use_linux": "Ajanların ekranlarındaki uygulamalar, ajan ekranları olan Linux bilgisayarlarda çalışır.",
-      "desktop_use_own_user": "Ajanların ekranlarındaki uygulamalar için her ajanın bu bilgisayarda kendi kullanıcısıyla çalışması gerekir (sistem modu). Burada tüm ajanlar aynı kullanıcıyla, agentes.chat'i çalıştıran kullanıcıyla çalışıyor.",
+      "desktop_use_own_user": "Ajanların ekranlarındaki uygulamalar için her ajanın bu bilgisayarda kendi kullanıcısıyla çalışması gerekir (sistem modu). Burada tüm ajanlar aynı kullanıcıyla, Incom Agents Chat'i çalıştıran kullanıcıyla çalışıyor.",
       "desktop_use_install": "Ajanların ekranlarındaki uygulamaların ihtiyaç duyduklarını bu bilgisayara kurun:",
       "desktop_unavailable": "Ajanların ekranları bu bilgisayarda çalışamaz.",
       "desktop_linux": "Ajanların ekranları yalnızca Linux bilgisayarlarda çalışır.",
       "desktop_install": "Ajanların ekranlarını bu bilgisayara kurun:",
-      "not_as_root": "Ajanların ekranları ve terminalleri asla root olarak çalışmaz. agentes.chat'i normal bir kullanıcıyla çalıştırın.",
-      "runner_bun_old": "Bunun için Bun 1.3.5 veya daha yenisinde çalışan agentes.chat gerekir. Bu bilgisayardaki agentes.chat'i güncelleyin.",
+      "not_as_root": "Ajanların ekranları ve terminalleri asla root olarak çalışmaz. Incom Agents Chat'i normal bir kullanıcıyla çalıştırın.",
+      "runner_bun_old": "Bunun için Bun 1.3.5 veya daha yenisinde çalışan Incom Agents Chat gerekir. Bu bilgisayardaki Incom Agents Chat'i güncelleyin.",
       "terminal_unsupported": "Terminaller yalnızca Linux ve Mac bilgisayarlarda çalışır."
     },
     "egress": {
@@ -18013,7 +18013,7 @@
       "ask": "{{name}} kişisinden iste",
       "asked": "İstendi. {{name}} açmak için bir düğme alır.",
       "done": "{{machine}} üzerinde açık.",
-      "outdated": "Buradan açmak için {{machine}} üzerindeki agentes.chat uygulamasını güncelleyin.",
+      "outdated": "Buradan açmak için {{machine}} üzerindeki Incom Agents Chat uygulamasını güncelleyin.",
       "offline": "{{machine}} çevrimdışı. Geri geldiğinde düğme {{tool}} açar."
     },
     "remotePause": {
@@ -18027,13 +18027,13 @@
       "byYouUntil": "Senin tarafından {{time}} saatine kadar duraklatıldı.",
       "byName": "{{name}} tarafından duraklatıldı.",
       "byNameUntil": "{{name}} tarafından {{time}} saatine kadar duraklatıldı.",
-      "outdated": "Buradan duraklatmak için bu bilgisayardaki agentes.chat uygulamasını güncelle.",
+      "outdated": "Buradan duraklatmak için bu bilgisayardaki Incom Agents Chat uygulamasını güncelle.",
       "paused": "{{name}} duraklatıldı",
       "resumed": "{{name}} yeniden çalışıyor"
     },
     "runnerBehind": {
-      "command": "{{computer}} üzerindeki agentes.chat programı güncel değil, bu yüzden orada bazı şeyler çalışmıyor. Güncellemek için orada şunu çalıştır:",
-      "installer": "{{computer}} üzerindeki agentes.chat programı güncel değil, bu yüzden orada bazı şeyler çalışmıyor. Güncellemek için kurulum komutunu orada root olarak yeniden çalıştır."
+      "command": "{{computer}} üzerindeki Incom Agents Chat programı güncel değil, bu yüzden orada bazı şeyler çalışmıyor. Güncellemek için orada şunu çalıştır:",
+      "installer": "{{computer}} üzerindeki Incom Agents Chat programı güncel değil, bu yüzden orada bazı şeyler çalışmıyor. Güncellemek için kurulum komutunu orada root olarak yeniden çalıştır."
     },
     "seenNow": "şu an bağlı",
     "seen": "son görülme {{when}}",
@@ -18093,9 +18093,9 @@
     },
     "host": {
       "label": "Bu sunucunun bilgisayarı",
-      "desc": "agentes.chat'in kurulu olduğu yer.",
-      "descUsers": "agentes.chat'in kurulu olduğu yer, her ajan için bir kullanıcı.",
-      "descShared": "agentes.chat'in kurulu olduğu bilgisayar. Ajanlar onu kuran kişi olarak çalışır.",
+      "desc": "Incom Agents Chat'in kurulu olduğu yer.",
+      "descUsers": "Incom Agents Chat'in kurulu olduğu yer, her ajan için bir kullanıcı.",
+      "descShared": "Incom Agents Chat'in kurulu olduğu bilgisayar. Ajanlar onu kuran kişi olarak çalışır.",
       "stop": "Bu çalışma alanında kullanmayı bırak",
       "stopTitle": "Bu sunucunun bilgisayarını kullanmayı bırakalım mı?",
       "stopText": "Bu çalışma alanının ajanları bu bilgisayarı artık kullanmaz. İstediğiniz zaman tekrar kullanabilirsiniz.",
@@ -18106,7 +18106,7 @@
     },
     "download": {
       "title": "Başka bir bilgisayar bağla",
-      "text": "agentes.chat uygulamasını bilgisayara kurun.",
+      "text": "Incom Agents Chat uygulamasını bilgisayara kurun.",
       "mac": "{{system}} için uygulamayı indir",
       "version": "Sürüm {{version}}",
       "versionSize": "Sürüm {{version}} · {{size}}",
@@ -18117,7 +18117,7 @@
       "unavailable": "Uygulama henüz kullanılamıyor.",
       "unavailableCommand": "Uygulama henüz kullanılamıyor. Şimdilik aşağıdaki komutu kullanın.",
       "firstTime": "İlk seferde",
-      "step1": "İndirilen dosyayı açın ve agentes.chat'i Uygulamalar klasörüne sürükleyin.",
+      "step1": "İndirilen dosyayı açın ve Incom Agents Chat'i Uygulamalar klasörüne sürükleyin.",
       "step1Install": "Kurmak için indirilen dosyayı açın.",
       "otherText": "Bunu bilgisayarın terminalinde çalıştırın, sonra gösterdiği kodu onaylayın.",
       "waiting": "Bilgisayarın bağlanması bekleniyor…"
@@ -18160,7 +18160,7 @@
       "ownFolder": "Her ajanın klasörü",
       "ownFolderText": "Her zaman. Bir ajan başkasınınkini görmez.",
       "noFolders": "Ek klasör yok. Her ajan yalnızca kendi klasörünü kullanır.",
-      "noReport": "Bu bilgisayar neye izin verdiğini henüz bildirmedi. Üzerindeki agentes.chat'i güncelleyin.",
+      "noReport": "Bu bilgisayar neye izin verdiğini henüz bildirmedi. Üzerindeki Incom Agents Chat'i güncelleyin.",
       "hidden": "Bu bilgisayarın klasörlerini ve araçlarını yalnızca yöneticiler ve onu bağlayan kişi görür.",
       "nobody": "Henüz hiçbir ajan kullanmıyor",
       "usedBy": "{{folder}} klasörünü kim kullanıyor",
@@ -18207,16 +18207,16 @@
       "disableText": "Ajanlar bu bilgisayarda {{tool}} kullanmayı bırakır. Yeniden açmak için: bilgisayarın kendisinde, ya da burada onu bağlayan kişi tarafından.",
       "disabled": "{{tool}} kapatıldı.",
       "grantTitle": "Daha fazlasına izin vermek için",
-      "grantText": "İzin vermek bilgisayarın kendisinde yapılır: oradaki agentes.chat uygulamasını açın (Ayarlar › Bu {{device}} › Klasörler ve araçlar).",
+      "grantText": "İzin vermek bilgisayarın kendisinde yapılır: oradaki Incom Agents Chat uygulamasını açın (Ayarlar › Bu {{device}} › Klasörler ve araçlar).",
       "grantTextTerminal": "İzin vermek bilgisayarın kendisinde, Terminal'inde yapılır:",
       "grantTextAdmin": "İzin vermek bilgisayarın kendisinde, Terminal'inde, yöneticisi olarak yapılır:",
       "grantTerminal": "Uygulama yok mu? Bilgisayarın terminalinde:",
-      "pickText": "agentes.chat uygulaması {{machine}} üzerinde bir klasör seçici açar, orada olan kişi seçer.",
+      "pickText": "Incom Agents Chat uygulaması {{machine}} üzerinde bir klasör seçici açar, orada olan kişi seçer.",
       "pick": "Bir klasöre izin ver",
       "picked": "{{machine}} üzerinde bir klasör seçici açıldı. Klasörü orada seç.",
       "pickWaiting": "{{machine}} üzerinde klasörün seçilmesi bekleniyor",
       "grantTerminalMore": "Orada uygulama yok mu? Terminal'i kullan",
-      "noApp": "Bu bilgisayarda klasörü seçmek için agentes.chat uygulaması yok. İzni onun Terminal'inden ver.",
+      "noApp": "Bu bilgisayarda klasörü seçmek için Incom Agents Chat uygulaması yok. İzni onun Terminal'inden ver.",
       "requestDone": "Bu isteğe zaten yanıt verildi ya da süresi doldu.",
       "preferTerminal": "Terminal'i tercih ederim",
       "grantOnlyOwner": "Daha fazlasına yalnızca {{name}}, bilgisayarın kendisinden izin verebilir. Bir şeye ihtiyacınız varsa ona sorun.",
@@ -18227,7 +18227,7 @@
   "devices": {
     "permission": {
       "title": "{{computer}} üzerinde {{permission}} izni bekleniyor",
-      "next": "O bilgisayardaki agentes.chat uygulamasında izin verin.",
+      "next": "O bilgisayardaki Incom Agents Chat uygulamasında izin verin.",
       "askedBy": "{{agent}}, {{trigger}} komutunu çalıştırmak için istedi",
       "asked": "{{trigger}} komutunu çalıştırmak için gerekli",
       "names": {
@@ -18377,7 +18377,7 @@
       "forbidden": "Bu ekranı göremezsiniz",
       "forbiddenText": "{{name}} cihazını kimin kullanabileceğini sahibi seçer.",
       "outdated": "{{host}} üzerindeki uygulama bunun için çok eski",
-      "outdatedText": "{{host}} üzerinde agentes.chat'i güncelleyin, sonra tekrar deneyin.",
+      "outdatedText": "{{host}} üzerinde Incom Agents Chat'i güncelleyin, sonra tekrar deneyin.",
       "unavailable": "Bu ekran gösterilemiyor",
       "unavailableText": "{{host}} üzerinde adb veya Xcode kurulu mu kontrol edin, sonra tekrar deneyin.",
       "needsHelper": "Gereken test yardımcısını eklemek için Mac'te iPhone kurulumunu tamamlayın.",
@@ -18388,7 +18388,7 @@
       "held": "Bu çalışma alanı duraklatıldı, bu yüzden kontrol yeniden etkin olana kadar bekler.",
       "lost": "Kontrol sona erdi. {{name}} cihazını yeniden izliyorsunuz.",
       "controlLate": "Kontrol zamanında başlamadı. {{host}} hâlâ {{name}} cihazını hazırlıyor: bir dakika sonra yeniden deneyin.",
-      "controlFailed": "{{name}} kontrol edilemedi. Yeniden deneyin ya da {{host}} üzerinde agentes.chat uygulamasını yeniden başlatın.",
+      "controlFailed": "{{name}} kontrol edilemedi. Yeniden deneyin ya da {{host}} üzerinde Incom Agents Chat uygulamasını yeniden başlatın.",
       "typeLabel": "{{name}} üzerinde yaz"
     },
     "status": {
@@ -18410,7 +18410,7 @@
       "withHost": "{{host}} ile birlikte",
       "lastSeen": "son görülme: {{time}}",
       "offlineUnresponsive": "{{time}} itibarıyla yanıt vermiyor",
-      "offlineStopped": "agentes.chat {{time}} saatinde durdu",
+      "offlineStopped": "Incom Agents Chat {{time}} saatinde durdu",
       "offlineDropped": "bağlantı {{time}} saatinde koptu",
       "offlineElsewhere": "başka bir çalışma alanına bağlı"
     },
@@ -18428,8 +18428,8 @@
       "offlineSeen": "Son görülme: {{time}}. Ajanlar geri gelmesini bekliyor.",
       "offlineWithHost": "{{host}} çevrimdışı. Ajanlar geri gelmesini bekliyor.",
       "offlineUnresponsive": "{{time}} itibarıyla yanıt vermiyor, internet yok ya da aşırı yüklü olabilir. Açık ve internete bağlı olduğunu kontrol edin.",
-      "offlineStopped": "agentes.chat uygulaması bu bilgisayarda {{time}} saatinde durdu. Uygulamayı yeniden açın.",
-      "offlineStoppedCli": "agentes.chat bu bilgisayarda {{time}} saatinde durdu. Orada yeniden başlatın.",
+      "offlineStopped": "Incom Agents Chat uygulaması bu bilgisayarda {{time}} saatinde durdu. Uygulamayı yeniden açın.",
+      "offlineStoppedCli": "Incom Agents Chat bu bilgisayarda {{time}} saatinde durdu. Orada yeniden başlatın.",
       "offlineDropped": "Bağlantı {{time}} saatinde koptu. Kendiliğinden yeniden bağlanır.",
       "offlineElsewhere": "Başka bir çalışma alanına bağlı. Ajanlar geri gelmesini bekliyor."
     },
@@ -18560,7 +18560,7 @@
       "thisMac": "Bu Mac",
       "thisPc": "Bu PC",
       "thisComputer": "Bu bilgisayar",
-      "thisLine": "agentes.chat uygulamasıyla",
+      "thisLine": "Incom Agents Chat uygulamasıyla",
       "openApp": "Uygulamayı aç",
       "server": "Bir sunucu ya da VPS",
       "serverLine": "Terminaline yapıştırılacak tek satır",
@@ -18575,7 +18575,7 @@
     },
     "computer": {
       "title": "Başka bir bilgisayar bağlayın",
-      "step1": "agentes.chat uygulamasını ona yükleyin:",
+      "step1": "Incom Agents Chat uygulamasını ona yükleyin:",
       "step2": "Açın ve kendi hesabınızla oturum açın.",
       "step3": "{{org}} ajanlarının onu kullanıp kullanamayacağını sorduğunda İzin ver'e tıklayın.",
       "shows": "Burada kendiliğinden görünür, paylaşana kadar yalnızca sizin içindir.",
@@ -18585,11 +18585,11 @@
       "noApp": "Uygulamayı ona yükleyemiyor musunuz? Terminalde bir satır kullanın"
     },
     "thisApp": {
-      "text": "agentes.chat uygulaması onu tek tıkla bağlar ve önce size sorar.",
-      "open": "agentes.chat uygulamasını aç",
+      "text": "Incom Agents Chat uygulaması onu tek tıkla bağlar ve önce size sorar.",
+      "open": "Incom Agents Chat uygulamasını aç",
       "browserAsks": "Tarayıcınız açmak için izin ister: Aç'ı seçin, sunarsa Her zaman izin ver'i de seçin.",
       "noApp": "Uygulama sizde yok mu?",
-      "afterInstall": "Yükledikten sonra agentes.chat uygulamasını aç düğmesine yeniden basın. Bağlantı bir kez, 10 dakika boyunca çalışır.",
+      "afterInstall": "Yükledikten sonra Incom Agents Chat uygulamasını aç düğmesine yeniden basın. Bağlantı bir kez, 10 dakika boyunca çalışır.",
       "waiting": "Bu bilgisayardaki uygulama bekleniyor…",
       "expired": "Bu bağlantının süresi doldu.",
       "again": "Yeni bağlantı oluştur",
@@ -18666,7 +18666,7 @@
       },
       "qrLabel": "Bu adımları telefonda açan QR kodu",
       "qrLine": "Telefonunuzdan yapın",
-      "qrCaption": "Bu adımları, her ayar için düğmeleriyle agentes.chat uygulamasında açmak için tarayın.",
+      "qrCaption": "Bu adımları, her ayar için düğmeleriyle Incom Agents Chat uygulamasında açmak için tarayın.",
       "buildNumber": "Derleme numarası",
       "buildNumberSub": "BP2A.250605.031",
       "usbRow": "USB hata ayıklama",
@@ -18710,23 +18710,23 @@
       "qrCaption": "Kamera agentes-… adlı bir Wi-Fi ağı önerir, ama böyle bir ağ yok. Telefonu bilgisayarın Wi-Fi ağında tutun.",
       "fail": {
         "mdns_off": "{{computer}}, Wi-Fi ağında telefon arayamıyor. Orada Android platform-tools'u güncelleyin ya da kablo kullanın.",
-        "mdns_offMac": "{{computer}}, Wi-Fi ağında telefon arayamıyor. O Mac'te Sistem Ayarları › Gizlilik ve Güvenlik › Yerel Ağ bölümünden agentes.chat'i açıp tekrar deneyin.",
+        "mdns_offMac": "{{computer}}, Wi-Fi ağında telefon arayamıyor. O Mac'te Sistem Ayarları › Gizlilik ve Güvenlik › Yerel Ağ bölümünden Incom Agents Chat'i açıp tekrar deneyin.",
         "same_wifi": "Telefona ulaşılamadı. {{computer}} ile aynı ağda değil. Onu aynı Wi-Fi ağına bağlayıp tekrar deneyin.",
-        "same_wifiMac": "Telefona ulaşılamadı. Onu {{computer}} ile aynı Wi-Fi ağına bağlayın. O Mac'te Sistem Ayarları › Gizlilik ve Güvenlik › Yerel Ağ bölümünden agentes.chat'i de açın.",
+        "same_wifiMac": "Telefona ulaşılamadı. Onu {{computer}} ile aynı Wi-Fi ağına bağlayın. O Mac'te Sistem Ayarları › Gizlilik ve Güvenlik › Yerel Ağ bölümünden Incom Agents Chat'i de açın.",
         "refused": "Telefon eşlemeyi durdurdu. Eşleme ekranını açık tutup tekrar deneyin.",
         "refusedCode": "Telefon bu kodu kabul etmedi. Kodu ve adresi kontrol edip yeniden eşleyin.",
         "timed_out": "2 dakika içinde hiçbir telefon eşlenmedi. Kodu kamera taradıysa ya da telefon Wi-Fi ağından çıktıysa, onu {{computer}} ile aynı Wi-Fi ağına bağlayın ve Kablosuz hata ayıklama ekranından tarayın.",
-        "timed_outMac": "2 dakika içinde hiçbir telefon eşlenmedi. Kodu kamera taradıysa ya da telefon Wi-Fi ağından çıktıysa, onu {{computer}} ile aynı Wi-Fi ağına bağlayın ve Kablosuz hata ayıklama ekranından tarayın. O Mac'te Sistem Ayarları › Gizlilik ve Güvenlik › Yerel Ağ bölümünden agentes.chat'i de açın.",
+        "timed_outMac": "2 dakika içinde hiçbir telefon eşlenmedi. Kodu kamera taradıysa ya da telefon Wi-Fi ağından çıktıysa, onu {{computer}} ile aynı Wi-Fi ağına bağlayın ve Kablosuz hata ayıklama ekranından tarayın. O Mac'te Sistem Ayarları › Gizlilik ve Güvenlik › Yerel Ağ bölümünden Incom Agents Chat'i de açın.",
         "outdated": "Wi-Fi ile eşleme için Mayıs 2026 güvenlik güncellemesine sahip Android 14 veya üstü gerekir. Telefonu güncelleyin ya da kablo kullanın.",
         "adb_missing": "{{computer}} üzerinde Android platform-tools yok. Oraya Android Studio'yu kurup tekrar deneyin.",
-        "update": "Wi-Fi ile eşleme için {{computer}} üzerinde daha yeni bir agentes.chat gerekir. Güncelleyip tekrar deneyin.",
+        "update": "Wi-Fi ile eşleme için {{computer}} üzerinde daha yeni bir Incom Agents Chat gerekir. Güncelleyip tekrar deneyin.",
         "canceled": "Eşleme durdu. Tekrar deneyin.",
         "failed": "Eşleme olmadı. Tekrar deneyin ya da kablo kullanın."
       }
     },
     "iphone": {
       "title": "iPhone bağlayın",
-      "lead": "iPhone'lar bir Mac üzerinden bağlanır, kurulumu oradaki agentes.chat uygulaması yapar.",
+      "lead": "iPhone'lar bir Mac üzerinden bağlanır, kurulumu oradaki Incom Agents Chat uygulaması yapar.",
       "mac": "Mac",
       "noMac": "Ajanlar bir iPhone'u yalnızca bir Mac üzerinden kullanabilir ve henüz bağlı Mac yok.",
       "noMacNote": "Mac'iniz yok mu? Bir ekip arkadaşınızdan kendi Mac'ini bağlamasını isteyin.",
@@ -18765,9 +18765,9 @@
         "failedAny": "{{mac}} üzerinde düzeltilemedi.",
         "stillCommandLineTools": "Düzeltme tamamlandı ama Mac hâlâ Command Line Tools'u kullanıyor. Yeniden deneyin ya da bunu Terminal'de çalıştırın, Mac'in parolasını soracak.",
         "stillLicense": "Düzeltme tamamlandı ama {{mac}} üzerindeki Xcode hâlâ lisansının kabul edilmesini bekliyor. Yeniden deneyin ya da bunu Terminal'de çalıştırın, Mac'in parolasını soracak.",
-        "outdated": "Tek tıkla düzeltmek için {{mac}} üzerindeki agentes.chat uygulamasını güncelleyin. Ya da bunu onun Terminal'inde çalıştırın, Mac'in parolasını ister.",
+        "outdated": "Tek tıkla düzeltmek için {{mac}} üzerindeki Incom Agents Chat uygulamasını güncelleyin. Ya da bunu onun Terminal'inde çalıştırın, Mac'in parolasını ister.",
         "follows": "Mac bitirdiğinde bu pencere kendiliğinden devam eder.",
-        "window": "agentes.chat, iPhone'ları bağlamak için Xcode'u kullanıma almak istiyor.",
+        "window": "Incom Agents Chat, iPhone'ları bağlamak için Xcode'u kullanıma almak istiyor.",
         "ok": "Tamam"
       },
       "getXcode": "Xcode'u edinin",
@@ -18793,7 +18793,7 @@
         "openXcode": "Xcode'u aç",
         "opened": "Xcode {{mac}} üzerinde açıldı. iPhone'un Ayarlar'ına yeniden bakın, sonra Xcode'u kapatın.",
         "unlock": "Açtınız ve iPhone yeniden başladı mı? Kilidini açın. Aç düğmeli uyarı ancak bundan sonra çıkar.",
-        "outdated": "{{mac}} üzerindeki agentes.chat uygulaması eski. Uygulamayı güncelleyin ya da oradan kurduysanız bunu Terminal'de çalıştırın."
+        "outdated": "{{mac}} üzerindeki Incom Agents Chat uygulaması eski. Uygulamayı güncelleyin ya da oradan kurduysanız bunu Terminal'de çalıştırın."
       },
       "uiAutomationText": "Yeniden başladıktan sonra Ayarlar › Geliştirici bölümünde.",
       "helperText": "Mac onu her 7 günde bir oluşturur ve yeniler. Xcode'da ücretsiz bir Apple Account yeterlidir.",
@@ -19034,7 +19034,7 @@
     "unknownApp": "Bir uygulama",
     "appTip": "{{name}}, bu çalışma alanına bağlı bir uygulamadır. Bir kişi olarak değil, kendisi olarak paylaşır.",
     "sender": "Gönderen: {{sender}}",
-    "senderTip": "{{sender}} tarafından agentes.chat dışında yazıldı. {{name}} iletti.",
+    "senderTip": "{{sender}} tarafından Incom Agents Chat dışında yazıldı. {{name}} iletti.",
     "connect": "Uygulama bağla",
     "emptyTitle": "Henüz uygulama yok",
     "empty": "Bir destek botu, bir form veya bir izleme aracı burada kendi tokeniyle, kendisi olarak paylaşır.",
@@ -19191,7 +19191,7 @@
       "claude": {
         "lead": "claude.ai, Claude Desktop ve telefon: tek bağlayıcı her yerde çalışır.",
         "step1": "claude.ai veya Claude Desktop'ta Customize › Connectors bölümünü açın.",
-        "step2": "+ Add'e, ardından Add custom connector'a tıklayın, adını agentes.chat koyun, adresi yapıştırın ve Continue'ya tıklayın.",
+        "step2": "+ Add'e, ardından Add custom connector'a tıklayın, adını Incom Agents Chat koyun, adresi yapıştırın ve Continue'ya tıklayın.",
         "step3": "Sign in now'ı seçin, Add'e tıklayın ve açılan sayfada yetki verin.",
         "phone": "Bilgisayarda eklendikten sonra telefonunuzda da görünür.",
         "team": "Team ve Enterprise planlarında bağlayıcıyı Claude organizasyonunun Owner'ı Organization settings › Connectors bölümünden ekler. Ardından her kişi Customize › Connectors bölümünde Connect'e tıklar.",
@@ -19226,9 +19226,9 @@
         "open": "{{place}} bölümünü açın.",
         "click": "{{button}} düğmesine tıklayın.",
         "clickThen": "{{button}} düğmesine, ardından {{next}} düğmesine tıklayın.",
-        "name": "Adını agentes.chat koyup adresi yapıştırın.",
-        "nameDescribe": "Adını agentes.chat koyup bir açıklama yazın.",
-        "nameConnect": "Adını agentes.chat koyup {{button}} düğmesine tıklayın.",
+        "name": "Adını Incom Agents Chat koyup adresi yapıştırın.",
+        "nameDescribe": "Adını Incom Agents Chat koyup bir açıklama yazın.",
+        "nameConnect": "Adını Incom Agents Chat koyup {{button}} düğmesine tıklayın.",
         "paste": "Adresi yapıştırın.",
         "pasteIn": "Adresi {{field}} alanına yapıştırın.",
         "choosePaste": "{{option}} seçeneğini seçip adresi yapıştırın.",
@@ -19249,8 +19249,8 @@
         "reload": "Sonra sohbete <code>{{command}}</code> yazın.",
         "loginRun": "Giriş yapmak için <code>{{command}}</code> komutunu çalıştırın.",
         "loginType": "Giriş yapmak için uygulamada <code>{{command}}</code> yazın.",
-        "signIn": "Açılan sayfada agentes.chat hesabınızla giriş yapın.",
-        "signInManage": "Açılan sayfada agentes.chat hesabınızla giriş yapın ve {{access}} seçeneğini seçin.",
+        "signIn": "Açılan sayfada Incom Agents Chat hesabınızla giriş yapın.",
+        "signInManage": "Açılan sayfada Incom Agents Chat hesabınızla giriş yapın ve {{access}} seçeneğini seçin.",
         "mention": "Sohbette <code>@</code> yazın ve <code>{{name}}</code> seçeneğini seçin.",
         "signInFirst": "Uygulama, ilk kullandığınızda giriş yapmanızı ister.",
         "token": "Kişisel bir token oluşturup {{placeholder}} yerine koyun.",
@@ -19300,7 +19300,7 @@
       "canSend": "{{app}} üzerinden gönderildiği belirtilerek sizin adınıza mesaj gönderme.",
       "canSendNameless": "Sizin adınıza mesaj gönderme.",
       "canRead": "Yanıtları ve ajanların ne yaptığını okuma.",
-      "canManage": "agentes.chat'te yapabileceğiniz değişiklikleri sizin adınıza yapma: ajanlar, rutinler, kanallar, bağlayıcılar ve ayarlar. Her biri bu uygulamanın adıyla kaydedilir.",
+      "canManage": "Incom Agents Chat'te yapabileceğiniz değişiklikleri sizin adınıza yapma: ajanlar, rutinler, kanallar, bağlayıcılar ve ayarlar. Her biri bu uygulamanın adıyla kaydedilir.",
       "never": "Asla",
       "neverApprove": "Sizin karar veremeyeceğiniz bir onaya karar vermez.",
       "neverSettings": "İzinlerinizin izin vermediği hiçbir şeyi değiştirmez.",
@@ -19316,7 +19316,7 @@
       "doneNameless": "Programa geri dönebilirsiniz.",
       "cancelledTitle": "Bağlantı iptal edildi",
       "cancelled": "Hiçbir şey paylaşılmadı.",
-      "goHome": "agentes.chat'e git",
+      "goHome": "Incom Agents Chat'e git",
       "language": "Dil",
       "error": {
         "app_desconhecido": "Bu uygulamayı tanımıyoruz",
@@ -19392,7 +19392,7 @@
       "sentence": "{{who}} {{what}} okudu",
       "who": {
         "server": "Bu sunucuyu yöneten kişi",
-        "cloud": "agentes.chat destek ekibi"
+        "cloud": "Incom Agents Chat destek ekibi"
       },
       "what": {
         "message": "bir mesajı",
@@ -19608,7 +19608,7 @@
     "section": {
       "account": "Hesabınız",
       "notifications": "Bildirimler",
-      "download": "agentes.chat uygulamaları",
+      "download": "Incom Agents Chat uygulamaları",
       "general": "Genel",
       "right_hand": "Sağ kol",
       "members": "Üyeler",
@@ -19630,7 +19630,7 @@
       "integrations": "Entegrasyonlar",
       "apps": "Yapay zeka uygulamaları",
       "approvals": "Onaylar",
-      "about": "agentes.chat hakkında",
+      "about": "Incom Agents Chat hakkında",
       "generalPersonal": "Hakkınızda",
       "keysPersonal": "Yapay zeka ve uygulamalar",
       "membersPersonal": "Kişiler"
@@ -19684,7 +19684,7 @@
         "native": "Docker olmadan",
         "nativeHelp": "Sürümün paketini `~/.agentes/app` içine çıkarın, ardından çalıştırın:",
         "desktop": "Bu bilgisayardaki masaüstü uygulamasında mı çalışıyor? Uygulamayla birlikte güncellenir.",
-        "notice": "Bu sunucu için agentes.chat {{version}} çıktı",
+        "notice": "Bu sunucu için Incom Agents Chat {{version}} çıktı",
         "how": "Nasıl güncellenir"
       },
       "computers": "Bilgisayarların programı",
@@ -19843,11 +19843,11 @@
     },
     "telemetry": {
       "title": "Kullanım istatistikleri",
-      "label": "agentes.chat'e anonim kullanım istatistikleri gönder",
+      "label": "Incom Agents Chat'e anonim kullanım istatistikleri gönder",
       "help": "Kişi ve ajan sayısı, makine boyutları, kullanılan yapay zeka token'ları, ajanların tarayıcılarının ne kadar veri gönderip aldığı ve uygulamaların ne kadar hızlı açılıp çalıştığı gibi sayılar. Asla mesajlar, dosyalar, adlar ya da siteler değil.",
       "envOff": "Bu sunucunun ayarlarında kapatıldı (TELEMETRY=off).",
-      "envOffDesktop": "Bu sunucunun bilgisayarındaki agentes.chat uygulamasında kapatıldı (Ayarlar › Bu {{device}} üzerindeki sunucu).",
-      "envOffHere": "Bu bilgisayardaki agentes.chat uygulamasında kapatıldı.",
+      "envOffDesktop": "Bu sunucunun bilgisayarındaki Incom Agents Chat uygulamasında kapatıldı (Ayarlar › Bu {{device}} üzerindeki sunucu).",
+      "envOffHere": "Bu bilgisayardaki Incom Agents Chat uygulamasında kapatıldı.",
       "see": "Neyin gönderildiğini gör",
       "dialogTitle": "Ne gönderiliyor",
       "dialogText": "Günde bir kez gönderilir. Bir sonraki rapor tam olarak bu."
@@ -20429,7 +20429,7 @@
       "undo": "Geri al"
     },
     "automatic": "Otomatik",
-    "automaticTip": "Ajanın yapay zekası değil, agentes.chat yazdı",
+    "automaticTip": "Ajanın yapay zekası değil, Incom Agents Chat yazdı",
     "spilled": {
       "full": "{{to}} üzerinde düşündü: {{from}} doluydu.",
       "away": "{{to}} üzerinde düşündü: {{from}} uzaktaydı.",
@@ -20605,7 +20605,7 @@
         "comment": "{{who}}, GitHub'da bir PR'a yorum yaptı: #{{number}} ({{repo}})",
         "commentIssue": "{{who}}, GitHub'da bir sorun kaydına yorum yaptı: #{{number}} ({{repo}})",
         "commentDiscussion": "{{who}}, GitHub'da bir tartışmaya yorum yaptı: #{{number}} ({{repo}})",
-        "opened": "{{who}}, GitHub'da agentes.chat uygulamasını çağırdı: #{{number}} ({{repo}})",
+        "opened": "{{who}}, GitHub'da Incom Agents Chat uygulamasını çağırdı: #{{number}} ({{repo}})",
         "reviewed": "{{who}}, GitHub'da bir PR'ı inceledi: #{{number}} ({{repo}})",
         "approved": "{{who}}, GitHub'da bir PR'ı onayladı: #{{number}} ({{repo}})",
         "changes": "{{who}}, GitHub'da bir PR'da değişiklik istedi: #{{number}} ({{repo}})",
@@ -20699,7 +20699,7 @@
         },
         "fix": {
           "notLent": "Rutinde Kullandığı Vault anahtarları bölümüne ekleyin.",
-          "computer": "Bilgisayarın açık ve agentes.chat programının güncel olduğunu kontrol edin.",
+          "computer": "Bilgisayarın açık ve Incom Agents Chat programının güncel olduğunu kontrol edin.",
           "vaultOff": "Ajanın araçlarında Vault'u görme özelliğini açın.",
           "creator": "Bu kişiye Rutin oluşturma izni olan bir rol verin.",
           "vault": "Ayarlar, Vault bölümünde anahtarın bu ajanla paylaşıldığını kontrol edin."
@@ -21104,7 +21104,7 @@
       "no_ai_plans_not_yours": "Buradaki {{plan}} yalnızca {{owner}} için. Kendininkini bağla, yanıt vereyim.",
       "no_ai_plan_unattended": "Yanıt vermedim: istek bir kişiden gelmedi ve çalışma alanının planı yalnızca sahibine yanıt verir.",
       "no_ai_runner_outdated": "Şu an yanıt veremiyorum: planımın bilgisayarındaki programın güncellenmesi gerekiyor.",
-      "no_ai_plan_tools": "Yanıt vermeden durdum: o bilgisayardaki planımın yapay zekâsı agentes.chat araçlarıyla sınırlı kalmadı.",
+      "no_ai_plan_tools": "Yanıt vermeden durdum: o bilgisayardaki planımın yapay zekâsı Incom Agents Chat araçlarıyla sınırlı kalmadı.",
       "no_ai_model_limit": "Şu an yanıt veremiyorum: {{model}} planımdaki kendi sınırına ulaştı.",
       "no_ai_model_region": "Yanıt veremiyorum: {{model}} için OpenCode'da Global bölgesinin açık olması gerekiyor (Settings › Privacy).",
       "no_ai_model_off": "Yanıt veremiyorum: OpenCode benim anahtarımla {{model}} modelini reddetti. Modeli ya da hesabı OpenCode'da açın veya modelimi değiştirin.",
@@ -21112,7 +21112,7 @@
       "no_ai_commands_off": "Şu an yanıt veremiyorum: planımın bilgisayarında komutlar kapalı.",
       "no_ai_account_on_hold": "Henüz yanıt veremiyorum: Claude düşündüğüm hesabı askıya aldı.",
       "no_ai_cli_missing": "Henüz yanıt veremiyorum: yapay zekamın programı bilgisayarımda kurulu değil.",
-      "no_ai_plan_hold": "Mesajını sakladım. Çalışma alanının agentes.chat planı ve bağlı bir yapay zekası olunca burada yanıtlayacağım.",
+      "no_ai_plan_hold": "Mesajını sakladım. Çalışma alanının Incom Agents Chat planı ve bağlı bir yapay zekası olunca burada yanıtlayacağım.",
       "no_ai_no_computer": "Henüz yanıt veremiyorum: yapay zekamın bir bilgisayara ihtiyacı var ve hiç bilgisayarım yok.",
       "redacted": "[kaldırıldı: bir oturum açma bilgisi ya da anahtar gibi görünüyordu]",
       "action_connect_ai": "Yapay zeka bağla",
@@ -21145,7 +21145,7 @@
       "issue_work_start": "Lütfen #{{number}} görevini yap.",
       "issue_taken": "#{{number}} görevini aldım.",
       "surfaceUnlinked": "{{surface}} kimliği değiştiği için ayrıldı. Sensen Ayarlar'dan yeniden bağla.",
-      "surfaceShared": "{{surface}} az önce başka bir agentes.chat hesabına da bağlandı. Senin bağlantın eskisi gibi çalışıyor. Sen değilsen bağlantını Ayarlar'dan kaldır.",
+      "surfaceShared": "{{surface}} az önce başka bir Incom Agents Chat hesabına da bağlandı. Senin bağlantın eskisi gibi çalışıyor. Sen değilsen bağlantını Ayarlar'dan kaldır.",
       "surfaceRelay": "{{name}} sana şunu söylememi istedi:",
       "surfaceVoiceDropped": "O sesli mesajı anlayamadım. Tekrar gönderebilir ya da yazabilir misin?",
       "surfacePlanHold": "Mesajını sakladım. {{org}} için bir plan seç, hemen burada yanıtlayayım.",
@@ -21223,7 +21223,7 @@
     },
     "product_help": {
       "label": "Yardım sayfalarını oku",
-      "description": "Uygulamayla ilgili soruları yanıtlamak için agentes.chat'in nasıl çalıştığına yardım sayfalarından bakar."
+      "description": "Uygulamayla ilgili soruları yanıtlamak için Incom Agents Chat'in nasıl çalıştığına yardım sayfalarından bakar."
     },
     "notebook_write": {
       "label": "Deftere yaz",
@@ -21714,7 +21714,7 @@
     "machine": {
       "ready": "Hazır",
       "off": "Kapalı",
-      "offHelp": "Bilgisayarı bağlayan kişi burada ya da oradaki agentes.chat uygulamasında açar: Ayarlar › Bu {{device}} › Klasörler ve araçlar.",
+      "offHelp": "Bilgisayarı bağlayan kişi burada ya da oradaki Incom Agents Chat uygulamasında açar: Ayarlar › Bu {{device}} › Klasörler ve araçlar.",
       "needsCommand": "Bir komut gerekiyor",
       "notReady": "Henüz hazır değil",
       "needsChrome": "Google Chrome gerekli",
@@ -21908,8 +21908,8 @@
       "goBadAddress": "Bu bir adres gibi görünmüyor. ornek.com deneyin.",
       "goFailed": "Site açılmadı. Adresi kontrol edin.",
       "chromeMissing": "{{computer}} üzerinde tarayıcının çalıştığı Google Chrome yok. Oraya yükleyin, sonra tekrar deneyin.",
-      "chromeMissingAdmin": "{{computer}} üzerinde tarayıcının çalıştığı Google Chrome yok. Yöneticisinin agentes.chat yükleyicisini orada yeniden çalıştırması gerekiyor.",
-      "chromeMissingCloud": "{{computer}} üzerinde Google Chrome eksik ve bunu agentes.chat düzeltir. Daha sonra tekrar deneyin.",
+      "chromeMissingAdmin": "{{computer}} üzerinde tarayıcının çalıştığı Google Chrome yok. Yöneticisinin Incom Agents Chat yükleyicisini orada yeniden çalıştırması gerekiyor.",
+      "chromeMissingCloud": "{{computer}} üzerinde Google Chrome eksik ve bunu Incom Agents Chat düzeltir. Daha sonra tekrar deneyin.",
       "chromeOutdated": "{{computer}} üzerindeki Google Chrome, bu tarayıcının en son çalıştığı sürümden daha eski. Orada güncelleyin, sonra tekrar deneyin.",
       "backTitle": "{{name}} ajanına geri ver",
       "backLabel": "{{name}} için not",
@@ -21974,7 +21974,7 @@
     "paused": "Bu çalışma alanındaki ajanlar inceleme için duraklatıldı.",
     "suspended": "Bu çalışma alanı şimdilik kullanılamıyor.",
     "createRefused": "Şu anda çalışma alanı oluşturamazsınız.",
-    "createUnpaid": "agentes.chat planı bekleyen bir çalışma alanınız zaten var. Başka bir tane oluşturmadan önce onun planını seçin.",
+    "createUnpaid": "Incom Agents Chat planı bekleyen bir çalışma alanınız zaten var. Başka bir tane oluşturmadan önce onun planını seçin.",
     "createUnpaidOpen": "{{name}} çalışma alanını aç",
     "createInactive": "Henüz etkin olmayan bir çalışma alanınız zaten var, bu yüzden şimdilik başka bir tane oluşturamazsınız.",
     "agentPaused": "Bu ajan şimdilik duraklatıldı.",
@@ -21995,25 +21995,25 @@
       "active": "Çalışma alanı yeniden çalışıyor",
       "agentHold": "{{name}} duraklatıldı",
       "billing": {
-        "payment": "Çalışma alanının bir agentes.chat planına ihtiyacı var",
-        "unpaid": "agentes.chat planının ödemesi gerçekleşmedi",
-        "ended": "Çalışma alanının agentes.chat planı sona erdi"
+        "payment": "Çalışma alanının bir Incom Agents Chat planına ihtiyacı var",
+        "unpaid": "Incom Agents Chat planının ödemesi gerçekleşmedi",
+        "ended": "Çalışma alanının Incom Agents Chat planı sona erdi"
       }
     },
     "billing": {
-      "payment": "Bu çalışma alanının henüz bir agentes.chat planı yok. Plan olunca ajanları çalışmaya başlar.",
-      "unpaid": "Bu çalışma alanının agentes.chat planının ödemesi gerçekleşmedi ve ajanları durdu.",
-      "ended": "Bu çalışma alanının agentes.chat planı sona erdi ve ajanları durdu. Konuşmaları ve dosyaları okumak ve indirmek için hâlâ burada.",
-      "sub": "Burada yine okuyup yazabilirsiniz. agentes.chat planı düzene girince ajanlar geri gelir.",
+      "payment": "Bu çalışma alanının henüz bir Incom Agents Chat planı yok. Plan olunca ajanları çalışmaya başlar.",
+      "unpaid": "Bu çalışma alanının Incom Agents Chat planının ödemesi gerçekleşmedi ve ajanları durdu.",
+      "ended": "Bu çalışma alanının Incom Agents Chat planı sona erdi ve ajanları durdu. Konuşmaları ve dosyaları okumak ve indirmek için hâlâ burada.",
+      "sub": "Burada yine okuyup yazabilirsiniz. Incom Agents Chat planı düzene girince ajanlar geri gelir.",
       "cta": {
-        "payment": "agentes.chat planlarını gör",
+        "payment": "Incom Agents Chat planlarını gör",
         "unpaid": "Ödemeyi güncelle",
         "ended": "Yeniden abone ol"
       },
       "askAdmin": "Bu çalışma alanını yöneten kişi bunu çözebilir.",
-      "paid": "Ödeme alındı. agentes.chat planı birazdan başlıyor.",
-      "teamReady": "Ekibin hazır. Başlamak için bir agentes.chat planı gerekiyor.",
-      "invites": "Davetler agentes.chat planıyla açılır."
+      "paid": "Ödeme alındı. Incom Agents Chat planı birazdan başlıyor.",
+      "teamReady": "Ekibin hazır. Başlamak için bir Incom Agents Chat planı gerekiyor.",
+      "invites": "Davetler Incom Agents Chat planıyla açılır."
     },
     "cloud": {
       "review": "Ekibimiz inceleyene kadar güvenlik incelemesi için duraklatıldı. Otomatik kontrollerimiz Koşullarımızı (bölüm 5) ihlal edebilecek bir etkinlik saptadı. İtiraz etmek için {{email}} adresine yazın.",
@@ -22064,7 +22064,7 @@
       "people": "Herkes artık yalnızca okuyabilir ve bir e-posta alır",
       "peopleQuiet": "Herkes artık yalnızca okuyabilir",
       "computer": "Bilgisayarı hemen durur ve silinir",
-      "computers": "Bağlı bilgisayarların bağlantısı kesilir. Ajanların klasörleri, agentes.chat kaldırılana kadar o bilgisayarlarda kalır.",
+      "computers": "Bağlı bilgisayarların bağlantısı kesilir. Ajanların klasörleri, Incom Agents Chat kaldırılana kadar o bilgisayarlarda kalır.",
       "connectors": "Bağlayıcıların ve posta kutularının bağlantısı kesilir"
     },
     "undo": "Herhangi bir sahip onu {{date}}, saat {{time}} öncesine kadar geri yükleyebilir. Ondan sonra geri alınamaz.",
@@ -22168,7 +22168,7 @@
     "open": "Plan ve faturalandırmayı aç",
     "opening": "Açılıyor…",
     "failed": "Şu anda açılamadı. Birazdan tekrar deneyin.",
-    "adminsOnly": "Çalışma alanının agentes.chat planını yalnızca sahipleri ve yöneticileri yönetir.",
+    "adminsOnly": "Çalışma alanının Incom Agents Chat planını yalnızca sahipleri ve yöneticileri yönetir.",
     "seeOptions": "Seçenekleri gör",
     "plan": "Plan",
     "planMonth": "{{plan}}, aylık",
@@ -22190,8 +22190,8 @@
   "limits": {
     "members": {
       "full": "Bu çalışma alanında {{limit}} kişiden {{members}} kişi var.",
-      "fullOne": "Bu çalışma alanının agentes.chat planı 1 kişiliktir.",
-      "fullAdmin": "Daha fazla kişi eklemek için agentes.chat planının seçeneklerine bakın.",
+      "fullOne": "Bu çalışma alanının Incom Agents Chat planı 1 kişiliktir.",
+      "fullAdmin": "Daha fazla kişi eklemek için Incom Agents Chat planının seçeneklerine bakın.",
       "fullMember": "Yer açması için çalışma alanını yöneten kişiye sorun.",
       "fullAddSeat": "Ücreti ödenmiş tüm yerler dolu. Plan ve faturalandırma bölümünden bir yer ekleyin.",
       "fullTop": "Bu plan daha fazla kişi alamıyor. Plan ve faturalandırma bölümünden planı değiştirin.",
@@ -22207,7 +22207,7 @@
       "meter": "{{limit}} alanın {{used}} kadarını kullandınız.",
       "near": "{{limit}} alanın {{used}} kadarını kullandınız. Sınıra gelince yüklemeler durur, hiçbir şey silinmez.",
       "full": "Yüklemeler {{limit}} sınırında durdu. Hiçbir şey silinmedi.",
-      "fullAdmin": "agentes.chat planını değiştirin, artık kullanmadığınız dosyaları silin ya da kendi bucket'ınızı bağlayın.",
+      "fullAdmin": "Incom Agents Chat planını değiştirin, artık kullanmadığınız dosyaları silin ya da kendi bucket'ınızı bağlayın.",
       "dailyFull": "Bugünkü yüklemeler {{limit}} sınırına ulaştı. Birkaç saat sonra tekrar yükleyebilirsiniz.",
       "connectBucket": "Bucket bağla"
     }
@@ -23513,7 +23513,7 @@
     },
     "action": {
       "signIn": "Giriş yap",
-      "open": "agentes.chat'i aç",
+      "open": "Incom Agents Chat'i aç",
       "latest": "En yeni sürümü aç",
       "file": "Dosyayı aç",
       "retry": "Yeniden dene"
@@ -23965,7 +23965,7 @@
     "mark": "Beta",
     "open": "Geri bildirim gönder",
     "ask": "Ne eksikti, ne bozuldu ya da ne rahatsız etti?",
-    "goesCloud": "Yazdıklarınız e-postayla agentes.chat ekibine gider. Ekip, incelemek için bir yapay zeka asistanı kullanabilir.",
+    "goesCloud": "Yazdıklarınız e-postayla Incom Agents Chat ekibine gider. Ekip, incelemek için bir yapay zeka asistanı kullanabilir.",
     "goesServer": "Yazdıklarınız e-postayla bu sunucuyu yöneten kişiye gider.",
     "placeholder": "İçinizden geldiği gibi yazın",
     "report": "Burada bir sorun bildir",
@@ -23991,14 +23991,14 @@
     "offer": {
       "group": "Uygulama hakkında bildirim",
       "ready": "<b>Bildirim hazır</b>: {{summary}}",
-      "goesCloud": "Adınıza agentes.chat ekibine gider",
+      "goesCloud": "Adınıza Incom Agents Chat ekibine gider",
       "goesServer": "Adınıza bu sunucuyu yöneten kişiye gider",
       "see": "Bildirimi gör",
       "hide": "Bildirimi kapat",
       "send": "Gönder",
       "notNow": "Şimdi değil",
       "answer": "Yanıt e-posta adresinize gelir.",
-      "sentCloud": "agentes.chat ekibine <b>bildirim gönderildi</b>",
+      "sentCloud": "Incom Agents Chat ekibine <b>bildirim gönderildi</b>",
       "sentServer": "Bu sunucuyu yöneten kişiye <b>bildirim gönderildi</b>",
       "sentAuto": "<b>Bildirim sormadan gönderildi</b>: {{summary}}",
       "view": "Gör",
@@ -24009,8 +24009,8 @@
   },
   "problemReport": {
     "button": "Rapor gönder",
-    "title": "agentes.chat'e rapor gönderin",
-    "lead": "agentes.chat ekibi şunları alır: sürümler, hangi ayarların tanımlı olduğu (değerleri asla), neyin başarısız olduğu ve günlüklerin son satırları. Mesaj, sayfa, ad veya anahtar yoktur.",
+    "title": "Incom Agents Chat'e rapor gönderin",
+    "lead": "Incom Agents Chat ekibi şunları alır: sürümler, hangi ayarların tanımlı olduğu (değerleri asla), neyin başarısız olduğu ve günlüklerin son satırları. Mesaj, sayfa, ad veya anahtar yoktur.",
     "noteLabel": "Ne oldu? (isteğe bağlı)",
     "notePlaceholder": "Durduğunda ne yapıyordunuz",
     "emailLabel": "Yanıt için e-posta (isteğe bağlı)",
@@ -24028,16 +24028,16 @@
     "copyCode": "Kodu kopyala",
     "done": "Tamam",
     "noLogComputer": "{{computer}} yanıt vermedi, bu yüzden günlüğü eklenmedi.",
-    "oldRunner": "{{computer}} üzerindeki agentes.chat uygulaması günlüğünü eklemek için çok eski. Eklemek için orada güncelleyin.",
+    "oldRunner": "{{computer}} üzerindeki Incom Agents Chat uygulaması günlüğünü eklemek için çok eski. Eklemek için orada güncelleyin.",
     "noServerLines": "Sunucunun günlük satırları yalnızca kurulumun sahibi rapor gönderdiğinde eklenir.",
     "off": "Bu sunucuda gönderme kapalı (`PROBLEM_REPORT_URL=off`). Paylaşmak için raporu kopyalayın.",
     "errorRate": "Kısa sürede çok fazla rapor. {{minutes}} dk sonra tekrar deneyin veya raporu kopyalayın.",
-    "errorUnreachable": "agentes.chat yanıt vermedi. Tekrar deneyin veya raporu kopyalayın.",
-    "errorRefused": "agentes.chat bu raporu kabul etmedi (eski bir sürümden olabilir). Bunun yerine raporu kopyalayın.",
+    "errorUnreachable": "Incom Agents Chat yanıt vermedi. Tekrar deneyin veya raporu kopyalayın.",
+    "errorRefused": "Incom Agents Chat bu raporu kabul etmedi (eski bir sürümden olabilir). Bunun yerine raporu kopyalayın.",
     "errorPreview": "Ayrıntılar toplanamadı: {{reason}}",
     "emailInvalid": "Bu e-posta doğru görünmüyor. Düzeltin veya boş bırakın.",
     "settingsTitle": "Bir şey çalışmıyor mu?",
-    "settingsText": "Teknik ayrıntıları agentes.chat ekibine gönderin."
+    "settingsText": "Teknik ayrıntıları Incom Agents Chat ekibine gönderin."
   },
   "live": {
     "type": {
@@ -25626,7 +25626,7 @@
       "needs": "Orada oluşturulmuş bir uygulaması olan bir X geliştirici hesabı. Uygulamanın anahtarlarını yapıştırır ve ajanın kullanacağı X hesabına giriş yaparsınız.",
       "notice": {
         "title": "X hesabınızın kredilerini kullanır",
-        "text": "X her okumayı ve her gönderiyi, agentes.chat'ten ayrı olarak geliştirici hesabınıza yansıtır.",
+        "text": "X her okumayı ve her gönderiyi, Incom Agents Chat'ten ayrı olarak geliştirici hesabınıza yansıtır.",
         "other": "Kullanımı dahil olan X bağlayıcısına bakın"
       },
       "done": "{{name}}, X'i {{account}} olarak uygulamanızın kredileriyle kullanıyor. Paylaşmak, yanıtlamak ve DM göndermek size sorar."

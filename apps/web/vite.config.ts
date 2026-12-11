@@ -30,7 +30,7 @@ export default defineConfig({
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
     dedupe: ["yjs", "lib0", "y-protocols", "prosemirror-model", "prosemirror-state", "prosemirror-view"],
   },
-  server: { port: 5173, proxy: { "/api": { target: "http://localhost:3000", ws: true } } },
+  server: { port: 5173, allowedHosts: true, proxy: { "/api": { target: "http://localhost:3000", ws: true } } },
   // `screen.html`: the agent's screen for the phone app (ADR 0098), a small page of its own, not the web app.
   // `terminal.html`: a code session's terminal for the phone app (ADR 0215), the same way.
   build: {

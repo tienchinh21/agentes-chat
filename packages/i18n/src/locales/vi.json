@@ -1,7 +1,7 @@
 {
   "app": {
-    "name": "agentes",
-    "tabTitle": "agentes.chat · Đội ngũ và các tác nhân AI của bạn, trong cùng một cuộc trò chuyện"
+    "name": "Incom Agents Chat",
+    "tabTitle": "Incom Agents Chat · Đội ngũ và các tác nhân AI của bạn, trong cùng một cuộc trò chuyện"
   },
   "common": {
     "close": "Đóng",
@@ -33,7 +33,7 @@
     "overLimit": "Văn bản có {{length}} ký tự, giới hạn là {{max}}. Hãy rút gọn lại.",
     "ourSide": "Đã có lỗi xảy ra từ phía chúng tôi. Vui lòng thử lại sau một lát.",
     "signedOut": "Phiên làm việc đã kết thúc. Vui lòng đăng nhập lại để tiếp tục.",
-    "newVersion": "Đã có phiên bản mới của agentes.chat.",
+    "newVersion": "Đã có phiên bản mới của Incom Agents Chat.",
     "reload": "Tải lại",
     "copy": "Sao chép",
     "copied": "Đã sao chép",
@@ -60,7 +60,7 @@
     "notAllowed": "Bạn không có quyền thực hiện thao tác này.",
     "tooMany": "Thử quá nhiều lần. Vui lòng thử lại sau.",
     "offline": "Bạn đang ngoại tuyến. Vui lòng kiểm tra kết nối và thử lại.",
-    "unreachable": "Không thể kết nối với agentes.chat lúc này. Vui lòng thử lại sau giây lát."
+    "unreachable": "Không thể kết nối với Incom Agents Chat lúc này. Vui lòng thử lại sau giây lát."
   },
   "reconnect": {
     "device": "Đang kết nối lại… Thiết bị này không có internet.",
@@ -545,7 +545,7 @@
     "recommended": "Được đề xuất",
     "free": "Miễn phí · mã nguồn mở",
     "cloud": {
-      "name": "agentes.chat Cloud",
+      "name": "Incom Agents Chat Cloud",
       "short": "Luôn hoạt động, không cần cài đặt gì.",
       "on": "Máy tính của các tác nhân luôn hoạt động",
       "care": "Cập nhật và sao lưu do chúng tôi đảm nhiệm",
@@ -564,8 +564,8 @@
       "continue": "Tiếp tục trên máy chủ của tôi",
       "address": "Địa chỉ máy chủ",
       "connect": "Kết nối",
-      "invalid": "Đó không phải là một địa chỉ hợp lệ. Hãy nhập như trong trình duyệt, ví dụ: agentes.example.com.",
-      "unreachable": "Không tìm thấy agentes.chat tại {{host}}. Vui lòng kiểm tra lại địa chỉ và đảm bảo máy chủ đang hoạt động.",
+      "invalid": "Đó không phải là một địa chỉ hợp lệ. Hãy nhập như trong trình duyệt, ví dụ: chat.incom.vn.",
+      "unreachable": "Không tìm thấy Incom Agents Chat tại {{host}}. Vui lòng kiểm tra lại địa chỉ và đảm bảo máy chủ đang hoạt động.",
       "none": "Bạn chưa có máy chủ?",
       "noneLink": "Xem cách thiết lập máy chủ miễn phí"
     },
@@ -587,7 +587,7 @@
       "here": "Trên máy tính này"
     },
     "whyPaid": "Tại sao phải trả phí?",
-    "whyPaidText": "Cloud bao gồm máy tính luôn bật cho các agent và người duy trì máy chủ. Máy tính của bạn kết nối với workspace Cloud không thay thế gói. Tự chạy agentes.chat trên máy chủ hoặc máy tính của bạn là miễn phí."
+    "whyPaidText": "Cloud bao gồm máy tính luôn bật cho các agent và người duy trì máy chủ. Máy tính của bạn kết nối với workspace Cloud không thay thế gói. Tự chạy Incom Agents Chat trên máy chủ hoặc máy tính của bạn là miễn phí."
   },
   "auth": {
     "email": "Email",
@@ -648,7 +648,7 @@
     "termsMiddle": " và ",
     "privacy": "Chính sách quyền riêng tư",
     "termsAfter": ".",
-    "poweredBy": "Vận hành bởi agentes.chat",
+    "poweredBy": "Vận hành bởi Incom Agents Chat",
     "signOut": "Đăng xuất",
     "earlyAccess": {
       "otherEmail": "Lời mời này dành cho một địa chỉ email khác. Vui lòng đăng ký bằng địa chỉ đã nhận được lời mời.",
@@ -695,7 +695,7 @@
       "openMail": "Mở {{app}}",
       "ownerWaits": "Máy chủ này đang chờ chủ sở hữu.",
       "ownerWaitsLead": "Mở this server's owner link (it ends in /owner#claim=…), on this computer or on your phone.",
-      "noPassword": "Tài khoản này đăng nhập từ ứng dụng agentes.chat.",
+      "noPassword": "Tài khoản này đăng nhập từ ứng dụng Incom Agents Chat.",
       "noPasswordLead": "Trên máy tính chạy máy chủ này, hãy mở ứng dụng và chọn Thêm mật khẩu trong Cài đặt › Tài khoản của bạn.",
       "noPasswordEmail": "Tài khoản này chưa có mật khẩu.",
       "noPasswordEmailLead": "Tôi sẽ gửi mã đăng nhập qua email cho bạn.",
@@ -708,7 +708,7 @@
       "codeResent": "Đã gửi mã khác. Hãy kiểm tra lại email.",
       "backToSignIn": "Quay lại đăng nhập",
       "backToAccount": "Quay lại {{name}}",
-      "toAuthorizeApp": "Để kết nối ứng dụng với agentes.chat."
+      "toAuthorizeApp": "Để kết nối ứng dụng với Incom Agents Chat."
     },
     "desktop": {
       "browser": "Tiếp tục trên trình duyệt của bạn",
@@ -722,11 +722,11 @@
       "otherServer": "Sử dụng máy chủ khác",
       "opening": "Đang mở {{provider}}…",
       "confirm": "Đây có phải ứng dụng của bạn không?",
-      "confirmLead": "Mã này phải khớp với mã hiển thị bởi ứng dụng agentes.chat trên máy tính của bạn.",
+      "confirmLead": "Mã này phải khớp với mã hiển thị bởi ứng dụng Incom Agents Chat trên máy tính của bạn.",
       "confirmYes": "Có, đăng nhập ứng dụng",
       "confirmNo": "Không phải tôi",
       "done": "Đã xong.",
-      "doneLead": "Bạn đã đăng nhập vào ứng dụng agentes. Bạn có thể đóng tab này.",
+      "doneLead": "Bạn đã đăng nhập vào ứng dụng Incom Agents Chat. Bạn có thể đóng tab này.",
       "back": "Đang quay lại ứng dụng.",
       "openApp": "Mở ứng dụng",
       "expired": "Yêu cầu này đã hết hạn.",
@@ -752,19 +752,19 @@
     },
     "desktopOwner": {
       "continue": "Tiếp tục trên {{device}}",
-      "text": "Bạn đã thiết lập agentes.chat trên {{device}}: no password needed.",
+      "text": "Bạn đã thiết lập Incom Agents Chat trên {{device}}: no password needed.",
       "gone": "This server's owner deleted their account, so Tiếp tục on this {{device}} can't sign anyone in. Đăng nhập with your own email instead.",
-      "none": "Không còn tài khoản nào trên agentes.chat trên {{device}} này. Hãy tạo chủ sở hữu mới trong cửa sổ vừa mở."
+      "none": "Không còn tài khoản nào trên Incom Agents Chat trên {{device}} này. Hãy tạo chủ sở hữu mới trong cửa sổ vừa mở."
     },
     "server": {
       "into": "Đang đăng nhập vào <b>{{server}}</b>",
-      "intoHere": "Đang đăng nhập vào agentes.chat <b>on this {{device}}</b>",
-      "intoCloud": "Đang đăng nhập vào <b>agentes.chat Cloud</b>",
+      "intoHere": "Đang đăng nhập vào Incom Agents Chat <b>on this {{device}}</b>",
+      "intoCloud": "Đang đăng nhập vào <b>Incom Agents Chat Cloud</b>",
       "change": "Đổi máy chủ"
     },
     "forgotHere": {
       "ownerTitle": "Bạn không cần mật khẩu ở đây.",
-      "ownerLead": "Bạn đã thiết lập agentes.chat trên {{device}}. Sign in here, then create a new password.",
+      "ownerLead": "Bạn đã thiết lập Incom Agents Chat trên {{device}}. Sign in here, then create a new password.",
       "notOwner": "Không phải tài khoản của người thiết lập? Hãy xin chủ sở hữu không gian làm việc liên kết tạo mật khẩu mới.",
       "title": "Máy chủ này không gửi email.",
       "lead": "Hỏi an owner of your workspace for a new-password link. They make it in Members, and it works for 1 hour.",
@@ -1056,7 +1056,7 @@
       },
       "plan": {
         "title": "Kích hoạt nhóm của bạn",
-        "generic": "Một gói của agentes.chat",
+        "generic": "Một gói của Incom Agents Chat",
         "all": "Xem tất cả các gói",
         "skipTitle": "Tiếp tục mà không có gói?",
         "skipText": "Không có gói, {{agent}} sẽ không bắt đầu làm việc và lần bàn giao đầu tiên phải chờ. Bạn có thể đăng ký sau, trong không gian làm việc.",
@@ -1119,7 +1119,7 @@
         "edit": "Chỉnh sửa ảnh đại diện",
         "upload": "Tải ảnh lên",
         "area": "Bạn làm trong lĩnh vực nào?",
-        "areaHint": "Tùy chọn. Chỉ để chúng tôi hiểu thêm về người dùng agentes.chat."
+        "areaHint": "Tùy chọn. Chỉ để chúng tôi hiểu thêm về người dùng Incom Agents Chat."
       },
       "preview": {
         "label": "Không gian làm việc của bạn, cập nhật theo câu trả lời",
@@ -1144,9 +1144,9 @@
     },
     "yourCompany": "công ty của bạn",
     "purpose": {
-      "title": "Bạn sẽ dùng agentes.chat để làm gì?",
+      "title": "Bạn sẽ dùng Incom Agents Chat để làm gì?",
       "lead": "Bạn có thể đổi chế độ không gian làm việc bất cứ lúc nào trong Cài đặt, mà không mất gì.",
-      "pick": "Chọn cách bạn muốn xem agentes.chat.",
+      "pick": "Chọn cách bạn muốn xem Incom Agents Chat.",
       "switchTitle": "Đổi bất cứ lúc nào.",
       "switchText": "Chế độ không gian làm việc đổi trong Cài đặt, và không mất gì.",
       "personal": "Cho bản thân",
@@ -1230,7 +1230,7 @@
         "leadDots": "MCP cho phép dot của bạn truy cập không gian làm việc này qua một plugin bạn thêm trong ChatGPT để tự tạo các tác nhân tại đây.",
         "howTo": "Cách kết nối từng ứng dụng",
         "paste": "Dán yêu cầu này vào ứng dụng:",
-        "prompt": "Dùng máy chủ MCP agentes.chat bạn vừa kết nối ({{url}}) để chuyển những gì bạn có sang agentes.chat. Trước tiên gọi import_summary để xem những gì đã có, tránh tạo trùng lặp. Sau đó, với mỗi tác nhân, hướng dẫn, kỹ năng và quy trình bạn có, hãy tạo mục tương ứng bằng create_agent, create_skill và create_routine, rồi lưu những gì mỗi tác nhân cần ghi nhớ bằng add_memory.",
+        "prompt": "Dùng máy chủ MCP Incom Agents Chat bạn vừa kết nối ({{url}}) để chuyển những gì bạn có sang Incom Agents Chat. Trước tiên gọi import_summary để xem những gì đã có, tránh tạo trùng lặp. Sau đó, với mỗi tác nhân, hướng dẫn, kỹ năng và quy trình bạn có, hãy tạo mục tương ứng bằng create_agent, create_skill và create_routine, rồi lưu những gì mỗi tác nhân cần ghi nhớ bằng add_memory.",
         "promptLabel": "Yêu cầu dành cho ứng dụng AI",
         "copy": "Sao chép yêu cầu",
         "copied": "Giờ hãy dán vào ứng dụng AI của bạn.",
@@ -1693,13 +1693,13 @@
     "keyStep": {
       "title": "Các tác nhân sẽ dùng AI nào?",
       "lead": "Đăng nhập bằng gói AI của bạn: không cần khóa API.",
-      "paid": "Gói agentes.chat của bạn đã kích hoạt. Máy tính của các tác nhân đang được chuẩn bị.",
-      "confirming": "Đang xác nhận thanh toán cho gói agentes.chat của không gian làm việc này.",
+      "paid": "Gói Incom Agents Chat của bạn đã kích hoạt. Máy tính của các tác nhân đang được chuẩn bị.",
+      "confirming": "Đang xác nhận thanh toán cho gói Incom Agents Chat của không gian làm việc này.",
       "leadNoComputer": "Các tác nhân của bạn suy nghĩ bằng khóa API, hoặc bằng gói AI của bạn trên máy tính bạn kết nối."
     },
     "jev": {
       "title": "Giúp các tác nhân phối hợp như một đội ngũ",
-      "lead": "agentes.chat hoạt động tốt nhất với Jev, một mô hình nhanh của TypeSafe, chuyên đưa ra những quyết định nhỏ trong nhóm.",
+      "lead": "Incom Agents Chat hoạt động tốt nhất với Jev, một mô hình nhanh của TypeSafe, chuyên đưa ra những quyết định nhỏ trong nhóm.",
       "without": "Không có nó, các agent vẫn tiếp tục làm việc, và bạn gọi từng agent bằng @.",
       "viaOpenRouter": "Tôi muốn dùng OpenRouter",
       "viaTypesafe": "Tôi muốn dùng TypeSafe",
@@ -1709,7 +1709,7 @@
       "title": "Hạn mức chi tiêu mỗi tác nhân",
       "label": "Hạn mức hằng tháng mỗi tác nhân, tính bằng đô la",
       "perMonth": "/tháng",
-      "noteKey": "Chỉ áp dụng cho mức dùng API do nhà cung cấp khóa tính phí, không phải agentes.chat. Khi tác nhân chạm hạn mức, tác nhân sẽ dừng và báo cho bạn. Các gói thuê bao không tính vào đây.",
+      "noteKey": "Chỉ áp dụng cho mức dùng API do nhà cung cấp khóa tính phí, không phải Incom Agents Chat. Khi tác nhân chạm hạn mức, tác nhân sẽ dừng và báo cho bạn. Các gói thuê bao không tính vào đây.",
       "notePlatform": "Chỉ áp dụng cho mức dùng API. Khi tác nhân chạm hạn mức, tác nhân sẽ dừng và báo cho bạn."
     },
     "keySite": "Tạo khóa tại {{site}}.",
@@ -1762,7 +1762,7 @@
     },
     "team": {
       "title": "Còn ai làm việc cùng bạn nữa?",
-      "payment": "Bạn có thể mời đồng đội sau khi chọn gói agentes.chat.",
+      "payment": "Bạn có thể mời đồng đội sau khi chọn gói Incom Agents Chat.",
       "lead": "Mời họ qua email hoặc chia sẻ liên kết.",
       "leadLink": "Chia sẻ liên kết mời cho họ.",
       "emails": "Email",
@@ -1814,10 +1814,10 @@
     "ask": {
       "title": "Yêu cầu agent đầu tiên của bạn",
       "titleMember": "Yêu cầu agent của bạn",
-      "lead": "AI của bạn đã biết công việc của bạn. Khi kết nối agentes.chat, nó tìm ra những việc bạn lặp lại nhiều nhất và đề xuất một agent cho mỗi việc. Bạn chọn bắt đầu từ đâu.",
-      "leadPersonal": "AI của bạn đã biết thói quen của bạn. Khi kết nối agentes.chat, nó tìm ra những việc bạn lặp lại nhiều nhất, dù trong công việc hay ngoài đời, và đề xuất một agent cho mỗi việc. Bạn chọn bắt đầu từ đâu.",
+      "lead": "AI của bạn đã biết công việc của bạn. Khi kết nối Incom Agents Chat, nó tìm ra những việc bạn lặp lại nhiều nhất và đề xuất một agent cho mỗi việc. Bạn chọn bắt đầu từ đâu.",
+      "leadPersonal": "AI của bạn đã biết thói quen của bạn. Khi kết nối Incom Agents Chat, nó tìm ra những việc bạn lặp lại nhiều nhất, dù trong công việc hay ngoài đời, và đề xuất một agent cho mỗi việc. Bạn chọn bắt đầu từ đâu.",
       "apps": "Trợ lý của bạn",
-      "connect": "Kết nối agentes.chat",
+      "connect": "Kết nối Incom Agents Chat",
       "connected": "Đã kết nối",
       "paste": "Dán yêu cầu này vào một cuộc trò chuyện mới",
       "pasteJson": "Dán yêu cầu này vào một cuộc trò chuyện mới với {{app}}",
@@ -1834,26 +1834,26 @@
       "stuck": "Sau vài phút vẫn không có gì? Kiểm tra xem trình kết nối đã bật trong cuộc trò chuyện đó chưa và gửi lại yêu cầu.",
       "prompt": {
         "team": {
-          "open": "Tôi muốn bắt đầu dùng agentes.chat, vừa được tôi kết nối ở đây, với một AI agent giúp tôi bớt đi một phần công việc lặp lại hằng ngày.",
+          "open": "Tôi muốn bắt đầu dùng Incom Agents Chat, vừa được tôi kết nối ở đây, với một AI agent giúp tôi bớt đi một phần công việc lặp lại hằng ngày.",
           "know": "1. Trước khi hỏi tôi bất cứ điều gì, hãy dùng những gì bạn đã biết về tôi: các cuộc trò chuyện trước đây của chúng ta, bộ nhớ của bạn và các tệp cùng ứng dụng bạn có thể truy cập. Hiểu {{org}} làm gì, cho ai, chúng ta dùng những ứng dụng nào và tôi lặp lại những việc gì hằng tuần.",
-          "send": "4. Gửi 3 lựa chọn bằng công cụ propose_first_agents của agentes.chat, kèm một đoạn tóm tắt hai hoặc ba câu về những gì {{org}} làm. Đừng tạo gì cả: tôi sẽ chọn bắt đầu từ đâu."
+          "send": "4. Gửi 3 lựa chọn bằng công cụ propose_first_agents của Incom Agents Chat, kèm một đoạn tóm tắt hai hoặc ba câu về những gì {{org}} làm. Đừng tạo gì cả: tôi sẽ chọn bắt đầu từ đâu."
         },
         "member": {
-          "open": "Tôi vừa tham gia không gian làm việc {{org}} trên agentes.chat, vừa được tôi kết nối ở đây, và tôi muốn bắt đầu với một AI agent giúp tôi bớt đi một phần công việc lặp lại trong vai trò của tôi trong nhóm.",
+          "open": "Tôi vừa tham gia không gian làm việc {{org}} trên Incom Agents Chat, vừa được tôi kết nối ở đây, và tôi muốn bắt đầu với một AI agent giúp tôi bớt đi một phần công việc lặp lại trong vai trò của tôi trong nhóm.",
           "know": "1. Trước khi hỏi tôi bất cứ điều gì, hãy dùng những gì bạn đã biết về tôi: các cuộc trò chuyện trước đây của chúng ta, bộ nhớ của bạn và các tệp cùng ứng dụng bạn có thể truy cập. Hiểu vai trò của tôi tại {{org}}, tôi làm việc với ai, tôi dùng những ứng dụng nào và tôi lặp lại những việc gì hằng tuần.",
-          "send": "4. Gửi 3 lựa chọn bằng công cụ propose_first_agents của agentes.chat, kèm một đoạn tóm tắt hai hoặc ba câu về những gì tôi làm tại {{org}}. Đừng tạo gì cả: tôi sẽ chọn bắt đầu từ đâu."
+          "send": "4. Gửi 3 lựa chọn bằng công cụ propose_first_agents của Incom Agents Chat, kèm một đoạn tóm tắt hai hoặc ba câu về những gì tôi làm tại {{org}}. Đừng tạo gì cả: tôi sẽ chọn bắt đầu từ đâu."
         },
         "personal": {
-          "open": "Tôi muốn bắt đầu dùng agentes.chat, vừa được tôi kết nối ở đây, với một AI agent giúp tôi bớt đi một phần công việc lặp lại hằng ngày, dù trong công việc hay ngoài đời.",
+          "open": "Tôi muốn bắt đầu dùng Incom Agents Chat, vừa được tôi kết nối ở đây, với một AI agent giúp tôi bớt đi một phần công việc lặp lại hằng ngày, dù trong công việc hay ngoài đời.",
           "know": "1. Trước khi hỏi tôi bất cứ điều gì, hãy dùng những gì bạn đã biết về tôi: các cuộc trò chuyện trước đây của chúng ta, bộ nhớ của bạn và các tệp cùng ứng dụng bạn có thể truy cập. Hiểu tôi làm gì, một tuần của tôi trông thế nào, tôi dùng những ứng dụng nào và tôi lặp lại những việc gì.",
-          "send": "4. Gửi 3 lựa chọn bằng công cụ propose_first_agents của agentes.chat, kèm một đoạn tóm tắt hai hoặc ba câu về tôi. Đừng tạo gì cả: tôi sẽ chọn bắt đầu từ đâu."
+          "send": "4. Gửi 3 lựa chọn bằng công cụ propose_first_agents của Incom Agents Chat, kèm một đoạn tóm tắt hai hoặc ba câu về tôi. Đừng tạo gì cả: tôi sẽ chọn bắt đầu từ đâu."
         },
         "interview": "2. Nếu còn thiếu điều gì quan trọng, hãy phỏng vấn tôi: mỗi lần một câu hỏi, tối đa 3 câu, bắt đầu bằng câu thay đổi đề xuất nhiều nhất. Nếu tôi không biết câu trả lời, hãy tiếp tục với phỏng đoán tốt nhất của bạn và nói rõ đó là gì.",
         "design": "3. Chọn 3 việc lặp lại chiếm nhiều thời gian nhất của tôi. Với mỗi việc, thiết kế một agent như một bản mô tả công việc: tên ngắn, vai trò, 3 trách nhiệm (nó tự làm gì, khi nào chạy và khi nào gọi tôi), những ứng dụng nó cần, lịch trình của nó với ngày và giờ, và những gì nó có thể mang lại ngay trong ngày đầu tiên. Sắp xếp chúng từ việc chiếm nhiều thời gian nhất của tôi đến việc chiếm ít thời gian nhất, và nói trong một câu, dựa trên những gì bạn thấy, vì sao bạn chọn từng việc.",
         "json": {
-          "team": "Tôi muốn bắt đầu dùng agentes.chat với một AI agent giúp tôi bớt đi một phần công việc lặp lại hằng ngày.",
-          "member": "Tôi vừa tham gia không gian làm việc {{org}} trên agentes.chat và tôi muốn bắt đầu với một AI agent giúp tôi bớt đi một phần công việc lặp lại trong vai trò của tôi trong nhóm.",
-          "personal": "Tôi muốn bắt đầu dùng agentes.chat với một AI agent giúp tôi bớt đi một phần công việc lặp lại hằng ngày, dù trong công việc hay ngoài đời.",
+          "team": "Tôi muốn bắt đầu dùng Incom Agents Chat với một AI agent giúp tôi bớt đi một phần công việc lặp lại hằng ngày.",
+          "member": "Tôi vừa tham gia không gian làm việc {{org}} trên Incom Agents Chat và tôi muốn bắt đầu với một AI agent giúp tôi bớt đi một phần công việc lặp lại trong vai trò của tôi trong nhóm.",
+          "personal": "Tôi muốn bắt đầu dùng Incom Agents Chat với một AI agent giúp tôi bớt đi một phần công việc lặp lại hằng ngày, dù trong công việc hay ngoài đời.",
           "cron": "Cũng hãy cho ngày và giờ của từng lịch trình dưới dạng cron 5 trường, theo múi giờ của tôi.",
           "send": "4. Chỉ trả lời bằng một JSON theo định dạng này, không có văn bản trước hoặc sau:",
           "example": "{\"about\":\"…\",\"options\":[{\"name\":\"…\",\"role\":\"…\",\"why\":\"…\",\"tasks\":[\"…\",\"…\",\"…\"],\"apps\":[\"…\"],\"routine\":{\"title\":\"…\",\"schedule\":\"mỗi thứ Hai lúc 8:00\",\"cron\":\"0 8 * * 1\",\"prompt\":\"…\"},\"today\":[\"…\",\"…\"],\"instructions\":\"…\"}]}"
@@ -2178,7 +2178,7 @@
     "reload": "Tải lại",
     "search": "Tìm kiếm hoặc hỏi",
     "look": "Nhấp chuột phải",
-    "lookOurs": "agentes.chat",
+    "lookOurs": "Incom Agents Chat",
     "lookSystem": "Hệ thống",
     "markRead": "Đánh dấu đã đọc",
     "muteChannel": "Tắt tiếng kênh",
@@ -2205,8 +2205,8 @@
     "copied": "Đã sao chép. Dán vào terminal.",
     "mac": {
       "why": "<b>Ứng dụng đang ở bản beta.</b> Vì vậy lần đầu mở, Mac sẽ yêu cầu bạn xác nhận:",
-      "drag": "Kéo agentes.chat vào Ứng dụng.",
-      "dragLong": "Mở tệp đã tải về và kéo agentes.chat vào Ứng dụng.",
+      "drag": "Kéo Incom Agents Chat vào Ứng dụng.",
+      "dragLong": "Mở tệp đã tải về và kéo Incom Agents Chat vào Ứng dụng.",
       "blocked": "Mở ứng dụng và nhấp Xong.",
       "blockedSub": "Đừng nhấp Chuyển vào Thùng rác.",
       "settings": "Trong Cài đặt › Quyền riêng tư & Bảo mật, nhấp Vẫn mở.",
@@ -2233,17 +2233,17 @@
       "why": "Dành cho Ubuntu, Debian và các hệ thống tương tự (x64). Linux không yêu cầu xác nhận thêm:",
       "apt": "Cài đặt tệp .deb bằng cách nhấp đúp hoặc qua terminal.",
       "aptLong": "Nhấp đúp vào tệp đã tải về và nhấp Cài đặt, hoặc dán lệnh này vào terminal:",
-      "open": "Mở agentes.chat từ danh sách ứng dụng của bạn.",
+      "open": "Mở Incom Agents Chat từ danh sách ứng dụng của bạn.",
       "otherTitle": "Dùng Arch, Fedora hay hệ thống khác không hỗ trợ .deb?",
       "otherText": "Tải AppImage: chạy được trên mọi bản phân phối và tự cập nhật. Sau đó dán lệnh này vào terminal, ngay trong thư mục bạn đã lưu tệp:",
       "appImage": "Tải AppImage"
     },
     "page": {
-      "docTitle": "Tải ứng dụng · agentes.chat",
-      "title": "Tải ứng dụng agentes.chat",
+      "docTitle": "Tải ứng dụng · Incom Agents Chat",
+      "title": "Tải ứng dụng Incom Agents Chat",
       "beta": "Thử nghiệm",
       "text": "Không gian làm việc của bạn trong một cửa sổ riêng, kèm thông báo hệ thống. Chỉ với một cú nhấp, các tác nhân làm việc ngay trên máy tính này, trong thư mục riêng của chúng.",
-      "open": "Mở agentes.chat",
+      "open": "Mở Incom Agents Chat",
       "version": "Phiên bản {{version}}",
       "versionSize": "Phiên bản {{version}} · {{size}}",
       "soon": "Chưa có phiên bản cho {{system}}.",
@@ -2253,7 +2253,7 @@
       "installOn": "Cài đặt trên {{system}}",
       "system": "Hệ thống",
       "whyTitle": "Vì sao máy tính yêu cầu xác nhận?",
-      "whyText": "agentes.chat đang ở bản beta: phiên bản Mac chưa được Apple công chứng và trình cài đặt Windows chưa có chứng chỉ Microsoft. Khi chưa có các chứng nhận này, máy tính sẽ hỏi một lần trước khi mở ứng dụng tải từ internet. Sau đó, ứng dụng sẽ mở thẳng và tự cập nhật. Bước này sẽ biến mất trước khi kết thúc giai đoạn beta.",
+      "whyText": "Incom Agents Chat đang ở bản beta: phiên bản Mac chưa được Apple công chứng và trình cài đặt Windows chưa có chứng chỉ Microsoft. Khi chưa có các chứng nhận này, máy tính sẽ hỏi một lần trước khi mở ứng dụng tải từ internet. Sau đó, ứng dụng sẽ mở thẳng và tự cập nhật. Bước này sẽ biến mất trước khi kết thúc giai đoạn beta.",
       "openSource": "Mã nguồn mở",
       "onlyHere": "Chỉ phát hành tại đây và trong các bản phát hành của dự án",
       "signedUpdates": "Bản cập nhật đã ký"
@@ -2302,7 +2302,7 @@
       "runAnyway": "Vẫn chạy",
       "activities": "Hoạt động",
       "readingLists": "Đang đọc danh sách gói... Xong",
-      "settingUp": "Đang thiết lập agentes-chat ({{version}}) ..."
+      "settingUp": "Đang thiết lập Incom Agents Chat ({{version}}) ..."
     }
   },
   "appIcon": {
@@ -2572,7 +2572,7 @@
     "addAccount": "Thêm tài khoản khác",
     "addAccountHint": "Đăng nhập của người khác trên {{host}}, bên cạnh bạn",
     "yourServer": "Máy chủ của bạn",
-    "serverHere": "agentes.chat trên {{device}} này",
+    "serverHere": "Incom Agents Chat trên {{device}} này",
     "serverStopped": "đã dừng",
     "serverOffline": "ngoại tuyến từ {{time}}",
     "serverSignedOut": "chưa đăng nhập",
@@ -2781,9 +2781,9 @@
     "inMenu_other": "{{count}} mục mới trong menu"
   },
   "openOnPhone": {
-    "qr": "Mã QR để đăng nhập vào ứng dụng agentes",
+    "qr": "Mã QR để đăng nhập vào ứng dụng Incom Agents Chat",
     "making": "Đang tạo mã…",
-    "stepApp": "Cài đặt ứng dụng agentes trên điện thoại của bạn.",
+    "stepApp": "Cài đặt ứng dụng Incom Agents Chat trên điện thoại của bạn.",
     "stepTailscale": "Cài đặt Tailscale trên điện thoại và đăng nhập bằng cùng tài khoản Tailscale với máy chủ này.",
     "appStore": "App Store",
     "googlePlay": "Google Play",
@@ -2793,7 +2793,7 @@
     "failed": "Không thể tạo mã.",
     "tooMany_other": "Quá nhiều mã đăng nhập trong giờ qua. Bạn có thể tạo mã mới sau {{count}} phút.",
     "localOnly": "Máy chủ này chỉ mở trên máy tính đang chạy nó nên điện thoại không thể truy cập.",
-    "localOnlyHow": "Trong ứng dụng agentes.chat trên máy tính đó, hãy bật tùy chọn Truy cập từ điện thoại và đồng đội trong Cài đặt › Máy chủ trên {{device}} này. Sau đó quay lại đây.",
+    "localOnlyHow": "Trong ứng dụng Incom Agents Chat trên máy tính đó, hãy bật tùy chọn Truy cập từ điện thoại và đồng đội trong Cài đặt › Máy chủ trên {{device}} này. Sau đó quay lại đây.",
     "localOnlyHere": "Bật Truy cập từ điện thoại và đồng đội. Sau đó quay lại đây.",
     "title": "Mở trên thiết bị khác",
     "rowHint": "Đăng nhập trên điện thoại hoặc máy tính khác",
@@ -2905,7 +2905,7 @@
       }
     },
     "link": {
-      "consent": "{{assistant}} của agentes.chat có thể nhắn bạn trên {{surface}} về các không gian làm việc của bạn, và chỉ gọi khi có việc gấp và bạn cho phép. Viết stop để tắt.",
+      "consent": "{{assistant}} của Incom Agents Chat có thể nhắn bạn trên {{surface}} về các không gian làm việc của bạn, và chỉ gọi khi có việc gấp và bạn cho phép. Viết stop để tắt.",
       "title": "Nói chuyện với {{assistant}} trên {{surface}}",
       "qr": "Mã QR mở {{surface}} với mã của bạn đã nhập sẵn",
       "making": "Đang tạo mã của bạn",
@@ -3533,8 +3533,8 @@
       "greetingPersonal": "Xin chào, tôi là {{name}}. I'll set up your agents with you.",
       "lead": "Tôi tạo tác nhân, kết nối ứng dụng và mời mọi người tham gia. Không có gì thay đổi trừ khi bạn yêu cầu, và tôi chỉ làm những gì bạn có thể làm.",
       "leadPersonal": "Tôi tạo tác nhân và kết nối ứng dụng của bạn. Không có gì thay đổi trừ khi bạn yêu cầu.",
-      "heldLead": "Chọn lĩnh vực hoạt động của doanh nghiệp bạn và đội ngũ sẽ xuất hiện ở đây. Các tác nhân sẽ bắt đầu hoạt động khi không gian làm việc có gói agentes.chat.",
-      "heldLeadPersonal": "Chọn việc bạn cần giúp và các tác nhân của bạn sẽ xuất hiện ở đây. Chúng sẽ bắt đầu hoạt động khi bạn có gói agentes.chat.",
+      "heldLead": "Chọn lĩnh vực hoạt động của doanh nghiệp bạn và đội ngũ sẽ xuất hiện ở đây. Các tác nhân sẽ bắt đầu hoạt động khi không gian làm việc có gói Incom Agents Chat.",
+      "heldLeadPersonal": "Chọn việc bạn cần giúp và các tác nhân của bạn sẽ xuất hiện ở đây. Chúng sẽ bắt đầu hoạt động khi bạn có gói Incom Agents Chat.",
       "connect": {
         "title": "Kết nối AI cho đội ngũ",
         "titlePersonal": "Kết nối AI cho các tác nhân của bạn",
@@ -4136,7 +4136,7 @@
       "plans_not_yours": "Gói {{plan}} ở đây chỉ dành cho {{owner}}. Hãy kết nối gói của bạn để tôi trả lời.",
       "plan_unattended": "{{name}} đã không trả lời: yêu cầu không đến từ một người, và gói của không gian làm việc chỉ phục vụ chủ sở hữu.",
       "runner_outdated": "{{name}} hiện không thể trả lời: chương trình trên máy tính của gói cần được cập nhật.",
-      "plan_tools": "{{name}} đã dừng trước khi trả lời: AI của gói trên máy tính đó không chỉ sử dụng các công cụ của agentes.chat.",
+      "plan_tools": "{{name}} đã dừng trước khi trả lời: AI của gói trên máy tính đó không chỉ sử dụng các công cụ của Incom Agents Chat.",
       "model_limit": "{{name}} hiện không thể trả lời: {{model}} đã đạt giới hạn riêng trong gói. Các mô hình khác của gói vẫn hoạt động.",
       "model_region": "{{name}} không thể trả lời: {{model}} cần bật vùng Global trong OpenCode (Settings › Privacy).",
       "model_off": "{{name}} không thể trả lời: OpenCode đã từ chối {{model}} với khóa này. Hãy bật mô hình hoặc tài khoản trong OpenCode, hoặc chọn mô hình khác.",
@@ -4147,16 +4147,16 @@
     "kept": {
       "title": "Tôi đã giữ lại tin nhắn của bạn",
       "wait": {
-        "payment": "Tôi sẽ trả lời tại đây khi không gian làm việc có gói agentes.chat.",
-        "unpaid": "Tôi sẽ trả lời tại đây khi thanh toán gói agentes.chat hoàn tất.",
-        "ended": "Tôi sẽ trả lời tại đây khi không gian làm việc đăng ký lại agentes.chat."
+        "payment": "Tôi sẽ trả lời tại đây khi không gian làm việc có gói Incom Agents Chat.",
+        "unpaid": "Tôi sẽ trả lời tại đây khi thanh toán gói Incom Agents Chat hoàn tất.",
+        "ended": "Tôi sẽ trả lời tại đây khi không gian làm việc đăng ký lại Incom Agents Chat."
       },
-      "askAdmin": "Tôi sẽ trả lời tại đây khi quản trị viên xử lý xong gói agentes.chat.",
-      "plan": "Gói này cung cấp máy tính cho các agent. AI là thứ bạn đã trả phí sẵn: Claude, ChatGPT và nhiều hơn nữa, hoặc một khóa API. Máy tính của bạn kết nối vào đây không thay thế gói này. Chạy agentes.chat trên máy chủ hoặc máy tính của riêng bạn là miễn phí.",
+      "askAdmin": "Tôi sẽ trả lời tại đây khi quản trị viên xử lý xong gói Incom Agents Chat.",
+      "plan": "Gói này cung cấp máy tính cho các agent. AI là thứ bạn đã trả phí sẵn: Claude, ChatGPT và nhiều hơn nữa, hoặc một khóa API. Máy tính của bạn kết nối vào đây không thay thế gói này. Chạy Incom Agents Chat trên máy chủ hoặc máy tính của riêng bạn là miễn phí.",
       "activeTitle": "Gói đang hoạt động",
       "activeLine": "Kết nối AI và {{name}} sẽ trả lời tại đây.",
       "receipt": "Đã giữ lại",
-      "channel": "Đã giữ lại. Các tác nhân sẽ trả lời khi không gian làm việc có gói agentes.chat."
+      "channel": "Đã giữ lại. Các tác nhân sẽ trả lời khi không gian làm việc có gói Incom Agents Chat."
     },
     "receipt": "Sẽ không có ai trả lời: chưa kết nối AI",
     "notYours": {
@@ -4200,7 +4200,7 @@
       "gitMissing": "{{program}} cần có Git for Windows trên {{computer}}.",
       "getGit": "Tải xuống Git for Windows",
       "cantStart": "{{program}} đã có trên {{computer}}, nhưng không thể khởi động: {{message}}",
-      "outdated": "Hãy cập nhật ứng dụng agentes.chat trên {{computer}} để cài đặt từ đây.",
+      "outdated": "Hãy cập nhật ứng dụng Incom Agents Chat trên {{computer}} để cài đặt từ đây.",
       "asked": "Đã gửi yêu cầu. {{name}} sẽ nhận được nút để cài đặt.",
       "runThis": "Chạy lệnh này ở đó để cài nó.",
       "missingSystem": "{{program}} chưa có trên {{computer}} cho các tác nhân của nó, vốn mỗi cái làm việc dưới người dùng riêng. Chạy lệnh này ở đó để cài cho tất cả.",
@@ -4271,8 +4271,8 @@
         "unshare": "Chỉ riêng tôi"
       }
     },
-    "billing": "Một gói đăng nhập trên máy tính của không gian làm việc, và máy tính đó đi kèm một gói agentes.chat đang hoạt động.",
-    "billingWeb": "Chọn một gói trên web, tại agentes.chat.",
+    "billing": "Một gói đăng nhập trên máy tính của không gian làm việc, và máy tính đó đi kèm một gói Incom Agents Chat đang hoạt động.",
+    "billingWeb": "Chọn một gói trên web, tại Incom Agents Chat.",
     "orPayGo": "Hoặc trả theo lượng sử dụng",
     "pay": {
       "label": "Bạn thanh toán như thế nào?",
@@ -4351,7 +4351,7 @@
       "untested": "Chưa có mô hình nào của {{name}} vượt qua bài kiểm tra.",
       "testModels": "Kiểm tra các mô hình",
       "savedUnchecked": "Đã lưu, nhưng {{provider}} không phản hồi, nên không kiểm tra được khóa. Nếu lỗi, cuộc trò chuyện sẽ cho biết lý do.",
-      "closed": "Khóa API sẽ mở theo gói agentes.chat của không gian làm việc.",
+      "closed": "Khóa API sẽ mở theo gói Incom Agents Chat của không gian làm việc.",
       "notPlan": "Khóa của gói coding được nhập ở tùy chọn riêng phía trên.",
       "billing": "Hãy bật tính năng thanh toán cho dự án của khóa này. Nếu không có thanh toán, Google có thể sử dụng dữ liệu do các tác nhân của bạn gửi.",
       "privacy": "{{provider}} sẽ chuyển nội dung các tác nhân của bạn gửi đến công ty phát triển hoặc lưu trữ mô hình, theo các điều khoản bảo mật và cài đặt của {{provider}}."
@@ -5148,7 +5148,7 @@
     "clearsAt": "Tự xóa lúc {{time}}",
     "clearsOn": "Tự xóa {{when}}",
     "help": {
-      "auto": "Trực tuyến khi agentes.chat đang mở.",
+      "auto": "Trực tuyến khi Incom Agents Chat đang mở.",
       "away": "Rời chỗ một lát: mọi người sẽ biết có thể cần chờ câu trả lời.",
       "busy": "Mọi người sẽ thấy không nên làm phiền lúc này.",
       "out": "Nghỉ làm (nghỉ phép, nghỉ lễ): mọi người sẽ thấy cho đến khi trạng thái tự xóa.",
@@ -5690,7 +5690,7 @@
       "removeText_other": "{{count}} mục của kết nối này sẽ rời khỏi Két bảo mật và tác nhân của bạn sẽ ngừng dùng chúng. Không có gì thay đổi trong {{name}}.",
       "removed": "Đã ngắt kết nối {{name}}",
       "listOf": "Kết nối tới {{name}}",
-      "note": "Tác nhân của bạn đọc nội dung tại đó khi cần. Không có gì được sao chép vào agentes.chat ngoài tên và địa chỉ.",
+      "note": "Tác nhân của bạn đọc nội dung tại đó khi cần. Không có gì được sao chép vào Incom Agents Chat ngoài tên và địa chỉ.",
       "error": {
         "auth_failed": "Đăng nhập bị từ chối",
         "locked": "Sai mật khẩu",
@@ -6248,7 +6248,7 @@
     "newSignIn": {
       "line": "Đăng nhập mới vào tài khoản của bạn: {{device}}",
       "lineBare": "Tài khoản của bạn đã đăng nhập trên thiết bị khác",
-      "app": "ứng dụng agentes",
+      "app": "ứng dụng Incom Agents Chat",
       "github": "Tài khoản GitHub @{{login}} đã được liên kết với tài khoản của bạn. Không phải bạn? Hãy hủy liên kết trong tài khoản của bạn."
     },
     "what": {
@@ -6525,7 +6525,7 @@
       "eyebrow": "Yêu cầu phê duyệt",
       "close": "Đóng",
       "exact": "Hành động chính xác",
-      "builtIn": "Công cụ của agentes.chat",
+      "builtIn": "Công cụ của Incom Agents Chat",
       "orgConnector": "Trình kết nối của không gian làm việc của bạn",
       "bound": "Chỉ áp dụng cho các giá trị này: mọi thay đổi đều cần phê duyệt mới.",
       "why": "Lý do",
@@ -6617,7 +6617,7 @@
     "ownKey": "khóa riêng",
     "noInstructions": "{{name}} chưa có hướng dẫn nào. Hãy cho biết tác nhân nên làm việc thế nào.",
     "savedToast": "Đã lưu thay đổi của {{name}}.",
-    "builtinName": "agentes",
+    "builtinName": "Incom Agents Chat",
     "builtinNote": "quyền tích hợp sẵn",
     "connectHint": "Kết nối dịch vụ",
     "subtitle": "{{role}} · thuộc sở hữu của <b>{{owner}}</b> · {{model}} {{key}}",
@@ -6973,11 +6973,11 @@
       "steps": {
         "title": "Chỉ còn một bước nữa, ngay trên {{computer}}",
         "waiting": "Đang chờ",
-        "one": "Nhấp vào biểu tượng agentes.chat cạnh đồng hồ",
+        "one": "Nhấp vào biểu tượng Incom Agents Chat cạnh đồng hồ",
         "two": "Cài đặt {{device}} này",
         "three": "Bật Trình duyệt",
         "done": "Đã xong. Trang này sẽ tự nhận diện mà không cần tải lại.",
-        "menuOpen": "Mở agentes",
+        "menuOpen": "Mở Incom Agents Chat",
         "menuPrefs": "Cài đặt {{device}} này",
         "menuPause": "Tạm dừng",
         "menuQuit": "Thoát",
@@ -7147,7 +7147,7 @@
       },
       "setAll": "Đổi tất cả",
       "connectorsPersonal": "Trình kết nối của bạn",
-      "builtin": "Tích hợp sẵn trong agentes",
+      "builtin": "Tích hợp sẵn trong Incom Agents Chat",
       "noMatch": "Không có kết quả khớp với “{{q}}”",
       "noneHere": "Không có mục nào trong bộ lọc này",
       "fineTune": "Tinh chỉnh từng công cụ được thiết lập trong trình kết nối. Tại đây mỗi ứng dụng có một cấp độ.",
@@ -7347,8 +7347,8 @@
         "blocked": {
           "brain": "Chỉ hoạt động khi agent dùng Claude Code.",
           "system": "Mỗi agent hoạt động như người dùng riêng trên {{machine}}, nên không thể đọc của bạn.",
-          "sign_in": "Với tài khoản đã lưu, hãy cập nhật chương trình agentes.chat trên {{machine}} trước.",
-          "runner": "Cập nhật chương trình agentes.chat trên {{machine}} để dùng tính năng này."
+          "sign_in": "Với tài khoản đã lưu, hãy cập nhật chương trình Incom Agents Chat trên {{machine}} trước.",
+          "runner": "Cập nhật chương trình Incom Agents Chat trên {{machine}} để dùng tính năng này."
         },
         "empty": "Chưa có máy chủ MCP nào trên {{machine}}. Hãy thêm một cái ở đó bằng `claude mcp add --scope user`.",
         "onlyPairer": "Chỉ chủ sở hữu {{machine}} mới bật được máy chủ hoặc khóa. Bạn có thể tắt chúng.",
@@ -7761,10 +7761,10 @@
       "afterPlanNext": "Đây là bước tiếp theo sau gói dịch vụ.",
       "plan": {
         "todo": "Kích hoạt đội ngũ.",
-        "todoDesc": "Với gói dịch vụ agentes.chat, các tác nhân sẽ bắt đầu làm việc.",
+        "todoDesc": "Với gói dịch vụ Incom Agents Chat, các tác nhân sẽ bắt đầu làm việc.",
         "action": "Xem các gói",
         "todoPersonal": "Kích hoạt các tác nhân của bạn.",
-        "todoDescPersonal": "Với gói dịch vụ agentes.chat, các tác nhân của bạn sẽ bắt đầu làm việc."
+        "todoDescPersonal": "Với gói dịch vụ Incom Agents Chat, các tác nhân của bạn sẽ bắt đầu làm việc."
       },
       "about": {
         "action": "Giới thiệu",
@@ -8757,7 +8757,7 @@
     "linkEmpty": "Tạo liên kết để sao chép",
     "linkFailed": "Không thể tạo liên kết. {{cause}}",
     "localOnly": "Máy chủ này chỉ mở trên máy tính đang chạy nó, nên những người bạn mời không thể mở lời mời của họ.",
-    "localOnlyHow": "Trong ứng dụng agentes.chat trên máy tính đó, hãy bật Truy cập từ điện thoại và đồng đội trong Cài đặt › Máy chủ trên {{device}} này, hoặc chạy agentes.chat trên một máy chủ mà họ có thể mở. Sau đó mời họ.",
+    "localOnlyHow": "Trong ứng dụng Incom Agents Chat trên máy tính đó, hãy bật Truy cập từ điện thoại và đồng đội trong Cài đặt › Máy chủ trên {{device}} này, hoặc chạy Incom Agents Chat trên một máy chủ mà họ có thể mở. Sau đó mời họ.",
     "localOnlyHere": "Bật Truy cập từ điện thoại và đồng đội. Sau đó mời họ.",
     "never": "Không bao giờ hết hạn",
     "untilDate": "Đến {{date}}",
@@ -8839,14 +8839,14 @@
     "supportCode": "Mã hỗ trợ",
     "appVersion": "Phiên bản {{version}}",
     "crashDetails": "Chi tiết",
-    "unreachableTitle": "Không thể kết nối tới agentes.chat",
+    "unreachableTitle": "Không thể kết nối tới Incom Agents Chat",
     "unreachableText": "Hệ thống có thể đang khởi động lại. Trang này sẽ tự động mở lại ngay khi hoạt động trở lại.",
     "offlineTitle": "Bạn đang ngoại tuyến",
     "offlineText": "Trang này sẽ tự động mở khi bạn có kết nối trở lại.",
     "waitingConnection": "Đang chờ kết nối trở lại",
     "unknownHostTitle": "Địa chỉ này chưa được thiết lập",
     "unknownHostText": "Nếu vừa được kết nối, thử lại sau vài phút.",
-    "unknownHostTab": "Địa chỉ chưa thiết lập · agentes.chat",
+    "unknownHostTab": "Địa chỉ chưa thiết lập · Incom Agents Chat",
     "crashCode": "Nếu bạn cần hỗ trợ, hãy cung cấp mã {{id}}."
   },
   "scopes": {
@@ -9984,7 +9984,7 @@
         "pr_closed": "PR được hợp nhất hoặc đóng trên GitHub"
       },
       "issue": {
-        "created": "Tác vụ được tạo trong agentes"
+        "created": "Tác vụ được tạo trong Incom Agents Chat"
       },
       "deploy": {
         "succeeded": "Triển khai hoàn tất"
@@ -10585,7 +10585,7 @@
       "title": "Tệp của nhiệm vụ",
       "folder": "thư mục",
       "tabs": "Tệp",
-      "missionSub": "Kế hoạch và quy tắc · do agentes.chat cập nhật",
+      "missionSub": "Kế hoạch và quy tắc · do Incom Agents Chat cập nhật",
       "decisionsSub": "Các quyết định đã phê duyệt",
       "notesSub": "Ghi chú của {{executor}}",
       "synced": "đã đồng bộ {{when}}",
@@ -10658,7 +10658,7 @@
       "title": "Nhiệm vụ mới",
       "text": "Một dự án dài hơi cho tác nhân. Tác nhân sẽ đề xuất kế hoạch, làm việc trên máy tính của mình rồi xin quyết định và đánh giá trong luồng.",
       "goal": "Mục tiêu",
-      "goalPlaceholder": "Ví dụ: xây dựng ứng dụng di động agentes.chat bằng Expo, dựa trên ứng dụng web hiện tại.",
+      "goalPlaceholder": "Ví dụ: xây dựng ứng dụng di động Incom Agents Chat bằng Expo, dựa trên ứng dụng web hiện tại.",
       "agent": "Tác nhân",
       "computer": "Máy tính",
       "noMachine": "Chưa kết nối máy nào",
@@ -11689,7 +11689,7 @@
   },
   "jev": {
     "title": "Jev",
-    "about": "Một mô hình tốc độ cao của TypeSafe, tối ưu cho các quyết định nhanh. agentes.chat dùng mô hình này để hỏi những câu ngắn, chẳng hạn như ai nên trả lời. Bạn thanh toán trực tiếp cho TypeSafe hoặc qua OpenRouter với cùng mức giá.",
+    "about": "Một mô hình tốc độ cao của TypeSafe, tối ưu cho các quyết định nhanh. Incom Agents Chat dùng mô hình này để hỏi những câu ngắn, chẳng hạn như ai nên trả lời. Bạn thanh toán trực tiếp cho TypeSafe hoặc qua OpenRouter với cùng mức giá.",
     "lead": "Giúp các tác nhân phối hợp như một đội ngũ.",
     "how": "Cách Jev hoạt động",
     "why": {
@@ -11933,14 +11933,14 @@
       "devin": "Devin",
       "opencode": "OpenCode",
       "needs": {
-        "keys": "Cập nhật ứng dụng agentes trên máy tính để sử dụng khóa của gói dịch vụ"
+        "keys": "Cập nhật ứng dụng Incom Agents Chat trên máy tính để sử dụng khóa của gói dịch vụ"
       },
       "noComputer": "Các tài khoản được lưu trên máy tính đã kết nối. Hãy kết nối một máy tính của bạn trước.",
       "addComputer": "Kết nối máy tính",
       "needsCloud": {
         "online": "{{computer}} đang khởi động lại hoặc đang kết nối lại. Trạng thái này sẽ tự động cập nhật khi máy tính trực tuyến trở lại.",
         "installing": "{{program}} đang được cài đặt trên {{computer}}. Trạng thái sẽ tự động cập nhật khi hoàn tất.",
-        "runnerOld": "Chương trình agentes.chat trên {{computer}} đã cũ và bản cập nhật đang được xử lý. Trạng thái sẽ tự cập nhật khi xong.",
+        "runnerOld": "Chương trình Incom Agents Chat trên {{computer}} đã cũ và bản cập nhật đang được xử lý. Trạng thái sẽ tự cập nhật khi xong.",
         "execOff": "{{computer}} chưa thể chạy {{program}}. Chúng tôi đang xử lý và mục này sẽ tự động thay đổi.",
         "toolOff": "{{program}} chưa được cấp phép trên {{computer}}. Đây là vấn đề từ phía chúng tôi: vui lòng thử lại sau.",
         "preparing": "{{computer}} đang chuẩn bị sẵn sàng. Trạng thái này sẽ tự cập nhật khi hoàn tất.",
@@ -11955,7 +11955,7 @@
     },
     "page": {
       "title": "Các gói của bạn",
-      "hint": "Mỗi gói dịch vụ chỉ lưu trên máy tính đã kết nối, và bất kỳ ai vận hành máy tính đó đều có thể truy cập. agentes.chat chỉ lưu tên, email và mức sử dụng.",
+      "hint": "Mỗi gói dịch vụ chỉ lưu trên máy tính đã kết nối, và bất kỳ ai vận hành máy tính đó đều có thể truy cập. Incom Agents Chat chỉ lưu tên, email và mức sử dụng.",
       "emptyTitle": "Sử dụng gói AI mà bạn đã thanh toán",
       "emptyViewer": "Người quản lý AI của không gian làm việc sẽ kết nối gói dịch vụ và gói đó sẽ xuất hiện tại đây.",
       "connect": "Kết nối AI",
@@ -12239,7 +12239,7 @@
     "silent": "Không nghe thấy gì. Chưa gửi nội dung nào.",
     "notSent": "Không thể gửi âm thanh.",
     "limit": "Giới hạn âm thanh hôm nay đã hết. Viết ở đây, hoặc thử lại vào mai.",
-    "plan": "Tin nhắn thoại có trong gói agentes.chat. Bạn vẫn có thể viết ở đây.",
+    "plan": "Tin nhắn thoại có trong gói Incom Agents Chat. Bạn vẫn có thể viết ở đây.",
     "micBlocked": "Micrô bị chặn",
     "micBlockedHint": "Cho phép truy cập micrô trong cài đặt thiết bị để ghi âm.",
     "openSettings": "Mở cài đặt",
@@ -13684,7 +13684,7 @@
     "reasons": {
       "no_computer": "Chọn một máy tính đã kết nối ở mục Máy tính để sử dụng.",
       "exec_off": "Máy tính được kết nối mà chưa có quyền chạy chương trình.",
-      "runner_old": "Cập nhật chương trình agentes.chat trên máy tính để sử dụng.",
+      "runner_old": "Cập nhật chương trình Incom Agents Chat trên máy tính để sử dụng.",
       "tool_offOne": "{{program}} đang tắt trên {{computer}}.",
       "not_installed": "{{program}} chưa được cài đặt trên {{computer}}.",
       "cant_start": "{{program}} có trên {{computer}}, nhưng không khởi động được.",
@@ -13725,7 +13725,7 @@
     "free": "Miễn phí",
     "opencodeFreeHint": "Các mô hình miễn phí khác chạy qua OpenCode trên máy tính của tác nhân.",
     "missingModel": {
-      "app_old": "Cập nhật ứng dụng agentes.chat trên máy tính của tác nhân để dùng {{model}}.",
+      "app_old": "Cập nhật ứng dụng Incom Agents Chat trên máy tính của tác nhân để dùng {{model}}.",
       "cli_old": "{{model}} cần Antigravity CLI mới hơn trên máy tính của tác nhân. Chạy agy update ở đó.",
       "plan": "{{model}} đi kèm Google AI Pro và Ultra. Không tài khoản Gemini nào trên máy tính của tác nhân có gói đó."
     },
@@ -13858,9 +13858,9 @@
     "asksMore_other": "và {{count}} mục nữa",
     "asksLegend": "yêu cầu phê duyệt",
     "customText": "Được cấp theo từng công cụ. Hãy chọn một cấp độ để đơn giản hóa.",
-    "lockedShell": "Tắt: nó suy nghĩ trên máy tính của nó nhưng chỉ hành động qua công cụ agentes.chat, không có shell hay tệp.",
+    "lockedShell": "Tắt: nó suy nghĩ trên máy tính của nó nhưng chỉ hành động qua công cụ Incom Agents Chat, không có shell hay tệp.",
     "filesOnlyShell": "Chỉ tệp: nó đọc và sửa tệp trong các thư mục của nó bằng công cụ tệp riêng của chương trình, không dùng shell.",
-    "filesOnlyLocked": "Chỉ tệp: không thể giới hạn chương trình của agent này vào công cụ tệp của nó, nên nó đọc và sửa tệp qua công cụ agentes.chat, không dùng shell.",
+    "filesOnlyLocked": "Chỉ tệp: không thể giới hạn chương trình của agent này vào công cụ tệp của nó, nên nó đọc và sửa tệp qua công cụ Incom Agents Chat, không dùng shell.",
     "ownMcp": {
       "off": "Tắt",
       "every": "Mọi máy chủ ở đó",
@@ -14238,7 +14238,7 @@
   "storage": {
     "title": "Lưu trữ",
     "options": "Nơi lưu giữ tệp",
-    "agentes": "Bộ nhớ agentes.chat",
+    "agentes": "Bộ nhớ Incom Agents Chat",
     "agentesText": "Tệp của bạn được lưu trong bộ nhớ của chúng tôi, tách riêng theo từng không gian làm việc.",
     "server": "Máy chủ này",
     "serverText": {
@@ -14249,7 +14249,7 @@
     },
     "showFolder": "Hiện thư mục",
     "place": {
-      "agentes": "bộ nhớ agentes.chat",
+      "agentes": "bộ nhớ Incom Agents Chat",
       "server": "máy chủ này"
     },
     "s3": "Bộ nhớ riêng của bạn",
@@ -14378,7 +14378,7 @@
       "step": {
         "bucketTitle": "Tạo bucket",
         "keyTitle": "Tạo khóa truy cập",
-        "userTitle": "Tạo người dùng riêng cho agentes.chat",
+        "userTitle": "Tạo người dùng riêng cho Incom Agents Chat",
         "r2Bucket": "Trong bảng điều khiển Cloudflare, mở <b>R2</b> và nhấp <b>Create bucket</b>. Đặt tên nào cũng được.",
         "r2Key": "Trên trang R2, tại mục <b>API Tokens</b>, nhấp <b>Manage</b> rồi chọn <b>Create API Token</b>. Chọn quyền <b>Object Read & Write</b> và bucket của bạn. Ở bước cuối, Cloudflare chỉ hiển thị ba giá trị dưới đây một lần duy nhất.",
         "s3Bucket": "Trong bảng điều khiển AWS, mở <b>S3</b> và nhấp <b>Create bucket</b>. Ghi nhớ khu vực bạn chọn.",
@@ -14456,11 +14456,11 @@
   },
   "githubApp": {
     "title": "Kho lưu trữ GitHub",
-    "text": "Tại nơi cài ứng dụng agentes.chat, các tác nhân sẽ mở pull request, issue, bình luận và commit dưới danh nghĩa ứng dụng, kèm tên tác nhân và người yêu cầu.",
-    "install": "Cài đặt ứng dụng agentes.chat",
+    "text": "Tại nơi cài ứng dụng Incom Agents Chat, các tác nhân sẽ mở pull request, issue, bình luận và commit dưới danh nghĩa ứng dụng, kèm tên tác nhân và người yêu cầu.",
+    "install": "Cài đặt ứng dụng Incom Agents Chat",
     "installMore": "Cài đặt trên tài khoản khác",
     "none": "Chưa có tài khoản GitHub nào.",
-    "usingAccount": "Hiện tại, các tác nhân hiển thị trên GitHub dưới tên {{account}}. Hãy cài ứng dụng để chúng hiển thị dưới danh nghĩa ứng dụng agentes.chat.",
+    "usingAccount": "Hiện tại, các tác nhân hiển thị trên GitHub dưới tên {{account}}. Hãy cài ứng dụng để chúng hiển thị dưới danh nghĩa ứng dụng Incom Agents Chat.",
     "allRepos": "Tất cả kho lưu trữ",
     "someRepos": "Kho lưu trữ đã chọn",
     "suspended": "Đã tạm ngưng trên GitHub",
@@ -14469,28 +14469,28 @@
     "remove": "Gỡ bỏ",
     "removeName": "Gỡ bỏ {{account}}",
     "removeTitle": "Gỡ ứng dụng khỏi {{account}}?",
-    "removeText": "Ứng dụng agentes.chat sẽ bị gỡ cài đặt khỏi {{account}} trên GitHub, và các tác nhân sẽ ngừng sử dụng kho lưu trữ của tài khoản đó qua ứng dụng.",
+    "removeText": "Ứng dụng Incom Agents Chat sẽ bị gỡ cài đặt khỏi {{account}} trên GitHub, và các tác nhân sẽ ngừng sử dụng kho lưu trữ của tài khoản đó qua ứng dụng.",
     "removeLast": "Đây là tài khoản cuối cùng, nên các tác nhân sẽ mất quyền truy cập GitHub cho đến khi có người cài đặt ứng dụng hoặc kết nối tài khoản.",
     "removed": "Đã gỡ ứng dụng khỏi {{account}} và gỡ cài đặt trên GitHub.",
     "notUninstalled": "Đã gỡ ứng dụng tại đây, nhưng GitHub chưa xác nhận việc gỡ cài đặt khỏi {{account}}. Hãy gỡ cài đặt trực tiếp trên GitHub.",
     "openPage": "Mở",
-    "installed": "Đã cài đặt ứng dụng agentes.chat.",
+    "installed": "Đã cài đặt ứng dụng Incom Agents Chat.",
     "requested": "Chỉ chủ sở hữu tài khoản GitHub mới có thể cài đặt ứng dụng. Hãy nhờ họ cài đặt từ Trình kết nối › GitHub trong không gian làm việc này.",
     "notVisible": "Tài khoản GitHub của bạn không thấy bản cài đặt đó. Hãy cài đặt bằng tài khoản có quyền truy cập.",
     "otherWorkspace": "Tài khoản GitHub đó đã được liên kết với không gian làm việc khác. Hãy gỡ ứng dụng ở đó trước khi cài đặt tại đây.",
-    "installedOutside": "Ứng dụng đã được cài đặt trên tài khoản GitHub đó từ bên ngoài agentes.chat. Hãy gỡ ứng dụng trên GitHub và cài đặt lại từ Trình kết nối › GitHub.",
+    "installedOutside": "Ứng dụng đã được cài đặt trên tài khoản GitHub đó từ bên ngoài Incom Agents Chat. Hãy gỡ ứng dụng trên GitHub và cài đặt lại từ Trình kết nối › GitHub.",
     "ownerUnknown": "GitHub không cho biết ai sở hữu tổ chức đó. Người vận hành máy chủ cần thêm quyền tổ chức Members (chỉ đọc) vào ứng dụng GitHub, sau đó bạn cài đặt lại.",
     "misconfigured": "Ứng dụng GitHub bị sai khóa bí mật trên máy chủ nên không thể hoàn tất cài đặt. Người vận hành máy chủ cần thay khóa này trong phần cài đặt ứng dụng.",
     "connectAccount": "Kết nối tài khoản GitHub",
     "ownerHint": "Chủ sở hữu máy chủ này có thể tạo ứng dụng GitHub ngay tại Trình kết nối.",
     "polled": "GitHub không thể gửi sự kiện đến máy chủ này, nên các agent sẽ kiểm tra GitHub mỗi phút, trên các kho lưu trữ chúng đã làm việc. Các đề cập đến ứng dụng trên kho lưu trữ khác sẽ không được nhận.",
-    "viaApp": "Qua ứng dụng agentes.chat trên {{accounts}}",
-    "disconnectApp": "Ứng dụng agentes.chat cũng được gỡ cài đặt khỏi {{accounts}} trên GitHub.",
-    "disconnectKeepsApp": "Các tác nhân vẫn dùng được GitHub qua ứng dụng agentes.chat trên {{accounts}}.",
-    "keptApp": "Đã ngắt kết nối tài khoản GitHub. Các tác nhân vẫn dùng được GitHub qua ứng dụng agentes.chat.",
+    "viaApp": "Qua ứng dụng Incom Agents Chat trên {{accounts}}",
+    "disconnectApp": "Ứng dụng Incom Agents Chat cũng được gỡ cài đặt khỏi {{accounts}} trên GitHub.",
+    "disconnectKeepsApp": "Các tác nhân vẫn dùng được GitHub qua ứng dụng Incom Agents Chat trên {{accounts}}.",
+    "keptApp": "Đã ngắt kết nối tài khoản GitHub. Các tác nhân vẫn dùng được GitHub qua ứng dụng Incom Agents Chat.",
     "signature": {
-      "forPerson": "{{agent}}, tác nhân của {{person}} trên agentes.chat",
-      "alone": "{{agent}}, tác nhân trên agentes.chat"
+      "forPerson": "{{agent}}, tác nhân của {{person}} trên Incom Agents Chat",
+      "alone": "{{agent}}, tác nhân trên Incom Agents Chat"
     },
     "create": {
       "title": "Tạo ứng dụng GitHub",
@@ -16318,7 +16318,7 @@
     "continueInComposio": "Tiếp tục trên Composio",
     "github": {
       "how": "Cách tác nhân truy cập GitHub",
-      "app": "Ứng dụng agentes.chat",
+      "app": "Ứng dụng Incom Agents Chat",
       "recommended": "Khuyên dùng",
       "appText": "Tác nhân hiển thị dưới tên ứng dụng, và bạn chọn các kho lưu trữ trên GitHub.",
       "account": "Một tài khoản GitHub",
@@ -16339,7 +16339,7 @@
     "composioHelp": "Bạn đăng nhập trên trang của Composio bằng tiếng Anh rồi quay lại đây. {{name}} sẽ hiển thị quyền này dưới tên “Composio”.",
     "withKey": "Kết nối bằng khóa API",
     "needsKey": "Máy chủ này không hỗ trợ OAuth. Hãy kết nối bằng khóa API.",
-    "notApproved": "{{name}} chỉ cho phép các ứng dụng đã được duyệt đăng nhập, và agentes.chat chưa được duyệt. Nếu dịch vụ cấp cho bạn khóa API, bạn có thể kết nối bằng khóa đó.",
+    "notApproved": "{{name}} chỉ cho phép các ứng dụng đã được duyệt đăng nhập, và Incom Agents Chat chưa được duyệt. Nếu dịch vụ cấp cho bạn khóa API, bạn có thể kết nối bằng khóa đó.",
     "serverSaid": "Máy chủ phản hồi: {{detail}}",
     "keyGuide": {
       "title": "Cách lấy khóa API",
@@ -16354,7 +16354,7 @@
     "ownClient": {
       "title": "Dùng ứng dụng OAuth của riêng bạn",
       "addressFirst": "Nhập địa chỉ https của máy chủ trước.",
-      "notApproved": "{{name}} chỉ cho các ứng dụng đã được duyệt vào, và agentes.chat chưa phải một trong số đó. Bạn có thể kết nối bằng ứng dụng riêng của mình ở đó.",
+      "notApproved": "{{name}} chỉ cho các ứng dụng đã được duyệt vào, và Incom Agents Chat chưa phải một trong số đó. Bạn có thể kết nối bằng ứng dụng riêng của mình ở đó.",
       "askAdmin": "Quản trị viên có thể kết nối bằng ứng dụng riêng của không gian làm việc.",
       "help": "Tạo một ứng dụng tại nhà cung cấp, đăng ký redirect URI này trong đó và dán client ID của nó. Mọi lần đăng nhập từ không gian làm việc sau đó dùng ứng dụng của bạn.",
       "guide": {
@@ -17093,7 +17093,7 @@
       "digitsWrong": "Các chữ số đó không đúng nên yêu cầu đã bị hủy. Hãy yêu cầu lại từ ứng dụng chat hoặc tạo mã tại đây.",
       "digitsNeeded": "Nhập hai chữ số ứng dụng chat hiển thị rồi xác nhận.",
       "digitsShared": "Một yêu cầu khác đang chờ có cùng dãy số, nên các yêu cầu đã bị hủy. Hãy yêu cầu lại từ ứng dụng trò chuyện hoặc tạo mã ở đây.",
-      "taken": "Người gửi đó đã liên kết với một tài khoản agentes.chat khác. Bỏ liên kết ở đó, rồi gửi mã mới.",
+      "taken": "Người gửi đó đã liên kết với một tài khoản Incom Agents Chat khác. Bỏ liên kết ở đó, rồi gửi mã mới.",
       "pageGone": "Liên kết này đã hết hạn. Nhờ trợ lý của bạn trong cuộc trò chuyện tạo cái mới.",
       "pageElsewhere": "Liên kết này đã được mở trên thiết bị khác. Nhờ trợ lý của bạn trong cuộc trò chuyện tạo cái mới.",
       "pinWrong": "Sai PIN. Còn {{left}} lần thử.",
@@ -17155,7 +17155,7 @@
       "leadNotMember": "Tác nhân phụ trách phải ở trong kênh.",
       "groupNameInvalid": "Đặt tên tối đa 80 ký tự, trên một dòng.",
       "mcpUnreachable": "Không thể kết nối tới máy chủ MCP. Kiểm tra lại địa chỉ rồi thử lại.",
-      "notApproved": "Dịch vụ này chưa phê duyệt agentes.chat.",
+      "notApproved": "Dịch vụ này chưa phê duyệt Incom Agents Chat.",
       "alreadyInvited": "Người này đã có lời mời rồi.",
       "alreadyAsked": "Đã có người gửi yêu cầu cho người này rồi.",
       "mailboxConnected": "Hộp thư này đã được kết nối rồi.",
@@ -17351,7 +17351,7 @@
       "noComputer": "Tác nhân này chưa có máy tính nào cho các nhiệm vụ.",
       "computerOffline": "Máy tính của tác nhân đang ngoại tuyến.",
       "execDisabled": "Tính năng chạy lệnh đang tắt trên máy tính đó.",
-      "runnerOutdated": "Chương trình trên máy tính quá cũ để chạy nhiệm vụ: hãy cập nhật ứng dụng agentes.chat trên máy đó hoặc chạy lại lệnh cài đặt.",
+      "runnerOutdated": "Chương trình trên máy tính quá cũ để chạy nhiệm vụ: hãy cập nhật ứng dụng Incom Agents Chat trên máy đó hoặc chạy lại lệnh cài đặt.",
       "exists": "Chuỗi hội thoại này đã có một nhiệm vụ rồi.",
       "closed": "Nhiệm vụ này đã đóng.",
       "wrongStatus": "Nhiệm vụ không ở trạng thái cho phép thực hiện thao tác này.",
@@ -17498,7 +17498,7 @@
       "proxyInvalid": "Dùng địa chỉ proxy như socks5://user:password@host:1080 hoặc http://host:3128.",
       "proxyForbidden": "Chỉ người đã kết nối máy tính này hoặc quản trị viên mới được đặt proxy cho máy.",
       "proxySourceGone": "Tin nhắn chứa địa chỉ proxy đã mất. Hãy gửi lại.",
-      "accountMethodUnsupported": "Máy tính này chưa thể kết nối Claude theo cách này. Hãy cập nhật chương trình agentes.chat trên máy đó hoặc dùng khóa API.",
+      "accountMethodUnsupported": "Máy tính này chưa thể kết nối Claude theo cách này. Hãy cập nhật chương trình Incom Agents Chat trên máy đó hoặc dùng khóa API.",
       "windowsOneGemini": "Trên Windows, một máy tính dùng một tài khoản Gemini tại một thời điểm. Gỡ tài khoản Gemini kia khỏi máy tính này để đăng nhập bằng tài khoản này.",
       "signedInAsGone": "{{email}} không còn đăng nhập trên máy tính đó nữa. Hãy đăng nhập lại.",
       "brainUnavailable": "AI này chưa được thiết lập trên {{computer}}. Thiết lập ở đó, hoặc chọn cái khác.",
@@ -17655,13 +17655,13 @@
       "browser_download": "Không thể tải xuống trình duyệt của tác nhân. Hãy kiểm tra kết nối của máy tính này, hệ thống sẽ thử lại ở lần dùng tiếp theo.",
       "browser_checksum": "Bản tải xuống trình duyệt của tác nhân bị lỗi nên không thể sử dụng. Hệ thống sẽ thử lại ở lần dùng tiếp theo.",
       "desktop_use_linux": "Tính năng điều khiển màn hình chạy trên máy tính Linux có màn hình làm việc riêng cho tác nhân.",
-      "desktop_use_own_user": "Sử dụng desktop cần mỗi agent hoạt động như một người dùng riêng trên máy tính này (chế độ hệ thống). Ở đây, mọi agent đều hoạt động dưới cùng một người dùng, chính là người dùng mà agentes.chat đang chạy.",
+      "desktop_use_own_user": "Sử dụng desktop cần mỗi agent hoạt động như một người dùng riêng trên máy tính này (chế độ hệ thống). Ở đây, mọi agent đều hoạt động dưới cùng một người dùng, chính là người dùng mà Incom Agents Chat đang chạy.",
       "desktop_use_install": "Cài đặt các thành phần cần thiết cho tính năng điều khiển màn hình trên máy tính này:",
       "desktop_unavailable": "Màn hình làm việc của các tác nhân không thể chạy trên máy tính này.",
       "desktop_linux": "Màn hình làm việc của các tác nhân chỉ chạy trên máy tính Linux.",
       "desktop_install": "Cài đặt màn hình làm việc của các tác nhân trên máy tính này:",
-      "not_as_root": "Desktop và terminal của các agent không bao giờ chạy dưới quyền root. Hãy chạy agentes.chat dưới một người dùng thông thường.",
-      "runner_bun_old": "Tính năng này cần agentes.chat chạy trên Bun 1.3.5 trở lên. Hãy cập nhật agentes.chat trên máy tính này.",
+      "not_as_root": "Desktop và terminal của các agent không bao giờ chạy dưới quyền root. Hãy chạy Incom Agents Chat dưới một người dùng thông thường.",
+      "runner_bun_old": "Tính năng này cần Incom Agents Chat chạy trên Bun 1.3.5 trở lên. Hãy cập nhật Incom Agents Chat trên máy tính này.",
       "terminal_unsupported": "Terminal chỉ chạy trên máy tính Linux và Mac."
     },
     "egress": {
@@ -17753,7 +17753,7 @@
       "ask": "Hỏi {{name}}",
       "asked": "Đã gửi yêu cầu. {{name}} sẽ nhận được nút để bật.",
       "done": "Đã bật trên {{machine}}.",
-      "outdated": "Cập nhật ứng dụng agentes.chat trên {{machine}} để bật từ đây.",
+      "outdated": "Cập nhật ứng dụng Incom Agents Chat trên {{machine}} để bật từ đây.",
       "offline": "{{machine}} đang ngoại tuyến. Khi máy kết nối lại, nút này sẽ bật {{tool}}."
     },
     "remotePause": {
@@ -17767,13 +17767,13 @@
       "byYouUntil": "Bạn đã tạm dừng đến {{time}}.",
       "byName": "Đã tạm dừng bởi {{name}}.",
       "byNameUntil": "{{name}} đã tạm dừng đến {{time}}.",
-      "outdated": "Cập nhật ứng dụng agentes.chat trên máy tính này để tạm dừng từ đây.",
+      "outdated": "Cập nhật ứng dụng Incom Agents Chat trên máy tính này để tạm dừng từ đây.",
       "paused": "{{name}} đang tạm dừng",
       "resumed": "{{name}} đã hoạt động trở lại"
     },
     "runnerBehind": {
-      "command": "Chương trình agentes.chat trên {{computer}} đã lỗi thời, nên một số thứ không hoạt động ở đó. Để cập nhật, hãy chạy lệnh này ở đó:",
-      "installer": "Chương trình agentes.chat trên {{computer}} đã lỗi thời, nên một số thứ không hoạt động ở đó. Để cập nhật, hãy chạy lại lệnh cài đặt ở đó với quyền root."
+      "command": "Chương trình Incom Agents Chat trên {{computer}} đã lỗi thời, nên một số thứ không hoạt động ở đó. Để cập nhật, hãy chạy lệnh này ở đó:",
+      "installer": "Chương trình Incom Agents Chat trên {{computer}} đã lỗi thời, nên một số thứ không hoạt động ở đó. Để cập nhật, hãy chạy lại lệnh cài đặt ở đó với quyền root."
     },
     "seenNow": "đang kết nối",
     "seen": "kết nối lần cuối {{when}}",
@@ -17833,9 +17833,9 @@
     },
     "host": {
       "label": "Máy tính của máy chủ này",
-      "desc": "Nơi cài đặt agentes.chat.",
-      "descUsers": "Nơi cài đặt agentes.chat, mỗi tác nhân một tài khoản người dùng.",
-      "descShared": "Máy tính nơi cài đặt agentes.chat. Các tác nhân làm việc với tư cách người đã cài đặt.",
+      "desc": "Nơi cài đặt Incom Agents Chat.",
+      "descUsers": "Nơi cài đặt Incom Agents Chat, mỗi tác nhân một tài khoản người dùng.",
+      "descShared": "Máy tính nơi cài đặt Incom Agents Chat. Các tác nhân làm việc với tư cách người đã cài đặt.",
       "stop": "Ngừng dùng trong không gian làm việc này",
       "stopTitle": "Ngừng dùng máy tính của máy chủ này?",
       "stopText": "Các tác nhân của không gian làm việc này sẽ ngừng dùng máy tính này ngay bây giờ. Bạn có thể dùng lại bất cứ lúc nào.",
@@ -17846,7 +17846,7 @@
     },
     "download": {
       "title": "Kết nối máy tính khác",
-      "text": "Cài đặt ứng dụng agentes.chat trên máy tính.",
+      "text": "Cài đặt ứng dụng Incom Agents Chat trên máy tính.",
       "mac": "Tải ứng dụng cho {{system}}",
       "version": "Phiên bản {{version}}",
       "versionSize": "Phiên bản {{version}} · {{size}}",
@@ -17857,7 +17857,7 @@
       "unavailable": "Ứng dụng hiện chưa có sẵn.",
       "unavailableCommand": "Ứng dụng hiện chưa có sẵn. Tạm thời hãy dùng lệnh bên dưới.",
       "firstTime": "Lần đầu tiên",
-      "step1": "Mở tệp đã tải về và kéo agentes.chat vào Ứng dụng.",
+      "step1": "Mở tệp đã tải về và kéo Incom Agents Chat vào Ứng dụng.",
       "step1Install": "Mở tệp đã tải về để cài đặt.",
       "otherText": "Chạy lệnh này trong terminal của máy tính, rồi xác nhận mã hiển thị.",
       "waiting": "Đang chờ máy tính kết nối…"
@@ -17896,7 +17896,7 @@
       "ownFolder": "Thư mục của từng tác nhân",
       "ownFolderText": "Luôn bật. Tác nhân này không thấy thư mục của tác nhân khác.",
       "noFolders": "Không có thư mục nào khác. Mỗi tác nhân chỉ dùng thư mục riêng của mình.",
-      "noReport": "Máy tính này chưa báo cáo những gì nó cho phép. Hãy cập nhật agentes.chat trên máy đó.",
+      "noReport": "Máy tính này chưa báo cáo những gì nó cho phép. Hãy cập nhật Incom Agents Chat trên máy đó.",
       "hidden": "Chỉ quản trị viên và người đã kết nối mới thấy thư mục và công cụ của máy tính này.",
       "nobody": "Chưa có tác nhân nào sử dụng",
       "usedBy": "Ai đang dùng {{folder}}",
@@ -17943,16 +17943,16 @@
       "disableText": "Các tác nhân sẽ ngừng dùng {{tool}} trên máy tính này. Để bật lại: thao tác trực tiếp trên máy tính đó, hoặc tại đây bởi người đã kết nối máy.",
       "disabled": "Đã tắt {{tool}}.",
       "grantTitle": "Để cho phép thêm",
-      "grantText": "Việc cho phép diễn ra trên chính máy tính đó: hãy mở ứng dụng agentes.chat ở đó (Cài đặt › {{device}} này › Thư mục và công cụ).",
+      "grantText": "Việc cho phép diễn ra trên chính máy tính đó: hãy mở ứng dụng Incom Agents Chat ở đó (Cài đặt › {{device}} này › Thư mục và công cụ).",
       "grantTextTerminal": "Việc cấp quyền thực hiện trên chính máy tính đó, trong Terminal:",
       "grantTextAdmin": "Việc cấp quyền thực hiện trên chính máy tính đó, trong Terminal với tư cách quản trị viên:",
       "grantTerminal": "Chưa có ứng dụng? Trong terminal của máy tính:",
-      "pickText": "Ứng dụng agentes.chat mở trình chọn thư mục trên {{machine}} để người có mặt ở đó chọn.",
+      "pickText": "Ứng dụng Incom Agents Chat mở trình chọn thư mục trên {{machine}} để người có mặt ở đó chọn.",
       "pick": "Cho phép một thư mục",
       "picked": "Trình chọn thư mục đã mở trên {{machine}}. Hãy chọn thư mục ở đó.",
       "pickWaiting": "Đang chờ chọn thư mục trên {{machine}}",
       "grantTerminalMore": "Không có ứng dụng ở đó? Dùng Terminal",
-      "noApp": "Máy tính này không có ứng dụng agentes.chat để chọn thư mục. Hãy cho phép từ Terminal của nó.",
+      "noApp": "Máy tính này không có ứng dụng Incom Agents Chat để chọn thư mục. Hãy cho phép từ Terminal của nó.",
       "requestDone": "Yêu cầu này đã được trả lời hoặc đã hết hạn.",
       "preferTerminal": "Tôi muốn dùng Terminal",
       "grantOnlyOwner": "Chỉ {{name}} mới có thể cấp thêm quyền, ngay trên máy tính đó. Nếu cần gì, hãy nhờ họ.",
@@ -17969,7 +17969,7 @@
   "devices": {
     "permission": {
       "title": "Đang chờ {{permission}} trên {{computer}}",
-      "next": "Hãy cho phép trong ứng dụng agentes.chat ở đó.",
+      "next": "Hãy cho phép trong ứng dụng Incom Agents Chat ở đó.",
       "askedBy": "Được {{agent}} yêu cầu để chạy {{trigger}}",
       "asked": "Cần thiết để chạy {{trigger}}",
       "names": {
@@ -18116,7 +18116,7 @@
       "forbidden": "Bạn không thể xem màn hình này",
       "forbiddenText": "Chủ sở hữu chọn ai được phép dùng {{name}}.",
       "outdated": "Ứng dụng trên {{host}} quá cũ cho tính năng này",
-      "outdatedText": "Cập nhật agentes.chat trên {{host}}, rồi thử lại.",
+      "outdatedText": "Cập nhật Incom Agents Chat trên {{host}}, rồi thử lại.",
       "unavailable": "Không thể hiển thị màn hình này",
       "unavailableText": "Kiểm tra xem {{host}} đã cài adb hoặc Xcode chưa, rồi thử lại.",
       "needsHelper": "Hoàn tất thiết lập iPhone trên máy Mac để thêm trình hỗ trợ kiểm thử cần thiết.",
@@ -18127,7 +18127,7 @@
       "held": "Không gian làm việc này đang tạm dừng, nên quyền điều khiển sẽ chờ đến khi hoạt động lại.",
       "lost": "Đã kết thúc điều khiển. Bạn đang xem lại {{name}}.",
       "controlLate": "Điều khiển không khởi động kịp. {{host}} vẫn đang chuẩn bị {{name}}: hãy thử lại sau một phút.",
-      "controlFailed": "Không thể điều khiển {{name}}. Hãy thử lại, hoặc khởi động lại ứng dụng agentes.chat trên {{host}}.",
+      "controlFailed": "Không thể điều khiển {{name}}. Hãy thử lại, hoặc khởi động lại ứng dụng Incom Agents Chat trên {{host}}.",
       "typeLabel": "Nhập trên {{name}}",
       "fullExit": "Thoát toàn màn hình"
     },
@@ -18150,7 +18150,7 @@
       "withHost": "với {{host}}",
       "lastSeen": "thấy lần cuối {{time}}",
       "offlineUnresponsive": "ngừng phản hồi lúc {{time}}",
-      "offlineStopped": "agentes.chat đã dừng lúc {{time}}",
+      "offlineStopped": "Incom Agents Chat đã dừng lúc {{time}}",
       "offlineDropped": "mất kết nối lúc {{time}}",
       "offlineElsewhere": "đã kết nối với không gian làm việc khác"
     },
@@ -18167,8 +18167,8 @@
       "offlineSeen": "Thấy lần cuối {{time}}. Các tác nhân đang chờ thiết bị kết nối lại.",
       "offlineWithHost": "{{host}} đang ngoại tuyến. Các tác nhân đang chờ máy kết nối lại.",
       "offlineUnresponsive": "Ngừng phản hồi lúc {{time}}, có thể do không có internet hoặc quá tải. Hãy kiểm tra xem máy đã bật và trực tuyến chưa.",
-      "offlineStopped": "Ứng dụng agentes.chat đã dừng trên máy tính này lúc {{time}}. Hãy mở lại ứng dụng.",
-      "offlineStoppedCli": "agentes.chat đã dừng trên máy tính này lúc {{time}}. Hãy khởi động lại ở đó.",
+      "offlineStopped": "Ứng dụng Incom Agents Chat đã dừng trên máy tính này lúc {{time}}. Hãy mở lại ứng dụng.",
+      "offlineStoppedCli": "Incom Agents Chat đã dừng trên máy tính này lúc {{time}}. Hãy khởi động lại ở đó.",
       "offlineDropped": "Kết nối đã bị ngắt lúc {{time}}. Nó sẽ tự kết nối lại.",
       "offlineElsewhere": "Đã kết nối với không gian làm việc khác. Các agent đang chờ nó trở lại."
     },
@@ -18297,7 +18297,7 @@
       "thisMac": "Máy Mac này",
       "thisPc": "PC này",
       "thisComputer": "Máy tính này",
-      "thisLine": "Qua ứng dụng agentes.chat",
+      "thisLine": "Qua ứng dụng Incom Agents Chat",
       "openApp": "Mở ứng dụng",
       "server": "Máy chủ hoặc VPS",
       "serverLine": "Một dòng lệnh để dán vào terminal của máy đó",
@@ -18312,7 +18312,7 @@
     },
     "computer": {
       "title": "Kết nối máy tính khác",
-      "step1": "Tải ứng dụng agentes.chat trên máy đó:",
+      "step1": "Tải ứng dụng Incom Agents Chat trên máy đó:",
       "step2": "Mở ứng dụng và đăng nhập bằng tài khoản của bạn.",
       "step3": "Nhấp Cho phép khi ứng dụng hỏi cho phép các tác nhân của {{org}} sử dụng máy.",
       "shows": "Máy sẽ tự động hiện ở đây, chỉ mình bạn thấy cho đến khi bạn chia sẻ.",
@@ -18322,11 +18322,11 @@
       "noApp": "Không cài được ứng dụng trên máy đó? Hãy dùng dòng lệnh terminal"
     },
     "thisApp": {
-      "text": "Ứng dụng agentes.chat kết nối máy chỉ với một lần nhấp và sẽ hỏi bạn trước.",
-      "open": "Mở ứng dụng agentes.chat",
+      "text": "Ứng dụng Incom Agents Chat kết nối máy chỉ với một lần nhấp và sẽ hỏi bạn trước.",
+      "open": "Mở ứng dụng Incom Agents Chat",
       "browserAsks": "Trình duyệt sẽ hỏi mở ứng dụng: hãy chọn Mở, và chọn Luôn cho phép nếu có tùy chọn.",
       "noApp": "Chưa có ứng dụng?",
-      "afterInstall": "Sau khi cài đặt, hãy nhấn lại Mở ứng dụng agentes.chat. Liên kết chỉ dùng được một lần trong 10 phút.",
+      "afterInstall": "Sau khi cài đặt, hãy nhấn lại Mở ứng dụng Incom Agents Chat. Liên kết chỉ dùng được một lần trong 10 phút.",
       "waiting": "Đang chờ ứng dụng trên máy tính này…",
       "expired": "Liên kết này đã hết hạn.",
       "again": "Tạo liên kết mới",
@@ -18403,7 +18403,7 @@
       },
       "qrLabel": "Mã QR mở các bước này trên điện thoại",
       "qrLine": "Thao tác trên điện thoại",
-      "qrCaption": "Quét để mở các bước này trong ứng dụng agentes.chat, kèm nút mở nhanh từng cài đặt.",
+      "qrCaption": "Quét để mở các bước này trong ứng dụng Incom Agents Chat, kèm nút mở nhanh từng cài đặt.",
       "buildNumber": "Số bản dựng",
       "buildNumberSub": "BP2A.250605.031",
       "usbRow": "Gỡ lỗi USB",
@@ -18447,23 +18447,23 @@
       "qrCaption": "Mã này gợi ý một mạng Wi-Fi tên agentes-…, mạng này không tồn tại. Hãy giữ điện thoại trên Wi-Fi của máy tính.",
       "fail": {
         "mdns_off": "{{computer}} không thể tìm điện thoại trên Wi-Fi. Hãy cập nhật Android platform-tools trên máy đó hoặc dùng cáp.",
-        "mdns_offMac": "{{computer}} không thể tìm điện thoại trên Wi-Fi. Trên máy Mac đó, hãy bật agentes.chat trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Mạng cục bộ, rồi thử lại.",
+        "mdns_offMac": "{{computer}} không thể tìm điện thoại trên Wi-Fi. Trên máy Mac đó, hãy bật Incom Agents Chat trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Mạng cục bộ, rồi thử lại.",
         "same_wifi": "Không thể kết nối tới điện thoại. Điện thoại không cùng mạng với {{computer}}. Hãy chuyển sang cùng mạng Wi-Fi và thử lại.",
-        "same_wifiMac": "Không thể kết nối tới điện thoại. Hãy kết nối cùng mạng Wi-Fi với {{computer}}. Trên máy Mac đó, cũng hãy bật agentes.chat trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Mạng cục bộ.",
+        "same_wifiMac": "Không thể kết nối tới điện thoại. Hãy kết nối cùng mạng Wi-Fi với {{computer}}. Trên máy Mac đó, cũng hãy bật Incom Agents Chat trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Mạng cục bộ.",
         "refused": "Điện thoại đã dừng ghép nối. Hãy giữ màn hình ghép nối mở và thử lại.",
         "refusedCode": "Điện thoại không chấp nhận mã đó. Hãy kiểm tra lại mã và địa chỉ rồi ghép nối lại.",
         "timed_out": "Không có điện thoại nào ghép nối trong 2 phút. Nếu bạn lỡ quét bằng camera hoặc điện thoại bị rớt Wi-Fi, hãy kết nối lại cùng Wi-Fi với {{computer}} và quét từ mục Gỡ lỗi không dây.",
-        "timed_outMac": "Không có điện thoại nào ghép nối trong 2 phút. Nếu bạn lỡ quét bằng camera hoặc điện thoại bị rớt Wi-Fi, hãy kết nối lại cùng Wi-Fi với {{computer}} và quét từ mục Gỡ lỗi không dây. Trên máy Mac đó, cũng hãy bật agentes.chat trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Mạng cục bộ.",
+        "timed_outMac": "Không có điện thoại nào ghép nối trong 2 phút. Nếu bạn lỡ quét bằng camera hoặc điện thoại bị rớt Wi-Fi, hãy kết nối lại cùng Wi-Fi với {{computer}} và quét từ mục Gỡ lỗi không dây. Trên máy Mac đó, cũng hãy bật Incom Agents Chat trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Mạng cục bộ.",
         "outdated": "Ghép nối qua Wi-Fi cần Android 14 trở lên với bản cập nhật bảo mật tháng 5/2026. Hãy cập nhật điện thoại hoặc dùng cáp.",
         "adb_missing": "{{computer}} chưa có Android platform-tools. Hãy cài đặt Android Studio trên máy đó rồi thử lại.",
-        "update": "Ghép nối qua Wi-Fi cần phiên bản agentes.chat mới hơn trên {{computer}}. Hãy cập nhật ứng dụng rồi thử lại.",
+        "update": "Ghép nối qua Wi-Fi cần phiên bản Incom Agents Chat mới hơn trên {{computer}}. Hãy cập nhật ứng dụng rồi thử lại.",
         "canceled": "Quá trình ghép nối đã dừng. Hãy thử lại.",
         "failed": "Ghép nối không thành công. Hãy thử lại hoặc dùng cáp."
       }
     },
     "iphone": {
       "title": "Kết nối iPhone",
-      "lead": "iPhone kết nối thông qua máy Mac, nơi ứng dụng agentes.chat sẽ thực hiện thiết lập.",
+      "lead": "iPhone kết nối thông qua máy Mac, nơi ứng dụng Incom Agents Chat sẽ thực hiện thiết lập.",
       "mac": "Mac",
       "noMac": "Tác nhân chỉ có thể dùng iPhone thông qua máy Mac, nhưng hiện chưa có máy Mac nào được kết nối.",
       "noMacNote": "Không có máy Mac? Hãy nhờ đồng đội kết nối máy của họ.",
@@ -18502,9 +18502,9 @@
         "failedAny": "Không thể sửa trên {{mac}}.",
         "stillCommandLineTools": "Đã chạy khắc phục, nhưng máy Mac vẫn đang dùng Command Line Tools. Hãy thử lại, hoặc chạy lệnh này trong Terminal, hệ thống sẽ hỏi mật khẩu máy Mac.",
         "stillLicense": "Đã chạy khắc phục, nhưng Xcode trên {{mac}} vẫn đang chờ chấp nhận giấy phép. Hãy thử lại, hoặc chạy lệnh này trong Terminal, hệ thống sẽ hỏi mật khẩu máy Mac.",
-        "outdated": "Cập nhật ứng dụng agentes.chat trên {{mac}} để sửa chỉ với một lần nhấp. Hoặc chạy lệnh này trong Terminal của máy đó, hệ thống sẽ hỏi mật khẩu máy Mac.",
+        "outdated": "Cập nhật ứng dụng Incom Agents Chat trên {{mac}} để sửa chỉ với một lần nhấp. Hoặc chạy lệnh này trong Terminal của máy đó, hệ thống sẽ hỏi mật khẩu máy Mac.",
         "follows": "Cửa sổ này sẽ tự động chuyển tiếp khi máy Mac hoàn tất.",
-        "window": "agentes.chat muốn đưa Xcode vào sử dụng để kết nối iPhone.",
+        "window": "Incom Agents Chat muốn đưa Xcode vào sử dụng để kết nối iPhone.",
         "ok": "OK"
       },
       "getXcode": "Tải Xcode",
@@ -18530,7 +18530,7 @@
         "openXcode": "Mở Xcode",
         "opened": "Xcode đã mở trên {{mac}}. Hãy kiểm tra lại trong Cài đặt của iPhone rồi đóng Xcode.",
         "unlock": "Đã bật và iPhone đã khởi động lại? Hãy mở khóa máy. Thông báo có nút Bật chỉ xuất hiện sau khi mở khóa.",
-        "outdated": "Ứng dụng agentes.chat trên {{mac}} đã cũ. Hãy cập nhật ứng dụng, hoặc chạy lệnh này trong Terminal nếu bạn cài đặt qua đó."
+        "outdated": "Ứng dụng Incom Agents Chat trên {{mac}} đã cũ. Hãy cập nhật ứng dụng, hoặc chạy lệnh này trong Terminal nếu bạn cài đặt qua đó."
       },
       "uiAutomationText": "Trong Cài đặt › Nhà phát triển, sau khi khởi động lại.",
       "helperText": "Được Mac tạo và gia hạn mỗi 7 ngày. Chỉ cần Tài khoản Apple miễn phí trong Xcode là đủ.",
@@ -18759,14 +18759,14 @@
     "reconnectDoneText": "{{name}} đã quay lại {{org}}.",
     "deniedTitle": "Chưa kết nối",
     "denied": "Máy tính chưa được kết nối. Nếu không phải bạn mở yêu cầu, chưa có ai được cấp quyền truy cập.",
-    "home": "Đi tới agentes"
+    "home": "Đi tới Incom Agents Chat"
   },
   "integrations": {
     "badge": "Ứng dụng",
     "unknownApp": "Một ứng dụng",
     "appTip": "{{name}} là một ứng dụng đã kết nối với không gian làm việc này. Nó đăng bài với tư cách chính nó, không bao giờ với tư cách một người.",
     "sender": "từ {{sender}}",
-    "senderTip": "Được viết bởi {{sender}} bên ngoài agentes.chat. {{name}} đã chuyển tiếp.",
+    "senderTip": "Được viết bởi {{sender}} bên ngoài Incom Agents Chat. {{name}} đã chuyển tiếp.",
     "connect": "Kết nối ứng dụng",
     "emptyTitle": "Chưa có ứng dụng nào",
     "empty": "Bot hỗ trợ, biểu mẫu hoặc trình giám sát đăng ở đây với tư cách chính nó, bằng token riêng.",
@@ -18917,7 +18917,7 @@
       "claude": {
         "lead": "claude.ai, Claude Desktop và điện thoại: một trình kết nối dùng chung cho mọi nơi.",
         "step1": "Mở Tùy chỉnh › Trình kết nối trên claude.ai hoặc Claude Desktop.",
-        "step2": "Nhấp + Thêm, chọn Thêm trình kết nối tùy chỉnh, đặt tên là agentes.chat, dán địa chỉ rồi nhấp Tiếp tục.",
+        "step2": "Nhấp + Thêm, chọn Thêm trình kết nối tùy chỉnh, đặt tên là Incom Agents Chat, dán địa chỉ rồi nhấp Tiếp tục.",
         "step3": "Chọn Đăng nhập ngay, nhấp Thêm và cấp quyền trên trang vừa mở.",
         "phone": "Trình kết nối sẽ hiện trên điện thoại sau khi bạn thêm trên máy tính.",
         "team": "Với gói Team và Enterprise, Chủ sở hữu tổ chức Claude thêm trình kết nối trong Cài đặt tổ chức › Trình kết nối. Sau đó mỗi người nhấp Kết nối trong Tùy chỉnh › Trình kết nối.",
@@ -18952,9 +18952,9 @@
         "open": "Mở {{place}}.",
         "click": "Nhấp vào {{button}}.",
         "clickThen": "Nhấp vào {{button}}, rồi {{next}}.",
-        "name": "Đặt tên là agentes.chat và dán địa chỉ.",
-        "nameDescribe": "Đặt tên là agentes.chat và thêm mô tả.",
-        "nameConnect": "Đặt tên là agentes.chat và nhấp vào {{button}}.",
+        "name": "Đặt tên là Incom Agents Chat và dán địa chỉ.",
+        "nameDescribe": "Đặt tên là Incom Agents Chat và thêm mô tả.",
+        "nameConnect": "Đặt tên là Incom Agents Chat và nhấp vào {{button}}.",
         "paste": "Dán địa chỉ.",
         "pasteIn": "Dán địa chỉ vào {{field}}.",
         "choosePaste": "Chọn {{option}} và dán địa chỉ.",
@@ -18975,8 +18975,8 @@
         "reload": "Sau đó nhập <code>{{command}}</code> trong cuộc trò chuyện.",
         "loginRun": "Để đăng nhập, hãy chạy <code>{{command}}</code>.",
         "loginType": "Để đăng nhập, hãy nhập <code>{{command}}</code> trong ứng dụng.",
-        "signIn": "Đăng nhập bằng tài khoản agentes.chat của bạn trên trang vừa mở.",
-        "signInManage": "Đăng nhập bằng tài khoản agentes.chat của bạn trên trang vừa mở, rồi chọn {{access}}.",
+        "signIn": "Đăng nhập bằng tài khoản Incom Agents Chat của bạn trên trang vừa mở.",
+        "signInManage": "Đăng nhập bằng tài khoản Incom Agents Chat của bạn trên trang vừa mở, rồi chọn {{access}}.",
         "mention": "Trong cuộc trò chuyện, gõ <code>@</code> và chọn <code>{{name}}</code>.",
         "signInFirst": "Ứng dụng sẽ yêu cầu bạn đăng nhập trong lần đầu sử dụng.",
         "token": "Tạo token cá nhân và đặt vào chỗ của {{placeholder}}.",
@@ -19028,7 +19028,7 @@
       "canSend": "Gửi tin nhắn dưới tên bạn, được gắn nhãn qua {{app}}.",
       "canSendNameless": "Gửi tin nhắn dưới danh nghĩa bạn.",
       "canRead": "Đọc các phản hồi và những gì tác nhân đang làm.",
-      "canManage": "Thực hiện các thay đổi bạn có thể làm trong agentes.chat với tư cách chính bạn: agent, routine, kênh, trình kết nối và cài đặt, mỗi thay đổi được ghi lại bằng tên ứng dụng này.",
+      "canManage": "Thực hiện các thay đổi bạn có thể làm trong Incom Agents Chat với tư cách chính bạn: agent, routine, kênh, trình kết nối và cài đặt, mỗi thay đổi được ghi lại bằng tên ứng dụng này.",
       "never": "Không bao giờ",
       "neverApprove": "Quyết định một phê duyệt mà bạn không thể tự quyết định.",
       "neverSettings": "Thay đổi bất cứ thứ gì quyền của bạn không cho phép.",
@@ -19044,7 +19044,7 @@
       "doneNameless": "Bạn có thể quay lại chương trình.",
       "cancelledTitle": "Đã hủy kết nối",
       "cancelled": "Chưa có gì được chia sẻ.",
-      "goHome": "Đi tới agentes.chat",
+      "goHome": "Đi tới Incom Agents Chat",
       "language": "Ngôn ngữ",
       "error": {
         "app_desconhecido": "Chúng tôi không nhận ra ứng dụng này",
@@ -19123,7 +19123,7 @@
       "sentence": "{{who}} đã đọc {{what}}",
       "who": {
         "server": "Người vận hành máy chủ này",
-        "cloud": "hỗ trợ agentes.chat"
+        "cloud": "hỗ trợ Incom Agents Chat"
       },
       "what": {
         "message": "một tin nhắn",
@@ -19335,7 +19335,7 @@
     "section": {
       "account": "Tài khoản của bạn",
       "notifications": "Thông báo",
-      "download": "Ứng dụng agentes.chat",
+      "download": "Ứng dụng Incom Agents Chat",
       "general": "Chung",
       "right_hand": "Trợ lý đắc lực",
       "members": "Thành viên",
@@ -19357,7 +19357,7 @@
       "integrations": "Tích hợp",
       "apps": "Ứng dụng AI",
       "approvals": "Phê duyệt",
-      "about": "Về agentes.chat",
+      "about": "Về Incom Agents Chat",
       "generalPersonal": "Về bạn",
       "keysPersonal": "AI và ứng dụng",
       "membersPersonal": "Mọi người"
@@ -19411,7 +19411,7 @@
         "native": "Không dùng Docker",
         "nativeHelp": "Giải nén gói của bản phát hành vào `~/.agentes/app`, rồi chạy:",
         "desktop": "Chạy trong ứng dụng desktop trên máy tính này? Nó cập nhật cùng ứng dụng.",
-        "notice": "agentes.chat {{version}} đã có cho máy chủ này",
+        "notice": "Incom Agents Chat {{version}} đã có cho máy chủ này",
         "how": "Cách cập nhật"
       },
       "computers": "Chương trình của các máy tính",
@@ -19569,11 +19569,11 @@
     },
     "telemetry": {
       "title": "Thống kê mức sử dụng",
-      "label": "Gửi thống kê sử dụng ẩn danh tới agentes.chat",
+      "label": "Gửi thống kê sử dụng ẩn danh tới Incom Agents Chat",
       "help": "Các con số như số người, số tác nhân, kích thước máy, token AI đã dùng, lượng dữ liệu trình duyệt của tác nhân gửi và nhận, và tốc độ mở và chạy ứng dụng. Không bao giờ là tin nhắn, tệp, tên hay trang web.",
       "envOff": "Đã tắt trong phần cài đặt của máy chủ này (TELEMETRY=off).",
-      "envOffDesktop": "Đã tắt trong ứng dụng agentes.chat trên máy tính của máy chủ này (Cài đặt › Máy chủ trên {{device}} này).",
-      "envOffHere": "Đã tắt trong ứng dụng agentes.chat trên máy tính này.",
+      "envOffDesktop": "Đã tắt trong ứng dụng Incom Agents Chat trên máy tính của máy chủ này (Cài đặt › Máy chủ trên {{device}} này).",
+      "envOffHere": "Đã tắt trong ứng dụng Incom Agents Chat trên máy tính này.",
       "see": "Xem những gì được gửi",
       "dialogTitle": "Những thông tin được gửi",
       "dialogText": "Gửi một lần mỗi ngày. Đây chính xác là báo cáo tiếp theo."
@@ -20138,7 +20138,7 @@
       "undo": "Hoàn tác"
     },
     "automatic": "Tự động",
-    "automaticTip": "Do agentes.chat viết, không phải AI của agent",
+    "automaticTip": "Do Incom Agents Chat viết, không phải AI của agent",
     "spilled": {
       "full": "Suy nghĩ trên {{to}}: {{from}} đã đầy.",
       "away": "Suy nghĩ trên {{to}}: {{from}} không sẵn sàng.",
@@ -20310,7 +20310,7 @@
         "comment": "{{who}} đã bình luận trên PR #{{number}} ({{repo}}) trên GitHub",
         "commentIssue": "{{who}} đã bình luận về vấn đề #{{number}} ({{repo}}) trên GitHub",
         "commentDiscussion": "{{who}} đã bình luận trong thảo luận #{{number}} ({{repo}}) trên GitHub",
-        "opened": "{{who}} đã gọi ứng dụng agentes.chat trong #{{number}} ({{repo}}) trên GitHub",
+        "opened": "{{who}} đã gọi ứng dụng Incom Agents Chat trong #{{number}} ({{repo}}) trên GitHub",
         "reviewed": "{{who}} đã đánh giá PR #{{number}} ({{repo}}) trên GitHub",
         "approved": "{{who}} đã phê duyệt PR #{{number}} ({{repo}}) trên GitHub",
         "changes": "{{who}} đã yêu cầu thay đổi đối với PR #{{number}} ({{repo}}) trên GitHub",
@@ -20400,7 +20400,7 @@
         },
         "fix": {
           "notLent": "Thêm khóa đó vào mục khóa Vault mà quy trình sử dụng.",
-          "computer": "Kiểm tra xem máy tính có bật và chương trình agentes.chat của máy đã được cập nhật chưa.",
+          "computer": "Kiểm tra xem máy tính có bật và chương trình Incom Agents Chat của máy đã được cập nhật chưa.",
           "vaultOff": "Bật Xem Vault trong công cụ của agent.",
           "creator": "Cấp cho họ vai trò có quyền Tạo quy trình.",
           "vault": "Kiểm tra trong Cài đặt > Vault xem khóa đã được chia sẻ với agent này chưa."
@@ -20804,7 +20804,7 @@
       "no_ai_plans_not_yours": "Gói {{plan}} ở đây chỉ thuộc về {{owner}}. Hãy kết nối gói của bạn và tôi sẽ trả lời.",
       "no_ai_plan_unattended": "Tôi không trả lời: yêu cầu không đến từ một cá nhân và gói của không gian làm việc chỉ phục vụ chủ sở hữu.",
       "no_ai_runner_outdated": "Tôi không thể trả lời lúc này: chương trình trên máy tính của gói cần được cập nhật.",
-      "no_ai_plan_tools": "Tôi đã dừng lại trước khi trả lời: AI thuộc gói của tôi trên máy tính đó không nằm trong phạm vi các công cụ của agentes.chat.",
+      "no_ai_plan_tools": "Tôi đã dừng lại trước khi trả lời: AI thuộc gói của tôi trên máy tính đó không nằm trong phạm vi các công cụ của Incom Agents Chat.",
       "no_ai_model_limit": "Tôi không thể trả lời lúc này: {{model}} đã đạt giới hạn riêng trong gói của tôi.",
       "no_ai_model_region": "Tôi không thể trả lời: {{model}} cần bật khu vực Toàn cầu trong OpenCode (Cài đặt  ›  Quyền riêng tư).",
       "no_ai_model_off": "Tôi không thể trả lời: OpenCode đã từ chối {{model}} với khóa của tôi. Hãy bật mô hình hoặc tài khoản trong OpenCode, hoặc thay đổi mô hình của tôi.",
@@ -20812,7 +20812,7 @@
       "no_ai_commands_off": "Tôi không thể trả lời lúc này: các lệnh đã bị tắt trên máy tính của gói dịch vụ.",
       "no_ai_account_on_hold": "Tôi chưa thể trả lời: Claude đã tạm giữ tài khoản tôi dùng để suy nghĩ.",
       "no_ai_cli_missing": "Tôi chưa thể trả lời: chương trình AI của tôi chưa được cài đặt trên máy tính.",
-      "no_ai_plan_hold": "Tôi đã lưu tin nhắn của bạn. Tôi sẽ trả lời ở đây khi không gian làm việc có gói agentes.chat và đã kết nối AI.",
+      "no_ai_plan_hold": "Tôi đã lưu tin nhắn của bạn. Tôi sẽ trả lời ở đây khi không gian làm việc có gói Incom Agents Chat và đã kết nối AI.",
       "no_ai_no_computer": "Tôi chưa thể trả lời: AI của tôi cần một máy tính và tôi hiện không có máy nào.",
       "redacted": "[đã xóa: nội dung có vẻ là thông tin đăng nhập hoặc mã khóa]",
       "action_connect_ai": "Kết nối AI",
@@ -20845,7 +20845,7 @@
       "issue_work_start": "Vui lòng thực hiện tác vụ #{{number}}.",
       "issue_taken": "Đã nhận tác vụ #{{number}}.",
       "surfaceUnlinked": "{{surface}} đã bị bỏ liên kết vì danh tính của nó thay đổi. Liên kết lại trong Cài đặt nếu đó là bạn.",
-      "surfaceShared": "{{surface}} của bạn vừa được liên kết với một tài khoản agentes.chat khác nữa. Liên kết của riêng bạn vẫn hoạt động như trước. Nếu không phải bạn, hãy hủy liên kết trong Cài đặt.",
+      "surfaceShared": "{{surface}} của bạn vừa được liên kết với một tài khoản Incom Agents Chat khác nữa. Liên kết của riêng bạn vẫn hoạt động như trước. Nếu không phải bạn, hãy hủy liên kết trong Cài đặt.",
       "surfaceRelay": "{{name}} nhờ tôi nói với bạn:",
       "surfaceVoiceDropped": "Tôi không nghe rõ đoạn ghi âm đó. Bạn gửi lại, hoặc gõ ra được không?",
       "surfacePlanHold": "Tôi đã giữ tin nhắn của bạn. Hãy chọn gói cho {{org}} và tôi sẽ trả lời ngay tại đây.",
@@ -20925,7 +20925,7 @@
     },
     "product_help": {
       "label": "Đọc trang trợ giúp",
-      "description": "Tra cứu cách agentes.chat hoạt động trong trang trợ giúp để trả lời câu hỏi về ứng dụng."
+      "description": "Tra cứu cách Incom Agents Chat hoạt động trong trang trợ giúp để trả lời câu hỏi về ứng dụng."
     },
     "notebook_write": {
       "label": "Ghi sổ tay",
@@ -21410,7 +21410,7 @@
     "machine": {
       "ready": "Sẵn sàng",
       "off": "Đang tắt",
-      "offHelp": "Người đã kết nối máy tính sẽ bật tính năng này ở đây hoặc trong ứng dụng agentes.chat trên máy đó: Cài đặt › {{device}} này › Thư mục và công cụ.",
+      "offHelp": "Người đã kết nối máy tính sẽ bật tính năng này ở đây hoặc trong ứng dụng Incom Agents Chat trên máy đó: Cài đặt › {{device}} này › Thư mục và công cụ.",
       "needsCommand": "Cần một lệnh",
       "notReady": "Chưa sẵn sàng",
       "needsChrome": "Cần Google Chrome",
@@ -21603,8 +21603,8 @@
       "goBadAddress": "Địa chỉ này không hợp lệ. Hãy thử example.com.",
       "goFailed": "Không mở được trang web. Hãy kiểm tra lại địa chỉ.",
       "chromeMissing": "{{computer}} không có Google Chrome, thứ trình duyệt cần để chạy. Cài đặt ở đó rồi thử lại.",
-      "chromeMissingAdmin": "{{computer}} không có Google Chrome, thứ trình duyệt cần để chạy. Quản trị viên của máy nên chạy lại trình cài đặt agentes.chat trên đó.",
-      "chromeMissingCloud": "{{computer}} thiếu Google Chrome, agentes.chat sẽ khắc phục. Hãy thử lại sau.",
+      "chromeMissingAdmin": "{{computer}} không có Google Chrome, thứ trình duyệt cần để chạy. Quản trị viên của máy nên chạy lại trình cài đặt Incom Agents Chat trên đó.",
+      "chromeMissingCloud": "{{computer}} thiếu Google Chrome, Incom Agents Chat sẽ khắc phục. Hãy thử lại sau.",
       "chromeOutdated": "Google Chrome trên {{computer}} cũ hơn bản mà trình duyệt này chạy lần trước. Hãy cập nhật ở đó, rồi thử lại.",
       "backTitle": "Trao lại cho {{name}}",
       "backLabel": "Ghi chú cho {{name}}",
@@ -21673,7 +21673,7 @@
     "paused": "Các tác nhân trong không gian làm việc này đang tạm dừng để xem xét.",
     "suspended": "Không gian làm việc này hiện không khả dụng.",
     "createRefused": "Bạn không thể tạo không gian làm việc ngay lúc này.",
-    "createUnpaid": "Bạn đã có một không gian làm việc đang chờ gói agentes.chat. Hãy chọn gói cho nó trước khi tạo không gian làm việc khác.",
+    "createUnpaid": "Bạn đã có một không gian làm việc đang chờ gói Incom Agents Chat. Hãy chọn gói cho nó trước khi tạo không gian làm việc khác.",
     "createUnpaidOpen": "Mở {{name}}",
     "createInactive": "Bạn đã có một không gian làm việc chưa kích hoạt nên hiện không thể tạo thêm.",
     "agentPaused": "Tác nhân này hiện đang tạm dừng.",
@@ -21694,25 +21694,25 @@
       "active": "Không gian làm việc đã hoạt động trở lại",
       "agentHold": "{{name}} đang tạm dừng",
       "billing": {
-        "payment": "Không gian làm việc cần có gói agentes.chat",
-        "unpaid": "Thanh toán gói agentes.chat không thành công",
-        "ended": "Gói agentes.chat của không gian làm việc đã kết thúc"
+        "payment": "Không gian làm việc cần có gói Incom Agents Chat",
+        "unpaid": "Thanh toán gói Incom Agents Chat không thành công",
+        "ended": "Gói Incom Agents Chat của không gian làm việc đã kết thúc"
       }
     },
     "billing": {
-      "payment": "Không gian làm việc này chưa có gói agentes.chat. Các tác nhân sẽ bắt đầu làm việc ngay khi có gói.",
-      "unpaid": "Thanh toán gói agentes.chat của không gian làm việc này không thành công nên các tác nhân đã dừng hoạt động.",
-      "ended": "Gói agentes.chat của không gian làm việc này đã kết thúc nên các tác nhân đã dừng hoạt động. Các cuộc trò chuyện và tệp vẫn còn ở đây để đọc và tải xuống.",
-      "sub": "Bạn vẫn có thể đọc và viết tại đây. Các tác nhân sẽ hoạt động lại sau khi gói agentes.chat được xử lý xong.",
+      "payment": "Không gian làm việc này chưa có gói Incom Agents Chat. Các tác nhân sẽ bắt đầu làm việc ngay khi có gói.",
+      "unpaid": "Thanh toán gói Incom Agents Chat của không gian làm việc này không thành công nên các tác nhân đã dừng hoạt động.",
+      "ended": "Gói Incom Agents Chat của không gian làm việc này đã kết thúc nên các tác nhân đã dừng hoạt động. Các cuộc trò chuyện và tệp vẫn còn ở đây để đọc và tải xuống.",
+      "sub": "Bạn vẫn có thể đọc và viết tại đây. Các tác nhân sẽ hoạt động lại sau khi gói Incom Agents Chat được xử lý xong.",
       "cta": {
-        "payment": "Xem các gói agentes.chat",
+        "payment": "Xem các gói Incom Agents Chat",
         "unpaid": "Cập nhật thanh toán",
         "ended": "Đăng ký lại"
       },
       "askAdmin": "Người quản lý không gian làm việc này có thể xử lý vấn đề này.",
-      "paid": "Đã nhận thanh toán. Gói agentes.chat sẽ bắt đầu trong giây lát.",
-      "teamReady": "Nhóm của bạn đã sẵn sàng. Cần có gói agentes.chat để bắt đầu.",
-      "invites": "Tính năng mời sẽ mở khi có gói agentes.chat."
+      "paid": "Đã nhận thanh toán. Gói Incom Agents Chat sẽ bắt đầu trong giây lát.",
+      "teamReady": "Nhóm của bạn đã sẵn sàng. Cần có gói Incom Agents Chat để bắt đầu.",
+      "invites": "Tính năng mời sẽ mở khi có gói Incom Agents Chat."
     },
     "cloud": {
       "review": "Đã tạm dừng để kiểm tra an toàn cho đến khi đội ngũ của chúng tôi xem xét. Hệ thống kiểm tra tự động đã gắn cờ hoạt động có thể vi phạm Điều khoản của chúng tôi (mục 5). Để khiếu nại, hãy gửi thư tới {{email}}.",
@@ -21763,7 +21763,7 @@
       "people": "Từ giờ mọi người chỉ có thể đọc và sẽ nhận được email thông báo",
       "peopleQuiet": "Từ giờ mọi người chỉ có thể đọc",
       "computer": "Máy tính của không gian làm việc sẽ dừng ngay và bị xóa sạch",
-      "computers": "Các máy tính đã kết nối sẽ bị ngắt kết nối. Thư mục của các agent vẫn ở trên chúng cho đến khi agentes.chat được gỡ khỏi các máy đó.",
+      "computers": "Các máy tính đã kết nối sẽ bị ngắt kết nối. Thư mục của các agent vẫn ở trên chúng cho đến khi Incom Agents Chat được gỡ khỏi các máy đó.",
       "connectors": "Các trình kết nối và hộp thư sẽ bị ngắt kết nối"
     },
     "undo": "Bất kỳ chủ sở hữu nào cũng có thể khôi phục trước {{date}} lúc {{time}}. Sau thời điểm đó, không thể hoàn tác.",
@@ -21864,7 +21864,7 @@
     "open": "Mở gói và thanh toán",
     "opening": "Đang mở…",
     "failed": "Hiện không thể mở. Hãy thử lại sau giây lát.",
-    "adminsOnly": "Chỉ chủ sở hữu và quản trị viên của không gian làm việc mới quản lý được gói agentes.chat.",
+    "adminsOnly": "Chỉ chủ sở hữu và quản trị viên của không gian làm việc mới quản lý được gói Incom Agents Chat.",
     "seeOptions": "Xem tùy chọn",
     "plan": "Gói dịch vụ",
     "planMonth": "{{plan}}, theo tháng",
@@ -21885,8 +21885,8 @@
   "limits": {
     "members": {
       "full": "Không gian làm việc này đã có {{members}} trên {{limit}} người.",
-      "fullOne": "Gói agentes.chat của không gian làm việc này chỉ dành cho 1 người.",
-      "fullAdmin": "Để thêm người, hãy xem các tùy chọn của gói agentes.chat.",
+      "fullOne": "Gói Incom Agents Chat của không gian làm việc này chỉ dành cho 1 người.",
+      "fullAdmin": "Để thêm người, hãy xem các tùy chọn của gói Incom Agents Chat.",
       "fullMember": "Hãy nhờ người quản lý không gian làm việc tạo thêm chỗ.",
       "fullAddSeat": "Tất cả suất trả phí đều đã kín. Hãy thêm suất trong mục Gói và thanh toán.",
       "fullTop": "Gói này không thể thêm người nữa. Hãy đổi gói trong mục Gói và thanh toán.",
@@ -21902,7 +21902,7 @@
       "meter": "Bạn đã dùng {{used}} trên {{limit}}.",
       "near": "Bạn đã dùng {{used}} trên {{limit}}. Việc tải lên sẽ tạm dừng khi đạt giới hạn và không có gì bị xóa.",
       "full": "Việc tải lên đã tạm dừng ở mức {{limit}}. Không có gì bị xóa.",
-      "fullAdmin": "Hãy đổi gói agentes.chat, xóa các tệp không còn dùng nữa hoặc kết nối bucket riêng của bạn.",
+      "fullAdmin": "Hãy đổi gói Incom Agents Chat, xóa các tệp không còn dùng nữa hoặc kết nối bucket riêng của bạn.",
       "dailyFull": "Dung lượng tải lên hôm nay đã đạt {{limit}}. Bạn có thể tải lên lại sau vài giờ.",
       "connectBucket": "Kết nối bucket"
     }
@@ -22261,7 +22261,7 @@
       "screensOff": "Màn hình đang tắt trên {{computer}}. Hãy bật tại đây:",
       "screensOffOne": "Màn hình đang tắt trên {{computer}}.",
       "screensMissing": "{{computer}} chưa thể hiển thị màn hình. Trên máy:",
-      "outdated": "Cập nhật agentes trên {{computer}} để xem màn hình của {{name}}.",
+      "outdated": "Cập nhật Incom Agents Chat trên {{computer}} để xem màn hình của {{name}}.",
       "noScreen": "{{name}} không có màn hình để hiển thị tại đây",
       "noScreenHelp": "Cho phép màn hình hoặc trình duyệt trong mục Công cụ và quyền truy cập.",
       "noComputer": "Chọn một máy tính cho {{name}}.",
@@ -22415,7 +22415,7 @@
       "browser": "Trình duyệt",
       "screen": "Màn hình máy tính",
       "terminal": "Thiết bị đầu cuối",
-      "agentes": "agentes",
+      "agentes": "Incom Agents Chat",
       "thinking": "Đang suy nghĩ",
       "inside": "{{program}} · {{detail}}"
     },
@@ -23199,7 +23199,7 @@
     },
     "action": {
       "signIn": "Đăng nhập",
-      "open": "Mở agentes.chat",
+      "open": "Mở Incom Agents Chat",
       "latest": "Mở phiên bản mới nhất",
       "file": "Mở tệp",
       "retry": "Thử lại"
@@ -23645,7 +23645,7 @@
     "beta": {
       "word": "BETA",
       "title": "Bạn đã đến sớm. Rất vui được đón bạn.",
-      "text": "agentes.chat đang ở bản beta: bạn đã có thể làm việc thực tế ngay, và chúng tôi vẫn đang tiếp tục hoàn thiện.",
+      "text": "Incom Agents Chat đang ở bản beta: bạn đã có thể làm việc thực tế ngay, và chúng tôi vẫn đang tiếp tục hoàn thiện.",
       "weekly": {
         "title": "Cải thiện mỗi tuần",
         "text": "Tính năng mới và bản sửa lỗi được cập nhật liên tục."
@@ -23669,7 +23669,7 @@
     "mark": "Thử nghiệm",
     "open": "Gửi phản hồi",
     "ask": "Điều gì còn thiếu, bị hỏng hoặc gây trở ngại cho bạn?",
-    "goesCloud": "Những gì bạn viết được gửi qua email tới nhóm agentes.chat, những người có thể dùng một trợ lý AI để xem xét.",
+    "goesCloud": "Những gì bạn viết được gửi qua email tới nhóm Incom Agents Chat, những người có thể dùng một trợ lý AI để xem xét.",
     "goesServer": "Nội dung bạn viết sẽ được gửi qua email tới người quản trị máy chủ này.",
     "placeholder": "Viết theo cách của bạn",
     "report": "Báo cáo sự cố tại đây",
@@ -23695,14 +23695,14 @@
     "offer": {
       "group": "Báo cáo về ứng dụng",
       "ready": "<b>Báo cáo đã sẵn sàng</b>: {{summary}}",
-      "goesCloud": "Được gửi dưới tên của bạn tới đội ngũ agentes.chat",
+      "goesCloud": "Được gửi dưới tên của bạn tới đội ngũ Incom Agents Chat",
       "goesServer": "Được gửi dưới tên của bạn tới người quản trị máy chủ này",
       "see": "Xem báo cáo",
       "hide": "Đóng báo cáo",
       "send": "Gửi",
       "notNow": "Để sau",
       "answer": "Câu trả lời sẽ được gửi đến email của bạn.",
-      "sentCloud": "<b>Báo cáo đã gửi</b> tới đội ngũ agentes.chat",
+      "sentCloud": "<b>Báo cáo đã gửi</b> tới đội ngũ Incom Agents Chat",
       "sentServer": "<b>Báo cáo đã gửi</b> tới người quản trị máy chủ này",
       "sentAuto": "<b>Báo cáo đã tự động gửi</b>: {{summary}}",
       "view": "Xem",
@@ -23713,8 +23713,8 @@
   },
   "problemReport": {
     "button": "Gửi báo cáo",
-    "title": "Gửi báo cáo tới agentes.chat",
-    "lead": "Nhóm agentes.chat nhận được: phiên bản, những cài đặt nào đã được đặt (không bao giờ là giá trị của chúng), cái gì đã lỗi, và những dòng cuối của nhật ký. Không có tin nhắn, trang, tên hay khóa.",
+    "title": "Gửi báo cáo tới Incom Agents Chat",
+    "lead": "Nhóm Incom Agents Chat nhận được: phiên bản, những cài đặt nào đã được đặt (không bao giờ là giá trị của chúng), cái gì đã lỗi, và những dòng cuối của nhật ký. Không có tin nhắn, trang, tên hay khóa.",
     "noteLabel": "Chuyện gì đã xảy ra? (tùy chọn)",
     "notePlaceholder": "Bạn đang làm gì khi nó dừng",
     "emailLabel": "Email để nhận trả lời (tùy chọn)",
@@ -23732,16 +23732,16 @@
     "copyCode": "Sao chép mã",
     "done": "Xong",
     "noLogComputer": "{{computer}} không phản hồi, nên nhật ký của nó không được đưa vào.",
-    "oldRunner": "Ứng dụng agentes.chat trên {{computer}} quá cũ để đưa nhật ký của nó vào. Cập nhật nó ở đó để đưa vào.",
+    "oldRunner": "Ứng dụng Incom Agents Chat trên {{computer}} quá cũ để đưa nhật ký của nó vào. Cập nhật nó ở đó để đưa vào.",
     "noServerLines": "Các dòng nhật ký của máy chủ chỉ được đưa vào khi chủ cài đặt gửi báo cáo.",
     "off": "Việc gửi đang tắt trên máy chủ này (`PROBLEM_REPORT_URL=off`). Sao chép báo cáo để chia sẻ.",
     "errorRate": "Quá nhiều báo cáo trong thời gian ngắn. Thử lại sau {{minutes}} phút, hoặc sao chép báo cáo.",
-    "errorUnreachable": "agentes.chat không phản hồi. Thử lại, hoặc sao chép báo cáo.",
-    "errorRefused": "agentes.chat không nhận báo cáo này (có thể từ phiên bản cũ hơn). Hãy sao chép báo cáo thay vào đó.",
+    "errorUnreachable": "Incom Agents Chat không phản hồi. Thử lại, hoặc sao chép báo cáo.",
+    "errorRefused": "Incom Agents Chat không nhận báo cáo này (có thể từ phiên bản cũ hơn). Hãy sao chép báo cáo thay vào đó.",
     "errorPreview": "Không thu thập được chi tiết: {{reason}}",
     "emailInvalid": "Email đó có vẻ không đúng. Sửa nó hoặc để trống.",
     "settingsTitle": "Có gì đó không hoạt động?",
-    "settingsText": "Gửi chi tiết kỹ thuật cho nhóm agentes.chat."
+    "settingsText": "Gửi chi tiết kỹ thuật cho nhóm Incom Agents Chat."
   },
   "live": {
     "type": {
@@ -25306,7 +25306,7 @@
       "needs": "Một tài khoản nhà phát triển X có ứng dụng được tạo tại đó. Bạn dán khóa của ứng dụng và đăng nhập vào tài khoản X mà agent sẽ dùng.",
       "notice": {
         "title": "Dùng tín dụng của tài khoản X của bạn",
-        "text": "X tính phí mọi lượt đọc và mọi bài đăng vào tài khoản nhà phát triển của bạn, tách khỏi agentes.chat.",
+        "text": "X tính phí mọi lượt đọc và mọi bài đăng vào tài khoản nhà phát triển của bạn, tách khỏi Incom Agents Chat.",
         "other": "Xem trình kết nối X, có bao gồm mức sử dụng"
       },
       "done": "{{name}} dùng X dưới tên {{account}}, bằng tín dụng của ứng dụng bạn. Đăng bài, trả lời và gửi DM sẽ hỏi bạn."

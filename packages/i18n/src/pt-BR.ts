@@ -8,9 +8,9 @@ import type { LocaleStrings } from "./plurals";
  */
 export const ptBR = {
   app: {
-    name: "agentes",
+    name: "Incom Agents Chat",
     /** The browser tab's title on every screen that doesn't set its own. */
-    tabTitle: "agentes.chat · Seu time e seus agentes, na mesma conversa",
+    tabTitle: "Incom Agents Chat · Seu time e seus agentes, na mesma conversa",
   },
   common: {
     close: "Fechar",
@@ -46,7 +46,7 @@ export const ptBR = {
     /** A server error (a 5xx of its own): nothing the person did, and nothing they can fix. */
     ourSide: "Algo deu errado do nosso lado. Tente de novo daqui a pouco.",
     signedOut: "Sua sessão terminou. Entre de novo para continuar.",
-    newVersion: "Tem uma versão nova do agentes.chat.",
+    newVersion: "Tem uma versão nova do Incom Agents Chat.",
     reload: "Recarregar",
     copy: "Copiar",
     copied: "Copiado",
@@ -81,7 +81,7 @@ export const ptBR = {
     tooMany: "Muitas tentativas. Tente de novo mais tarde.",
     /** A request with no answer at all (`errorText`): the browser offline, or the server out of reach. */
     offline: "Você está sem internet. Confira a conexão e tente de novo.",
-    unreachable: "Sem conexão com o agentes.chat agora. Tente de novo em instantes.",
+    unreachable: "Sem conexão com o Incom Agents Chat agora. Tente de novo em instantes.",
   },
   reconnect: {
     device: "Reconectando… Sem internet neste aparelho.",
@@ -557,7 +557,7 @@ export const ptBR = {
     recommended: "Recomendado",
     free: "Grátis · código aberto",
     cloud: {
-      name: "agentes.chat Cloud",
+      name: "Incom Agents Chat Cloud",
       short: "Sempre ligado, sem nada para instalar.",
       on: "Computador dos agentes sempre ligado",
       care: "Atualizações e backups por nossa conta",
@@ -576,8 +576,8 @@ export const ptBR = {
       continue: "Continuar no meu servidor",
       address: "Endereço do servidor",
       connect: "Conectar",
-      invalid: "Isso não é um endereço. Escreva como no navegador, por exemplo agentes.example.com.",
-      unreachable: "Não achamos o agentes.chat em {{host}}. Confira o endereço e se o servidor está ligado.",
+      invalid: "Isso não é um endereço. Escreva como no navegador, por exemplo chat.incom.vn.",
+      unreachable: "Não achamos o Incom Agents Chat em {{host}}. Confira o endereço e se o servidor está ligado.",
       none: "Ainda não tem um?",
       noneLink: "Veja como ter o seu, grátis",
     },
@@ -601,7 +601,7 @@ export const ptBR = {
     },
     whyPaid: "Por que pago?",
     whyPaidText:
-      "O Cloud inclui o computador dos agentes sempre ligado e quem mantém o servidor. Um computador seu conectado a um workspace do Cloud não substitui o plano. Rodar o agentes.chat no seu próprio servidor ou computador é grátis.",
+      "O Cloud inclui o computador dos agentes sempre ligado e quem mantém o servidor. Um computador seu conectado a um workspace do Cloud não substitui o plano. Rodar o Incom Agents Chat no seu próprio servidor ou computador é grátis.",
   },
   auth: {
     email: "E-mail",
@@ -665,7 +665,7 @@ export const ptBR = {
     termsMiddle: " e a ",
     privacy: "Política de privacidade",
     termsAfter: ".",
-    poweredBy: "Feito com agentes.chat",
+    poweredBy: "Feito com Incom Agents Chat",
     signOut: "Sair",
     earlyAccess: {
       otherEmail: "Este convite é para outro endereço. Cadastre-se com o endereço que recebeu o convite.",
@@ -714,7 +714,7 @@ export const ptBR = {
       openMail: "Abrir o {{app}}",
       ownerWaits: "Este servidor espera o seu dono.",
       ownerWaitsLead: "Abra o link de dono deste servidor (termina em /owner#claim=…), neste computador ou no celular.",
-      noPassword: "Esta conta entra pelo app do agentes.chat.",
+      noPassword: "Esta conta entra pelo app do Incom Agents Chat.",
       noPasswordLead:
         "No computador onde este servidor roda, abra o app e escolha Adicionar uma senha em Configurações\u00a0›\u00a0Sua conta.",
       /** An account with no password (made from an outside chat or by a provider), on a server that sends email. */
@@ -731,7 +731,7 @@ export const ptBR = {
       backToSignIn: "Voltar para entrar",
       /** Under the sign-in opened by "Add account": back to the account still signed in. */
       backToAccount: "Voltar para {{name}}",
-      toAuthorizeApp: "Para conectar um app ao agentes.chat.",
+      toAuthorizeApp: "Para conectar um app ao Incom Agents Chat.",
     },
     desktop: {
       browser: "Continue no navegador",
@@ -746,11 +746,11 @@ export const ptBR = {
       otherServer: "Usar outro servidor",
       opening: "Abrindo {{provider}}…",
       confirm: "É o seu app?",
-      confirmLead: "Este código tem que ser o mesmo que aparece no app agentes.chat no seu computador.",
+      confirmLead: "Este código tem que ser o mesmo que aparece no app Incom Agents Chat no seu computador.",
       confirmYes: "Sim, entrar no app",
       confirmNo: "Não fui eu",
       done: "Tudo certo.",
-      doneLead: "Você entrou no app agentes. Pode fechar esta aba.",
+      doneLead: "Você entrou no app Incom Agents Chat. Pode fechar esta aba.",
       back: "Voltando para o app.",
       openApp: "Abrir o app",
       expired: "Esse pedido expirou.",
@@ -778,22 +778,22 @@ export const ptBR = {
     },
     desktopOwner: {
       continue: "Continuar neste {{device}}",
-      text: "Você instalou o agentes.chat neste {{device}}: não precisa de senha.",
+      text: "Você instalou o Incom Agents Chat neste {{device}}: não precisa de senha.",
       gone: "O dono deste servidor apagou a conta, então Continuar neste {{device}} não consegue entrar com ninguém. Entre com o seu próprio e-mail.",
-      none: "Não sobrou nenhuma conta no agentes.chat deste {{device}}. Crie o novo dono na janela que abriu.",
+      none: "Não sobrou nenhuma conta no Incom Agents Chat deste {{device}}. Crie o novo dono na janela que abriu.",
     },
     /** The line over the sign-in in the desktop app: which server it signs in to (ADR 0158). */
     server: {
       into: "Entrando em <b>{{server}}</b>",
-      intoHere: "Entrando no agentes.chat <b>deste {{device}}</b>",
-      intoCloud: "Entrando no <b>agentes.chat Cloud</b>",
+      intoHere: "Entrando no Incom Agents Chat <b>deste {{device}}</b>",
+      intoCloud: "Entrando no <b>Incom Agents Chat Cloud</b>",
       /** Trocar's name for screen readers: the e-mail's Trocar sits on the same screen. */
       change: "Trocar de servidor",
     },
     /** "Forgot password" on a server that sends no email (ADR 0158). */
     forgotHere: {
       ownerTitle: "Aqui você não precisa de senha.",
-      ownerLead: "Você instalou o agentes.chat neste {{device}}. Entre por aqui e crie uma senha nova em seguida.",
+      ownerLead: "Você instalou o Incom Agents Chat neste {{device}}. Entre por aqui e crie uma senha nova em seguida.",
       notOwner: "Não é a conta de quem instalou? Peça a um dono do seu workspace um link de senha nova.",
       title: "Este servidor não manda e-mail.",
       lead: "Peça a um dono do seu workspace um link de senha nova. Ele gera em Membros, e o link vale por 1 hora.",
@@ -1028,7 +1028,7 @@ export const ptBR = {
       },
       plan: {
         title: "Ligue o time",
-        generic: "Um plano do agentes.chat",
+        generic: "Um plano do Incom Agents Chat",
         all: "Ver todos os planos",
         skipTitle: "Continuar sem um plano?",
         skipText:
@@ -1075,9 +1075,9 @@ export const ptBR = {
     },
     yourCompany: "sua empresa",
     purpose: {
-      title: "Para que você vai usar o agentes.chat?",
+      title: "Para que você vai usar o Incom Agents Chat?",
       lead: "Você pode trocar o modo do workspace a qualquer hora nas Configurações, sem perder nada.",
-      pick: "Escolha como você quer ver o agentes.chat.",
+      pick: "Escolha como você quer ver o Incom Agents Chat.",
       switchTitle: "Troque quando quiser.",
       switchText: "O modo do workspace muda nas Configurações, e nada se perde.",
       personal: "Para mim",
@@ -1155,7 +1155,7 @@ export const ptBR = {
         howTo: "Como conectar, app por app",
         paste: "Cole este pedido no app:",
         prompt:
-          "Use o servidor MCP do agentes.chat que você acabou de conectar ({{url}}) para trazer o que você tem para o agentes.chat. Primeiro chame import_summary para ver o que já existe lá e não duplicar nada. Depois, para cada agente, instrução, skill e rotina que você tem, crie o equivalente com create_agent, create_skill e create_routine, e guarde o que cada agente deve lembrar com add_memory.",
+          "Use o servidor MCP do Incom Agents Chat que você acabou de conectar ({{url}}) para trazer o que você tem para o Incom Agents Chat. Primeiro chame import_summary para ver o que já existe lá e não duplicar nada. Depois, para cada agente, instrução, skill e rotina que você tem, crie o equivalente com create_agent, create_skill e create_routine, e guarde o que cada agente deve lembrar com add_memory.",
         promptLabel: "Pedido para o seu app de IA",
         copy: "Copiar o pedido",
         copied: "Agora é só colar no seu app de IA.",
@@ -1683,16 +1683,16 @@ export const ptBR = {
     keyStep: {
       title: "Qual IA eles vão usar?",
       lead: "Entre com o seu plano de IA: sem\u00a0chave\u00a0de\u00a0API.",
-      paid: "Seu plano do agentes.chat está ativo. O computador deles está a caminho.",
+      paid: "Seu plano do Incom Agents Chat está ativo. O computador deles está a caminho.",
       /** Back from paying, for a minute at most, until the billing service lifts the workspace's hold (ADR 0079). */
-      confirming: "Confirmando o pagamento do plano do agentes.chat deste workspace.",
+      confirming: "Confirmando o pagamento do plano do Incom Agents Chat deste workspace.",
       leadNoComputer:
         "Os agentes pensam com uma chave\u00a0de\u00a0API, ou com o seu plano de IA num computador que você conectar.",
     },
     /** Jev's step, for a self-hosted server's owner with no key (ADR 0073 §10). */
     jev: {
       title: "Ajude os agentes a trabalhar em equipe",
-      lead: "O agentes.chat funciona melhor com o Jev, um modelo rápido da TypeSafe que toma as pequenas decisões do time.",
+      lead: "O Incom Agents Chat funciona melhor com o Jev, um modelo rápido da TypeSafe que toma as pequenas decisões do time.",
       without: "Sem ele os agentes continuam trabalhando, e você chama cada um com @.",
       viaOpenRouter: "Prefiro o OpenRouter",
       viaTypesafe: "Prefiro a TypeSafe",
@@ -1703,7 +1703,7 @@ export const ptBR = {
       label: "Limite mensal por agente, em dólares",
       perMonth: "/mês",
       noteKey:
-        "Vale só para o uso da API, cobrado pelo provedor da chave, não pelo agentes.chat. Quando um agente chega no limite, ele para e te avisa. Planos não contam aqui.",
+        "Vale só para o uso da API, cobrado pelo provedor da chave, não pelo Incom Agents Chat. Quando um agente chega no limite, ele para e te avisa. Planos não contam aqui.",
       notePlatform: "Vale só para o uso da API. Quando um agente chega no limite, ele para e te avisa.",
     },
     keySite: "Crie a chave em {{site}}.",
@@ -1762,7 +1762,7 @@ export const ptBR = {
     },
     team: {
       title: "Quem mais trabalha com você?",
-      payment: "Você convida a equipe depois de escolher o plano do agentes.chat.",
+      payment: "Você convida a equipe depois de escolher o plano do Incom Agents Chat.",
       lead: "Convide por e-mail ou compartilhe o link.",
       leadLink: "Compartilhe o link de convite com eles.",
       emails: "E-mails",
@@ -1816,11 +1816,11 @@ export const ptBR = {
     ask: {
       title: "Peça o seu primeiro agente",
       titleMember: "Peça o seu agente",
-      lead: "A sua IA já conhece o seu trabalho. Com o agentes.chat conectado, ela acha as tarefas que você mais repete e propõe um agente para cada uma. Você escolhe por onde começar.",
+      lead: "A sua IA já conhece o seu trabalho. Com o Incom Agents Chat conectado, ela acha as tarefas que você mais repete e propõe um agente para cada uma. Você escolhe por onde começar.",
       leadPersonal:
-        "A sua IA já conhece a sua rotina. Com o agentes.chat conectado, ela acha as tarefas que você mais repete, no trabalho ou fora dele, e propõe um agente para cada uma. Você escolhe por onde começar.",
+        "A sua IA já conhece a sua rotina. Com o Incom Agents Chat conectado, ela acha as tarefas que você mais repete, no trabalho ou fora dele, e propõe um agente para cada uma. Você escolhe por onde começar.",
       apps: "O seu assistente",
-      connect: "Conecte o agentes.chat",
+      connect: "Conecte o Incom Agents Chat",
       connected: "Conectado",
       paste: "Cole este pedido numa conversa nova",
       pasteJson: "Cole este pedido numa conversa nova com o {{app}}",
@@ -1839,30 +1839,30 @@ export const ptBR = {
       /** `propose_first_agents` is the tool's name and stays as is. The JSON example keeps its keys in English. */
       prompt: {
         team: {
-          open: "Quero começar a usar o agentes.chat, que acabei de conectar aqui, com um agente de IA que tire do meu dia um trabalho que se repete.",
+          open: "Quero começar a usar o Incom Agents Chat, que acabei de conectar aqui, com um agente de IA que tire do meu dia um trabalho que se repete.",
           know: "1. Antes de me perguntar qualquer coisa, use o que você já sabe sobre mim: as nossas conversas anteriores, a sua memória e os arquivos e apps a que você tem acesso. Entenda o que a {{org}} faz, para quem, quais apps a gente usa e quais tarefas eu repito toda semana.",
-          send: "4. Mande as 3 opções pela ferramenta propose_first_agents do agentes.chat, junto com um resumo de duas ou três frases do que a {{org}} faz. Não crie nada: eu escolho por onde começar.",
+          send: "4. Mande as 3 opções pela ferramenta propose_first_agents do Incom Agents Chat, junto com um resumo de duas ou três frases do que a {{org}} faz. Não crie nada: eu escolho por onde começar.",
         },
         member: {
-          open: "Acabei de entrar no workspace da {{org}} no agentes.chat, que conectei aqui, e quero começar com um agente de IA que tire do meu dia um trabalho que se repete no meu papel no time.",
+          open: "Acabei de entrar no workspace da {{org}} no Incom Agents Chat, que conectei aqui, e quero começar com um agente de IA que tire do meu dia um trabalho que se repete no meu papel no time.",
           know: "1. Antes de me perguntar qualquer coisa, use o que você já sabe sobre mim: as nossas conversas anteriores, a sua memória e os arquivos e apps a que você tem acesso. Entenda qual é o meu papel na {{org}}, com quem eu trabalho, quais apps uso e quais tarefas eu repito toda semana.",
-          send: "4. Mande as 3 opções pela ferramenta propose_first_agents do agentes.chat, junto com um resumo de duas ou três frases do que eu faço na {{org}}. Não crie nada: eu escolho por onde começar.",
+          send: "4. Mande as 3 opções pela ferramenta propose_first_agents do Incom Agents Chat, junto com um resumo de duas ou três frases do que eu faço na {{org}}. Não crie nada: eu escolho por onde começar.",
         },
         personal: {
-          open: "Quero começar a usar o agentes.chat, que acabei de conectar aqui, com um agente de IA que tire do meu dia um trabalho que se repete, no trabalho ou fora dele.",
+          open: "Quero começar a usar o Incom Agents Chat, que acabei de conectar aqui, com um agente de IA que tire do meu dia um trabalho que se repete, no trabalho ou fora dele.",
           know: "1. Antes de me perguntar qualquer coisa, use o que você já sabe sobre mim: as nossas conversas anteriores, a sua memória e os arquivos e apps a que você tem acesso. Entenda o que eu faço, como é a minha semana, quais apps uso e quais tarefas eu repito.",
-          send: "4. Mande as 3 opções pela ferramenta propose_first_agents do agentes.chat, junto com um resumo de duas ou três frases sobre mim. Não crie nada: eu escolho por onde começar.",
+          send: "4. Mande as 3 opções pela ferramenta propose_first_agents do Incom Agents Chat, junto com um resumo de duas ou três frases sobre mim. Não crie nada: eu escolho por onde começar.",
         },
         interview:
           "2. Se faltar algo importante, me entreviste: uma pergunta por vez, no máximo 3, começando pela que mais muda a recomendação. Se eu não souber responder, siga com a melhor suposição e diga qual foi.",
         design:
           "3. Escolha as 3 tarefas repetitivas que mais tomam o meu tempo. Para cada uma, desenhe um agente como uma vaga de emprego: um nome curto, o cargo, 3 responsabilidades (o que ele faz sozinho, quando roda e quando me chama), os apps de que precisa, a rotina com dia e hora e o que ele já pode entregar no primeiro dia. Ordene da tarefa que mais toma o meu tempo para a que menos toma e diga em uma frase, com o que você viu, por que escolheu cada uma.",
         json: {
-          team: "Quero começar a usar o agentes.chat com um agente de IA que tire do meu dia um trabalho que se repete.",
+          team: "Quero começar a usar o Incom Agents Chat com um agente de IA que tire do meu dia um trabalho que se repete.",
           member:
-            "Acabei de entrar no workspace da {{org}} no agentes.chat e quero começar com um agente de IA que tire do meu dia um trabalho que se repete no meu papel no time.",
+            "Acabei de entrar no workspace da {{org}} no Incom Agents Chat e quero começar com um agente de IA que tire do meu dia um trabalho que se repete no meu papel no time.",
           personal:
-            "Quero começar a usar o agentes.chat com um agente de IA que tire do meu dia um trabalho que se repete, no trabalho ou fora dele.",
+            "Quero começar a usar o Incom Agents Chat com um agente de IA que tire do meu dia um trabalho que se repete, no trabalho ou fora dele.",
           cron: "Dê também o dia e a hora de cada rotina como um cron de 5 campos, no meu fuso horário.",
           send: "4. Responda só com um JSON neste formato, sem texto antes ou depois:",
           example:
@@ -2225,7 +2225,7 @@ export const ptBR = {
     reload: "Recarregar",
     search: "Buscar ou perguntar",
     look: "Clique direito",
-    lookOurs: "agentes.chat",
+    lookOurs: "Incom Agents Chat",
     lookSystem: "Do sistema",
     markRead: "Marcar como lida",
     muteChannel: "Silenciar canal",
@@ -2251,8 +2251,8 @@ export const ptBR = {
     copied: "Copiado. Cole no terminal.",
     mac: {
       why: "<b>O app está em beta.</b> Por isso, na primeira vez, o Mac pede uma confirmação:",
-      drag: "Arraste o agentes.chat para Aplicativos.",
-      dragLong: "Abra o arquivo baixado e arraste o agentes.chat para Aplicativos.",
+      drag: "Arraste o Incom Agents Chat para Aplicativos.",
+      dragLong: "Abra o arquivo baixado e arraste o Incom Agents Chat para Aplicativos.",
       blocked: "Abra o app e clique em Concluído.",
       blockedSub: "Não clique em Mover para o Lixo.",
       settings: "Em Ajustes\u00a0›\u00a0Privacidade e Segurança, clique em Abrir Mesmo Assim.",
@@ -2281,18 +2281,18 @@ export const ptBR = {
       why: "Para Ubuntu, Debian e derivados (x64). O Linux não pede confirmação extra:",
       apt: "Instale o .deb com dois cliques, ou pelo terminal.",
       aptLong: "Clique duas vezes no arquivo baixado e em Instalar, ou cole no terminal:",
-      open: "Abra o agentes.chat nos aplicativos.",
+      open: "Abra o Incom Agents Chat nos aplicativos.",
       otherTitle: "Usa Arch, Fedora ou outro sistema que não aceita .deb?",
       otherText:
         "Baixe o AppImage: ele roda em qualquer distribuição e se atualiza sozinho. Depois cole isto no terminal, na pasta onde você salvou:",
       appImage: "Baixar o AppImage",
     },
     page: {
-      docTitle: "Baixar o app · agentes.chat",
-      title: "Baixe o app do agentes.chat",
+      docTitle: "Baixar o app · Incom Agents Chat",
+      title: "Baixe o app do Incom Agents Chat",
       beta: "Beta",
       text: "O seu workspace numa janela própria, com os avisos do sistema. Com um clique, os agentes trabalham neste computador, em pastas só deles.",
-      open: "Abrir o agentes.chat",
+      open: "Abrir o Incom Agents Chat",
       version: "Versão {{version}}",
       versionSize: "Versão {{version}} · {{size}}",
       soon: "Ainda não há versão para {{system}}.",
@@ -2303,7 +2303,7 @@ export const ptBR = {
       system: "Sistema",
       whyTitle: "Por que o sistema pede uma confirmação?",
       whyText:
-        "O agentes.chat está em beta: a versão para Mac ainda não é notarizada pela Apple, e o instalador do Windows ainda não tem o certificado da Microsoft. Sem esses selos, o sistema pergunta uma vez antes de abrir um app baixado da internet. Depois disso, ele abre direto e se atualiza sozinho. Antes de sair do beta, esse passo deixa de existir.",
+        "O Incom Agents Chat está em beta: a versão para Mac ainda não é notarizada pela Apple, e o instalador do Windows ainda não tem o certificado da Microsoft. Sem esses selos, o sistema pergunta uma vez antes de abrir um app baixado da internet. Depois disso, ele abre direto e se atualiza sozinho. Antes de sair do beta, esse passo deixa de existir.",
       openSource: "Código aberto",
       onlyHere: "Publicado só aqui e nas releases do projeto",
       signedUpdates: "Atualizações assinadas",
@@ -2355,7 +2355,7 @@ export const ptBR = {
       runAnyway: "Executar assim mesmo",
       activities: "Atividades",
       readingLists: "Lendo listas de pacotes... Pronto",
-      settingUp: "Configurando agentes-chat ({{version}}) ...",
+      settingUp: "Configurando Incom Agents Chat ({{version}}) ...",
     },
   },
   /** The icon a person picks for the app on this device (ADR 0179): Settings › Account › This device, and the phone's You. */
@@ -2607,7 +2607,7 @@ export const ptBR = {
     addAccountHint: "O login de outra pessoa em {{host}}, junto com o seu",
     yourServer: "Seu servidor",
     /** A server's line in "Your workspaces" in the desktop app: the one on this computer, and its state (ADR 0158). */
-    serverHere: "O agentes.chat neste {{device}}",
+    serverHere: "O Incom Agents Chat neste {{device}}",
     serverStopped: "parado",
     serverOffline: "fora do ar desde {{time}}",
     serverSignedOut: "sem login",
@@ -2808,7 +2808,7 @@ export const ptBR = {
     emptyTitle: "Tudo em dia",
     emptyText: "Mensagens novas e o que espera por você aparecem aqui.",
   },
-  /** Configurações › Apps do agentes.chat (`AppsDownload.tsx`): the desktop app for this computer and the phone apps. */
+  /** Configurações › Apps do Incom Agents Chat (`AppsDownload.tsx`): the desktop app for this computer and the phone apps. */
   appsDownload: {
     computer: "Computador",
     computerText: "O workspace numa janela própria, com os avisos do sistema.",
@@ -2816,7 +2816,7 @@ export const ptBR = {
     howTo: "Como instalar",
     phone: "Celular",
     phoneText: "Os avisos no bolso, para responder de qualquer lugar.",
-    /** The iPhone app's public beta, only on agentes.chat's own servers. */
+    /** The iPhone app's public beta, only on Incom Agents Chat's own servers. */
     testFlight: "TestFlight",
     googlePlay: "Google Play",
   },
@@ -2827,9 +2827,9 @@ export const ptBR = {
     inMenu_other: "{{count}} novos no menu",
   },
   openOnPhone: {
-    qr: "QR code para entrar no app agentes",
+    qr: "QR code para entrar no app Incom Agents Chat",
     making: "Gerando o código…",
-    stepApp: "Instale o app agentes no celular.",
+    stepApp: "Instale o app Incom Agents Chat no celular.",
     stepTailscale: "Instale o Tailscale no celular e entre com a mesma conta do Tailscale deste servidor.",
     appStore: "App Store",
     googlePlay: "Google Play",
@@ -2841,7 +2841,7 @@ export const ptBR = {
     tooMany_other: "Muitos códigos de entrada na última hora. Dá para gerar outro em {{count}} minutos.",
     localOnly: "Este servidor só abre no computador onde ele roda, então o celular não chega a ele.",
     localOnlyHow:
-      "No app do agentes.chat desse computador, ligue Acessar pelo celular e pela equipe em Configurações › Servidor neste {{device}}. Depois volte aqui.",
+      "No app do Incom Agents Chat desse computador, ligue Acessar pelo celular e pela equipe em Configurações › Servidor neste {{device}}. Depois volte aqui.",
     localOnlyHere: "Ligue Acessar pelo celular e pela equipe. Depois volte aqui.",
     title: "Abrir em outro dispositivo",
     rowHint: "Entre no celular ou em outro computador",
@@ -2949,7 +2949,7 @@ export const ptBR = {
     link: {
       /** A recorded consent: keep the meaning, and "parar" as the word the service recognises. */
       consent:
-        "{{assistant}} do agentes.chat pode mandar mensagens no {{surface}} sobre seus workspaces, e ligar só quando for urgente e você permitir. Escreva parar para desativar.",
+        "{{assistant}} do Incom Agents Chat pode mandar mensagens no {{surface}} sobre seus workspaces, e ligar só quando for urgente e você permitir. Escreva parar para desativar.",
       title: "Fale com {{assistant}} no {{surface}}",
       qr: "QR code que abre o {{surface}} com o seu código digitado",
       making: "Gerando seu código",
@@ -3618,9 +3618,9 @@ export const ptBR = {
       lead: "Crio os agentes, conecto os apps e convido as pessoas. Nada muda sem você pedir, e eu faço só o que você pode fazer.",
       leadPersonal: "Crio os seus agentes e conecto os seus apps. Nada muda sem você pedir.",
       heldLead:
-        "Escolha o que a sua empresa faz e o time aparece aqui. Os agentes começam a trabalhar quando o workspace tiver um plano do agentes.chat.",
+        "Escolha o que a sua empresa faz e o time aparece aqui. Os agentes começam a trabalhar quando o workspace tiver um plano do Incom Agents Chat.",
       heldLeadPersonal:
-        "Escolha com o que você quer ajuda e os seus agentes aparecem aqui. Eles começam a trabalhar quando você tiver um plano do agentes.chat.",
+        "Escolha com o que você quer ajuda e os seus agentes aparecem aqui. Eles começam a trabalhar quando você tiver um plano do Incom Agents Chat.",
       connect: {
         title: "Conectar uma IA para o time",
         titlePersonal: "Conectar uma IA para os seus agentes",
@@ -4383,7 +4383,7 @@ export const ptBR = {
       runner_outdated:
         "{{name}} não consegue responder agora: o programa no computador do plano precisa ser atualizado.",
       plan_tools:
-        "{{name}} parou antes de responder: a IA do plano naquele computador não ficou só nas ferramentas do agentes.chat.",
+        "{{name}} parou antes de responder: a IA do plano naquele computador não ficou só nas ferramentas do Incom Agents Chat.",
       /** `model`: the model whose own limit it is (not the plan's); the plan's other models still work. */
       model_limit:
         "{{name}} não consegue responder agora: o {{model}} chegou ao limite dele no plano. Os outros modelos do plano continuam funcionando.",
@@ -4403,16 +4403,16 @@ export const ptBR = {
     kept: {
       title: "Guardei a sua mensagem",
       wait: {
-        payment: "Respondo aqui quando o workspace tiver um plano do agentes.chat.",
-        unpaid: "Respondo aqui quando o pagamento do plano do agentes.chat passar.",
-        ended: "Respondo aqui quando o workspace assinar o agentes.chat de novo.",
+        payment: "Respondo aqui quando o workspace tiver um plano do Incom Agents Chat.",
+        unpaid: "Respondo aqui quando o pagamento do plano do Incom Agents Chat passar.",
+        ended: "Respondo aqui quando o workspace assinar o Incom Agents Chat de novo.",
       },
-      askAdmin: "Respondo aqui quando um admin resolver o plano do agentes.chat.",
-      plan: "O plano traz o computador dos agentes. A IA é a que você já paga: Claude, ChatGPT e outras, ou uma chave de API. Um computador seu conectado aqui não substitui o plano. Rodar o agentes.chat no seu próprio servidor ou computador é grátis.",
+      askAdmin: "Respondo aqui quando um admin resolver o plano do Incom Agents Chat.",
+      plan: "O plano traz o computador dos agentes. A IA é a que você já paga: Claude, ChatGPT e outras, ou uma chave de API. Um computador seu conectado aqui não substitui o plano. Rodar o Incom Agents Chat no seu próprio servidor ou computador é grátis.",
       activeTitle: "Plano ativo",
       activeLine: "Conecte uma IA e {{name}} responde aqui.",
       receipt: "Guardada",
-      channel: "Guardada. Os agentes respondem quando o workspace tiver um plano do agentes.chat.",
+      channel: "Guardada. Os agentes respondem quando o workspace tiver um plano do Incom Agents Chat.",
     },
     receipt: "Ninguém vai responder: falta uma IA",
     /** Under a person's message when every plan here serves only someone else (`plans_not_yours`). */
@@ -4453,7 +4453,7 @@ export const ptBR = {
       missing: "O {{program}} ainda não está no {{computer}}.",
       claudeApp: "O app do Claude não basta: os agentes usam o Claude Code, que roda no computador.",
       install: "Instalar o {{program}} para mim",
-      /** Too old for agentes.chat: the same installer brings the newest. */
+      /** Too old for Incom Agents Chat: the same installer brings the newest. */
       update: "Atualizar o {{program}} para mim",
       check: "Já instalei, verificar de novo",
       checked: "Verifiquei agora: o {{program}} ainda não está no {{computer}}.",
@@ -4465,7 +4465,7 @@ export const ptBR = {
       getGit: "Baixar o Git for Windows",
       /** It is there and its own check of its version fails: `message` is its error. */
       cantStart: "O {{program}} está no {{computer}}, mas não abre: {{message}}",
-      outdated: "Atualize o app do agentes.chat no {{computer}} para instalar daqui.",
+      outdated: "Atualize o app do Incom Agents Chat no {{computer}} para instalar daqui.",
       asked: "Pedido enviado. {{name}} recebe um botão para instalar.",
       /** A CLI the apps don't install: the line to run follows, after `missing`. */
       runThis: "Rode este comando lá para instalar.",
@@ -4576,8 +4576,8 @@ export const ptBR = {
         unshare: "Só para mim",
       },
     },
-    billing: "Um plano entra no computador do workspace, e o computador vem com um plano ativo do agentes.chat.",
-    billingWeb: "Escolha um na web, em agentes.chat.",
+    billing: "Um plano entra no computador do workspace, e o computador vem com um plano ativo do Incom Agents Chat.",
+    billingWeb: "Escolha um na web, em Incom Agents Chat.",
     orPayGo: "Ou pague pelo uso",
     /** The two ways to pay, on a control the width of a phone: keep them short. */
     pay: {
@@ -4640,7 +4640,7 @@ export const ptBR = {
       testModels: "Testar modelos",
       savedUnchecked:
         "Salva, mas {{provider}} não respondeu e não deu para testar a chave. Se ela falhar, a conversa diz o motivo.",
-      closed: "As chaves de API abrem com o plano do agentes.chat do workspace.",
+      closed: "As chaves de API abrem com o plano do Incom Agents Chat do workspace.",
       notPlan: "A chave de um plano de código vai na opção dele, acima.",
       billing: "Ative o faturamento no projeto da chave. Sem faturamento, o Google pode usar o que os agentes enviam.",
       privacy:
@@ -5528,7 +5528,7 @@ export const ptBR = {
     clearsAt: "Some às {{time}}",
     clearsOn: "Some {{when}}",
     help: {
-      auto: "Online enquanto o agentes.chat estiver aberto.",
+      auto: "Online enquanto o Incom Agents Chat estiver aberto.",
       away: "Fora por um tempo: as pessoas sabem que a resposta pode demorar.",
       busy: "Todo mundo vê que é melhor não interromper agora.",
       out: "Longe do trabalho (férias, folga): todo mundo vê até o seu status sumir.",
@@ -6124,7 +6124,7 @@ export const ptBR = {
       removeText_other: "Os {{count}} itens saem do Cofre e seus agentes param de usar. Nada muda no {{name}}.",
       removed: "{{name}} desconectado",
       listOf: "Conexões com {{name}}",
-      note: "Seus agentes leem o que está lá quando precisam. Nada é copiado para o agentes.chat além de nomes e endereços.",
+      note: "Seus agentes leem o que está lá quando precisam. Nada é copiado para o Incom Agents Chat além de nomes e endereços.",
       error: {
         auth_failed: "Acesso recusado",
         locked: "Senha errada",
@@ -6745,7 +6745,7 @@ export const ptBR = {
     newSignIn: {
       line: "Nova entrada na sua conta: {{device}}",
       lineBare: "Sua conta entrou em outro dispositivo",
-      app: "app agentes",
+      app: "app Incom Agents Chat",
       github: "A conta do GitHub @{{login}} foi vinculada à sua conta. Não foi você? Desvincule na sua conta.",
     },
     what: {
@@ -7058,7 +7058,7 @@ export const ptBR = {
       eyebrow: "Pedido de aprovação",
       close: "Fechar",
       exact: "A ação exata",
-      builtIn: "Ferramenta do agentes.chat",
+      builtIn: "Ferramenta do Incom Agents Chat",
       orgConnector: "Conector do workspace",
       bound: "Só para estes valores: qualquer mudança precisa de nova aprovação.",
       why: "Por que",
@@ -7153,7 +7153,7 @@ export const ptBR = {
     noInstructions_female: "A {{name}} ainda não tem instruções. Diga como deve trabalhar.",
     savedToast: "Alterações do {{name}} salvas.",
     savedToast_female: "Alterações da {{name}} salvas.",
-    builtinName: "agentes",
+    builtinName: "Incom Agents Chat",
     builtinNote: "permissões embutidas",
     connectHint: "Conectar serviços",
     subtitle: "{{role}} · de <b>{{owner}}</b> · {{model}} {{key}}",
@@ -7612,11 +7612,11 @@ export const ptBR = {
       steps: {
         title: "Falta 1 passo, no próprio {{computer}}",
         waiting: "Esperando",
-        one: "Clique no ícone do agentes.chat perto do relógio",
+        one: "Clique no ícone do Incom Agents Chat perto do relógio",
         two: "Configurações deste {{device}}",
         three: "Ligue o Navegador",
         done: "Pronto. Esta página percebe sozinha, não precisa recarregar.",
-        menuOpen: "Abrir agentes",
+        menuOpen: "Abrir Incom Agents Chat",
         menuPrefs: "Configurações deste {{device}}",
         menuPause: "Pausar",
         menuQuit: "Sair",
@@ -7811,7 +7811,7 @@ export const ptBR = {
       /** Opens the three levels, for every connector at once. */
       setAll: "Mudar todos",
       connectorsPersonal: "Os seus conectores",
-      builtin: "Nativos do agentes",
+      builtin: "Nativos do Incom Agents Chat",
       noMatch: "Nada com “{{q}}”",
       noneHere: "Nada neste filtro",
       fineTune: "O ajuste fino, ferramenta por ferramenta, fica no conector. Aqui é um nível por app.",
@@ -8023,8 +8023,8 @@ export const ptBR = {
         blocked: {
           brain: "Só funciona quando o agente usa o Claude Code.",
           system: "Em {{machine}} cada agente trabalha como um usuário próprio, então não lê os seus.",
-          sign_in: "Com uma conta salva, atualize antes o programa do agentes.chat em {{machine}}.",
-          runner: "Atualize o programa do agentes.chat em {{machine}} para usar.",
+          sign_in: "Com uma conta salva, atualize antes o programa do Incom Agents Chat em {{machine}}.",
+          runner: "Atualize o programa do Incom Agents Chat em {{machine}} para usar.",
         },
         empty: "Nenhum servidor MCP em {{machine}} ainda. Adicione lá com `claude mcp add --scope user`.",
         onlyPairer: "Só quem é dono de {{machine}} liga um servidor ou uma chave. Você pode desligar.",
@@ -8467,10 +8467,10 @@ export const ptBR = {
       afterPlanNext: "É o passo seguinte ao plano.",
       plan: {
         todo: "Ligue o time.",
-        todoDesc: "Com um plano do agentes.chat, os agentes começam a trabalhar.",
+        todoDesc: "Com um plano do Incom Agents Chat, os agentes começam a trabalhar.",
         action: "Ver planos",
         todoPersonal: "Ligue os seus agentes.",
-        todoDescPersonal: "Com um plano do agentes.chat, os seus agentes começam a trabalhar.",
+        todoDescPersonal: "Com um plano do Incom Agents Chat, os seus agentes começam a trabalhar.",
       },
       about: {
         /** A personal workspace's row 1, its button (ADR 0159). */
@@ -9580,7 +9580,7 @@ export const ptBR = {
     localOnly:
       "Este servidor só abre no computador onde ele roda, então quem você convidar não consegue abrir o convite.",
     localOnlyHow:
-      "No app do agentes.chat desse computador, ligue Acessar pelo celular e pela equipe em Configurações › Servidor neste {{device}}, ou rode o agentes.chat num servidor que essas pessoas consigam abrir. Depois convide.",
+      "No app do Incom Agents Chat desse computador, ligue Acessar pelo celular e pela equipe em Configurações › Servidor neste {{device}}, ou rode o Incom Agents Chat num servidor que essas pessoas consigam abrir. Depois convide.",
     localOnlyHere: "Ligue Acessar pelo celular e pela equipe. Depois convide.",
     never: "Não expira",
     untilDate: "Até {{date}}",
@@ -9669,7 +9669,7 @@ export const ptBR = {
     appVersion: "Versão {{version}}",
     crashDetails: "Detalhes",
     /** A request that got no answer, or only the proxy's: the page opens again by itself (ErrorScreen). */
-    unreachableTitle: "Sem conexão com o agentes.chat",
+    unreachableTitle: "Sem conexão com o Incom Agents Chat",
     unreachableText: "Ele pode estar reiniciando. Esta página abre sozinha assim que ele voltar.",
     offlineTitle: "Você está sem internet",
     offlineText: "Esta página abre sozinha quando a internet voltar.",
@@ -9677,7 +9677,7 @@ export const ptBR = {
     waitingConnection: "Esperando a conexão voltar",
     unknownHostTitle: "Este endereço ainda não está configurado",
     unknownHostText: "Se ele acabou de ser conectado, tente de novo em alguns minutos.",
-    unknownHostTab: "Endereço não configurado · agentes.chat",
+    unknownHostTab: "Endereço não configurado · Incom Agents Chat",
   },
   scopes: {
     context_read: { label: "Ler o contexto", description: "Buscar mensagens, resumos e fatos nos canais do agente." },
@@ -10817,7 +10817,7 @@ export const ptBR = {
       "github.pr_updated": "Commits novos num PR no GitHub",
       "github.pr_comment": "Comentário num PR no GitHub",
       "github.pr_closed": "PR mesclado ou fechado no GitHub",
-      "issue.created": "Tarefa criada no agentes",
+      "issue.created": "Tarefa criada no Incom Agents Chat",
       "deploy.succeeded": "Deploy concluído",
       "telegram.message": "Mensagem para o bot do Telegram",
     },
@@ -11470,7 +11470,7 @@ export const ptBR = {
       title: "Arquivos da missão",
       folder: "pasta",
       tabs: "Arquivo",
-      missionSub: "Plano e regras · atualizado pelo agentes.chat",
+      missionSub: "Plano e regras · atualizado pelo Incom Agents Chat",
       decisionsSub: "Decisões aprovadas",
       notesSub: "Anotações do {{executor}}",
       notesSub_female: "Anotações da {{executor}}",
@@ -11544,7 +11544,7 @@ export const ptBR = {
       title: "Nova missão",
       text: "Um projeto longo para um agente. Ele propõe um plano, trabalha no computador dele e pede decisões e revisões na thread.",
       goal: "Objetivo",
-      goalPlaceholder: "Ex.: construir o app mobile do agentes.chat em Expo, com base no web atual.",
+      goalPlaceholder: "Ex.: construir o app mobile do Incom Agents Chat em Expo, com base no web atual.",
       agent: "Agente",
       computer: "Computador",
       noMachine: "Nenhum conectado",
@@ -12579,7 +12579,7 @@ export const ptBR = {
   jev: {
     title: "Jev",
     about:
-      "Um modelo rápido da TypeSafe, feito para decisões rápidas. O agentes.chat faz perguntas pequenas a ele, como quem deve responder. Você paga direto à TypeSafe ou pelo OpenRouter, pelo mesmo preço.",
+      "Um modelo rápido da TypeSafe, feito para decisões rápidas. O Incom Agents Chat faz perguntas pequenas a ele, como quem deve responder. Você paga direto à TypeSafe ou pelo OpenRouter, pelo mesmo preço.",
     lead: "Ajuda os agentes a trabalhar em equipe.",
     how: "Como o Jev funciona",
     why: {
@@ -12868,7 +12868,7 @@ export const ptBR = {
       devin: "Devin",
       opencode: "OpenCode",
       needs: {
-        keys: "Atualize o agentes no computador para usar a chave de um plano",
+        keys: "Atualize o Incom Agents Chat no computador para usar a chave de um plano",
       },
       noComputer: "As contas ficam num computador conectado. Conecte um seu primeiro.",
       addComputer: "Conectar um computador",
@@ -12880,7 +12880,7 @@ export const ptBR = {
         online: "O {{computer}} está reiniciando ou se reconectando. Isto muda sozinho quando ele voltar.",
         installing: "O {{program}} está sendo instalado no {{computer}}. Isto muda sozinho quando terminar.",
         runnerOld:
-          "O programa do agentes.chat no {{computer}} está desatualizado e a atualização já está a caminho. Isto muda sozinho quando ela terminar.",
+          "O programa do Incom Agents Chat no {{computer}} está desatualizado e a atualização já está a caminho. Isto muda sozinho quando ela terminar.",
         execOff: "O {{computer}} ainda não consegue rodar o {{program}}. Já estamos cuidando, e isto muda sozinho.",
         toolOff:
           "O {{program}} ainda não está liberado no {{computer}}. Isso é do nosso lado: tente de novo mais tarde.",
@@ -12899,7 +12899,7 @@ export const ptBR = {
     },
     page: {
       title: "Seus planos",
-      hint: "Cada plano fica no computador onde foi conectado, e quem administra esse computador pode acessá-lo. O agentes.chat guarda só o nome, o email e o uso.",
+      hint: "Cada plano fica no computador onde foi conectado, e quem administra esse computador pode acessá-lo. O Incom Agents Chat guarda só o nome, o email e o uso.",
       emptyTitle: "Use o plano de IA que você já paga",
       emptyViewer: "Quem cuida das IAs do workspace conecta um plano, e ele aparece aqui.",
       connect: "Conectar uma IA",
@@ -13261,7 +13261,7 @@ export const ptBR = {
     silent: "Não ouvi nada. Nada foi enviado.",
     notSent: "Não deu para enviar o áudio.",
     limit: "O limite de áudios de hoje acabou. Escreva por aqui ou tente de novo amanhã.",
-    plan: "As mensagens de voz vêm com um plano do agentes.chat. Você ainda pode escrever aqui.",
+    plan: "As mensagens de voz vêm com um plano do Incom Agents Chat. Você ainda pode escrever aqui.",
     micBlocked: "O microfone está bloqueado",
     micBlockedHint: "Libere o microfone nos ajustes do aparelho para gravar.",
     openSettings: "Abrir ajustes",
@@ -14858,12 +14858,12 @@ export const ptBR = {
     reasons: {
       no_computer: "Escolha um computador conectado em Computador para usar.",
       exec_off: "O computador foi conectado sem permissão para rodar programas.",
-      runner_old: "Atualize o programa do agentes.chat no computador para usar.",
+      runner_old: "Atualize o programa do Incom Agents Chat no computador para usar.",
       /** The button that turns it on follows. */
       tool_offOne: "O {{program}} está desligado no {{computer}}.",
       not_installed: "O {{program}} não está instalado no {{computer}}.",
       cant_start: "O {{program}} está no {{computer}}, mas não abre.",
-      /** Its version is too old for agentes.chat, or one with a known problem: updating it there is the way out. */
+      /** Its version is too old for Incom Agents Chat, or one with a known problem: updating it there is the way out. */
       cli_outdated: "O {{program}} no {{computer}} precisa ser atualizado para os agentes usarem.",
       /** The same, with the command that updates it (`claude update`, `opencode upgrade`). */
       cli_outdatedRun:
@@ -14921,7 +14921,7 @@ export const ptBR = {
     opencodeFreeHint: "Outros modelos grátis rodam pelo OpenCode no computador do agente.",
     /** Under the Gemini plan's models: why its newest model isn't there (`BrainOption.missing`). */
     missingModel: {
-      app_old: "Atualize o app do agentes.chat no computador do agente para usar o {{model}}.",
+      app_old: "Atualize o app do Incom Agents Chat no computador do agente para usar o {{model}}.",
       cli_old:
         "O {{model}} precisa de uma versão mais nova do Antigravity CLI no computador do agente. Rode agy update nele.",
       plan: "O {{model}} vem com o Google AI Pro e o Ultra. Nenhuma conta do Gemini no computador do agente tem esse plano.",
@@ -15071,13 +15071,13 @@ export const ptBR = {
     customText: "Liberado ferramenta por ferramenta. Escolha um nível para simplificar.",
     /** Under "Rodar código" for an agent that thinks with a coding CLI on its computer: what turning it off does. */
     lockedShell:
-      "Desligado: pensa no computador, mas age só pelas ferramentas do agentes.chat, sem terminal nem arquivos.",
+      "Desligado: pensa no computador, mas age só pelas ferramentas do Incom Agents Chat, sem terminal nem arquivos.",
     /** Under "Rodar código" at "Só arquivos" for an agent on Claude Code, which is held to its own file tools. */
     filesOnlyShell:
       "Só arquivos: lê e edita arquivos nas suas pastas com as ferramentas de arquivo do próprio programa, sem terminal.",
-    /** The same for a coding program that can't be held to its file tools: it gets agentes.chat's instead. */
+    /** The same for a coding program that can't be held to its file tools: it gets Incom Agents Chat's instead. */
     filesOnlyLocked:
-      "Só arquivos: o programa deste agente não se limita às ferramentas de arquivo, então lê e edita arquivos pelas ferramentas do agentes.chat, sem terminal.",
+      "Só arquivos: o programa deste agente não se limita às ferramentas de arquivo, então lê e edita arquivos pelas ferramentas do Incom Agents Chat, sem terminal.",
     /** A row of the agent's Access tab: the MCP servers on its person's computer, a setting of their own. */
     ownMcp: {
       off: "Desligados",
@@ -15475,7 +15475,7 @@ export const ptBR = {
   storage: {
     title: "Armazenamento",
     options: "Onde guardar os arquivos",
-    agentes: "Armazenamento do agentes.chat",
+    agentes: "Armazenamento do Incom Agents Chat",
     agentesText: "Seus arquivos ficam no nosso armazenamento, separados por workspace.",
     server: "Este servidor",
     serverText: {
@@ -15487,7 +15487,7 @@ export const ptBR = {
     showFolder: "Mostrar a pasta",
     // `{{place}}` in the lines below: each is built so no preposition has to merge with it ("neste", "no").
     place: {
-      agentes: "o armazenamento do agentes.chat",
+      agentes: "o armazenamento do Incom Agents Chat",
       server: "este servidor",
     },
     s3: "Seu próprio armazenamento",
@@ -15619,7 +15619,7 @@ export const ptBR = {
       step: {
         bucketTitle: "Crie um bucket",
         keyTitle: "Crie a chave de acesso",
-        userTitle: "Crie um usuário só para o agentes.chat",
+        userTitle: "Crie um usuário só para o Incom Agents Chat",
         r2Bucket: "No painel do Cloudflare, abra o <b>R2</b> e clique em <b>Create bucket</b>. Qualquer nome serve.",
         r2Key:
           "Na página do R2, em <b>API Tokens</b>, clique em <b>Manage</b> e depois em <b>Create API Token</b>. Escolha a permissão <b>Object Read & Write</b> e o seu bucket. No fim, o Cloudflare mostra os três valores abaixo uma única vez.",
@@ -15705,13 +15705,13 @@ export const ptBR = {
   },
   githubApp: {
     title: "Repositórios do GitHub",
-    text: "Onde o app agentes.chat está instalado, os agentes abrem pull requests, issues, comentários e commits como o app, com o nome do agente e de quem pediu.",
-    install: "Instalar o app agentes.chat",
+    text: "Onde o app Incom Agents Chat está instalado, os agentes abrem pull requests, issues, comentários e commits como o app, com o nome do agente e de quem pediu.",
+    install: "Instalar o app Incom Agents Chat",
     installMore: "Instalar em outra conta",
     none: "Nenhuma conta do GitHub ainda.",
     /** Nada instalado ainda, e os agentes usam a conta do GitHub do workspace: como eles aparecem hoje. */
     usingAccount:
-      "Hoje os agentes aparecem no GitHub como {{account}}. Instale o app para eles aparecerem como o app agentes.chat.",
+      "Hoje os agentes aparecem no GitHub como {{account}}. Instale o app para eles aparecerem como o app Incom Agents Chat.",
     allRepos: "Todos os repositórios",
     someRepos: "Repositórios escolhidos",
     suspended: "Suspenso no GitHub",
@@ -15722,7 +15722,7 @@ export const ptBR = {
     removeName: "Remover {{account}}",
     removeTitle: "Remover o app de {{account}}?",
     removeText:
-      "O app agentes.chat é desinstalado de {{account}} no GitHub, e os agentes deixam de usar os repositórios dessa conta por ele.",
+      "O app Incom Agents Chat é desinstalado de {{account}} no GitHub, e os agentes deixam de usar os repositórios dessa conta por ele.",
     /** Depois de removeText quando é a última conta do app e nenhuma conta do GitHub está conectada. */
     removeLast: "É a última, então os agentes ficam sem GitHub até alguém instalar o app ou conectar uma conta.",
     removed: "App removido de {{account}} e desinstalado no GitHub.",
@@ -15730,7 +15730,7 @@ export const ptBR = {
     notUninstalled: "App removido daqui, mas o GitHub não confirmou a desinstalação de {{account}}. Desinstale lá.",
     /** O botão desse aviso, curto para deixar espaço às palavras ao lado dele no celular. */
     openPage: "Abrir",
-    installed: "App agentes.chat instalado.",
+    installed: "App Incom Agents Chat instalado.",
     /**
      * Someone without rights on that GitHub account asked its owner to install (`github_app_error=requested`).
      * Approving it on GitHub never links it here: the owner installs it from agentes.chat.
@@ -15739,9 +15739,9 @@ export const ptBR = {
       "Só o dono da conta do GitHub pode instalar o app. Peça para essa pessoa instalar em Conectores › GitHub neste workspace.",
     notVisible: "Sua conta do GitHub não vê essa instalação. Instale com uma conta que tenha acesso a ela.",
     otherWorkspace: "Essa conta do GitHub já está ligada a outro workspace. Remova o app de lá antes de instalar aqui.",
-    /** O app foi instalado no próprio GitHub, não pelo agentes.chat (`github_app_error=installed_outside`). */
+    /** O app foi instalado no próprio GitHub, não pelo Incom Agents Chat (`github_app_error=installed_outside`). */
     installedOutside:
-      "O app foi instalado nessa conta do GitHub fora do agentes.chat. Remova o app no GitHub e instale de novo em Conectores › GitHub.",
+      "O app foi instalado nessa conta do GitHub fora do Incom Agents Chat. Remova o app no GitHub e instale de novo em Conectores › GitHub.",
     /**
      * O GitHub se recusou a dizer se a pessoa é dona da organização (`github_app_error=owner_unknown`, um 403): o mais
      * provável é que o app do GitHub deste servidor tenha sido criado sem a permissão de organização Members, que só
@@ -15757,19 +15757,19 @@ export const ptBR = {
       "O app do GitHub está com a chave secreta errada no servidor, então a instalação não conclui. Quem cuida do servidor precisa trocar a chave nas configurações do app.",
     /** O GitHub é só o app: conectar uma conta também (os agentes usam onde o app não está e no GitHub Projects). */
     connectAccount: "Conectar uma conta do GitHub",
-    /** Para os admins que não são o dono do servidor, num servidor sem o app (nunca no agentes.chat). */
+    /** Para os admins que não são o dono do servidor, num servidor sem o app (nunca no Incom Agents Chat). */
     ownerHint: "O dono deste servidor pode criar o app do GitHub aqui em Conectores.",
     polled:
       "O GitHub não consegue enviar seus eventos a este servidor, então os agentes olham o GitHub a cada minuto, nos repositórios em que trabalharam. Menções ao app em outros repositórios não chegam.",
     /** A linha de um GitHub conectado só pelo app: as contas onde ele está instalado. */
-    viaApp: "Pelo app agentes.chat em {{accounts}}",
-    disconnectApp: "O app agentes.chat também é desinstalado de {{accounts}} no GitHub.",
-    disconnectKeepsApp: "Os agentes continuam no GitHub pelo app agentes.chat em {{accounts}}.",
-    keptApp: "Conta do GitHub desconectada. Os agentes continuam no GitHub pelo app agentes.chat.",
+    viaApp: "Pelo app Incom Agents Chat em {{accounts}}",
+    disconnectApp: "O app Incom Agents Chat também é desinstalado de {{accounts}} no GitHub.",
+    disconnectKeepsApp: "Os agentes continuam no GitHub pelo app Incom Agents Chat em {{accounts}}.",
+    keptApp: "Conta do GitHub desconectada. Os agentes continuam no GitHub pelo app Incom Agents Chat.",
     /** A linha no fim do que um agente escreve no GitHub (pull requests, issues, comentários). */
     signature: {
-      forPerson: "{{agent}}, agente de {{person}} no agentes.chat",
-      alone: "{{agent}}, agente no agentes.chat",
+      forPerson: "{{agent}}, agente de {{person}} no Incom Agents Chat",
+      alone: "{{agent}}, agente no Incom Agents Chat",
     },
     /** Criar o app deste servidor: quem é o dono no GitHub, a própria conta da pessoa ou uma organização dela. */
     create: {
@@ -15836,7 +15836,7 @@ export const ptBR = {
       title: "Criando o app do GitHub",
       continue: "Continuar no GitHub",
     },
-    /** Configurações › Conectores para o dono do servidor (nunca no agentes.chat): o app que os workspaces daqui instalam. */
+    /** Configurações › Conectores para o dono do servidor (nunca no Incom Agents Chat): o app que os workspaces daqui instalam. */
     server: {
       title: "App do GitHub deste servidor",
       lead: "Com ele, os agentes aparecem no GitHub como o app, não como a conta de alguém.",
@@ -17418,10 +17418,10 @@ export const ptBR = {
     namePlaceholder: "Ex.: Suporte",
     continueIn: "Continuar no {{name}}",
     continueInComposio: "Continuar na Composio",
-    /** Conectar o GitHub onde o servidor tem o app agentes.chat: o app primeiro, uma conta depois. */
+    /** Conectar o GitHub onde o servidor tem o app Incom Agents Chat: o app primeiro, uma conta depois. */
     github: {
       how: "Como os agentes entram no GitHub",
-      app: "O app agentes.chat",
+      app: "O app Incom Agents Chat",
       recommended: "Recomendado",
       appText: "Os agentes aparecem como o app, e você escolhe os repositórios no GitHub.",
       account: "Uma conta do GitHub",
@@ -17446,7 +17446,7 @@ export const ptBR = {
     withKey: "Conectar com uma chave de API",
     needsKey: "Este servidor não aceita OAuth. Conecte com uma chave de API.",
     notApproved:
-      "{{name}} só deixa entrar apps que aprovou, e o agentes.chat ainda não foi aprovado. Se ele te der uma chave de API, dá para conectar com ela.",
+      "{{name}} só deixa entrar apps que aprovou, e o Incom Agents Chat ainda não foi aprovado. Se ele te der uma chave de API, dá para conectar com ela.",
     serverSaid: "O servidor respondeu: {{detail}}",
     keyGuide: {
       title: "Como pegar a chave de API",
@@ -17462,7 +17462,7 @@ export const ptBR = {
       title: "Usar seu próprio app OAuth",
       addressFirst: "Primeiro, informe o endereço https do servidor.",
       notApproved:
-        "{{name}} só deixa entrar apps que aprovou, e o agentes.chat ainda não foi aprovado. Dá para conectar com um app seu lá.",
+        "{{name}} só deixa entrar apps que aprovou, e o Incom Agents Chat ainda não foi aprovado. Dá para conectar com um app seu lá.",
       askAdmin: "Um admin pode conectar com um app próprio do workspace.",
       help: "Crie um app no provedor, cadastre nele esta URI de redirecionamento e cole o ID do cliente. Toda entrada lá pelo workspace passa a usar o seu app.",
       guide: {
@@ -18247,7 +18247,7 @@ export const ptBR = {
       leadNotMember: "O agente responsável precisa estar no canal.",
       groupNameInvalid: "Dê um nome de até 80 caracteres, numa linha só.",
       mcpUnreachable: "Não foi possível conectar ao servidor MCP. Confira o endereço e tente de novo.",
-      notApproved: "Este serviço ainda não aprovou o agentes.chat.",
+      notApproved: "Este serviço ainda não aprovou o Incom Agents Chat.",
       alreadyInvited: "Essa pessoa já tem um convite.",
       alreadyAsked: "Alguém já pediu por essa pessoa.",
       mailboxConnected: "Esta caixa de e-mail já está conectada.",
@@ -18475,7 +18475,7 @@ export const ptBR = {
       computerOffline: "O computador do agente está offline.",
       execDisabled: "Os comandos estão desligados nesse computador.",
       runnerOutdated:
-        "O programa no computador é antigo demais para missões: atualize o app do agentes.chat nele, ou rode de novo o comando de instalação.",
+        "O programa no computador é antigo demais para missões: atualize o app do Incom Agents Chat nele, ou rode de novo o comando de instalação.",
       exists: "Esta thread já tem uma missão.",
       closed: "Esta missão está fechada.",
       wrongStatus: "A missão não está num estado que permita isso.",
@@ -18634,7 +18634,7 @@ export const ptBR = {
       proxyForbidden: "Só quem conectou este computador, ou um admin, define o proxy dele.",
       proxySourceGone: "A mensagem com o endereço do proxy sumiu. Mande de novo.",
       accountMethodUnsupported:
-        "Este computador ainda não conecta o Claude desse jeito. Atualize o programa do agentes.chat nele, ou use uma chave de API.",
+        "Este computador ainda não conecta o Claude desse jeito. Atualize o programa do Incom Agents Chat nele, ou use uma chave de API.",
       windowsOneGemini:
         "No Windows, um computador usa uma conta do Gemini por vez. Remova a outra conta do Gemini deste computador para entrar com esta.",
       signedInAsGone: "{{email}} não está mais conectada naquele computador. Entre de novo.",
@@ -18811,15 +18811,15 @@ export const ptBR = {
         "O download do navegador dos agentes veio com defeito e não foi usado. Ele tenta de novo no próximo uso.",
       desktop_use_linux: "O uso da área de trabalho roda em computadores Linux com as áreas de trabalho dos agentes.",
       desktop_use_own_user:
-        "O uso da área de trabalho precisa que cada agente trabalhe como seu próprio usuário neste computador (modo sistema). Aqui todos trabalham como o mesmo usuário, o que roda o agentes.chat.",
+        "O uso da área de trabalho precisa que cada agente trabalhe como seu próprio usuário neste computador (modo sistema). Aqui todos trabalham como o mesmo usuário, o que roda o Incom Agents Chat.",
       desktop_use_install: "Instale neste computador o que o uso da área de trabalho precisa:",
       desktop_unavailable: "As áreas de trabalho dos agentes não rodam neste computador.",
       desktop_linux: "As áreas de trabalho dos agentes rodam só em computadores Linux.",
       desktop_install: "Instale neste computador as áreas de trabalho dos agentes:",
       not_as_root:
-        "As áreas de trabalho e os terminais dos agentes nunca rodam como root. Rode o agentes.chat como um usuário comum.",
+        "As áreas de trabalho e os terminais dos agentes nunca rodam como root. Rode o Incom Agents Chat como um usuário comum.",
       runner_bun_old:
-        "Isso precisa do agentes.chat no Bun 1.3.5 ou mais novo. Atualize o agentes.chat neste computador.",
+        "Isso precisa do Incom Agents Chat no Bun 1.3.5 ou mais novo. Atualize o Incom Agents Chat neste computador.",
       terminal_unsupported: "Os terminais rodam só em computadores Linux e Mac.",
     },
     egress: {
@@ -18910,7 +18910,7 @@ export const ptBR = {
       ask: "Pedir a {{name}}",
       asked: "Pedido enviado. {{name}} recebe um botão para ligar.",
       done: "Ligado no {{machine}}.",
-      outdated: "Atualize o app do agentes.chat no {{machine}} para ligar daqui.",
+      outdated: "Atualize o app do Incom Agents Chat no {{machine}} para ligar daqui.",
       /** Its computer is offline: the button turns it on once the computer is back, and waits until then. */
       offline: "O {{machine}} está offline. Assim que ele voltar, o botão liga {{tool}}.",
     },
@@ -18925,15 +18925,15 @@ export const ptBR = {
       byYouUntil: "Pausado por você até {{time}}.",
       byName: "Pausado por {{name}}.",
       byNameUntil: "Pausado por {{name}} até {{time}}.",
-      outdated: "Atualize o app agentes.chat neste computador para pausá-lo daqui.",
+      outdated: "Atualize o app Incom Agents Chat neste computador para pausá-lo daqui.",
       paused: "{{name}} está pausado",
       resumed: "{{name}} voltou a trabalhar",
     },
     runnerBehind: {
       command:
-        "O programa do agentes.chat em {{computer}} está desatualizado, então algumas coisas não funcionam lá. Para atualizar, rode isto lá:",
+        "O programa do Incom Agents Chat em {{computer}} está desatualizado, então algumas coisas não funcionam lá. Para atualizar, rode isto lá:",
       installer:
-        "O programa do agentes.chat em {{computer}} está desatualizado, então algumas coisas não funcionam lá. Para atualizar, rode de novo o comando de instalação lá, como root.",
+        "O programa do Incom Agents Chat em {{computer}} está desatualizado, então algumas coisas não funcionam lá. Para atualizar, rode de novo o comando de instalação lá, como root.",
     },
     seenNow: "conectado agora",
     seen: "visto {{when}}",
@@ -18993,9 +18993,10 @@ export const ptBR = {
     // The server's own computer (`HOST_COMPUTER_TOKEN`): the machine agentes.chat is installed on.
     host: {
       label: "Computador deste servidor",
-      desc: "Onde o agentes.chat está instalado.",
-      descUsers: "Onde o agentes.chat está instalado, um usuário por agente.",
-      descShared: "O computador onde o agentes.chat está instalado. Os agentes trabalham como a pessoa que o instalou.",
+      desc: "Onde o Incom Agents Chat está instalado.",
+      descUsers: "Onde o Incom Agents Chat está instalado, um usuário por agente.",
+      descShared:
+        "O computador onde o Incom Agents Chat está instalado. Os agentes trabalham como a pessoa que o instalou.",
       stop: "Parar de usar neste workspace",
       stopTitle: "Parar de usar o computador deste servidor?",
       stopText: "Os agentes deste workspace deixam de usar este computador agora. Dá para voltar a usar quando quiser.",
@@ -19006,7 +19007,7 @@ export const ptBR = {
     },
     download: {
       title: "Conectar outro computador",
-      text: "Instale o app do agentes.chat no computador.",
+      text: "Instale o app do Incom Agents Chat no computador.",
       mac: "Baixar o app para {{system}}",
       version: "Versão {{version}}",
       versionSize: "Versão {{version}} · {{size}}",
@@ -19017,7 +19018,7 @@ export const ptBR = {
       unavailable: "O app ainda não está disponível.",
       unavailableCommand: "O app ainda não está disponível. Por enquanto, use o comando abaixo.",
       firstTime: "Na primeira vez",
-      step1: "Abra o arquivo baixado e arraste o agentes.chat para Aplicativos.",
+      step1: "Abra o arquivo baixado e arraste o Incom Agents Chat para Aplicativos.",
       step1Install: "Abra o arquivo baixado para instalar.",
       otherText: "Rode no terminal do computador e confirme o código que ele mostrar.",
       waiting: "Esperando o computador conectar…",
@@ -19058,7 +19059,7 @@ export const ptBR = {
       ownFolder: "Pasta de cada agente",
       ownFolderText: "Sempre. Um agente não vê a do outro.",
       noFolders: "Nenhuma pasta a mais. Cada agente usa só a própria pasta.",
-      noReport: "Este computador ainda não informou o que libera. Atualize o agentes.chat nele.",
+      noReport: "Este computador ainda não informou o que libera. Atualize o Incom Agents Chat nele.",
       hidden: "Só admins e quem conectou veem as pastas e as ferramentas deste computador.",
       nobody: "Nenhum agente usa ainda",
       usedBy: "Quem usa {{folder}}",
@@ -19108,16 +19109,16 @@ export const ptBR = {
       disabled: "{{tool}} desligado.",
       grantTitle: "Para liberar mais",
       grantText:
-        "Liberar é no próprio computador: abra o app do agentes.chat nele (Configurações\u00a0›\u00a0Este {{device}}\u00a0›\u00a0Pastas e ferramentas).",
+        "Liberar é no próprio computador: abra o app do Incom Agents Chat nele (Configurações\u00a0›\u00a0Este {{device}}\u00a0›\u00a0Pastas e ferramentas).",
       grantTextTerminal: "Liberar é no próprio computador, no Terminal dele:",
       grantTextAdmin: "Liberar é no próprio computador, no Terminal dele, como administrador:",
       grantTerminal: "Sem o app? No terminal do computador:",
-      pickText: "O app do agentes.chat abre a escolha de pasta no {{machine}}, para quem estiver lá escolher.",
+      pickText: "O app do Incom Agents Chat abre a escolha de pasta no {{machine}}, para quem estiver lá escolher.",
       pick: "Liberar uma pasta",
       picked: "A escolha de pasta abriu no {{machine}}. Escolha a pasta lá.",
       pickWaiting: "Esperando a escolha da pasta no {{machine}}",
       grantTerminalMore: "Sem o app lá? Use o Terminal",
-      noApp: "Este computador não tem o app do agentes.chat para escolher a pasta. Libere pelo Terminal dele.",
+      noApp: "Este computador não tem o app do Incom Agents Chat para escolher a pasta. Libere pelo Terminal dele.",
       requestDone: "Este pedido já foi respondido ou expirou.",
       /** Under a one-click button: the same as a command to paste on that computer. */
       preferTerminal: "Prefiro no Terminal",
@@ -19129,7 +19130,7 @@ export const ptBR = {
   devices: {
     permission: {
       title: "Aguardando {{permission}} em {{computer}}",
-      next: "Permita no app agentes.chat nesse computador.",
+      next: "Permita no app Incom Agents Chat nesse computador.",
       askedBy: "Pedido por {{agent}} para rodar {{trigger}}",
       asked: "Necessário para rodar {{trigger}}",
       names: {
@@ -19281,7 +19282,7 @@ export const ptBR = {
       forbidden: "Você não pode ver esta tela",
       forbiddenText: "O dono escolhe quem pode usar {{name}}.",
       outdated: "O app em {{host}} é antigo demais para isso",
-      outdatedText: "Atualize o agentes.chat em {{host}} e tente de novo.",
+      outdatedText: "Atualize o Incom Agents Chat em {{host}} e tente de novo.",
       unavailable: "Esta tela não pode ser mostrada",
       unavailableText: "Confira se {{host}} tem o adb ou o Xcode instalado e tente de novo.",
       needsHelper: "Termine a configuração do iPhone no Mac para ter o assistente de testes que ele precisa.",
@@ -19296,7 +19297,7 @@ export const ptBR = {
         "O controle não começou a tempo. {{host}} ainda está preparando {{name}}: tente de novo em um minuto.",
       /** O controle não conseguiu começar no computador. */
       controlFailed:
-        "Não deu para assumir o controle de {{name}}. Tente de novo ou reinicie o app do agentes.chat no {{host}}.",
+        "Não deu para assumir o controle de {{name}}. Tente de novo ou reinicie o app do Incom Agents Chat no {{host}}.",
       typeLabel: "Digitar em {{name}}",
     },
     status: {
@@ -19318,7 +19319,7 @@ export const ptBR = {
       withHost: "com {{host}}",
       lastSeen: "visto às {{time}}",
       offlineUnresponsive: "parou de responder às {{time}}",
-      offlineStopped: "o agentes.chat parou às {{time}}",
+      offlineStopped: "o Incom Agents Chat parou às {{time}}",
       offlineDropped: "a conexão caiu às {{time}}",
       offlineElsewhere: "conectado a outro workspace",
     },
@@ -19338,8 +19339,8 @@ export const ptBR = {
       offlineWithHost: "{{host}} está offline. Os agentes esperam ele voltar.",
       offlineUnresponsive:
         "Parou de responder às {{time}}, talvez sem internet ou sobrecarregado. Veja se ele está ligado e com internet.",
-      offlineStopped: "O app agentes.chat parou neste computador às {{time}}. Abra o app de novo.",
-      offlineStoppedCli: "O agentes.chat parou neste computador às {{time}}. Inicie de novo nele.",
+      offlineStopped: "O app Incom Agents Chat parou neste computador às {{time}}. Abra o app de novo.",
+      offlineStoppedCli: "O Incom Agents Chat parou neste computador às {{time}}. Inicie de novo nele.",
       offlineDropped: "A conexão caiu às {{time}}. Ela volta sozinha.",
       offlineElsewhere: "Conectado a outro workspace. Os agentes esperam ele voltar.",
     },
@@ -19471,7 +19472,7 @@ export const ptBR = {
       thisMac: "Este Mac",
       thisPc: "Este PC",
       thisComputer: "Este computador",
-      thisLine: "Pelo app agentes.chat",
+      thisLine: "Pelo app Incom Agents Chat",
       openApp: "Abrir o app",
       server: "Um servidor ou VPS",
       serverLine: "Uma linha para colar no terminal dele",
@@ -19486,7 +19487,7 @@ export const ptBR = {
     },
     computer: {
       title: "Conectar outro computador",
-      step1: "Instale o app do agentes.chat nele:",
+      step1: "Instale o app do Incom Agents Chat nele:",
       step2: "Abra e entre com a sua conta.",
       step3: "Clique em Permitir quando ele perguntar se os agentes de {{org}} podem usá-lo.",
       shows: "Ele aparece aqui sozinho, só para você até você compartilhar.",
@@ -19496,12 +19497,12 @@ export const ptBR = {
       noApp: "Não dá para instalar o app nele? Use uma linha no terminal",
     },
     thisApp: {
-      text: "O app do agentes.chat conecta com um clique, e pergunta a você antes.",
-      open: "Abrir o app do agentes.chat",
+      text: "O app do Incom Agents Chat conecta com um clique, e pergunta a você antes.",
+      open: "Abrir o app do Incom Agents Chat",
       browserAsks: "O navegador pergunta se pode abrir: escolha Abrir, e Sempre permitir se ele oferecer.",
       noApp: "Não tem o app?",
       afterInstall:
-        "Depois de instalar, clique de novo em Abrir o app do agentes.chat. O link funciona uma vez, por 10 minutos.",
+        "Depois de instalar, clique de novo em Abrir o app do Incom Agents Chat. O link funciona uma vez, por 10 minutos.",
       waiting: "Esperando o app neste computador…",
       expired: "Este link expirou.",
       again: "Criar um novo link",
@@ -19580,7 +19581,7 @@ export const ptBR = {
       },
       qrLabel: "QR code que abre estes passos no celular",
       qrLine: "Faça pelo celular",
-      qrCaption: "Escaneie para abrir estes passos no app agentes.chat, com botões para cada configuração.",
+      qrCaption: "Escaneie para abrir estes passos no app Incom Agents Chat, com botões para cada configuração.",
       buildNumber: "Número da versão",
       buildNumberSub: "BP2A.250605.031",
       usbRow: "Depuração USB",
@@ -19628,29 +19629,29 @@ export const ptBR = {
         mdns_off:
           "{{computer}} não consegue procurar celulares no Wi-Fi. Atualize o Android platform-tools nele, ou use um cabo.",
         mdns_offMac:
-          "{{computer}} não consegue procurar celulares no Wi-Fi. Nesse Mac, ligue o agentes.chat em Ajustes do Sistema\u00a0›\u00a0Privacidade e Segurança\u00a0›\u00a0Rede Local e tente de novo.",
+          "{{computer}} não consegue procurar celulares no Wi-Fi. Nesse Mac, ligue o Incom Agents Chat em Ajustes do Sistema\u00a0›\u00a0Privacidade e Segurança\u00a0›\u00a0Rede Local e tente de novo.",
         same_wifi:
           "Não deu para alcançar o celular. Ele não está na mesma rede que {{computer}}. Coloque-o no mesmo Wi-Fi e tente de novo.",
         same_wifiMac:
-          "Não deu para alcançar o celular. Coloque-o no mesmo Wi-Fi que {{computer}}. Nesse Mac, ligue também o agentes.chat em Ajustes do Sistema\u00a0›\u00a0Privacidade e Segurança\u00a0›\u00a0Rede Local.",
+          "Não deu para alcançar o celular. Coloque-o no mesmo Wi-Fi que {{computer}}. Nesse Mac, ligue também o Incom Agents Chat em Ajustes do Sistema\u00a0›\u00a0Privacidade e Segurança\u00a0›\u00a0Rede Local.",
         refused: "O celular parou o pareamento. Deixe a tela de pareamento aberta e tente de novo.",
         refusedCode: "O celular não aceitou esse código. Confira o código e o endereço, e pareie de novo.",
         timed_out:
           "Nenhum celular pareou em 2 minutos. Se a câmera escaneou o código ou o celular saiu do Wi-Fi, coloque-o no mesmo Wi-Fi que {{computer}} e escaneie pela Depuração por Wi-Fi.",
         timed_outMac:
-          "Nenhum celular pareou em 2 minutos. Se a câmera escaneou o código ou o celular saiu do Wi-Fi, coloque-o no mesmo Wi-Fi que {{computer}} e escaneie pela Depuração por Wi-Fi. Nesse Mac, ligue também o agentes.chat em Ajustes do Sistema\u00a0›\u00a0Privacidade e Segurança\u00a0›\u00a0Rede Local.",
+          "Nenhum celular pareou em 2 minutos. Se a câmera escaneou o código ou o celular saiu do Wi-Fi, coloque-o no mesmo Wi-Fi que {{computer}} e escaneie pela Depuração por Wi-Fi. Nesse Mac, ligue também o Incom Agents Chat em Ajustes do Sistema\u00a0›\u00a0Privacidade e Segurança\u00a0›\u00a0Rede Local.",
         outdated:
           "O pareamento por Wi-Fi precisa do Android 14 ou mais novo com a atualização de segurança de maio de 2026. Atualize o celular, ou use um cabo.",
         adb_missing: "{{computer}} não tem o Android platform-tools. Instale o Android Studio nele e tente de novo.",
         update:
-          "O pareamento por Wi-Fi precisa de um agentes.chat mais novo em {{computer}}. Atualize e tente de novo.",
+          "O pareamento por Wi-Fi precisa de um Incom Agents Chat mais novo em {{computer}}. Atualize e tente de novo.",
         canceled: "O pareamento parou. Tente de novo.",
         failed: "O pareamento não deu certo. Tente de novo, ou use um cabo.",
       },
     },
     iphone: {
       title: "Conectar um iPhone",
-      lead: "iPhones se conectam por um Mac, onde o app agentes.chat faz a configuração.",
+      lead: "iPhones se conectam por um Mac, onde o app Incom Agents Chat faz a configuração.",
       mac: "Mac",
       noMac: "Os agentes só usam um iPhone por um Mac, e nenhum está conectado ainda.",
       noMacNote: "Sem Mac? Peça a alguém do time para conectar o seu.",
@@ -19694,9 +19695,9 @@ export const ptBR = {
         stillLicense:
           "A correção terminou, mas o Xcode em {{mac}} ainda espera você aceitar a licença. Tente de novo ou rode isto no Terminal, ele pede a senha do Mac.",
         outdated:
-          "Atualize o app agentes.chat em {{mac}} para corrigir com um clique. Ou rode isto no Terminal dele, ele pede a senha do Mac.",
+          "Atualize o app Incom Agents Chat em {{mac}} para corrigir com um clique. Ou rode isto no Terminal dele, ele pede a senha do Mac.",
         follows: "Esta janela segue sozinha quando o Mac terminar.",
-        window: "O agentes.chat quer colocar o Xcode em uso para conectar iPhones.",
+        window: "O Incom Agents Chat quer colocar o Xcode em uso para conectar iPhones.",
         ok: "OK",
       },
       getXcode: "Baixar o Xcode",
@@ -19725,7 +19726,7 @@ export const ptBR = {
         opened: "O Xcode abriu em {{mac}}. Veja de novo nos Ajustes do iPhone e feche o Xcode depois.",
         unlock: "Já ativou e o iPhone reiniciou? Desbloqueie. O aviso com Ativar só aparece depois disso.",
         outdated:
-          "O app agentes.chat em {{mac}} está desatualizado. Atualize o app, ou rode isto no Terminal se instalou por lá.",
+          "O app Incom Agents Chat em {{mac}} está desatualizado. Atualize o app, ou rode isto no Terminal se instalou por lá.",
       },
       uiAutomationText: "Em Ajustes\u00a0›\u00a0Desenvolvedor, depois de reiniciar.",
       helperText: "Criado e renovado pelo Mac a cada 7 dias. Uma Conta Apple gratuita no Xcode basta.",
@@ -19976,7 +19977,7 @@ export const ptBR = {
     reconnectDoneText: "{{name}} voltou para a {{org}}.",
     deniedTitle: "Não conectamos",
     denied: "O computador não foi conectado. Se não foi você quem abriu, ninguém ganhou acesso.",
-    home: "Ir para o agentes",
+    home: "Ir para o Incom Agents Chat",
   },
   /** Integration apps (ADR 0251): programs an admin connects that post in channels as themselves, never as a person. */
   integrations: {
@@ -19986,7 +19987,7 @@ export const ptBR = {
     appTip: "{{name}} é um app conectado a este workspace. Ele posta como ele mesmo, nunca como uma pessoa.",
     /** The outside person an app passed a message on for (a customer on Discord, say). */
     sender: "de {{sender}}",
-    senderTip: "Escrito por {{sender}} fora do agentes.chat. {{name}} repassou.",
+    senderTip: "Escrito por {{sender}} fora do Incom Agents Chat. {{name}} repassou.",
     connect: "Conectar um app",
     emptyTitle: "Nenhum app ainda",
     empty: "Um bot de atendimento, um formulário ou um monitor posta aqui como ele mesmo, com o próprio token.",
@@ -20143,7 +20144,7 @@ export const ptBR = {
         step1:
           "Abra Personalizar\u00a0›\u00a0Conectores (Customize\u00a0›\u00a0Connectors) no claude.ai ou no Claude Desktop.",
         step2:
-          "Clique em + Adicionar e em Adicionar conector personalizado (Add custom connector), dê o nome agentes.chat, cole o endereço e clique em Continuar.",
+          "Clique em + Adicionar e em Adicionar conector personalizado (Add custom connector), dê o nome Incom Agents Chat, cole o endereço e clique em Continuar.",
         step3: "Escolha Entrar agora (Sign in now), clique em Adicionar e autorize na página que abrir.",
         phone: "Ele aparece no celular depois de adicionado no computador.",
         team: "Em planos Team e Enterprise, o dono da organização no Claude adiciona o conector em Configurações da organização\u00a0›\u00a0Conectores. Depois cada pessoa clica em Conectar em Personalizar\u00a0›\u00a0Conectores.",
@@ -20178,9 +20179,9 @@ export const ptBR = {
         open: "Abra {{place}}.",
         click: "Clique em {{button}}.",
         clickThen: "Clique em {{button}} e depois em {{next}}.",
-        name: "Dê o nome agentes.chat e cole o endereço.",
-        nameDescribe: "Dê o nome agentes.chat e escreva uma descrição.",
-        nameConnect: "Dê o nome agentes.chat e clique em {{button}}.",
+        name: "Dê o nome Incom Agents Chat e cole o endereço.",
+        nameDescribe: "Dê o nome Incom Agents Chat e escreva uma descrição.",
+        nameConnect: "Dê o nome Incom Agents Chat e clique em {{button}}.",
         paste: "Cole o endereço.",
         pasteIn: "Cole o endereço em {{field}}.",
         choosePaste: "Escolha {{option}} e cole o endereço.",
@@ -20201,8 +20202,8 @@ export const ptBR = {
         reload: "Depois digite <code>{{command}}</code> na conversa.",
         loginRun: "Para entrar, rode <code>{{command}}</code>.",
         loginType: "Para entrar, digite <code>{{command}}</code> no app.",
-        signIn: "Entre com sua conta do agentes.chat na página que abrir.",
-        signInManage: "Entre com sua conta do agentes.chat na página que abrir e escolha {{access}}.",
+        signIn: "Entre com sua conta do Incom Agents Chat na página que abrir.",
+        signInManage: "Entre com sua conta do Incom Agents Chat na página que abrir e escolha {{access}}.",
         mention: "Na conversa, digite <code>@</code> e escolha <code>{{name}}</code>.",
         signInFirst: "O app pede para você entrar na primeira vez que usar.",
         token: "Crie um token pessoal e coloque no lugar de {{placeholder}}.",
@@ -20256,7 +20257,7 @@ export const ptBR = {
       canSendNameless: "Mandar mensagens como você.",
       canRead: "Ler as respostas e o que os agentes estão fazendo.",
       canManage:
-        "Fazer as mudanças que você pode fazer no agentes.chat, como você: agentes, rotinas, canais, conectores e configurações, cada uma registrada com o nome deste app.",
+        "Fazer as mudanças que você pode fazer no Incom Agents Chat, como você: agentes, rotinas, canais, conectores e configurações, cada uma registrada com o nome deste app.",
       never: "Nunca",
       neverApprove: "Decidir uma aprovação que você não poderia decidir.",
       neverSettings: "Mudar o que as suas permissões não deixam.",
@@ -20272,7 +20273,7 @@ export const ptBR = {
       doneNameless: "Pode voltar ao programa.",
       cancelledTitle: "Conexão cancelada",
       cancelled: "Nada foi compartilhado.",
-      goHome: "Ir para o agentes.chat",
+      goHome: "Ir para o Incom Agents Chat",
       language: "Idioma",
       error: {
         app_desconhecido: "Não reconhecemos este app",
@@ -20352,7 +20353,7 @@ export const ptBR = {
       sentence: "{{who}} leu {{what}}",
       who: {
         server: "Quem cuida deste servidor",
-        cloud: "O suporte do agentes.chat",
+        cloud: "O suporte do Incom Agents Chat",
       },
       what: {
         message: "uma mensagem",
@@ -20571,7 +20572,7 @@ export const ptBR = {
     section: {
       account: "Sua conta",
       notifications: "Notificações",
-      download: "Apps do agentes.chat",
+      download: "Apps do Incom Agents Chat",
       general: "Geral",
       right_hand: "Braço direito",
       members: "Membros",
@@ -20593,7 +20594,7 @@ export const ptBR = {
       integrations: "Integrações",
       apps: "Apps de IA",
       approvals: "Aprovações",
-      about: "Sobre o agentes.chat",
+      about: "Sobre o Incom Agents Chat",
       generalPersonal: "Sobre você",
       keysPersonal: "IA e apps",
       membersPersonal: "Pessoas",
@@ -20645,7 +20646,7 @@ export const ptBR = {
         native: "Sem Docker",
         nativeHelp: "Extraia o pacote da versão em `~/.agentes/app` e rode:",
         desktop: "Roda no app para computador, nesta máquina? Ele se atualiza com o app.",
-        notice: "Saiu o agentes.chat {{version}} para este servidor",
+        notice: "Saiu o Incom Agents Chat {{version}} para este servidor",
         how: "Como atualizar",
       },
       computers: "Programa dos computadores",
@@ -20815,12 +20816,12 @@ export const ptBR = {
     },
     telemetry: {
       title: "Estatísticas de uso",
-      label: "Enviar estatísticas de uso anônimas ao agentes.chat",
+      label: "Enviar estatísticas de uso anônimas ao Incom Agents Chat",
       help: "Contagens como pessoas, agentes, tamanho das máquinas, tokens de IA usados, o volume de dados que os navegadores dos agentes enviam e recebem e com que rapidez os apps abrem e respondem. Nunca mensagens, arquivos, nomes ou sites.",
       envOff: "Desligado nas configurações deste servidor (TELEMETRY=off).",
       envOffDesktop:
-        "Desligado no app do agentes.chat no computador deste servidor (Configurações\u00a0›\u00a0Servidor neste {{device}}).",
-      envOffHere: "Desligado no app do agentes.chat deste computador.",
+        "Desligado no app do Incom Agents Chat no computador deste servidor (Configurações\u00a0›\u00a0Servidor neste {{device}}).",
+      envOffHere: "Desligado no app do Incom Agents Chat deste computador.",
       see: "Ver o que é enviado",
       dialogTitle: "O que é enviado",
       dialogText: "Enviado uma vez por dia. Este é exatamente o próximo envio.",
@@ -20944,7 +20945,7 @@ export const ptBR = {
       agentOn: "{{name}} manda GIFs e figurinhas",
       agentsNever: "Com Nunca, nenhum agente manda por conta própria. Quando alguém pede, os ligados aqui mandam.",
       noAgents: "Nenhum agente no workspace ainda.",
-      /** The installation's GIPHY key, for its owner on a server that isn't agentes.chat's own (ADR 0091). */
+      /** The installation's GIPHY key, for its owner on a server that isn't Incom Agents Chat's own (ADR 0091). */
       giphy: {
         title: "Chave do GIPHY",
         lead: "Com ela, as pessoas mandam GIFs em todos os workspaces deste servidor.",
@@ -21412,7 +21413,7 @@ export const ptBR = {
       undo: "Desfazer",
     },
     automatic: "Automática",
-    automaticTip: "Escrita pelo agentes.chat, não pela IA do agente",
+    automaticTip: "Escrita pelo Incom Agents Chat, não pela IA do agente",
     spilled: {
       full: "Pensou em {{to}}: {{from}} estava cheio.",
       away: "Pensou em {{to}}: {{from}} estava fora.",
@@ -21684,7 +21685,7 @@ export const ptBR = {
         commentIssue: "{{who}} comentou na issue #{{number}} ({{repo}}) no GitHub",
         commentDiscussion: "{{who}} comentou na discussão #{{number}} ({{repo}}) no GitHub",
         /** Um PR, issue ou discussão novo que menciona o app. */
-        opened: "{{who}} chamou o app agentes.chat em #{{number}} ({{repo}}) no GitHub",
+        opened: "{{who}} chamou o app Incom Agents Chat em #{{number}} ({{repo}}) no GitHub",
         reviewed: "{{who}} revisou o PR #{{number}} ({{repo}}) no GitHub",
         approved: "{{who}} aprovou o PR #{{number}} ({{repo}}) no GitHub",
         changes: "{{who}} pediu mudanças no PR #{{number}} ({{repo}}) no GitHub",
@@ -21795,7 +21796,7 @@ export const ptBR = {
         },
         fix: {
           notLent: "Adicione em Chaves do Cofre que usa, na rotina.",
-          computer: "Confira se o computador está ligado e com o programa do agentes.chat atualizado.",
+          computer: "Confira se o computador está ligado e com o programa do Incom Agents Chat atualizado.",
           vaultOff: "Ative Ver o Cofre nas ferramentas do agente.",
           creator: "Dê a essa pessoa um cargo com Criar rotinas.",
           vault: "Confira em Configurações, Cofre se a chave está compartilhada com este agente.",
@@ -22251,7 +22252,7 @@ export const ptBR = {
       no_ai_runner_outdated:
         "Agora não consigo responder: o programa no computador do meu plano precisa ser atualizado.",
       no_ai_plan_tools:
-        "Parei antes de responder: a IA do meu plano naquele computador não ficou só nas ferramentas do agentes.chat.",
+        "Parei antes de responder: a IA do meu plano naquele computador não ficou só nas ferramentas do Incom Agents Chat.",
       no_ai_model_limit: "Agora não consigo responder: o {{model}} chegou ao limite dele no meu plano.",
       no_ai_model_region:
         "Não consigo responder: o {{model}} precisa da região Global ligada no OpenCode (Settings\u00a0›\u00a0Privacy).",
@@ -22263,7 +22264,7 @@ export const ptBR = {
       no_ai_account_on_hold: "Ainda não consigo responder: o Claude colocou em espera a conta com que eu penso.",
       no_ai_cli_missing: "Ainda não consigo responder: o programa da minha IA não está instalado no meu computador.",
       no_ai_plan_hold:
-        "Guardei a sua mensagem. Eu respondo aqui quando o workspace tiver um plano do agentes.chat e uma IA conectada.",
+        "Guardei a sua mensagem. Eu respondo aqui quando o workspace tiver um plano do Incom Agents Chat e uma IA conectada.",
       no_ai_no_computer: "Ainda não consigo responder: minha IA precisa de um computador e não tenho nenhum.",
       redacted: "[removido: parecia um login ou uma chave]",
       action_connect_ai: "Conectar uma IA",
@@ -22300,7 +22301,7 @@ export const ptBR = {
       surfaceUnlinked:
         "{{surface}} foi desvinculado porque a identidade mudou. Vincule de novo em Configurações se foi você.",
       surfaceShared:
-        "Seu {{surface}} acaba de ser vinculado a outra conta do agentes.chat também. Seu vínculo continua como antes. Se não foi você, desvincule em Configurações.",
+        "Seu {{surface}} acaba de ser vinculado a outra conta do Incom Agents Chat também. Seu vínculo continua como antes. Se não foi você, desvincule em Configurações.",
       surfaceRelay: "{{name}} pediu para eu te dizer:",
       surfaceVoiceDropped: "Não consegui entender esse áudio. Pode mandar de novo ou escrever?",
       surfacePlanHold: "Guardei sua mensagem. Escolha um plano para {{org}} e eu respondo aqui mesmo.",
@@ -22388,7 +22389,8 @@ export const ptBR = {
     },
     product_help: {
       label: "Ler as páginas de ajuda",
-      description: "Consulta como o agentes.chat funciona nas páginas de ajuda, para responder perguntas sobre o app.",
+      description:
+        "Consulta como o Incom Agents Chat funciona nas páginas de ajuda, para responder perguntas sobre o app.",
     },
     notebook_write: {
       label: "Escrever no caderno",
@@ -22901,7 +22903,7 @@ export const ptBR = {
       ready: "Pronto",
       off: "Desligado",
       offHelp:
-        "Quem conectou o computador liga aqui ou no app do agentes.chat nele: Configurações\u00a0›\u00a0Este {{device}}\u00a0›\u00a0Pastas e ferramentas.",
+        "Quem conectou o computador liga aqui ou no app do Incom Agents Chat nele: Configurações\u00a0›\u00a0Este {{device}}\u00a0›\u00a0Pastas e ferramentas.",
       needsCommand: "Precisa de um comando",
       notReady: "Ainda não pronto",
       needsChrome: "Precisa do Google Chrome",
@@ -23134,9 +23136,9 @@ export const ptBR = {
       goFailed: "O site não abriu. Confira o endereço.",
       chromeMissing: "{{computer}} não tem o Google Chrome, que o navegador usa. Instale lá e tente de novo.",
       chromeMissingAdmin:
-        "{{computer}} não tem o Google Chrome, que o navegador usa. Quem administra precisa rodar o instalador do agentes.chat nele de novo.",
+        "{{computer}} não tem o Google Chrome, que o navegador usa. Quem administra precisa rodar o instalador do Incom Agents Chat nele de novo.",
       chromeMissingCloud:
-        "Falta o Google Chrome em {{computer}}, e quem resolve é o agentes.chat. Tente de novo mais tarde.",
+        "Falta o Google Chrome em {{computer}}, e quem resolve é o Incom Agents Chat. Tente de novo mais tarde.",
       chromeOutdated:
         "O Google Chrome em {{computer}} é mais antigo que o último em que este navegador rodou. Atualize lá e tente de novo.",
       backTitle: "Devolver ao {{name}}",
@@ -23212,7 +23214,7 @@ export const ptBR = {
     suspended: "Este workspace está indisponível por enquanto.",
     createRefused: "Você não pode criar um workspace agora.",
     createUnpaid:
-      "Você já tem um workspace esperando um plano do agentes.chat. Escolha o plano dele antes de criar outro.",
+      "Você já tem um workspace esperando um plano do Incom Agents Chat. Escolha o plano dele antes de criar outro.",
     /** The button under it: into the workspace they already have. */
     createUnpaidOpen: "Abrir {{name}}",
     /** The same refusal with no call to pay, for the phone app: the stores allow paying only in their own flow. */
@@ -23238,31 +23240,31 @@ export const ptBR = {
       agentHold: "{{name}} está em pausa",
       /** A hold the billing service set (ADR 0079): its code, never shown as it comes. */
       billing: {
-        payment: "O workspace precisa de um plano do agentes.chat",
-        unpaid: "O pagamento do plano do agentes.chat não passou",
-        ended: "O plano do agentes.chat do workspace terminou",
+        payment: "O workspace precisa de um plano do Incom Agents Chat",
+        unpaid: "O pagamento do plano do Incom Agents Chat não passou",
+        ended: "O plano do Incom Agents Chat do workspace terminou",
       },
     },
     /** A hold the billing service set (ADR 0079), said in place of its code. */
     billing: {
       payment:
-        "Este workspace ainda não tem um plano do agentes.chat. Os agentes começam a trabalhar quando ele tiver.",
-      unpaid: "O pagamento do plano do agentes.chat deste workspace não passou, e os agentes pararam.",
+        "Este workspace ainda não tem um plano do Incom Agents Chat. Os agentes começam a trabalhar quando ele tiver.",
+      unpaid: "O pagamento do plano do Incom Agents Chat deste workspace não passou, e os agentes pararam.",
       ended:
-        "O plano do agentes.chat deste workspace terminou, e os agentes pararam. As conversas e os arquivos continuam aqui para ler e baixar.",
-      sub: "Dá para ler e escrever aqui. Os agentes voltam quando o plano do agentes.chat estiver em dia.",
+        "O plano do Incom Agents Chat deste workspace terminou, e os agentes pararam. As conversas e os arquivos continuam aqui para ler e baixar.",
+      sub: "Dá para ler e escrever aqui. Os agentes voltam quando o plano do Incom Agents Chat estiver em dia.",
       cta: {
-        payment: "Ver planos do agentes.chat",
+        payment: "Ver planos do Incom Agents Chat",
         unpaid: "Atualizar o pagamento",
         ended: "Assinar de novo",
       },
       askAdmin: "Quem administra o workspace pode resolver isso.",
       /** In place of the hold's words, back from paying until the billing service lifts it. */
-      paid: "Pagamento recebido. O plano do agentes.chat começa em instantes.",
-      teamReady: "Seu time está pronto. Falta um plano do agentes.chat para ele começar.",
-      invites: "Os convites abrem com o plano do agentes.chat.",
+      paid: "Pagamento recebido. O plano do Incom Agents Chat começa em instantes.",
+      teamReady: "Seu time está pronto. Falta um plano do Incom Agents Chat para ele começar.",
+      invites: "Os convites abrem com o plano do Incom Agents Chat.",
     },
-    /** agentes.chat Cloud only: what the restriction is, the Terms section and how to contest it (`restrictionLine`). */
+    /** Incom Agents Chat Cloud only: what the restriction is, the Terms section and how to contest it (`restrictionLine`). */
     cloud: {
       review:
         "Pausado para uma análise de segurança, até a nossa equipe olhar o caso. As nossas verificações automáticas detectaram uma atividade que pode violar os nossos Termos (seção 5). Para contestar, escreva para {{email}}.",
@@ -23327,7 +23329,7 @@ export const ptBR = {
       peopleQuiet: "Todos passam a só ler",
       computer: "O computador dele para agora e é apagado",
       computers:
-        "Os computadores conectados são desconectados. As pastas dos agentes ficam neles até o agentes.chat ser removido deles.",
+        "Os computadores conectados são desconectados. As pastas dos agentes ficam neles até o Incom Agents Chat ser removido deles.",
       connectors: "Os conectores e as caixas de email são desconectados",
     },
     undo: "Qualquer dono pode restaurar até {{date}} às {{time}}. Depois disso, não tem volta.",
@@ -23462,7 +23464,7 @@ export const ptBR = {
     open: "Abrir plano e cobrança",
     opening: "Abrindo…",
     failed: "Não deu para abrir agora. Tente de novo em instantes.",
-    adminsOnly: "Só quem é dono ou admin do workspace cuida do plano do agentes.chat.",
+    adminsOnly: "Só quem é dono ou admin do workspace cuida do plano do Incom Agents Chat.",
     seeOptions: "Ver opções",
     plan: "Plano",
     planMonth: "{{plan}}, mensal",
@@ -23488,8 +23490,8 @@ export const ptBR = {
   limits: {
     members: {
       full: "Este workspace está com {{members}} de {{limit}} pessoas.",
-      fullOne: "No plano do agentes.chat deste workspace cabe 1 pessoa.",
-      fullAdmin: "Para chamar mais gente, veja as opções do plano do agentes.chat.",
+      fullOne: "No plano do Incom Agents Chat deste workspace cabe 1 pessoa.",
+      fullAdmin: "Para chamar mais gente, veja as opções do plano do Incom Agents Chat.",
       fullMember: "Peça a quem administra o workspace para abrir espaço.",
       /** To whoever manages billing, below the plan's top. "Plano e cobrança" is the section in Settings. */
       fullAddSeat: "Todas as vagas pagas estão ocupadas. Adicione uma vaga em Plano e cobrança.",
@@ -23512,7 +23514,8 @@ export const ptBR = {
       meter: "Vocês usaram {{used}} de {{limit}}.",
       near: "Vocês usaram {{used}} de {{limit}}. Os envios pausam no limite, e nada é apagado.",
       full: "Os envios pausaram em {{limit}}. Nada foi apagado.",
-      fullAdmin: "Mude o plano do agentes.chat, apague arquivos que não usam mais ou conecte o seu próprio bucket.",
+      fullAdmin:
+        "Mude o plano do Incom Agents Chat, apague arquivos que não usam mais ou conecte o seu próprio bucket.",
       dailyFull: "Os envios de hoje chegaram a {{limit}}. Dá para enviar de novo em algumas horas.",
       connectBucket: "Conectar um bucket",
     },
@@ -23961,7 +23964,7 @@ export const ptBR = {
       /** The buttons that turn them on follow. */
       screensOffOne: "As telas estão desligadas no {{computer}}.",
       screensMissing: "O {{computer}} ainda não mostra telas. Nele:",
-      outdated: "Atualize o agentes no {{computer}} para ver a tela do {{name}}.",
+      outdated: "Atualize o Incom Agents Chat no {{computer}} para ver a tela do {{name}}.",
       outdated_female: "Atualize o agentes no {{computer}} para ver a tela da {{name}}.",
       noScreen: "O {{name}} não tem tela para mostrar aqui",
       noScreen_female: "A {{name}} não tem tela para mostrar aqui",
@@ -24141,7 +24144,7 @@ export const ptBR = {
       browser: "Navegador",
       screen: "Tela do computador",
       terminal: "Terminal",
-      agentes: "agentes",
+      agentes: "Incom Agents Chat",
       thinking: "Pensando",
       inside: "{{program}} · {{detail}}",
     },
@@ -24928,7 +24931,7 @@ export const ptBR = {
     },
     action: {
       signIn: "Entrar",
-      open: "Abrir o agentes.chat",
+      open: "Abrir o Incom Agents Chat",
       latest: "Abrir a versão mais recente",
       file: "Abrir o arquivo",
       retry: "Tentar de novo",
@@ -25371,7 +25374,7 @@ export const ptBR = {
     open: "Enviar feedback",
     ask: "O que faltou, quebrou ou incomodou?",
     goesCloud:
-      "O que você escrever vai por e-mail para o time do agentes.chat, que pode usar um assistente de IA para analisar.",
+      "O que você escrever vai por e-mail para o time do Incom Agents Chat, que pode usar um assistente de IA para analisar.",
     goesServer: "O que você escrever vai por e-mail para quem administra este servidor.",
     placeholder: "Escreva do seu jeito",
     report: "Reportar um problema aqui",
@@ -25397,14 +25400,14 @@ export const ptBR = {
     offer: {
       group: "Relato sobre o app",
       ready: "<b>Relato pronto</b>: {{summary}}",
-      goesCloud: "Vai no seu nome para o time do agentes.chat",
+      goesCloud: "Vai no seu nome para o time do Incom Agents Chat",
       goesServer: "Vai no seu nome para quem administra este servidor",
       see: "Ver o relato",
       hide: "Fechar o relato",
       send: "Enviar",
       notNow: "Agora não",
       answer: "A resposta chega no seu e-mail.",
-      sentCloud: "<b>Relato enviado</b> para o time do agentes.chat",
+      sentCloud: "<b>Relato enviado</b> para o time do Incom Agents Chat",
       sentServer: "<b>Relato enviado</b> para quem administra este servidor",
       sentAuto: "<b>Relato enviado sem perguntar</b>: {{summary}}",
       view: "Ver",
@@ -25413,11 +25416,11 @@ export const ptBR = {
       askFirst: "Perguntar antes de enviar",
     },
   },
-  /** "Send a report" on a self-hosted server: what the agentes.chat team gets, shown in full before it goes. */
+  /** "Send a report" on a self-hosted server: what the Incom Agents Chat team gets, shown in full before it goes. */
   problemReport: {
     button: "Enviar um relatório",
-    title: "Enviar um relatório para o agentes.chat",
-    lead: "A equipe do agentes.chat recebe: versões, quais configurações estão definidas (nunca os valores), o que falhou e as últimas linhas dos logs. Sem mensagens, páginas, nomes ou chaves.",
+    title: "Enviar um relatório para o Incom Agents Chat",
+    lead: "A equipe do Incom Agents Chat recebe: versões, quais configurações estão definidas (nunca os valores), o que falhou e as últimas linhas dos logs. Sem mensagens, páginas, nomes ou chaves.",
     noteLabel: "O que aconteceu? (opcional)",
     notePlaceholder: "O que você estava fazendo quando parou",
     emailLabel: "E-mail para resposta (opcional)",
@@ -25435,16 +25438,17 @@ export const ptBR = {
     copyCode: "Copiar código",
     done: "Pronto",
     noLogComputer: "O {{computer}} não respondeu, então o log dele não vai junto.",
-    oldRunner: "O app agentes.chat no {{computer}} é antigo demais para incluir o log. Atualize-o lá para incluir.",
+    oldRunner:
+      "O app Incom Agents Chat no {{computer}} é antigo demais para incluir o log. Atualize-o lá para incluir.",
     noServerLines: "As linhas do log do servidor só vão junto quando o dono da instalação envia o relatório.",
     off: "O envio está desligado neste servidor (`PROBLEM_REPORT_URL=off`). Copie o relatório para compartilhar.",
     errorRate: "Relatórios demais em pouco tempo. Tente de novo em {{minutes}} min ou copie o relatório.",
-    errorUnreachable: "O agentes.chat não respondeu. Tente de novo ou copie o relatório.",
-    errorRefused: "O agentes.chat não aceitou este relatório (pode ser de uma versão antiga). Copie o relatório.",
+    errorUnreachable: "O Incom Agents Chat não respondeu. Tente de novo ou copie o relatório.",
+    errorRefused: "O Incom Agents Chat não aceitou este relatório (pode ser de uma versão antiga). Copie o relatório.",
     errorPreview: "Não deu para reunir os detalhes: {{reason}}",
     emailInvalid: "Esse e-mail não parece certo. Corrija ou deixe vazio.",
     settingsTitle: "Algo não está funcionando?",
-    settingsText: "Envie os detalhes técnicos para a equipe do agentes.chat.",
+    settingsText: "Envie os detalhes técnicos para a equipe do Incom Agents Chat.",
   },
   live: {
     /** Fonts and text styles people set in slides, canvases and documents (ADR 0220 §8). */
@@ -27048,7 +27052,7 @@ export const ptBR = {
         "Uma conta de desenvolvedor do X com um app criado lá. Você cola as chaves do app e entra na conta do X que o agente vai usar.",
       notice: {
         title: "Usa os créditos da sua conta no X",
-        text: "O X cobra cada leitura e cada post na sua conta de desenvolvedor, à parte do agentes.chat.",
+        text: "O X cobra cada leitura e cada post na sua conta de desenvolvedor, à parte do Incom Agents Chat.",
         other: "Ver o conector X, com uso incluído",
       },
       done: "{{name}} usa o X como {{account}}, com os créditos do app de vocês. Postar, responder e mandar DM pedem você.",

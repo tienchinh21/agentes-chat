@@ -3,9 +3,6 @@ import { bodyPath, eyeShapes, type SkyPair } from "../agent/engine.js";
 import { cx } from "../cx";
 import { ditherUrl } from "../sky/dither";
 
-/** The domain in the expanded logo: a brand name, never translated. */
-const TLD = ".chat";
-
 /** The mark is the agent from the engine: body at (2, 2), side 28, and its eyes. */
 const BODY = bodyPath(2, 2, 28);
 const EYES = eyeShapes("round").map((e) => ({ x: 2 + e.x * 28, y: 2 + e.y * 28, w: e.w * 28, h: e.h * 28 }));
@@ -27,6 +24,17 @@ export function LogoMark({
   sky?: SkyPair;
 }) {
   const clip = `ac-logo-${useId().replace(/[^\w-]/g, "")}`;
+  if (!sky) {
+    return (
+      <img
+        src="/incom-logo.png"
+        className={cx("ac-logo__mark ac-logo__incom-img", className)}
+        style={size ? { width: size, height: size } : undefined}
+        alt={label ?? ""}
+        aria-hidden={label ? undefined : true}
+      />
+    );
+  }
   return (
     <svg
       viewBox="0 0 32 32"
@@ -74,16 +82,15 @@ export interface LogoProps {
   style?: CSSProperties;
 }
 
-/** Incom Internal Chat Agent logo (using Incom Saigon brand asset). */
-export function Logo({ variant = "main", mono, compact, size = 24, className, style }: LogoProps) {
-  const expanded = variant === "expanded";
+/** Incom Agents Chat logo (using Incom brand asset). */
+export function Logo({ mono, compact, size = 24, className, style }: LogoProps) {
   const imgSize = Math.max(28, Math.round(size * 1.5));
   return (
     <span
       className={cx("ac-logo ac-logo--incom", mono && "ac-logo--mono", compact && "ac-logo--compact", className)}
       style={{ fontSize: size, ...style }}
       role="img"
-      aria-label={expanded ? "Incom Internal Chat Agent" : "Incom"}
+      aria-label="Incom Agents Chat"
     >
       <img
         className="ac-logo__incom-img"
@@ -93,7 +100,7 @@ export function Logo({ variant = "main", mono, compact, size = 24, className, st
         style={{ width: imgSize, height: imgSize }}
       />
       <span className="ac-logo__incom-text" aria-hidden="true">
-        Incom Internal Chat Agent
+        Incom Agents Chat
       </span>
     </span>
   );

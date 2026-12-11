@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "agentes",
-    "tabTitle": "agentes.chat · チームとエージェントが、同じ会話で"
+    "tabTitle": "Incom Agents Chat · チームとエージェントが、同じ会話で"
   },
   "common": {
     "close": "閉じる",
@@ -33,7 +33,7 @@
     "overLimit": "テキストは{{length}}文字で、上限は{{max}}文字です。短くしてください。",
     "ourSide": "こちら側で問題が発生しました。少し時間をおいてもう一度お試しください。",
     "signedOut": "セッションが終了しました。続けるには再度ログインしてください。",
-    "newVersion": "agentes.chatの新しいバージョンがあります。",
+    "newVersion": "Incom Agents Chatの新しいバージョンがあります。",
     "reload": "再読み込み",
     "copy": "コピー",
     "copied": "コピーしました",
@@ -60,7 +60,7 @@
     "notAllowed": "この操作の権限がありません。",
     "tooMany": "試行回数が多すぎます。しばらくしてからお試しください。",
     "offline": "オフラインです。接続を確認して、もう一度お試しください。",
-    "unreachable": "現在agentes.chatに接続できません。少し待ってからお試しください。"
+    "unreachable": "現在Incom Agents Chatに接続できません。少し待ってからお試しください。"
   },
   "reconnect": {
     "device": "再接続中… このデバイスはインターネットに接続されていません。",
@@ -514,7 +514,7 @@
     "recommended": "おすすめ",
     "free": "無料 · オープンソース",
     "cloud": {
-      "name": "agentes.chat Cloud",
+      "name": "Incom Agents Chat Cloud",
       "short": "常に稼働、インストール不要。",
       "on": "エージェントのコンピューターは常に稼働",
       "care": "アップデートとバックアップはこちらで対応",
@@ -534,7 +534,7 @@
       "address": "サーバーのアドレス",
       "connect": "接続",
       "invalid": "アドレスではありません。ブラウザと同じように入力してください。例: agentes.example.com",
-      "unreachable": "{{host}} で agentes.chat が見つかりませんでした。アドレスとサーバーの電源を確認してください。",
+      "unreachable": "{{host}} で Incom Agents Chat が見つかりませんでした。アドレスとサーバーの電源を確認してください。",
       "none": "まだお持ちでないですか？",
       "noneLink": "無料で用意する方法を見る"
     },
@@ -556,7 +556,7 @@
       "here": "このコンピューター"
     },
     "whyPaid": "なぜ有料なのですか？",
-    "whyPaidText": "Cloudには常時稼働のエージェント用コンピューターと、サーバーを管理する担当が含まれます。Cloudのワークスペースに自分のコンピューターをつないでも、プランの代わりにはなりません。自分のサーバーやコンピューターでagentes.chatを動かすのは無料です。"
+    "whyPaidText": "Cloudには常時稼働のエージェント用コンピューターと、サーバーを管理する担当が含まれます。Cloudのワークスペースに自分のコンピューターをつないでも、プランの代わりにはなりません。自分のサーバーやコンピューターでIncom Agents Chatを動かすのは無料です。"
   },
   "auth": {
     "email": "メールアドレス",
@@ -617,7 +617,7 @@
     "termsMiddle": "と",
     "privacy": "プライバシーポリシー",
     "termsAfter": "に同意したものとみなされます。",
-    "poweredBy": "agentes.chat で動いています",
+    "poweredBy": "Incom Agents Chat で動いています",
     "signOut": "ログアウト",
     "earlyAccess": {
       "otherEmail": "この招待は別のアドレス宛てです。招待が送られたアドレスで登録してください。",
@@ -664,7 +664,7 @@
       "openMail": "{{app}}を開く",
       "ownerWaits": "このサーバーはオーナーを待っています。",
       "ownerWaitsLead": "このコンピューターまたはスマートフォンで、このサーバーのオーナー用リンク（末尾が/owner#claim=…）を開いてください。",
-      "noPassword": "このアカウントはagentes.chatアプリからログインします。",
+      "noPassword": "このアカウントはIncom Agents Chatアプリからログインします。",
       "noPasswordLead": "このサーバーを動かしているコンピューターでアプリを開き、「設定 › あなたのアカウント」で「パスワードを追加」を選んでください。",
       "noPasswordEmail": "このアカウントにはまだパスワードがありません。",
       "noPasswordEmailLead": "ログイン用のコードをメールでお送りします。",
@@ -677,7 +677,7 @@
       "codeResent": "新しいコードを送りました。もう一度メールを確認してください。",
       "backToSignIn": "ログインに戻る",
       "backToAccount": "{{name}} に戻る",
-      "toAuthorizeApp": "アプリをagentes.chatに接続するために。"
+      "toAuthorizeApp": "アプリをIncom Agents Chatに接続するために。"
     },
     "desktop": {
       "browser": "ブラウザで続ける",
@@ -691,7 +691,7 @@
       "otherServer": "別のサーバーを使う",
       "opening": "{{provider}}を開いています…",
       "confirm": "これはあなたのアプリですか？",
-      "confirmLead": "このコードは、コンピューター上のagentes.chatアプリに表示されているコードと一致するはずです。",
+      "confirmLead": "このコードは、コンピューター上のIncom Agents Chatアプリに表示されているコードと一致するはずです。",
       "confirmYes": "はい、アプリにログインします",
       "confirmNo": "心当たりがありません",
       "done": "準備完了です。",
@@ -721,19 +721,19 @@
     },
     "desktopOwner": {
       "continue": "この{{device}}で続ける",
-      "text": "この{{device}}でagentes.chatをセットアップしたので、パスワードは不要です。",
+      "text": "この{{device}}でIncom Agents Chatをセットアップしたので、パスワードは不要です。",
       "gone": "このサーバーのオーナーがアカウントを削除したため、「この{{device}}で続ける」では誰もサインインできません。自分のメールアドレスでサインインしてください。",
-      "none": "この{{device}}のagentes.chatにはアカウントが1つも残っていません。開いたウィンドウで新しいオーナーを作成してください。"
+      "none": "この{{device}}のIncom Agents Chatにはアカウントが1つも残っていません。開いたウィンドウで新しいオーナーを作成してください。"
     },
     "server": {
       "into": "<b>{{server}}</b> にサインイン",
-      "intoHere": "この{{device}}の<b>agentes.chat</b>にサインイン",
-      "intoCloud": "<b>agentes.chat Cloud</b> にログイン中",
+      "intoHere": "この{{device}}の<b>Incom Agents Chat</b>にサインイン",
+      "intoCloud": "<b>Incom Agents Chat Cloud</b> にログイン中",
       "change": "サーバーを変更"
     },
     "forgotHere": {
       "ownerTitle": "ここではパスワードは不要です。",
-      "ownerLead": "この{{device}}に agentes.chat をインストールしたのはあなたです。ここから入り、そのあと新しいパスワードを作成してください。",
+      "ownerLead": "この{{device}}に Incom Agents Chat をインストールしたのはあなたです。ここから入り、そのあと新しいパスワードを作成してください。",
       "notOwner": "インストールした人のアカウントではありませんか？ workspace のオーナーに新しいパスワードのリンクを頼んでください。",
       "title": "このサーバーはメールを送りません。",
       "lead": "workspace のオーナーに新しいパスワードのリンクを頼んでください。オーナーがメンバーで作成し、リンクは1時間有効です。",
@@ -951,7 +951,7 @@
       },
       "plan": {
         "title": "チームを動かしましょう",
-        "generic": "agentes.chatのプラン",
+        "generic": "Incom Agents Chatのプラン",
         "all": "すべてのプランを見る",
         "skipTitle": "プランなしで続けますか？",
         "skipText": "プランがないと、{{agent}}は仕事を始めず、最初の成果物も待ちになります。申し込みはあとからワークスペースでできます。",
@@ -988,9 +988,9 @@
     },
     "yourCompany": "あなたの会社",
     "purpose": {
-      "title": "agentes.chatを何に使いますか？",
+      "title": "Incom Agents Chatを何に使いますか？",
       "lead": "ワークスペースのモードは設定からいつでも切り替えられます。何も失われません。",
-      "pick": "agentes.chatの見え方を選んでください。",
+      "pick": "Incom Agents Chatの見え方を選んでください。",
       "switchTitle": "いつでも切り替えられます。",
       "switchText": "ワークスペースのモードは設定で変更でき、何も失われません。",
       "personal": "自分用",
@@ -1074,7 +1074,7 @@
         "leadDots": "MCPを使うと、ChatGPTで追加したプラグインを通じてdotがこのワークスペースにアクセスでき、ここにエージェントを自分で作成します。",
         "howTo": "アプリごとの接続方法",
         "paste": "このリクエストをアプリに貼り付けてください:",
-        "prompt": "いま接続したagentes.chatのMCPサーバー（{{url}}）を使って、あなたが持っているものをagentes.chatに移してください。まずimport_summaryを呼び出して、すでにあるものを確認し、重複させないでください。次に、あなたが持っている各エージェント、指示、スキル、ルーティンについて、create_agent、create_skill、create_routineで同じものを作成し、各エージェントが覚えておくべきことをadd_memoryで保存してください。",
+        "prompt": "いま接続したIncom Agents ChatのMCPサーバー（{{url}}）を使って、あなたが持っているものをIncom Agents Chatに移してください。まずimport_summaryを呼び出して、すでにあるものを確認し、重複させないでください。次に、あなたが持っている各エージェント、指示、スキル、ルーティンについて、create_agent、create_skill、create_routineで同じものを作成し、各エージェントが覚えておくべきことをadd_memoryで保存してください。",
         "promptLabel": "AIアプリへのリクエスト",
         "copy": "リクエストをコピー",
         "copied": "AIアプリに貼り付けてください。",
@@ -1536,13 +1536,13 @@
     "keyStep": {
       "title": "どのAIを使いますか？",
       "lead": "AIプランでログインしてください。APIキーは不要です。",
-      "paid": "agentes.chatプランが有効になりました。エージェントのコンピューターを準備しています。",
-      "confirming": "このワークスペースのagentes.chatプランの支払いを確認しています。",
+      "paid": "Incom Agents Chatプランが有効になりました。エージェントのコンピューターを準備しています。",
+      "confirming": "このワークスペースのIncom Agents Chatプランの支払いを確認しています。",
       "leadNoComputer": "エージェントは、APIキーか、接続したコンピューター上のあなたのAIプランで考えます。"
     },
     "jev": {
       "title": "エージェントがチームとして働けるようにする",
-      "lead": "agentes.chatはJevと組むといちばんよく動きます。JevはTypeSafeの高速なモデルで、チームの小さな判断を引き受けます。",
+      "lead": "Incom Agents ChatはJevと組むといちばんよく動きます。JevはTypeSafeの高速なモデルで、チームの小さな判断を引き受けます。",
       "without": "なくてもエージェントは動き続けます。それぞれを@で呼んでください。",
       "viaOpenRouter": "OpenRouterを使う",
       "viaTypesafe": "TypeSafeを使う",
@@ -1552,7 +1552,7 @@
       "title": "エージェントごとの支出上限",
       "label": "エージェントごとの月間上限（ドル）",
       "perMonth": "/月",
-      "noteKey": "API利用分のみが対象で、agentes.chatではなくキーのプロバイダーから請求されます。上限に達したエージェントは停止して知らせます。プランはここには含まれません。",
+      "noteKey": "API利用分のみが対象で、Incom Agents Chatではなくキーのプロバイダーから請求されます。上限に達したエージェントは停止して知らせます。プランはここには含まれません。",
       "notePlatform": "API利用分のみが対象です。上限に達したエージェントは停止して知らせます。"
     },
     "keySite": "{{site}}でキーを作成してください。",
@@ -1605,7 +1605,7 @@
     },
     "team": {
       "title": "ほかに一緒に働く人はいますか？",
-      "payment": "agentes.chatプランを選ぶと、チームを招待できます。",
+      "payment": "Incom Agents Chatプランを選ぶと、チームを招待できます。",
       "lead": "メールで招待するか、リンクを共有してください。",
       "leadLink": "招待リンクを共有してください。",
       "emails": "メールアドレス",
@@ -1657,10 +1657,10 @@
     "ask": {
       "title": "最初のエージェントを頼みましょう",
       "titleMember": "あなたのエージェントを頼みましょう",
-      "lead": "あなたのAIは、もうあなたの仕事を知っています。agentes.chat をつなぐと、いちばん繰り返しているタスクを見つけ、それぞれにエージェントを提案します。どれから始めるかはあなたが選びます。",
-      "leadPersonal": "あなたのAIは、もうあなたの毎日を知っています。agentes.chat をつなぐと、仕事でもプライベートでも、いちばん繰り返しているタスクを見つけ、それぞれにエージェントを提案します。どれから始めるかはあなたが選びます。",
+      "lead": "あなたのAIは、もうあなたの仕事を知っています。Incom Agents Chat をつなぐと、いちばん繰り返しているタスクを見つけ、それぞれにエージェントを提案します。どれから始めるかはあなたが選びます。",
+      "leadPersonal": "あなたのAIは、もうあなたの毎日を知っています。Incom Agents Chat をつなぐと、仕事でもプライベートでも、いちばん繰り返しているタスクを見つけ、それぞれにエージェントを提案します。どれから始めるかはあなたが選びます。",
       "apps": "あなたのアシスタント",
-      "connect": "agentes.chat をつなぐ",
+      "connect": "Incom Agents Chat をつなぐ",
       "connected": "接続済み",
       "paste": "このリクエストを新しい会話に貼り付けてください",
       "pasteJson": "このリクエストを{{app}}との新しい会話に貼り付けてください",
@@ -1677,26 +1677,26 @@
       "stuck": "数分たっても何も来ませんか？その会話でコネクタがオンになっているか確認して、もう一度リクエストを送ってください。",
       "prompt": {
         "team": {
-          "open": "ここに接続したばかりの agentes.chat を、繰り返しの仕事を私の一日から引き受けてくれるAIエージェントで使い始めたいです。",
+          "open": "ここに接続したばかりの Incom Agents Chat を、繰り返しの仕事を私の一日から引き受けてくれるAIエージェントで使い始めたいです。",
           "know": "1. 何か質問する前に、私についてすでに知っていることを使ってください。これまでの会話、あなたのメモリ、アクセスできるファイルやアプリです。{{org}}が何をしていて、誰のためか、私たちがどのアプリを使い、私が毎週どんなタスクを繰り返しているかを把握してください。",
-          "send": "4. 3つの案を agentes.chat の propose_first_agents ツールで送ってください。{{org}}が何をしているかの2〜3文の要約も添えてください。何も作成しないでください。どれから始めるかは私が選びます。"
+          "send": "4. 3つの案を Incom Agents Chat の propose_first_agents ツールで送ってください。{{org}}が何をしているかの2〜3文の要約も添えてください。何も作成しないでください。どれから始めるかは私が選びます。"
         },
         "member": {
-          "open": "ここに接続した agentes.chat で{{org}}のワークスペースに参加したばかりです。チームでの私の役割のうち、繰り返しの仕事を私の一日から引き受けてくれるAIエージェントで始めたいです。",
+          "open": "ここに接続した Incom Agents Chat で{{org}}のワークスペースに参加したばかりです。チームでの私の役割のうち、繰り返しの仕事を私の一日から引き受けてくれるAIエージェントで始めたいです。",
           "know": "1. 何か質問する前に、私についてすでに知っていることを使ってください。これまでの会話、あなたのメモリ、アクセスできるファイルやアプリです。{{org}}での私の役割、誰と働いているか、どのアプリを使い、毎週どんなタスクを繰り返しているかを把握してください。",
-          "send": "4. 3つの案を agentes.chat の propose_first_agents ツールで送ってください。私が{{org}}で何をしているかの2〜3文の要約も添えてください。何も作成しないでください。どれから始めるかは私が選びます。"
+          "send": "4. 3つの案を Incom Agents Chat の propose_first_agents ツールで送ってください。私が{{org}}で何をしているかの2〜3文の要約も添えてください。何も作成しないでください。どれから始めるかは私が選びます。"
         },
         "personal": {
-          "open": "ここに接続したばかりの agentes.chat を、仕事でもプライベートでも、繰り返しの仕事を私の一日から引き受けてくれるAIエージェントで使い始めたいです。",
+          "open": "ここに接続したばかりの Incom Agents Chat を、仕事でもプライベートでも、繰り返しの仕事を私の一日から引き受けてくれるAIエージェントで使い始めたいです。",
           "know": "1. 何か質問する前に、私についてすでに知っていることを使ってください。これまでの会話、あなたのメモリ、アクセスできるファイルやアプリです。私が何をしているか、私の一週間がどんなふうか、どのアプリを使い、どんなタスクを繰り返しているかを把握してください。",
-          "send": "4. 3つの案を agentes.chat の propose_first_agents ツールで送ってください。私についての2〜3文の要約も添えてください。何も作成しないでください。どれから始めるかは私が選びます。"
+          "send": "4. 3つの案を Incom Agents Chat の propose_first_agents ツールで送ってください。私についての2〜3文の要約も添えてください。何も作成しないでください。どれから始めるかは私が選びます。"
         },
         "interview": "2. 大事なことが足りなければ、私にインタビューしてください。質問は1つずつ、最大3つまでで、おすすめをいちばん左右するものから始めてください。私が答えられないときは、いちばんありそうな推測で進め、その推測を教えてください。",
         "design": "3. 私の時間をいちばん取っている繰り返しのタスクを3つ選んでください。それぞれについて、求人票のようにエージェントを設計してください。短い名前、役割、3つの責任（ひとりで何をするか、いつ動くか、いつ私を呼ぶか）、必要なアプリ、曜日と時刻を決めたルーティン、そして初日からもう届けられるものです。私の時間をいちばん取っているタスクから少ないタスクの順に並べ、見たことをもとに、それぞれを選んだ理由を1文で述べてください。",
         "json": {
-          "team": "agentes.chat を、繰り返しの仕事を私の一日から引き受けてくれるAIエージェントで使い始めたいです。",
-          "member": "agentes.chat で{{org}}のワークスペースに参加したばかりです。チームでの私の役割のうち、繰り返しの仕事を私の一日から引き受けてくれるAIエージェントで始めたいです。",
-          "personal": "agentes.chat を、仕事でもプライベートでも、繰り返しの仕事を私の一日から引き受けてくれるAIエージェントで使い始めたいです。",
+          "team": "Incom Agents Chat を、繰り返しの仕事を私の一日から引き受けてくれるAIエージェントで使い始めたいです。",
+          "member": "Incom Agents Chat で{{org}}のワークスペースに参加したばかりです。チームでの私の役割のうち、繰り返しの仕事を私の一日から引き受けてくれるAIエージェントで始めたいです。",
+          "personal": "Incom Agents Chat を、仕事でもプライベートでも、繰り返しの仕事を私の一日から引き受けてくれるAIエージェントで使い始めたいです。",
           "cron": "各ルーティンの曜日と時刻も、私のタイムゾーンで5フィールドのcronとして書いてください。",
           "send": "4. 次の形式のJSONだけで答えてください。前後に文章は付けないでください：",
           "example": "{\"about\":\"…\",\"options\":[{\"name\":\"…\",\"role\":\"…\",\"why\":\"…\",\"tasks\":[\"…\",\"…\",\"…\"],\"apps\":[\"…\"],\"routine\":{\"title\":\"…\",\"schedule\":\"毎週月曜 8:00\",\"cron\":\"0 8 * * 1\",\"prompt\":\"…\"},\"today\":[\"…\",\"…\"],\"instructions\":\"…\"}]}"
@@ -2007,7 +2007,7 @@
     "reload": "再読み込み",
     "search": "検索または質問",
     "look": "右クリック",
-    "lookOurs": "agentes.chat",
+    "lookOurs": "Incom Agents Chat",
     "lookSystem": "システム",
     "markRead": "既読にする",
     "muteChannel": "チャンネルをミュート",
@@ -2032,8 +2032,8 @@
     "copied": "コピーしました。ターミナルに貼り付けてください。",
     "mac": {
       "why": "<b>アプリはベータ版です。</b>そのため、初回はMacが確認を求めます:",
-      "drag": "agentes.chatをアプリケーションにドラッグします。",
-      "dragLong": "ダウンロードしたファイルを開き、agentes.chatをアプリケーションにドラッグします。",
+      "drag": "Incom Agents Chatをアプリケーションにドラッグします。",
+      "dragLong": "ダウンロードしたファイルを開き、Incom Agents Chatをアプリケーションにドラッグします。",
       "blocked": "アプリを開き、「完了」をクリックします。",
       "blockedSub": "「ゴミ箱に入れる」はクリックしないでください。",
       "settings": "設定 › プライバシーとセキュリティで「このまま開く」をクリックします。",
@@ -2060,17 +2060,17 @@
       "why": "Ubuntu、Debianなどのシステム向け（x64）です。Linuxでは追加の確認はありません:",
       "apt": ".debをダブルクリックするか、ターミナルからインストールします。",
       "aptLong": "ダウンロードしたファイルをダブルクリックして「インストール」をクリックするか、これをターミナルに貼り付けます:",
-      "open": "アプリの一覧からagentes.chatを開きます。",
+      "open": "アプリの一覧からIncom Agents Chatを開きます。",
       "otherTitle": "Arch、Fedora など、.deb を使えないシステムですか？",
       "otherText": "AppImage をダウンロードしてください。どのディストリビューションでも動作し、自動で更新されます。保存したフォルダーで、ターミナルに次を貼り付けてください:",
       "appImage": "AppImage をダウンロード"
     },
     "page": {
-      "docTitle": "アプリをダウンロード · agentes.chat",
-      "title": "agentes.chatアプリをダウンロード",
+      "docTitle": "アプリをダウンロード · Incom Agents Chat",
+      "title": "Incom Agents Chatアプリをダウンロード",
       "beta": "Beta",
       "text": "ワークスペースを専用のウィンドウで開き、システムの通知を受け取れます。クリックひとつで、エージェントがこのコンピューターのそれぞれのフォルダで作業します。",
-      "open": "agentes.chatを開く",
+      "open": "Incom Agents Chatを開く",
       "version": "バージョン{{version}}",
       "versionSize": "バージョン{{version}} · {{size}}",
       "soon": "{{system}}版はまだありません。",
@@ -2080,7 +2080,7 @@
       "installOn": "{{system}}にインストール",
       "system": "システム",
       "whyTitle": "コンピューターが確認を求めるのはなぜですか？",
-      "whyText": "agentes.chatはベータ版です。Mac版はまだAppleの公証を受けておらず、WindowsのインストーラーにはまだMicrosoftの証明書がありません。そのため、インターネットからダウンロードしたアプリを開く前に、コンピューターが一度だけ確認を求めます。その後はすぐに開き、自動でアップデートされます。ベータ版が終わるまでに、この手順はなくなります。",
+      "whyText": "Incom Agents Chatはベータ版です。Mac版はまだAppleの公証を受けておらず、WindowsのインストーラーにはまだMicrosoftの証明書がありません。そのため、インターネットからダウンロードしたアプリを開く前に、コンピューターが一度だけ確認を求めます。その後はすぐに開き、自動でアップデートされます。ベータ版が終わるまでに、この手順はなくなります。",
       "openSource": "オープンソース",
       "onlyHere": "公開はここと、プロジェクトのリリースだけです",
       "signedUpdates": "署名付きのアップデート"
@@ -2399,7 +2399,7 @@
     "addAccount": "別のアカウントを追加",
     "addAccountHint": "{{host}} に別の人としてサインイン、今のアカウントはそのまま",
     "yourServer": "自分のサーバー",
-    "serverHere": "この{{device}}の agentes.chat",
+    "serverHere": "この{{device}}の Incom Agents Chat",
     "serverStopped": "停止中",
     "serverOffline": "{{time}} からオフライン",
     "serverSignedOut": "未サインイン",
@@ -2600,7 +2600,7 @@
     "failed": "コードを作成できませんでした。",
     "tooMany_other": "この1時間に作成したサインインコードが多すぎます。{{count}}分後に新しいコードを作成できます。",
     "localOnly": "このサーバーは動いているコンピューターでしか開けないため、スマートフォンからは届きません。",
-    "localOnlyHow": "そのコンピューターのagentes.chatアプリで、設定 › この{{device}}のサーバーの「スマートフォンやチームメイトからアクセスする」をオンにしてから、ここに戻ってください。",
+    "localOnlyHow": "そのコンピューターのIncom Agents Chatアプリで、設定 › この{{device}}のサーバーの「スマートフォンやチームメイトからアクセスする」をオンにしてから、ここに戻ってください。",
     "localOnlyHere": "「スマートフォンやチームメイトからアクセスする」をオンにしてから、ここに戻ってください。",
     "title": "別のデバイスで開く",
     "rowHint": "スマートフォンや別のコンピューターでサインイン",
@@ -2706,7 +2706,7 @@
       }
     },
     "link": {
-      "consent": "agentes.chat の {{assistant}} が、ワークスペースについて {{surface}} でメッセージを送ることがあります。電話をかけるのは、緊急かつあなたが許可した場合だけです。止めるには stop と送ってください。",
+      "consent": "Incom Agents Chat の {{assistant}} が、ワークスペースについて {{surface}} でメッセージを送ることがあります。電話をかけるのは、緊急かつあなたが許可した場合だけです。止めるには stop と送ってください。",
       "title": "{{surface}}で{{assistant}}と話す",
       "qr": "コードが入力された状態で{{surface}}を開くQRコード",
       "making": "コードを作成中",
@@ -3287,8 +3287,8 @@
       "greetingPersonal": "こんにちは、{{name}}です。あなたと一緒にエージェントを用意します。",
       "lead": "エージェントを作り、アプリを接続し、メンバーを招待します。あなたが頼まない限り何も変わらず、あなたにできることだけを行います。",
       "leadPersonal": "エージェントを作り、アプリを接続します。あなたが頼まない限り何も変わりません。",
-      "heldLead": "事業の内容を選ぶと、ここにチームが表示されます。ワークスペースにagentes.chatのプランがあると、エージェントが作業を始めます。",
-      "heldLeadPersonal": "手伝ってほしいことを選ぶと、ここにエージェントが表示されます。agentes.chatのプランに入ると、エージェントが作業を始めます。",
+      "heldLead": "事業の内容を選ぶと、ここにチームが表示されます。ワークスペースにIncom Agents Chatのプランがあると、エージェントが作業を始めます。",
+      "heldLeadPersonal": "手伝ってほしいことを選ぶと、ここにエージェントが表示されます。Incom Agents Chatのプランに入ると、エージェントが作業を始めます。",
       "connect": {
         "title": "チームのAIを接続",
         "titlePersonal": "エージェントのAIを接続",
@@ -3889,7 +3889,7 @@
       "plans_not_yours": "ここの{{plan}}は{{owner}}さん専用です。自分のものを接続すれば返信します。",
       "plan_unattended": "{{name}}は返信しませんでした。この依頼は人からのものではなく、ワークスペースのプランは持ち主にしか応えません。",
       "runner_outdated": "{{name}}は今は返信できません。プランのコンピューターのプログラムを更新する必要があります。",
-      "plan_tools": "{{name}}は返信する前に止まりました。そのコンピューターのプランのAIがagentes.chatのツールだけにとどまりませんでした。",
+      "plan_tools": "{{name}}は返信する前に止まりました。そのコンピューターのプランのAIがIncom Agents Chatのツールだけにとどまりませんでした。",
       "model_limit": "{{name}}は今は返信できません。{{model}}がプランでの独自の上限に達しました。プランのほかのモデルは引き続き使えます。",
       "model_region": "{{name}}は返信できません。{{model}}にはOpenCodeでGlobalリージョンをオンにする必要があります（Settings › Privacy）。",
       "model_off": "{{name}}は返信できません。OpenCodeがこのキーでの{{model}}を拒否しました。OpenCodeでモデルかアカウントをオンにするか、別のモデルを選んでください。",
@@ -3900,16 +3900,16 @@
     "kept": {
       "title": "メッセージを保存しました",
       "wait": {
-        "payment": "ワークスペースにagentes.chatのプランが入ったら、ここで返信します。",
-        "unpaid": "agentes.chatのプランの支払いが完了したら、ここで返信します。",
-        "ended": "ワークスペースがagentes.chatに再び登録したら、ここで返信します。"
+        "payment": "ワークスペースにIncom Agents Chatのプランが入ったら、ここで返信します。",
+        "unpaid": "Incom Agents Chatのプランの支払いが完了したら、ここで返信します。",
+        "ended": "ワークスペースがIncom Agents Chatに再び登録したら、ここで返信します。"
       },
-      "askAdmin": "管理者がagentes.chatのプランを整えたら、ここで返信します。",
-      "plan": "プランにはエージェントのコンピューターが含まれます。AIはすでに支払っているものを使えます。Claude、ChatGPTなど、またはAPIキーです。ここに自分のコンピューターをつないでも、プランの代わりにはなりません。自分のサーバーやコンピューターでagentes.chatを動かすのは無料です。",
+      "askAdmin": "管理者がIncom Agents Chatのプランを整えたら、ここで返信します。",
+      "plan": "プランにはエージェントのコンピューターが含まれます。AIはすでに支払っているものを使えます。Claude、ChatGPTなど、またはAPIキーです。ここに自分のコンピューターをつないでも、プランの代わりにはなりません。自分のサーバーやコンピューターでIncom Agents Chatを動かすのは無料です。",
       "activeTitle": "プランが有効です",
       "activeLine": "AIを接続すると{{name}}がここで返信します。",
       "receipt": "保存済み",
-      "channel": "保存済み。ワークスペースにagentes.chatのプランがあると、エージェントが返信します。"
+      "channel": "保存済み。ワークスペースにIncom Agents Chatのプランがあると、エージェントが返信します。"
     },
     "receipt": "誰も返信しません: AIが接続されていません",
     "notYours": {
@@ -3953,7 +3953,7 @@
       "gitMissing": "{{program}} には {{computer}} の Git for Windows が必要です。",
       "getGit": "Git for Windows をダウンロード",
       "cantStart": "{{program}} は {{computer}} にありますが、起動しません: {{message}}",
-      "outdated": "ここからインストールするには、{{computer}} の agentes.chat アプリを更新してください。",
+      "outdated": "ここからインストールするには、{{computer}} の Incom Agents Chat アプリを更新してください。",
       "asked": "依頼を送りました。{{name}} さんにインストールのボタンが届きます。",
       "runThis": "インストールするには、そこでこのコマンドを実行してください。",
       "missingSystem": "{{computer}} にはまだエージェント用の {{program}} がありません。エージェントはそれぞれ専用のユーザーとして動きます。全員用にインストールするには、そこでこのコマンドを実行してください。",
@@ -4024,8 +4024,8 @@
         "unshare": "自分だけ"
       }
     },
-    "billing": "プランはワークスペースのコンピューターにサインインします。そのコンピューターには有効なagentes.chatプランが必要です。",
-    "billingWeb": "Webのagentes.chatで選んでください。",
+    "billing": "プランはワークスペースのコンピューターにサインインします。そのコンピューターには有効なIncom Agents Chatプランが必要です。",
+    "billingWeb": "WebのIncom Agents Chatで選んでください。",
     "orPayGo": "または従量課金で",
     "pay": {
       "label": "支払い方法は？",
@@ -4104,7 +4104,7 @@
       "untested": "{{name}}のモデルはまだテストに合格していません。",
       "testModels": "モデルをテスト",
       "savedUnchecked": "保存しましたが、{{provider}}から応答がなく、キーを確認できませんでした。失敗したときは、会話に理由が表示されます。",
-      "closed": "APIキーはワークスペースのagentes.chatプランとともに使えるようになります。",
+      "closed": "APIキーはワークスペースのIncom Agents Chatプランとともに使えるようになります。",
       "notPlan": "コーディングプランのキーは、上の専用の項目に入力してください。",
       "billing": "キーのプロジェクトで課金を有効にしてください。課金がないと、エージェントが送った内容をGoogleが利用する場合があります。",
       "privacy": "{{provider}}は、エージェントが送る内容を、モデルを開発またはホストする会社に渡します。{{provider}}のプライバシー規約と設定に従います。"
@@ -4914,7 +4914,7 @@
     "clearsAt": "{{time}}にクリア",
     "clearsOn": "{{when}}にクリア",
     "help": {
-      "auto": "agentes.chatを開いている間はオンラインです。",
+      "auto": "Incom Agents Chatを開いている間はオンラインです。",
       "away": "しばらく不在です。返信に時間がかかることが伝わります。",
       "busy": "今は邪魔しないほうがよいことが全員に伝わります。",
       "out": "仕事から離れています（休暇、休み）：ステータスが消えるまで全員に表示されます。",
@@ -5454,7 +5454,7 @@
       "removeText_other": "{{count}}件の項目がVaultから外れ、エージェントは使わなくなります。{{name}}側は何も変わりません。",
       "removed": "{{name}}を切断しました",
       "listOf": "{{name}}への接続",
-      "note": "エージェントは必要なときにそこにあるものを読み取ります。agentes.chatにコピーされるのは名前とアドレスだけです。",
+      "note": "エージェントは必要なときにそこにあるものを読み取ります。Incom Agents Chatにコピーされるのは名前とアドレスだけです。",
       "error": {
         "auth_failed": "ログインが拒否されました",
         "locked": "パスワードが違います",
@@ -6287,7 +6287,7 @@
       "eyebrow": "承認リクエスト",
       "close": "閉じる",
       "exact": "実行される操作",
-      "builtIn": "agentes.chatのツール",
+      "builtIn": "Incom Agents Chatのツール",
       "orgConnector": "ワークスペースのコネクタ",
       "bound": "この値に限ります。変更するには新たな承認が必要です。",
       "why": "理由",
@@ -6735,7 +6735,7 @@
       "steps": {
         "title": "あと1ステップ、{{computer}}本体で",
         "waiting": "待機中",
-        "one": "時計の横にあるagentes.chatのアイコンをクリック",
+        "one": "時計の横にあるIncom Agents Chatのアイコンをクリック",
         "two": "この{{device}}の設定",
         "three": "「ブラウザ」をオンにする",
         "done": "これで完了です。このページは自動で検知するので、再読み込みは不要です。",
@@ -7085,8 +7085,8 @@
         "blocked": {
           "brain": "エージェントがClaude Codeを使う場合のみ機能します。",
           "system": "{{machine}}では各エージェントが専用のユーザーとして動くため、あなたの設定を読めません。",
-          "sign_in": "保存済みのアカウントで使うには、まず{{machine}}のagentes.chatプログラムをアップデートしてください。",
-          "runner": "使うには、{{machine}}のagentes.chatプログラムをアップデートしてください。"
+          "sign_in": "保存済みのアカウントで使うには、まず{{machine}}のIncom Agents Chatプログラムをアップデートしてください。",
+          "runner": "使うには、{{machine}}のIncom Agents Chatプログラムをアップデートしてください。"
         },
         "empty": "{{machine}}にはまだMCPサーバーがありません。そこで`claude mcp add --scope user`を使って追加してください。",
         "onlyPairer": "サーバーやキーをオンにできるのは{{machine}}の持ち主だけです。オフにすることはできます。",
@@ -7496,10 +7496,10 @@
       "afterPlanNext": "プランの次のステップです。",
       "plan": {
         "todo": "チームを動かしましょう。",
-        "todoDesc": "agentes.chatのプランがあれば、エージェントが働き始めます。",
+        "todoDesc": "Incom Agents Chatのプランがあれば、エージェントが働き始めます。",
         "action": "プランを見る",
         "todoPersonal": "エージェントを動かしましょう。",
-        "todoDescPersonal": "agentes.chatのプランがあれば、あなたのエージェントが働き始めます。"
+        "todoDescPersonal": "Incom Agents Chatのプランがあれば、あなたのエージェントが働き始めます。"
       },
       "about": {
         "action": "伝える",
@@ -8493,7 +8493,7 @@
     "linkEmpty": "リンクを作成するとコピーできます",
     "linkFailed": "リンクを作成できませんでした。{{cause}}",
     "localOnly": "このサーバーは動いているコンピューターでしか開けないため、招待した人は招待を開けません。",
-    "localOnlyHow": "そのコンピューターのagentes.chatアプリで、設定 › この{{device}}のサーバーの「スマートフォンやチームメイトからアクセスする」をオンにするか、招待する人が開けるサーバーでagentes.chatを動かしてください。そのあとで招待してください。",
+    "localOnlyHow": "そのコンピューターのIncom Agents Chatアプリで、設定 › この{{device}}のサーバーの「スマートフォンやチームメイトからアクセスする」をオンにするか、招待する人が開けるサーバーでIncom Agents Chatを動かしてください。そのあとで招待してください。",
     "localOnlyHere": "「スマートフォンやチームメイトからアクセスする」をオンにしてから、招待してください。",
     "never": "無期限",
     "untilDate": "{{date}}まで",
@@ -8576,14 +8576,14 @@
     "supportCode": "サポート用コード",
     "appVersion": "バージョン {{version}}",
     "crashDetails": "詳細",
-    "unreachableTitle": "agentes.chatに接続できません",
+    "unreachableTitle": "Incom Agents Chatに接続できません",
     "unreachableText": "再起動中かもしれません。復旧しだい、このページは自動で開きます。",
     "offlineTitle": "オフラインです",
     "offlineText": "オンラインに戻ると、このページは自動で開きます。",
     "waitingConnection": "接続が戻るのを待っています",
     "unknownHostTitle": "このアドレスはまだ設定されていません",
     "unknownHostText": "接続したばかりなら、数分後にもう一度お試しください。",
-    "unknownHostTab": "未設定のアドレス · agentes.chat"
+    "unknownHostTab": "未設定のアドレス · Incom Agents Chat"
   },
   "scopes": {
     "context_read": {
@@ -10327,7 +10327,7 @@
       "title": "ミッションのファイル",
       "folder": "フォルダ",
       "tabs": "ファイル",
-      "missionSub": "計画とルール · agentes.chatが更新",
+      "missionSub": "計画とルール · Incom Agents Chatが更新",
       "decisionsSub": "承認された決定事項",
       "notesSub": "{{executor}}のメモ",
       "synced": "{{when}}に同期",
@@ -10400,7 +10400,7 @@
       "title": "新しいミッション",
       "text": "エージェントに任せる長いプロジェクトです。エージェントが計画を提案し、自分のコンピューターで作業して、スレッドで判断やレビューを求めます。",
       "goal": "目標",
-      "goalPlaceholder": "例: 今のWebアプリをもとに、Expoでagentes.chatのモバイルアプリを作る。",
+      "goalPlaceholder": "例: 今のWebアプリをもとに、ExpoでIncom Agents Chatのモバイルアプリを作る。",
       "agent": "エージェント",
       "computer": "コンピューター",
       "noMachine": "接続されていません",
@@ -11421,7 +11421,7 @@
   },
   "jev": {
     "title": "Jev",
-    "about": "TypeSafeの高速モデルで、すばやい判断のために作られています。agentes.chatは、誰が返信するかといった小さな質問をJevに尋ねます。料金はTypeSafeに直接、またはOpenRouter経由で同じ料金でお支払いください。",
+    "about": "TypeSafeの高速モデルで、すばやい判断のために作られています。Incom Agents Chatは、誰が返信するかといった小さな質問をJevに尋ねます。料金はTypeSafeに直接、またはOpenRouter経由で同じ料金でお支払いください。",
     "lead": "エージェントがチームとして働けるよう手助けします。",
     "how": "Jevのしくみ",
     "why": {
@@ -11669,7 +11669,7 @@
       "needsCloud": {
         "online": "{{computer}}は再起動または再接続中です。戻りしだい自動で切り替わります。",
         "installing": "{{computer}}に{{program}}をインストール中です。終わりしだい自動で切り替わります。",
-        "runnerOld": "{{computer}}のagentes.chatプログラムが古く、アップデートを準備中です。終わりしだい自動で切り替わります。",
+        "runnerOld": "{{computer}}のIncom Agents Chatプログラムが古く、アップデートを準備中です。終わりしだい自動で切り替わります。",
         "execOff": "{{computer}}はまだ{{program}}を実行できません。対応中で、自動で切り替わります。",
         "toolOff": "{{computer}}では{{program}}がまだ許可されていません。こちら側の問題です。後でもう一度お試しください。",
         "preparing": "{{computer}}を準備中です。終わりしだい自動で切り替わります。",
@@ -11684,7 +11684,7 @@
     },
     "page": {
       "title": "あなたのプラン",
-      "hint": "各プランは接続したコンピューターに保存され、そのコンピューターを管理する人がアクセスできます。agentes.chatが保存するのは名前、メールアドレス、使用量だけです。",
+      "hint": "各プランは接続したコンピューターに保存され、そのコンピューターを管理する人がアクセスできます。Incom Agents Chatが保存するのは名前、メールアドレス、使用量だけです。",
       "emptyTitle": "すでに契約しているAIプランを使えます",
       "emptyViewer": "ワークスペースのAI担当者がプランを接続すると、ここに表示されます。",
       "connect": "AIを接続",
@@ -11965,7 +11965,7 @@
     "silent": "何も聞こえませんでした。何も送信されていません。",
     "notSent": "音声を送信できませんでした。",
     "limit": "今日の音声の上限に達しました。ここに入力するか、明日また試してください。",
-    "plan": "ボイスメッセージはagentes.chatのプランで使えます。ここに入力することはできます。",
+    "plan": "ボイスメッセージはIncom Agents Chatのプランで使えます。ここに入力することはできます。",
     "micBlocked": "マイクがブロックされています",
     "micBlockedHint": "録音するには、デバイスの設定でマイクを許可してください。",
     "openSettings": "設定を開く",
@@ -13402,7 +13402,7 @@
     "reasons": {
       "no_computer": "使うには「コンピューター」で接続済みのコンピューターを選んでください。",
       "exec_off": "このコンピューターは、プログラムの実行を許可せずに接続されています。",
-      "runner_old": "使うには、コンピューターのagentes.chatプログラムをアップデートしてください。",
+      "runner_old": "使うには、コンピューターのIncom Agents Chatプログラムをアップデートしてください。",
       "tool_offOne": "{{computer}} では {{program}} がオフです。",
       "not_installed": "{{computer}}に{{program}}がインストールされていません。",
       "cant_start": "{{program}} は {{computer}} にありますが、起動しません。",
@@ -13443,7 +13443,7 @@
     "free": "無料",
     "opencodeFreeHint": "ほかの無料モデルは、エージェントのコンピューターの OpenCode で動きます。",
     "missingModel": {
-      "app_old": "{{model}} を使うには、エージェントのコンピューターの agentes.chat アプリを更新してください。",
+      "app_old": "{{model}} を使うには、エージェントのコンピューターの Incom Agents Chat アプリを更新してください。",
       "cli_old": "{{model}} を使うには、エージェントのコンピューターの Antigravity CLI を新しいバージョンにする必要があります。そこで agy update を実行してください。",
       "plan": "{{model}} は Google AI Pro と Ultra に含まれています。エージェントのコンピューターにある Gemini アカウントには、このプランがありません。"
     },
@@ -13576,9 +13576,9 @@
     "asksMore_other": "ほか{{count}}件",
     "asksLegend": "承認が必要",
     "customText": "ツールごとに許可されています。レベルを選ぶとシンプルにできます。",
-    "lockedShell": "オフ: コンピューター上で考えますが、操作は agentes.chat のツールだけで行い、シェルやファイルは使いません。",
+    "lockedShell": "オフ: コンピューター上で考えますが、操作は Incom Agents Chat のツールだけで行い、シェルやファイルは使いません。",
     "filesOnlyShell": "ファイルのみ: 自分のフォルダ内のファイルを、プログラム自身のファイルツールで読み書きします。シェルは使いません。",
-    "filesOnlyLocked": "ファイルのみ: このエージェントのプログラムはファイルツールだけに制限できないため、agentes.chat のツールでファイルを読み書きします。シェルは使いません。",
+    "filesOnlyLocked": "ファイルのみ: このエージェントのプログラムはファイルツールだけに制限できないため、Incom Agents Chat のツールでファイルを読み書きします。シェルは使いません。",
     "ownMcp": {
       "off": "オフ",
       "every": "そこにあるすべてのサーバー",
@@ -13958,7 +13958,7 @@
   "storage": {
     "title": "ストレージ",
     "options": "ファイルの保存先",
-    "agentes": "agentes.chatストレージ",
+    "agentes": "Incom Agents Chatストレージ",
     "agentesText": "ファイルは当社のストレージに、ワークスペースごとに分けて保存されます。",
     "server": "このサーバー",
     "serverText": {
@@ -13969,7 +13969,7 @@
     },
     "showFolder": "フォルダを表示",
     "place": {
-      "agentes": "agentes.chatストレージ",
+      "agentes": "Incom Agents Chatストレージ",
       "server": "このサーバー"
     },
     "s3": "独自のストレージ",
@@ -14098,7 +14098,7 @@
       "step": {
         "bucketTitle": "バケットを作成",
         "keyTitle": "アクセスキーを作成",
-        "userTitle": "agentes.chat専用のユーザーを作成",
+        "userTitle": "Incom Agents Chat専用のユーザーを作成",
         "r2Bucket": "Cloudflareのダッシュボードで<b>R2</b>を開き、<b>Create bucket</b>をクリックします。名前は何でもかまいません。",
         "r2Key": "R2のページの<b>API Tokens</b>で<b>Manage</b>をクリックし、続けて<b>Create API Token</b>をクリックします。<b>Object Read & Write</b>の権限とバケットを選択します。最後に、Cloudflareが下の3つの値を一度だけ表示します。",
         "s3Bucket": "AWSコンソールで<b>S3</b>を開き、<b>Create bucket</b>をクリックします。選んだリージョンを控えておいてください。",
@@ -14176,11 +14176,11 @@
   },
   "githubApp": {
     "title": "GitHubリポジトリ",
-    "text": "agentes.chat アプリがインストールされている場所では、エージェントがアプリとしてプルリクエスト、Issue、コメント、コミットを作成し、エージェントの名前と依頼した人が添えられます。",
-    "install": "agentes.chat アプリをインストール",
+    "text": "Incom Agents Chat アプリがインストールされている場所では、エージェントがアプリとしてプルリクエスト、Issue、コメント、コミットを作成し、エージェントの名前と依頼した人が添えられます。",
+    "install": "Incom Agents Chat アプリをインストール",
     "installMore": "別のアカウントにインストール",
     "none": "GitHubアカウントはまだありません。",
-    "usingAccount": "現在、エージェントはGitHubで{{account}}として表示されます。アプリをインストールすると、agentes.chat アプリとして表示されます。",
+    "usingAccount": "現在、エージェントはGitHubで{{account}}として表示されます。アプリをインストールすると、Incom Agents Chat アプリとして表示されます。",
     "allRepos": "すべてのリポジトリ",
     "someRepos": "選択したリポジトリ",
     "suspended": "GitHubで停止中",
@@ -14189,28 +14189,28 @@
     "remove": "削除",
     "removeName": "{{account}}を削除",
     "removeTitle": "{{account}}からアプリを削除しますか？",
-    "removeText": "agentes.chat アプリはGitHubの{{account}}からアンインストールされ、エージェントはアプリ経由でそのアカウントのリポジトリを使わなくなります。",
+    "removeText": "Incom Agents Chat アプリはGitHubの{{account}}からアンインストールされ、エージェントはアプリ経由でそのアカウントのリポジトリを使わなくなります。",
     "removeLast": "これが最後なので、誰かがアプリをインストールするかアカウントを接続するまで、エージェントはGitHubを使えません。",
     "removed": "{{account}}からアプリを削除し、GitHubでアンインストールしました。",
     "notUninstalled": "ここではアプリを削除しましたが、GitHubは{{account}}からのアンインストールを確認していません。GitHubでアンインストールしてください。",
     "openPage": "開く",
-    "installed": "agentes.chat アプリをインストールしました。",
+    "installed": "Incom Agents Chat アプリをインストールしました。",
     "requested": "アプリをインストールできるのはGitHubアカウントのオーナーだけです。このワークスペースのコネクタ › GitHubからインストールするよう依頼してください。",
     "notVisible": "あなたのGitHubアカウントからは、そのインストールが見えません。アクセス権のあるアカウントでインストールしてください。",
     "otherWorkspace": "このGitHubアカウントはすでに別のワークスペースに紐づいています。そちらでアプリを削除してから、ここでインストールしてください。",
-    "installedOutside": "そのGitHubアカウントのアプリはagentes.chatの外でインストールされています。GitHubで削除してから、コネクタ › GitHubからインストールし直してください。",
+    "installedOutside": "そのGitHubアカウントのアプリはIncom Agents Chatの外でインストールされています。GitHubで削除してから、コネクタ › GitHubからインストールし直してください。",
     "ownerUnknown": "GitHubがその組織のオーナーを答えませんでした。サーバーの運用者がGitHubアプリに組織の権限 Members（読み取り専用）を追加する必要があります。そのあとでインストールし直してください。",
     "misconfigured": "サーバー上のGitHubアプリのシークレットキーが間違っているため、インストールを完了できません。サーバーの運用者がアプリの設定でキーを差し替える必要があります。",
     "connectAccount": "GitHubアカウントを接続",
     "ownerHint": "このサーバーのオーナーが、ここのコネクタでGitHubアプリを作成できます。",
     "polled": "GitHub がこのサーバーにイベントを送れないため、エージェントは作業したリポジトリを 1 分ごとに GitHub で確認します。ほかのリポジトリでのアプリへのメンションは届きません。",
-    "viaApp": "{{accounts}}の agentes.chat アプリ経由",
-    "disconnectApp": "agentes.chat アプリはGitHubの{{accounts}}からもアンインストールされます。",
-    "disconnectKeepsApp": "エージェントは{{accounts}}の agentes.chat アプリ経由でGitHubを使い続けます。",
-    "keptApp": "GitHubアカウントの接続を解除しました。エージェントは agentes.chat アプリ経由でGitHubを使い続けます。",
+    "viaApp": "{{accounts}}の Incom Agents Chat アプリ経由",
+    "disconnectApp": "Incom Agents Chat アプリはGitHubの{{accounts}}からもアンインストールされます。",
+    "disconnectKeepsApp": "エージェントは{{accounts}}の Incom Agents Chat アプリ経由でGitHubを使い続けます。",
+    "keptApp": "GitHubアカウントの接続を解除しました。エージェントは Incom Agents Chat アプリ経由でGitHubを使い続けます。",
     "signature": {
-      "forPerson": "{{agent}}、agentes.chat の {{person}} のエージェント",
-      "alone": "{{agent}}、agentes.chat のエージェント"
+      "forPerson": "{{agent}}、Incom Agents Chat の {{person}} のエージェント",
+      "alone": "{{agent}}、Incom Agents Chat のエージェント"
     },
     "create": {
       "title": "GitHub アプリを作成",
@@ -16017,7 +16017,7 @@
     "continueInComposio": "Composioで続ける",
     "github": {
       "how": "エージェントがGitHubを使う方法",
-      "app": "agentes.chat アプリ",
+      "app": "Incom Agents Chat アプリ",
       "recommended": "おすすめ",
       "appText": "エージェントはアプリとして表示され、リポジトリはGitHubで選びます。",
       "account": "GitHubアカウント",
@@ -16038,7 +16038,7 @@
     "composioHelp": "Composioのページ（英語）でログインして、ここに戻ってきます。{{name}}では権限が「Composio」と表示されます。",
     "withKey": "APIキーで接続",
     "needsKey": "このサーバーはOAuthに対応していません。APIキーで接続してください。",
-    "notApproved": "{{name}}は承認済みのアプリしかログインを許可しておらず、agentes.chatはまだ承認されていません。APIキーが発行されれば、それで接続できます。",
+    "notApproved": "{{name}}は承認済みのアプリしかログインを許可しておらず、Incom Agents Chatはまだ承認されていません。APIキーが発行されれば、それで接続できます。",
     "serverSaid": "サーバーの応答: {{detail}}",
     "keyGuide": {
       "title": "APIキーの取得方法",
@@ -16053,7 +16053,7 @@
     "ownClient": {
       "title": "自分の OAuth アプリを使う",
       "addressFirst": "先にサーバーの https アドレスを入力してください。",
-      "notApproved": "{{name}} は承認したアプリしか受け付けず、agentes.chat はまだ承認されていません。自分のアプリで接続できます。",
+      "notApproved": "{{name}} は承認したアプリしか受け付けず、Incom Agents Chat はまだ承認されていません。自分のアプリで接続できます。",
       "askAdmin": "管理者がワークスペース独自のアプリで接続できます。",
       "help": "プロバイダーでアプリを作成し、このリダイレクト URI を登録して、クライアント ID を貼り付けてください。以後、このワークスペースからのサインインはすべてあなたのアプリを使います。",
       "guide": {
@@ -16843,7 +16843,7 @@
       "leadNotMember": "責任者のエージェントはチャンネルに参加している必要があります。",
       "groupNameInvalid": "80文字以内、1行で名前を付けてください。",
       "mcpUnreachable": "MCPサーバーに接続できませんでした。アドレスを確認して、もう一度お試しください。",
-      "notApproved": "このサービスはまだagentes.chatを承認していません。",
+      "notApproved": "このサービスはまだIncom Agents Chatを承認していません。",
       "alreadyInvited": "この人はすでに招待を受けています。",
       "alreadyAsked": "この人についてはすでに別の人が依頼しています。",
       "mailboxConnected": "このメールボックスはすでに接続されています。",
@@ -17039,7 +17039,7 @@
       "noComputer": "このエージェントには、ミッション用のコンピューターがまだありません。",
       "computerOffline": "エージェントのコンピューターがオフラインです。",
       "execDisabled": "そのコンピューターではコマンドがオフになっています。",
-      "runnerOutdated": "コンピューター上のプログラムが古すぎてミッションに対応していません。そこでagentes.chatアプリを更新するか、インストールコマンドをもう一度実行してください。",
+      "runnerOutdated": "コンピューター上のプログラムが古すぎてミッションに対応していません。そこでIncom Agents Chatアプリを更新するか、インストールコマンドをもう一度実行してください。",
       "exists": "このスレッドにはすでにミッションがあります。",
       "closed": "このミッションは終了しています。",
       "wrongStatus": "ミッションの今の状態では、この操作はできません。",
@@ -17186,7 +17186,7 @@
       "proxyInvalid": "socks5://user:password@host:1080 や http://host:3128 のようなプロキシアドレスを使ってください。",
       "proxyForbidden": "このコンピューターのプロキシを設定できるのは、接続した人か管理者だけです。",
       "proxySourceGone": "プロキシのアドレスがあったメッセージがありません。もう一度送ってください。",
-      "accountMethodUnsupported": "このコンピューターでは、まだこの方法でClaudeを接続できません。コンピューターのagentes.chatプログラムを更新するか、APIキーを使ってください。",
+      "accountMethodUnsupported": "このコンピューターでは、まだこの方法でClaudeを接続できません。コンピューターのIncom Agents Chatプログラムを更新するか、APIキーを使ってください。",
       "windowsOneGemini": "WindowsではGeminiアカウントは1台のコンピューターで一度に1つしか使えません。このアカウントでサインインするには、このコンピューターからもう一方のGeminiアカウントを削除してください。",
       "signedInAsGone": "{{email}}はそのコンピューターでもうログインしていません。もう一度ログインしてください。",
       "brainUnavailable": "このAIは{{computer}}でまだ設定されていません。そちらで設定するか、別のAIを選んでください。",
@@ -17343,13 +17343,13 @@
       "browser_download": "エージェントのブラウザをダウンロードできませんでした。このコンピューターの接続を確認してください。次に使うときにもう一度試します。",
       "browser_checksum": "エージェントのブラウザのダウンロードが破損していたため、使いませんでした。次に使うときにもう一度試します。",
       "desktop_use_linux": "エージェントの画面のアプリは、エージェントの画面があるLinuxのコンピューターで動きます。",
-      "desktop_use_own_user": "エージェントの画面のアプリには、このコンピューターで各エージェントが自分のユーザーとして動くこと(システムモード)が必要です。ここではすべてのエージェントが同じユーザー、つまり agentes.chat を動かしているユーザーとして動いています。",
+      "desktop_use_own_user": "エージェントの画面のアプリには、このコンピューターで各エージェントが自分のユーザーとして動くこと(システムモード)が必要です。ここではすべてのエージェントが同じユーザー、つまり Incom Agents Chat を動かしているユーザーとして動いています。",
       "desktop_use_install": "エージェントの画面のアプリに必要なものを、このコンピューターにインストールしてください:",
       "desktop_unavailable": "このコンピューターではエージェントの画面を動かせません。",
       "desktop_linux": "エージェントの画面が動くのはLinuxのコンピューターだけです。",
       "desktop_install": "このコンピューターにエージェントの画面をインストールしてください:",
-      "not_as_root": "エージェントの画面とターミナルは root では動きません。agentes.chat を通常のユーザーで起動してください。",
-      "runner_bun_old": "これには Bun 1.3.5 以降で動く agentes.chat が必要です。このコンピューターの agentes.chat をアップデートしてください。",
+      "not_as_root": "エージェントの画面とターミナルは root では動きません。Incom Agents Chat を通常のユーザーで起動してください。",
+      "runner_bun_old": "これには Bun 1.3.5 以降で動く Incom Agents Chat が必要です。このコンピューターの Incom Agents Chat をアップデートしてください。",
       "terminal_unsupported": "ターミナルが動くのはLinuxとMacのコンピューターだけです。"
     },
     "egress": {
@@ -17440,7 +17440,7 @@
       "ask": "{{name}} に頼む",
       "asked": "頼みました。{{name}} にオンにするボタンが届きます。",
       "done": "{{machine}} でオンになりました。",
-      "outdated": "ここからオンにするには、{{machine}} の agentes.chat アプリを更新してください。",
+      "outdated": "ここからオンにするには、{{machine}} の Incom Agents Chat アプリを更新してください。",
       "offline": "{{machine}} はオフラインです。戻りしだい、ボタンで{{tool}}をオンにできます。"
     },
     "remotePause": {
@@ -17454,13 +17454,13 @@
       "byYouUntil": "あなたが{{time}}まで一時停止しました。",
       "byName": "{{name}}さんが一時停止しました。",
       "byNameUntil": "{{name}}さんが{{time}}まで一時停止しました。",
-      "outdated": "ここから一時停止するには、このコンピューターのagentes.chatアプリを更新してください。",
+      "outdated": "ここから一時停止するには、このコンピューターのIncom Agents Chatアプリを更新してください。",
       "paused": "{{name}}を一時停止しました",
       "resumed": "{{name}}が作業を再開しました"
     },
     "runnerBehind": {
-      "command": "{{computer}} の agentes.chat プログラムが古いため、一部の機能が動きません。更新するには、そのコンピューターでこれを実行してください:",
-      "installer": "{{computer}} の agentes.chat プログラムが古いため、一部の機能が動きません。更新するには、そのコンピューターでインストールコマンドを root としてもう一度実行してください。"
+      "command": "{{computer}} の Incom Agents Chat プログラムが古いため、一部の機能が動きません。更新するには、そのコンピューターでこれを実行してください:",
+      "installer": "{{computer}} の Incom Agents Chat プログラムが古いため、一部の機能が動きません。更新するには、そのコンピューターでインストールコマンドを root としてもう一度実行してください。"
     },
     "seenNow": "接続中",
     "seen": "最終接続 {{when}}",
@@ -17520,9 +17520,9 @@
     },
     "host": {
       "label": "このサーバーのコンピューター",
-      "desc": "agentes.chatがインストールされている場所です。",
-      "descUsers": "agentes.chatがインストールされている場所で、エージェントごとにユーザーが1つあります。",
-      "descShared": "agentes.chatがインストールされているコンピューターです。エージェントはインストールした人として作業します。",
+      "desc": "Incom Agents Chatがインストールされている場所です。",
+      "descUsers": "Incom Agents Chatがインストールされている場所で、エージェントごとにユーザーが1つあります。",
+      "descShared": "Incom Agents Chatがインストールされているコンピューターです。エージェントはインストールした人として作業します。",
       "stop": "このワークスペースでの使用をやめる",
       "stopTitle": "このサーバーのコンピューターの使用をやめますか？",
       "stopText": "このワークスペースのエージェントは、今からこのコンピューターを使わなくなります。いつでも再び使えます。",
@@ -17533,7 +17533,7 @@
     },
     "download": {
       "title": "別のコンピューターを接続",
-      "text": "そのコンピューターにagentes.chatアプリをインストールしてください。",
+      "text": "そのコンピューターにIncom Agents Chatアプリをインストールしてください。",
       "mac": "{{system}}用のアプリをダウンロード",
       "version": "バージョン {{version}}",
       "versionSize": "バージョン {{version}} · {{size}}",
@@ -17544,7 +17544,7 @@
       "unavailable": "アプリはまだ利用できません。",
       "unavailableCommand": "アプリはまだ利用できません。当面は下のコマンドを使ってください。",
       "firstTime": "初回のみ",
-      "step1": "ダウンロードしたファイルを開き、agentes.chatをアプリケーションにドラッグしてください。",
+      "step1": "ダウンロードしたファイルを開き、Incom Agents Chatをアプリケーションにドラッグしてください。",
       "step1Install": "ダウンロードしたファイルを開いてインストールしてください。",
       "otherText": "コンピューターのターミナルでこれを実行し、表示されたコードを確認してください。",
       "waiting": "コンピューターの接続を待っています…"
@@ -17585,7 +17585,7 @@
       "ownFolder": "各エージェントのフォルダ",
       "ownFolderText": "常に許可。ほかのエージェントのフォルダは見えません。",
       "noFolders": "追加のフォルダはありません。各エージェントは専用フォルダだけを使います。",
-      "noReport": "このコンピューターは、許可している内容をまだ伝えていません。そのコンピューターのagentes.chatをアップデートしてください。",
+      "noReport": "このコンピューターは、許可している内容をまだ伝えていません。そのコンピューターのIncom Agents Chatをアップデートしてください。",
       "hidden": "このコンピューターのフォルダとツールは、管理者と接続した人だけが見られます。",
       "nobody": "まだどのエージェントも使っていません",
       "usedBy": "{{folder}}を使っているエージェント",
@@ -17632,16 +17632,16 @@
       "disableText": "このコンピューターでエージェントは{{tool}}を使わなくなります。再びオンにするには、そのコンピューター上で、またはここで接続した人が行います。",
       "disabled": "{{tool}}をオフにしました。",
       "grantTitle": "さらに許可するには",
-      "grantText": "許可はコンピューター本体で行います。そのコンピューターでagentes.chatアプリを開いてください（設定 › この{{device}} › フォルダとツール）。",
+      "grantText": "許可はコンピューター本体で行います。そのコンピューターでIncom Agents Chatアプリを開いてください（設定 › この{{device}} › フォルダとツール）。",
       "grantTextTerminal": "許可はコンピューター本体のターミナルで行います:",
       "grantTextAdmin": "許可はコンピューター本体のターミナルで、管理者として行います:",
       "grantTerminal": "アプリがない場合は、コンピューターのターミナルで:",
-      "pickText": "agentes.chatアプリが{{machine}}でフォルダの選択画面を開き、そこにいる人が選びます。",
+      "pickText": "Incom Agents Chatアプリが{{machine}}でフォルダの選択画面を開き、そこにいる人が選びます。",
       "pick": "フォルダを許可",
       "picked": "{{machine}}でフォルダの選択画面が開きました。そちらでフォルダを選んでください。",
       "pickWaiting": "{{machine}}でフォルダが選ばれるのを待っています",
       "grantTerminalMore": "アプリがない場合はターミナルで",
-      "noApp": "このコンピューターにはフォルダを選ぶためのagentes.chatアプリがありません。そのコンピューターのターミナルで許可してください。",
+      "noApp": "このコンピューターにはフォルダを選ぶためのIncom Agents Chatアプリがありません。そのコンピューターのターミナルで許可してください。",
       "requestDone": "このリクエストはすでに回答済みか、期限切れです。",
       "preferTerminal": "ターミナルで行う",
       "grantOnlyOwner": "さらに許可できるのは{{name}}だけで、コンピューター本体で行います。必要なものがあれば{{name}}に頼んでください。",
@@ -17652,7 +17652,7 @@
   "devices": {
     "permission": {
       "title": "{{computer}}で{{permission}}の許可を待っています",
-      "next": "そのコンピュータのagentes.chatアプリで許可してください。",
+      "next": "そのコンピュータのIncom Agents Chatアプリで許可してください。",
       "askedBy": "{{agent}}が{{trigger}}の実行に必要としています",
       "asked": "{{trigger}}の実行に必要です",
       "names": {
@@ -17799,7 +17799,7 @@
       "forbidden": "この画面は見られません",
       "forbiddenText": "{{name}}を使える人は所有者が決めます。",
       "outdated": "{{host}}のアプリが古すぎます",
-      "outdatedText": "{{host}}のagentes.chatを更新してから、もう一度お試しください。",
+      "outdatedText": "{{host}}のIncom Agents Chatを更新してから、もう一度お試しください。",
       "unavailable": "この画面は表示できません",
       "unavailableText": "{{host}}にadbまたはXcodeが入っているか確認してから、もう一度お試しください。",
       "needsHelper": "MacでiPhoneの設定を完了して、必要なテストヘルパーを追加してください。",
@@ -17810,7 +17810,7 @@
       "held": "このワークスペースは一時停止中のため、再開されるまで操作できません。",
       "lost": "操作が終わりました。{{name}}をまた見ています。",
       "controlLate": "時間内に操作を開始できませんでした。{{host}}が{{name}}をまだ準備中です。1分後にもう一度お試しください。",
-      "controlFailed": "{{name}}を操作できませんでした。もう一度試すか、{{host}}でagentes.chatアプリを再起動してください。",
+      "controlFailed": "{{name}}を操作できませんでした。もう一度試すか、{{host}}でIncom Agents Chatアプリを再起動してください。",
       "typeLabel": "{{name}}に入力"
     },
     "status": {
@@ -17832,7 +17832,7 @@
       "withHost": "{{host}}とともに",
       "lastSeen": "最終接続 {{time}}",
       "offlineUnresponsive": "{{time}} から応答なし",
-      "offlineStopped": "{{time}} に agentes.chat が停止",
+      "offlineStopped": "{{time}} に Incom Agents Chat が停止",
       "offlineDropped": "{{time}} に接続が切断",
       "offlineElsewhere": "別のワークスペースに接続中"
     },
@@ -17849,8 +17849,8 @@
       "offlineSeen": "最終接続 {{time}}。エージェントは復帰を待っています。",
       "offlineWithHost": "{{host}}はオフラインです。エージェントは復帰を待っています。",
       "offlineUnresponsive": "{{time}} から応答がありません。インターネットがないか、負荷が高すぎる可能性があります。電源が入っていてインターネットにつながっているか確かめてください。",
-      "offlineStopped": "このコンピューターの agentes.chat アプリが {{time}} に停止しました。アプリをもう一度開いてください。",
-      "offlineStoppedCli": "このコンピューターの agentes.chat が {{time}} に停止しました。そのコンピューターでもう一度起動してください。",
+      "offlineStopped": "このコンピューターの Incom Agents Chat アプリが {{time}} に停止しました。アプリをもう一度開いてください。",
+      "offlineStoppedCli": "このコンピューターの Incom Agents Chat が {{time}} に停止しました。そのコンピューターでもう一度起動してください。",
       "offlineDropped": "{{time}} に接続が切れました。自動で再接続します。",
       "offlineElsewhere": "別のワークスペースに接続されています。エージェントは復帰を待っています。"
     },
@@ -17979,7 +17979,7 @@
       "thisMac": "このMac",
       "thisPc": "このPC",
       "thisComputer": "このコンピューター",
-      "thisLine": "agentes.chatアプリから",
+      "thisLine": "Incom Agents Chatアプリから",
       "openApp": "アプリを開く",
       "server": "サーバーまたはVPS",
       "serverLine": "ターミナルに1行貼り付けるだけ",
@@ -17994,7 +17994,7 @@
     },
     "computer": {
       "title": "ほかのコンピューターを接続",
-      "step1": "そのコンピューターにagentes.chatアプリを入れます:",
+      "step1": "そのコンピューターにIncom Agents Chatアプリを入れます:",
       "step2": "アプリを開いて、自分のアカウントでログインします。",
       "step3": "{{org}}のエージェントに使わせるか聞かれたら「許可」をクリックします。",
       "shows": "ここに自動で表示されます。共有するまではあなただけが使えます。",
@@ -18004,11 +18004,11 @@
       "noApp": "アプリを入れられない場合は、ターミナルの1行を使う"
     },
     "thisApp": {
-      "text": "agentes.chatアプリならワンクリックで接続できます。先に確認があります。",
-      "open": "agentes.chatアプリを開く",
+      "text": "Incom Agents Chatアプリならワンクリックで接続できます。先に確認があります。",
+      "open": "Incom Agents Chatアプリを開く",
       "browserAsks": "ブラウザーが開いてよいか聞いてきます。「開く」を選び、表示されたら「常に許可」も選んでください。",
       "noApp": "アプリをお持ちでない場合",
-      "afterInstall": "インストールしたら、もう一度「agentes.chatアプリを開く」を押してください。リンクは1回限り、10分間有効です。",
+      "afterInstall": "インストールしたら、もう一度「Incom Agents Chatアプリを開く」を押してください。リンクは1回限り、10分間有効です。",
       "waiting": "このコンピューターのアプリを待っています…",
       "expired": "このリンクは期限切れです。",
       "again": "新しいリンクを作成",
@@ -18085,7 +18085,7 @@
       },
       "qrLabel": "スマートフォンでこの手順を開くQRコード",
       "qrLine": "スマートフォンから設定",
-      "qrCaption": "スキャンするとagentes.chatアプリでこの手順が開き、各設定へのボタンが表示されます。",
+      "qrCaption": "スキャンするとIncom Agents Chatアプリでこの手順が開き、各設定へのボタンが表示されます。",
       "buildNumber": "ビルド番号",
       "buildNumberSub": "BP2A.250605.031",
       "usbRow": "USB デバッグ",
@@ -18129,23 +18129,23 @@
       "qrCaption": "カメラには agentes-… という Wi-Fi ネットワークが表示されますが、そのネットワークは存在しません。スマートフォンはコンピューターと同じ Wi-Fi のままにしてください。",
       "fail": {
         "mdns_off": "{{computer}}は Wi-Fi 上のスマートフォンを探せません。そこで Android platform-tools を更新するか、ケーブルを使ってください。",
-        "mdns_offMac": "{{computer}}は Wi-Fi 上のスマートフォンを探せません。その Mac で システム設定 › プライバシーとセキュリティ › ローカルネットワーク の agentes.chat をオンにして、もう一度試してください。",
+        "mdns_offMac": "{{computer}}は Wi-Fi 上のスマートフォンを探せません。その Mac で システム設定 › プライバシーとセキュリティ › ローカルネットワーク の Incom Agents Chat をオンにして、もう一度試してください。",
         "same_wifi": "スマートフォンに接続できませんでした。{{computer}}と同じネットワークにありません。同じ Wi-Fi につないで、もう一度試してください。",
-        "same_wifiMac": "スマートフォンに接続できませんでした。{{computer}}と同じ Wi-Fi につないでください。その Mac で システム設定 › プライバシーとセキュリティ › ローカルネットワーク の agentes.chat もオンにしてください。",
+        "same_wifiMac": "スマートフォンに接続できませんでした。{{computer}}と同じ Wi-Fi につないでください。その Mac で システム設定 › プライバシーとセキュリティ › ローカルネットワーク の Incom Agents Chat もオンにしてください。",
         "refused": "スマートフォンがペア設定を中止しました。ペア設定の画面を開いたまま、もう一度試してください。",
         "refusedCode": "スマートフォンがそのコードを受け付けませんでした。コードとアドレスを確認して、もう一度ペア設定してください。",
         "timed_out": "2 分以内にペア設定されたスマートフォンはありませんでした。カメラでコードを読み取った場合やスマートフォンが Wi-Fi から外れた場合は、{{computer}}と同じ Wi-Fi につなぎ、ワイヤレス デバッグからスキャンしてください。",
-        "timed_outMac": "2 分以内にペア設定されたスマートフォンはありませんでした。カメラでコードを読み取った場合やスマートフォンが Wi-Fi から外れた場合は、{{computer}}と同じ Wi-Fi につなぎ、ワイヤレス デバッグからスキャンしてください。その Mac で システム設定 › プライバシーとセキュリティ › ローカルネットワーク の agentes.chat もオンにしてください。",
+        "timed_outMac": "2 分以内にペア設定されたスマートフォンはありませんでした。カメラでコードを読み取った場合やスマートフォンが Wi-Fi から外れた場合は、{{computer}}と同じ Wi-Fi につなぎ、ワイヤレス デバッグからスキャンしてください。その Mac で システム設定 › プライバシーとセキュリティ › ローカルネットワーク の Incom Agents Chat もオンにしてください。",
         "outdated": "Wi-Fi でのペア設定には、2026 年 5 月のセキュリティ アップデートを適用した Android 14 以降が必要です。スマートフォンを更新するか、ケーブルを使ってください。",
         "adb_missing": "{{computer}}に Android platform-tools がありません。そこに Android Studio をインストールして、もう一度試してください。",
-        "update": "Wi-Fi でのペア設定には、{{computer}}の agentes.chat の更新が必要です。更新して、もう一度試してください。",
+        "update": "Wi-Fi でのペア設定には、{{computer}}の Incom Agents Chat の更新が必要です。更新して、もう一度試してください。",
         "canceled": "ペア設定が止まりました。もう一度試してください。",
         "failed": "ペア設定できませんでした。もう一度試すか、ケーブルを使ってください。"
       }
     },
     "iphone": {
       "title": "iPhoneを接続",
-      "lead": "iPhoneはMac経由で接続し、設定はMacのagentes.chatアプリが行います。",
+      "lead": "iPhoneはMac経由で接続し、設定はMacのIncom Agents Chatアプリが行います。",
       "mac": "Mac",
       "noMac": "エージェントがiPhoneを使えるのはMac経由のみですが、接続済みのMacがまだありません。",
       "noMacNote": "Macがない場合は、チームメンバーにMacを接続してもらってください。",
@@ -18184,9 +18184,9 @@
         "failedAny": "{{mac}}で修正できませんでした。",
         "stillCommandLineTools": "修正は完了しましたが、MacはまだCommand Line Toolsを使っています。もう一度試すか、ターミナルでこれを実行してください。Macのパスワードを求められます。",
         "stillLicense": "修正は完了しましたが、{{mac}}のXcodeはまだライセンスへの同意を待っています。もう一度試すか、ターミナルでこれを実行してください。Macのパスワードを求められます。",
-        "outdated": "{{mac}}のagentes.chatアプリをアップデートすると、ワンクリックで修正できます。またはそのMacのターミナルでこれを実行してください。Macのパスワードを求められます。",
+        "outdated": "{{mac}}のIncom Agents Chatアプリをアップデートすると、ワンクリックで修正できます。またはそのMacのターミナルでこれを実行してください。Macのパスワードを求められます。",
         "follows": "Macが終わると、このウインドウは自動で次に進みます。",
-        "window": "agentes.chatがiPhoneを接続するためにXcodeを使用しようとしています。",
+        "window": "Incom Agents ChatがiPhoneを接続するためにXcodeを使用しようとしています。",
         "ok": "OK"
       },
       "getXcode": "Xcodeを入手",
@@ -18212,7 +18212,7 @@
         "openXcode": "Xcodeを開く",
         "opened": "{{mac}}でXcodeが開きました。iPhoneの設定をもう一度確認し、あとでXcodeを閉じてください。",
         "unlock": "オンにしてiPhoneが再起動しましたか？ロックを解除してください。「オンにする」の通知はそのあとに表示されます。",
-        "outdated": "{{mac}}のagentes.chatアプリが古くなっています。アプリをアップデートするか、ターミナルでインストールした場合はそこでこれを実行してください。"
+        "outdated": "{{mac}}のIncom Agents Chatアプリが古くなっています。アプリをアップデートするか、ターミナルでインストールした場合はそこでこれを実行してください。"
       },
       "uiAutomationText": "再起動後に「設定 › デベロッパ」で行います。",
       "helperText": "Macが7日ごとにビルドして更新します。XcodeでApple Account（無料）を使えば十分です。",
@@ -18444,7 +18444,7 @@
     "unknownApp": "アプリ",
     "appTip": "{{name}} はこのワークスペースに接続されたアプリです。人としてではなく、アプリ自身として投稿します。",
     "sender": "{{sender}} から",
-    "senderTip": "{{sender}} が agentes.chat の外で書いたものを {{name}} が転送しました。",
+    "senderTip": "{{sender}} が Incom Agents Chat の外で書いたものを {{name}} が転送しました。",
     "connect": "アプリを接続",
     "emptyTitle": "アプリはまだありません",
     "empty": "サポートボット、フォーム、監視ツールなどが、専用のトークンでアプリ自身としてここに投稿します。",
@@ -18595,7 +18595,7 @@
       "claude": {
         "lead": "claude.ai、Claudeデスクトップ、スマートフォン: 1つのコネクタでどこでも使えます。",
         "step1": "claude.aiまたはClaudeデスクトップで「カスタマイズ › コネクタ」を開きます。",
-        "step2": "「+ 追加」、「カスタムコネクタを追加」の順にクリックし、名前をagentes.chatにしてアドレスを貼り付け、「続ける」をクリックします。",
+        "step2": "「+ 追加」、「カスタムコネクタを追加」の順にクリックし、名前をIncom Agents Chatにしてアドレスを貼り付け、「続ける」をクリックします。",
         "step3": "「今すぐログイン」を選び、「追加」をクリックして、開いたページで承認します。",
         "phone": "コンピューターで追加すると、スマートフォンにも表示されます。",
         "team": "TeamプランとEnterpriseプランでは、Claude組織のオーナーが「組織設定 › コネクタ」でコネクタを追加します。その後、各自が「カスタマイズ › コネクタ」で「接続」をクリックします。",
@@ -18630,9 +18630,9 @@
         "open": "{{place}}を開きます。",
         "click": "「{{button}}」をクリックします。",
         "clickThen": "「{{button}}」をクリックし、次に「{{next}}」をクリックします。",
-        "name": "名前をagentes.chatにして、アドレスを貼り付けます。",
-        "nameDescribe": "名前をagentes.chatにして、説明を書きます。",
-        "nameConnect": "名前をagentes.chatにして、「{{button}}」をクリックします。",
+        "name": "名前をIncom Agents Chatにして、アドレスを貼り付けます。",
+        "nameDescribe": "名前をIncom Agents Chatにして、説明を書きます。",
+        "nameConnect": "名前をIncom Agents Chatにして、「{{button}}」をクリックします。",
         "paste": "アドレスを貼り付けます。",
         "pasteIn": "「{{field}}」にアドレスを貼り付けます。",
         "choosePaste": "「{{option}}」を選んで、アドレスを貼り付けます。",
@@ -18653,8 +18653,8 @@
         "reload": "次に、チャットで<code>{{command}}</code>と入力します。",
         "loginRun": "ログインするには<code>{{command}}</code>を実行します。",
         "loginType": "ログインするには、アプリで<code>{{command}}</code>と入力します。",
-        "signIn": "開いたページでagentes.chatのアカウントにログインします。",
-        "signInManage": "開いたページでagentes.chatのアカウントにログインし、{{access}}を選びます。",
+        "signIn": "開いたページでIncom Agents Chatのアカウントにログインします。",
+        "signInManage": "開いたページでIncom Agents Chatのアカウントにログインし、{{access}}を選びます。",
         "mention": "チャットで<code>@</code>と入力し、<code>{{name}}</code>を選びます。",
         "signInFirst": "初回使用時にアプリからログインを求められます。",
         "token": "個人トークンを作成し、{{placeholder}}の部分に入れます。",
@@ -18704,7 +18704,7 @@
       "canSend": "あなたとしてのメッセージ送信（{{app}}経由と表示されます）。",
       "canSendNameless": "あなたとしてのメッセージ送信。",
       "canRead": "返信とエージェントの作業内容の閲覧。",
-      "canManage": "agentes.chatであなたができる変更をあなたとして行います：エージェント、ルーティン、チャンネル、コネクタ、設定。それぞれこのアプリの名前で記録されます。",
+      "canManage": "Incom Agents Chatであなたができる変更をあなたとして行います：エージェント、ルーティン、チャンネル、コネクタ、設定。それぞれこのアプリの名前で記録されます。",
       "never": "できないこと",
       "neverApprove": "あなた自身が決められない承認の判断。",
       "neverSettings": "あなたの権限で許されていない変更。",
@@ -18720,7 +18720,7 @@
       "doneNameless": "プログラムに戻ってください。",
       "cancelledTitle": "接続をキャンセルしました",
       "cancelled": "何も共有されていません。",
-      "goHome": "agentes.chatへ",
+      "goHome": "Incom Agents Chatへ",
       "language": "言語",
       "error": {
         "app_desconhecido": "このアプリを認識できません",
@@ -18796,7 +18796,7 @@
       "sentence": "{{who}}が{{what}}を閲覧",
       "who": {
         "server": "このサーバーの運用者",
-        "cloud": "agentes.chat サポート"
+        "cloud": "Incom Agents Chat サポート"
       },
       "what": {
         "message": "メッセージ",
@@ -19008,7 +19008,7 @@
     "section": {
       "account": "アカウント",
       "notifications": "通知",
-      "download": "agentes.chatのアプリ",
+      "download": "Incom Agents Chatのアプリ",
       "general": "一般",
       "right_hand": "右腕",
       "members": "メンバー",
@@ -19030,7 +19030,7 @@
       "integrations": "連携",
       "apps": "AIアプリ",
       "approvals": "承認",
-      "about": "agentes.chat について",
+      "about": "Incom Agents Chat について",
       "generalPersonal": "あなたについて",
       "keysPersonal": "AIとアプリ",
       "membersPersonal": "メンバー"
@@ -19084,7 +19084,7 @@
         "native": "Docker を使わない場合",
         "nativeHelp": "リリースのパッケージを `~/.agentes/app` に展開してから、次を実行します。",
         "desktop": "このコンピューターのデスクトップアプリで動かしていますか？ アプリと一緒に更新されます。",
-        "notice": "このサーバー向けに agentes.chat {{version}} が公開されました",
+        "notice": "このサーバー向けに Incom Agents Chat {{version}} が公開されました",
         "how": "更新の方法"
       },
       "computers": "コンピューターのプログラム",
@@ -19242,11 +19242,11 @@
     },
     "telemetry": {
       "title": "利用統計",
-      "label": "匿名の利用統計をagentes.chatに送信する",
+      "label": "匿名の利用統計をIncom Agents Chatに送信する",
       "help": "人数、エージェント数、マシンのサイズ、使用したAIトークン数、エージェントのブラウザが送受信したデータ量、アプリの起動や動作の速さなどの数値です。メッセージ、ファイル、名前、サイトは一切送信しません。",
       "envOff": "このサーバーの設定でオフになっています（TELEMETRY=off）。",
-      "envOffDesktop": "このサーバーのコンピューターにあるagentes.chatアプリでオフになっています（設定 › この{{device}}のサーバー）。",
-      "envOffHere": "このコンピューターのagentes.chatアプリでオフになっています。",
+      "envOffDesktop": "このサーバーのコンピューターにあるIncom Agents Chatアプリでオフになっています（設定 › この{{device}}のサーバー）。",
+      "envOffHere": "このコンピューターのIncom Agents Chatアプリでオフになっています。",
       "see": "送信内容を見る",
       "dialogTitle": "送信内容",
       "dialogText": "1日1回送信します。これが次回のレポートそのものです。"
@@ -19816,7 +19816,7 @@
       "undo": "元に戻す"
     },
     "automatic": "自動",
-    "automaticTip": "エージェントの AI ではなく agentes.chat が書いたメッセージです",
+    "automaticTip": "エージェントの AI ではなく Incom Agents Chat が書いたメッセージです",
     "spilled": {
       "full": "{{to}}で考えました：{{from}}が満杯でした。",
       "away": "{{to}}で考えました：{{from}}が不在でした。",
@@ -19988,7 +19988,7 @@
         "comment": "{{who}}がGitHubでPR #{{number}}（{{repo}}）にコメントしました",
         "commentIssue": "{{who}}がGitHubでIssue #{{number}}（{{repo}}）にコメントしました",
         "commentDiscussion": "{{who}}がGitHubでディスカッション #{{number}}（{{repo}}）にコメントしました",
-        "opened": "{{who}}がGitHubの#{{number}}（{{repo}}）でagentes.chatアプリを呼びました",
+        "opened": "{{who}}がGitHubの#{{number}}（{{repo}}）でIncom Agents Chatアプリを呼びました",
         "reviewed": "{{who}}がGitHubでPR #{{number}}（{{repo}}）をレビューしました",
         "approved": "{{who}}がGitHubでPR #{{number}}（{{repo}}）を承認しました",
         "changes": "{{who}}がGitHubでPR #{{number}}（{{repo}}）に変更を依頼しました",
@@ -20080,7 +20080,7 @@
         },
         "fix": {
           "notLent": "ルーティンの「使うVaultのキー」に追加してください。",
-          "computer": "コンピューターがオンで、agentes.chatプログラムが最新か確認してください。",
+          "computer": "コンピューターがオンで、Incom Agents Chatプログラムが最新か確認してください。",
           "vaultOff": "エージェントのツールで「Vaultを見る」をオンにしてください。",
           "creator": "その人に「ルーティンを作成」があるロールを付けてください。",
           "vault": "設定のVaultで、キーがこのエージェントと共有されているか確認してください。"
@@ -20484,7 +20484,7 @@
       "no_ai_plans_not_yours": "ここの{{plan}}は{{owner}}さん専用です。自分のものを接続すれば返信します。",
       "no_ai_plan_unattended": "返信しませんでした。この依頼は人からのものではなく、ワークスペースのプランは持ち主にしか応えません。",
       "no_ai_runner_outdated": "今は返信できません。私のプランのコンピューターのプログラムを更新する必要があります。",
-      "no_ai_plan_tools": "返信する前に止まりました。そのコンピューターの私のプランのAIがagentes.chatのツールだけにとどまりませんでした。",
+      "no_ai_plan_tools": "返信する前に止まりました。そのコンピューターの私のプランのAIがIncom Agents Chatのツールだけにとどまりませんでした。",
       "no_ai_model_limit": "今は返信できません。{{model}}が私のプランでの独自の上限に達しました。",
       "no_ai_model_region": "返信できません。{{model}}にはOpenCodeでGlobalリージョンをオンにする必要があります（Settings › Privacy）。",
       "no_ai_model_off": "返信できません。OpenCodeが私のキーでの{{model}}を拒否しました。OpenCodeでモデルかアカウントをオンにするか、私のモデルを変えてください。",
@@ -20492,7 +20492,7 @@
       "no_ai_commands_off": "今は返信できません。私のプランのコンピューターでコマンドがオフになっています。",
       "no_ai_account_on_hold": "まだ返信できません：Claudeが私の使うアカウントを保留にしました。",
       "no_ai_cli_missing": "まだ返信できません。私のAIのプログラムがコンピューターにインストールされていません。",
-      "no_ai_plan_hold": "メッセージを保存しました。 ワークスペースにagentes.chatのプランとAIの接続が揃ったら、ここで返信します。",
+      "no_ai_plan_hold": "メッセージを保存しました。 ワークスペースにIncom Agents ChatのプランとAIの接続が揃ったら、ここで返信します。",
       "no_ai_no_computer": "まだ返信できません。私のAIにはコンピューターが必要ですが、ありません。",
       "redacted": "[削除済み: ログイン情報またはキーのように見えました]",
       "action_connect_ai": "AIを接続",
@@ -20525,7 +20525,7 @@
       "issue_work_start": "タスク#{{number}}をお願いします。",
       "issue_taken": "タスク#{{number}}を引き受けました。",
       "surfaceUnlinked": "{{surface}} は ID が変わったため連携が解除されました。ご自身なら設定からもう一度連携してください。",
-      "surfaceShared": "お使いの {{surface}} が、たった今、別の agentes.chat アカウントにも連携されました。あなたの連携はこれまでどおり使えます。心当たりがなければ、設定から連携を解除してください。",
+      "surfaceShared": "お使いの {{surface}} が、たった今、別の Incom Agents Chat アカウントにも連携されました。あなたの連携はこれまでどおり使えます。心当たりがなければ、設定から連携を解除してください。",
       "surfaceRelay": "{{name}}さんから伝言です：",
       "surfaceVoiceDropped": "その音声メッセージを聞き取れませんでした。もう一度送るか、文字で書いてもらえますか？",
       "surfacePlanHold": "メッセージは預かっています。{{org}}のプランを選ぶと、ここでそのまま返信します。",
@@ -20600,7 +20600,7 @@
     },
     "product_help": {
       "label": "ヘルプページを読む",
-      "description": "アプリについての質問に答えるため、agentes.chatの仕組みをヘルプページで調べます。"
+      "description": "アプリについての質問に答えるため、Incom Agents Chatの仕組みをヘルプページで調べます。"
     },
     "notebook_write": {
       "label": "ノートに書く",
@@ -21088,7 +21088,7 @@
     "machine": {
       "ready": "準備完了",
       "off": "オフ",
-      "offHelp": "コンピューターを接続した人が、ここで、またはそのコンピューターの agentes.chat アプリでオンにします: 設定 › この{{device}} › フォルダとツール。",
+      "offHelp": "コンピューターを接続した人が、ここで、またはそのコンピューターの Incom Agents Chat アプリでオンにします: 設定 › この{{device}} › フォルダとツール。",
       "needsCommand": "コマンドが必要",
       "notReady": "まだ準備ができていません",
       "needsChrome": "Google Chromeが必要です",
@@ -21281,8 +21281,8 @@
       "goBadAddress": "アドレスではないようです。example.comのように入力してください。",
       "goFailed": "サイトが開きませんでした。アドレスを確認してください。",
       "chromeMissing": "{{computer}}には、ブラウザの動作に必要なGoogle Chromeがありません。そちらにインストールしてから、もう一度お試しください。",
-      "chromeMissingAdmin": "{{computer}}には、ブラウザの動作に必要なGoogle Chromeがありません。管理者がそのコンピューターでagentes.chatのインストーラーをもう一度実行する必要があります。",
-      "chromeMissingCloud": "{{computer}}にGoogle Chromeがありません。これはagentes.chat側で対応します。しばらくしてからもう一度お試しください。",
+      "chromeMissingAdmin": "{{computer}}には、ブラウザの動作に必要なGoogle Chromeがありません。管理者がそのコンピューターでIncom Agents Chatのインストーラーをもう一度実行する必要があります。",
+      "chromeMissingCloud": "{{computer}}にGoogle Chromeがありません。これはIncom Agents Chat側で対応します。しばらくしてからもう一度お試しください。",
       "chromeOutdated": "{{computer}}のGoogle Chromeは、このブラウザが前回動いていたものより古いバージョンです。そちらで更新してから、もう一度お試しください。",
       "backTitle": "{{name}}に返す",
       "backLabel": "{{name}}へのメモ",
@@ -21347,7 +21347,7 @@
     "paused": "このワークスペースのエージェントは、確認のため一時停止されています。",
     "suspended": "このワークスペースは現在利用できません。",
     "createRefused": "現在ワークスペースを作成できません。",
-    "createUnpaid": "agentes.chatのプランを待っているワークスペースがすでにあります。別のワークスペースを作成する前に、そのプランを選んでください。",
+    "createUnpaid": "Incom Agents Chatのプランを待っているワークスペースがすでにあります。別のワークスペースを作成する前に、そのプランを選んでください。",
     "createUnpaidOpen": "{{name}}を開く",
     "createInactive": "まだ有効になっていないワークスペースがすでにあるため、現在は別のワークスペースを作成できません。",
     "agentPaused": "このエージェントは現在一時停止中です。",
@@ -21368,25 +21368,25 @@
       "active": "ワークスペースが再び使えるようになりました",
       "agentHold": "{{name}}は一時停止中です",
       "billing": {
-        "payment": "ワークスペースにagentes.chatのプランが必要です",
-        "unpaid": "agentes.chatのプランの支払いが完了しませんでした",
-        "ended": "ワークスペースのagentes.chatのプランが終了しました"
+        "payment": "ワークスペースにIncom Agents Chatのプランが必要です",
+        "unpaid": "Incom Agents Chatのプランの支払いが完了しませんでした",
+        "ended": "ワークスペースのIncom Agents Chatのプランが終了しました"
       }
     },
     "billing": {
-      "payment": "このワークスペースにはまだagentes.chatのプランがありません。プランに加入すると、エージェントが作業を始めます。",
-      "unpaid": "このワークスペースのagentes.chatのプランの支払いが完了せず、エージェントが停止しました。",
-      "ended": "このワークスペースのagentes.chatのプランが終了し、エージェントが停止しました。会話とファイルは引き続き閲覧・ダウンロードできます。",
-      "sub": "ここでの閲覧や書き込みは引き続きできます。agentes.chatのプランが整い次第、エージェントは戻ってきます。",
+      "payment": "このワークスペースにはまだIncom Agents Chatのプランがありません。プランに加入すると、エージェントが作業を始めます。",
+      "unpaid": "このワークスペースのIncom Agents Chatのプランの支払いが完了せず、エージェントが停止しました。",
+      "ended": "このワークスペースのIncom Agents Chatのプランが終了し、エージェントが停止しました。会話とファイルは引き続き閲覧・ダウンロードできます。",
+      "sub": "ここでの閲覧や書き込みは引き続きできます。Incom Agents Chatのプランが整い次第、エージェントは戻ってきます。",
       "cta": {
-        "payment": "agentes.chatのプランを見る",
+        "payment": "Incom Agents Chatのプランを見る",
         "unpaid": "支払い情報を更新",
         "ended": "再度登録する"
       },
       "askAdmin": "このワークスペースの管理者が対応できます。",
-      "paid": "お支払いを受け付けました。まもなくagentes.chatのプランが始まります。",
-      "teamReady": "チームの準備ができました。開始にはagentes.chatのプランが必要です。",
-      "invites": "招待はagentes.chatのプランとともに使えるようになります。"
+      "paid": "お支払いを受け付けました。まもなくIncom Agents Chatのプランが始まります。",
+      "teamReady": "チームの準備ができました。開始にはIncom Agents Chatのプランが必要です。",
+      "invites": "招待はIncom Agents Chatのプランとともに使えるようになります。"
     },
     "cloud": {
       "review": "安全確認のため、当社チームが確認するまで一時停止しています。自動チェックで、利用規約（第5条）に違反する可能性のあるアクティビティが検出されました。異議がある場合は{{email}}までご連絡ください。",
@@ -21437,7 +21437,7 @@
       "people": "全員がすぐに閲覧だけできる状態になり、メールが届きます",
       "peopleQuiet": "全員がすぐに閲覧だけできる状態になります",
       "computer": "コンピューターはすぐに停止し、消去されます",
-      "computers": "接続されたコンピューターは切断されます。エージェントのフォルダは、そこから agentes.chat が削除されるまで残ります。",
+      "computers": "接続されたコンピューターは切断されます。エージェントのフォルダは、そこから Incom Agents Chat が削除されるまで残ります。",
       "connectors": "コネクタとメールボックスの接続が解除されます"
     },
     "undo": "{{date}} {{time}}までは、どのオーナーでも復元できます。その後は元に戻せません。",
@@ -21538,7 +21538,7 @@
     "open": "プランと請求を開く",
     "opening": "開いています…",
     "failed": "今は開けませんでした。少し待ってからもう一度お試しください。",
-    "adminsOnly": "ワークスペースのagentes.chatプランを管理できるのは、オーナーと管理者だけです。",
+    "adminsOnly": "ワークスペースのIncom Agents Chatプランを管理できるのは、オーナーと管理者だけです。",
     "seeOptions": "オプションを見る",
     "plan": "プラン",
     "planMonth": "{{plan}}（月払い）",
@@ -21559,8 +21559,8 @@
   "limits": {
     "members": {
       "full": "このワークスペースには{{limit}}人中{{members}}人がいます。",
-      "fullOne": "このワークスペースのagentes.chatプランは1人用です。",
-      "fullAdmin": "さらに人を招待するには、agentes.chatプランのオプションをご覧ください。",
+      "fullOne": "このワークスペースのIncom Agents Chatプランは1人用です。",
+      "fullAdmin": "さらに人を招待するには、Incom Agents Chatプランのオプションをご覧ください。",
       "fullMember": "ワークスペースの管理者に空きを作ってもらってください。",
       "fullAddSeat": "支払い済みの席はすべて埋まっています。「プランと請求」で席を追加してください。",
       "fullTop": "このプランではこれ以上メンバーを追加できません。「プランと請求」でプランを変更してください。",
@@ -21576,7 +21576,7 @@
       "meter": "{{limit}}中{{used}}を使用しています。",
       "near": "{{limit}}中{{used}}を使用しています。上限に達するとアップロードは一時停止しますが、何も削除されません。",
       "full": "{{limit}}に達したため、アップロードを一時停止しました。何も削除されていません。",
-      "fullAdmin": "agentes.chatプランを変更するか、使わなくなったファイルを削除するか、ご自身のバケットを接続してください。",
+      "fullAdmin": "Incom Agents Chatプランを変更するか、使わなくなったファイルを削除するか、ご自身のバケットを接続してください。",
       "dailyFull": "今日のアップロードが{{limit}}に達しました。数時間後にまたアップロードできます。",
       "connectBucket": "バケットを接続"
     }
@@ -22846,7 +22846,7 @@
     },
     "action": {
       "signIn": "ログイン",
-      "open": "agentes.chat を開く",
+      "open": "Incom Agents Chat を開く",
       "latest": "最新のバージョンを開く",
       "file": "ファイルを開く",
       "retry": "もう一度試す"
@@ -23292,7 +23292,7 @@
     "mark": "Beta",
     "open": "フィードバックを送る",
     "ask": "足りなかったこと、壊れたこと、気になったことは？",
-    "goesCloud": "書いた内容は、メールでagentes.chatのチームに届きます。チームは確認のためにAIアシスタントを使うことがあります。",
+    "goesCloud": "書いた内容は、メールでIncom Agents Chatのチームに届きます。チームは確認のためにAIアシスタントを使うことがあります。",
     "goesServer": "書いた内容は、メールでこのサーバーの管理者に届きます。",
     "placeholder": "自由に書いてください",
     "report": "ここで問題を報告",
@@ -23318,14 +23318,14 @@
     "offer": {
       "group": "アプリについての報告",
       "ready": "<b>報告の準備ができました</b>: {{summary}}",
-      "goesCloud": "あなたの名前でagentes.chatのチームに届きます",
+      "goesCloud": "あなたの名前でIncom Agents Chatのチームに届きます",
       "goesServer": "あなたの名前でこのサーバーの管理者に届きます",
       "see": "報告を見る",
       "hide": "報告を閉じる",
       "send": "送信",
       "notNow": "今はしない",
       "answer": "返信はあなたのメールに届きます。",
-      "sentCloud": "agentes.chatのチームに<b>報告を送信しました</b>",
+      "sentCloud": "Incom Agents Chatのチームに<b>報告を送信しました</b>",
       "sentServer": "このサーバーの管理者に<b>報告を送信しました</b>",
       "sentAuto": "<b>確認なしで報告を送信しました</b>: {{summary}}",
       "view": "見る",
@@ -23336,8 +23336,8 @@
   },
   "problemReport": {
     "button": "レポートを送信",
-    "title": "agentes.chat にレポートを送信",
-    "lead": "agentes.chat チームに届くのは、バージョン、設定されている項目（値は含みません）、失敗した内容、ログの最後の行です。メッセージ、ページ、名前、キーは含まれません。",
+    "title": "Incom Agents Chat にレポートを送信",
+    "lead": "Incom Agents Chat チームに届くのは、バージョン、設定されている項目（値は含みません）、失敗した内容、ログの最後の行です。メッセージ、ページ、名前、キーは含まれません。",
     "noteLabel": "何が起きましたか？（任意）",
     "notePlaceholder": "止まったときに何をしていたか",
     "emailLabel": "返信用のメール（任意）",
@@ -23355,16 +23355,16 @@
     "copyCode": "コードをコピー",
     "done": "完了",
     "noLogComputer": "{{computer}} が応答しなかったため、そのログは含まれていません。",
-    "oldRunner": "{{computer}} の agentes.chat アプリが古いため、ログを含められません。含めるには、そちらでアプリを更新してください。",
+    "oldRunner": "{{computer}} の Incom Agents Chat アプリが古いため、ログを含められません。含めるには、そちらでアプリを更新してください。",
     "noServerLines": "サーバーのログ行は、インストールの所有者がレポートを送信した場合のみ含まれます。",
     "off": "このサーバーでは送信がオフです（`PROBLEM_REPORT_URL=off`）。共有するにはレポートをコピーしてください。",
     "errorRate": "短時間にレポートが多すぎます。{{minutes}} 分後にもう一度試すか、レポートをコピーしてください。",
-    "errorUnreachable": "agentes.chat から応答がありませんでした。もう一度試すか、レポートをコピーしてください。",
-    "errorRefused": "agentes.chat はこのレポートを受け付けませんでした（古いバージョンのものかもしれません）。代わりにレポートをコピーしてください。",
+    "errorUnreachable": "Incom Agents Chat から応答がありませんでした。もう一度試すか、レポートをコピーしてください。",
+    "errorRefused": "Incom Agents Chat はこのレポートを受け付けませんでした（古いバージョンのものかもしれません）。代わりにレポートをコピーしてください。",
     "errorPreview": "詳細を集められませんでした: {{reason}}",
     "emailInvalid": "メールアドレスが正しくないようです。修正するか、空のままにしてください。",
     "settingsTitle": "うまく動かないことがありますか？",
-    "settingsText": "技術的な詳細を agentes.chat チームに送信します。"
+    "settingsText": "技術的な詳細を Incom Agents Chat チームに送信します。"
   },
   "live": {
     "type": {
@@ -24928,7 +24928,7 @@
       "needs": "Xの開発者アカウントと、そこで作成したアプリ。アプリのキーを貼り付けて、エージェントが使うXアカウントにログインします。",
       "notice": {
         "title": "Xアカウントのクレジットを使います",
-        "text": "Xは読み取りや投稿のたびに、agentes.chatとは別にあなたの開発者アカウントへ課金します。",
+        "text": "Xは読み取りや投稿のたびに、Incom Agents Chatとは別にあなたの開発者アカウントへ課金します。",
         "other": "利用料込みのXコネクタを見る"
       },
       "done": "{{name}}が{{account}}としてXを使えるようになりました。費用はアプリのクレジットから引かれます。投稿、返信、DMの送信はあなたに確認します。"

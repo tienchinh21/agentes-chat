@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "agentes",
-    "tabTitle": "agentes.chat · Il tuo team e i tuoi agenti, nella stessa conversazione"
+    "tabTitle": "Incom Agents Chat · Il tuo team e i tuoi agenti, nella stessa conversazione"
   },
   "common": {
     "close": "Chiudi",
@@ -33,7 +33,7 @@
     "overLimit": "Il testo ha {{length}} caratteri e il limite è {{max}}. Accorcialo.",
     "ourSide": "Qualcosa è andato storto da parte nostra. Riprova tra poco.",
     "signedOut": "La sessione è scaduta. Accedi di nuovo per continuare.",
-    "newVersion": "È disponibile una nuova versione di agentes.chat.",
+    "newVersion": "È disponibile una nuova versione di Incom Agents Chat.",
     "reload": "Ricarica",
     "copy": "Copia",
     "copied": "Copiato",
@@ -64,7 +64,7 @@
     "notAllowed": "Non hai i permessi per farlo.",
     "tooMany": "Troppi tentativi. Riprova più tardi.",
     "offline": "Sei offline. Controlla la connessione e riprova.",
-    "unreachable": "Impossibile raggiungere agentes.chat ora. Riprova tra poco."
+    "unreachable": "Impossibile raggiungere Incom Agents Chat ora. Riprova tra poco."
   },
   "reconnect": {
     "device": "Riconnessione… Nessuna connessione a internet su questo dispositivo.",
@@ -542,7 +542,7 @@
     "recommended": "Consigliato",
     "free": "Gratis · open source",
     "cloud": {
-      "name": "agentes.chat Cloud",
+      "name": "Incom Agents Chat Cloud",
       "short": "Sempre acceso, niente da installare.",
       "on": "Il computer degli agenti sempre acceso",
       "care": "Aggiornamenti e backup a carico nostro",
@@ -562,7 +562,7 @@
       "address": "Indirizzo del server",
       "connect": "Connetti",
       "invalid": "Questo non è un indirizzo. Scrivilo come nel browser, per esempio agentes.example.com.",
-      "unreachable": "Non abbiamo trovato agentes.chat su {{host}}. Controlla l'indirizzo e che il server sia acceso.",
+      "unreachable": "Non abbiamo trovato Incom Agents Chat su {{host}}. Controlla l'indirizzo e che il server sia acceso.",
       "none": "Non ne hai ancora uno?",
       "noneLink": "Scopri come averne uno tuo, gratis"
     },
@@ -584,7 +584,7 @@
       "here": "Su questo computer"
     },
     "whyPaid": "Perché pago?",
-    "whyPaidText": "Cloud include il computer degli agenti sempre acceso e qualcuno che mantiene il server. Un tuo computer collegato a un workspace Cloud non sostituisce il piano. Far girare agentes.chat sul tuo server o computer è gratis."
+    "whyPaidText": "Cloud include il computer degli agenti sempre acceso e qualcuno che mantiene il server. Un tuo computer collegato a un workspace Cloud non sostituisce il piano. Far girare Incom Agents Chat sul tuo server o computer è gratis."
   },
   "auth": {
     "email": "Email",
@@ -651,7 +651,7 @@
     "termsMiddle": " e l'",
     "privacy": "Informativa sulla privacy",
     "termsAfter": ".",
-    "poweredBy": "Realizzato con agentes.chat",
+    "poweredBy": "Realizzato con Incom Agents Chat",
     "signOut": "Esci",
     "earlyAccess": {
       "otherEmail": "Questo invito è per un altro indirizzo. Registrati con l'indirizzo a cui è stato inviato.",
@@ -698,7 +698,7 @@
       "openMail": "Apri {{app}}",
       "ownerWaits": "Questo server aspetta il suo proprietario.",
       "ownerWaitsLead": "Apri il link del proprietario di questo server (finisce con /owner#claim=…), su questo computer o sul telefono.",
-      "noPassword": "Questo account accede dall'app agentes.chat.",
+      "noPassword": "Questo account accede dall'app Incom Agents Chat.",
       "noPasswordLead": "Sul computer che fa girare questo server, apri l'app e scegli Aggiungi una password in Impostazioni › Il tuo account.",
       "noPasswordEmail": "Questo account non ha ancora una password.",
       "noPasswordEmailLead": "Ti mando un codice via email per accedere.",
@@ -711,7 +711,7 @@
       "codeResent": "Te ne ho mandato un altro. Controlla di nuovo l'email.",
       "backToSignIn": "Torna all'accesso",
       "backToAccount": "Torna a {{name}}",
-      "toAuthorizeApp": "Per collegare un'app ad agentes.chat."
+      "toAuthorizeApp": "Per collegare un'app ad Incom Agents Chat."
     },
     "desktop": {
       "browser": "Continua nel browser",
@@ -725,7 +725,7 @@
       "otherServer": "Usa un altro server",
       "opening": "Apertura di {{provider}}…",
       "confirm": "È la tua app?",
-      "confirmLead": "Questo codice deve corrispondere a quello mostrato dall'app agentes.chat sul tuo computer.",
+      "confirmLead": "Questo codice deve corrispondere a quello mostrato dall'app Incom Agents Chat sul tuo computer.",
       "confirmYes": "Sì, fai accedere l'app",
       "confirmNo": "Non sono stato io",
       "done": "Tutto pronto.",
@@ -755,19 +755,19 @@
     },
     "desktopOwner": {
       "continue": "Continua su questo {{device}}",
-      "text": "Hai configurato agentes.chat su questo {{device}}: non serve una password.",
+      "text": "Hai configurato Incom Agents Chat su questo {{device}}: non serve una password.",
       "gone": "Il proprietario di questo server ha eliminato il suo account, quindi «Continua su questo {{device}}» non può far accedere nessuno. Accedi invece con la tua email.",
-      "none": "Nell’agentes.chat di questo {{device}} non è rimasto nessun account. Crea il nuovo proprietario nella finestra che si è aperta."
+      "none": "Nell’Incom Agents Chat di questo {{device}} non è rimasto nessun account. Crea il nuovo proprietario nella finestra che si è aperta."
     },
     "server": {
       "into": "Accesso a <b>{{server}}</b>",
-      "intoHere": "Accesso all’agentes.chat <b>di questo {{device}}</b>",
-      "intoCloud": "Accesso a <b>agentes.chat Cloud</b>",
+      "intoHere": "Accesso all’Incom Agents Chat <b>di questo {{device}}</b>",
+      "intoCloud": "Accesso a <b>Incom Agents Chat Cloud</b>",
       "change": "Cambia server"
     },
     "forgotHere": {
       "ownerTitle": "Qui non ti serve una password.",
-      "ownerLead": "Hai installato agentes.chat su questo {{device}}. Entra da qui e poi crea una nuova password.",
+      "ownerLead": "Hai installato Incom Agents Chat su questo {{device}}. Entra da qui e poi crea una nuova password.",
       "notOwner": "Non è l’account di chi l’ha installato? Chiedi a un proprietario del tuo workspace un link per una nuova password.",
       "title": "Questo server non invia email.",
       "lead": "Chiedi a un proprietario del tuo workspace un link per una nuova password. Lo crea in Membri, e il link vale 1 ora.",
@@ -993,7 +993,7 @@
       },
       "plan": {
         "title": "Attiva il tuo team",
-        "generic": "Un piano agentes.chat",
+        "generic": "Un piano Incom Agents Chat",
         "all": "Vedi tutti i piani",
         "skipTitle": "Continuare senza un piano?",
         "skipText": "Senza un piano, {{agent}} non inizia a lavorare e la prima consegna aspetta. Puoi abbonarti dopo, nel workspace.",
@@ -1034,9 +1034,9 @@
     },
     "yourCompany": "la tua azienda",
     "purpose": {
-      "title": "Per cosa userai agentes.chat?",
+      "title": "Per cosa userai Incom Agents Chat?",
       "lead": "Puoi cambiare la modalità dello spazio di lavoro in qualsiasi momento nelle Impostazioni, senza perdere nulla.",
-      "pick": "Scegli come vuoi vedere agentes.chat.",
+      "pick": "Scegli come vuoi vedere Incom Agents Chat.",
       "switchTitle": "Cambia quando vuoi.",
       "switchText": "La modalità dello spazio di lavoro si cambia nelle Impostazioni, e non si perde nulla.",
       "personal": "Per me",
@@ -1120,7 +1120,7 @@
         "leadDots": "MCP permette al tuo dot di accedere a questo spazio di lavoro con un plugin che aggiungi in ChatGPT, così crea gli agenti qui da solo.",
         "howTo": "Come collegarla, app per app",
         "paste": "Incolla questa richiesta nell'app:",
-        "prompt": "Usa il server MCP di agentes.chat che hai appena collegato ({{url}}) per portare quello che hai su agentes.chat. Prima chiama import_summary per vedere cosa esiste già, così non duplichi nulla. Poi, per ogni agente, istruzione, skill e routine che hai, crea l'equivalente con create_agent, create_skill e create_routine, e salva quello che ogni agente deve ricordare con add_memory.",
+        "prompt": "Usa il server MCP di Incom Agents Chat che hai appena collegato ({{url}}) per portare quello che hai su Incom Agents Chat. Prima chiama import_summary per vedere cosa esiste già, così non duplichi nulla. Poi, per ogni agente, istruzione, skill e routine che hai, crea l'equivalente con create_agent, create_skill e create_routine, e salva quello che ogni agente deve ricordare con add_memory.",
         "promptLabel": "Richiesta per la tua app di IA",
         "copy": "Copia la richiesta",
         "copied": "Ora incollala nella tua app di IA.",
@@ -1673,13 +1673,13 @@
     "keyStep": {
       "title": "Quale IA useranno?",
       "lead": "Accedi con il tuo piano di IA: nessuna chiave API necessaria.",
-      "paid": "Il tuo piano agentes.chat è attivo. Il loro computer è in arrivo.",
-      "confirming": "Conferma del pagamento per il piano agentes.chat di questo spazio di lavoro.",
+      "paid": "Il tuo piano Incom Agents Chat è attivo. Il loro computer è in arrivo.",
+      "confirming": "Conferma del pagamento per il piano Incom Agents Chat di questo spazio di lavoro.",
       "leadNoComputer": "I tuoi agenti pensano con una chiave API, o con il tuo piano di IA su un computer che colleghi."
     },
     "jev": {
       "title": "Aiuta i tuoi agenti a lavorare in team",
-      "lead": "agentes.chat funziona meglio con Jev, un modello veloce di TypeSafe che prende le piccole decisioni del team.",
+      "lead": "Incom Agents Chat funziona meglio con Jev, un modello veloce di TypeSafe che prende le piccole decisioni del team.",
       "without": "Senza, gli agenti continuano a lavorare e chiami ognuno con @.",
       "viaOpenRouter": "Preferisco OpenRouter",
       "viaTypesafe": "Preferisco TypeSafe",
@@ -1689,7 +1689,7 @@
       "title": "Limite di spesa per agente",
       "label": "Limite mensile per agente, in dollari",
       "perMonth": "/mese",
-      "noteKey": "Solo per l'uso dell'API, addebitato dal provider della chiave, non da agentes.chat. Quando un agente lo raggiunge, si ferma e te lo dice. I piani non contano qui.",
+      "noteKey": "Solo per l'uso dell'API, addebitato dal provider della chiave, non da Incom Agents Chat. Quando un agente lo raggiunge, si ferma e te lo dice. I piani non contano qui.",
       "notePlatform": "Solo per l'uso dell'API. Quando un agente lo raggiunge, si ferma e te lo dice."
     },
     "keySite": "Crea la chiave su {{site}}.",
@@ -1746,7 +1746,7 @@
     },
     "team": {
       "title": "Chi altro lavora con te?",
-      "payment": "Potrai invitare il tuo team dopo aver scelto un piano agentes.chat.",
+      "payment": "Potrai invitare il tuo team dopo aver scelto un piano Incom Agents Chat.",
       "lead": "Invitali via email o condividi il link.",
       "leadLink": "Condividi con loro il link di invito.",
       "emails": "Email",
@@ -1802,10 +1802,10 @@
     "ask": {
       "title": "Chiedi il tuo primo agente",
       "titleMember": "Chiedi il tuo agente",
-      "lead": "La tua IA conosce già il tuo lavoro. Con agentes.chat collegato, trova le attività che ripeti di più e propone un agente per ciascuna. Scegli tu da dove iniziare.",
-      "leadPersonal": "La tua IA conosce già la tua routine. Con agentes.chat collegato, trova le attività che ripeti di più, al lavoro o fuori, e propone un agente per ciascuna. Scegli tu da dove iniziare.",
+      "lead": "La tua IA conosce già il tuo lavoro. Con Incom Agents Chat collegato, trova le attività che ripeti di più e propone un agente per ciascuna. Scegli tu da dove iniziare.",
+      "leadPersonal": "La tua IA conosce già la tua routine. Con Incom Agents Chat collegato, trova le attività che ripeti di più, al lavoro o fuori, e propone un agente per ciascuna. Scegli tu da dove iniziare.",
       "apps": "Il tuo assistente",
-      "connect": "Collega agentes.chat",
+      "connect": "Collega Incom Agents Chat",
       "connected": "Collegato",
       "paste": "Incolla questa richiesta in una nuova conversazione",
       "pasteJson": "Incolla questa richiesta in una nuova conversazione con {{app}}",
@@ -1822,26 +1822,26 @@
       "stuck": "Niente dopo qualche minuto? Controlla che il connettore sia attivo in quella conversazione e invia di nuovo la richiesta.",
       "prompt": {
         "team": {
-          "open": "Voglio iniziare a usare agentes.chat, che ho appena collegato qui, con un agente IA che mi tolga dalla giornata un lavoro ripetitivo.",
+          "open": "Voglio iniziare a usare Incom Agents Chat, che ho appena collegato qui, con un agente IA che mi tolga dalla giornata un lavoro ripetitivo.",
           "know": "1. Prima di chiedermi qualsiasi cosa, usa quello che sai già di me: le nostre conversazioni passate, la tua memoria e i file e le app a cui hai accesso. Capisci cosa fa {{org}}, per chi, quali app usiamo e quali attività ripeto ogni settimana.",
-          "send": "4. Manda le 3 opzioni con lo strumento propose_first_agents di agentes.chat, insieme a un riassunto di due o tre frasi su cosa fa {{org}}. Non creare nulla: scelgo io da dove iniziare."
+          "send": "4. Manda le 3 opzioni con lo strumento propose_first_agents di Incom Agents Chat, insieme a un riassunto di due o tre frasi su cosa fa {{org}}. Non creare nulla: scelgo io da dove iniziare."
         },
         "member": {
-          "open": "Ho appena iniziato a far parte dello spazio di lavoro di {{org}} su agentes.chat, che ho collegato qui, e voglio iniziare con un agente IA che mi tolga dalla giornata un lavoro ripetitivo del mio ruolo nel team.",
+          "open": "Ho appena iniziato a far parte dello spazio di lavoro di {{org}} su Incom Agents Chat, che ho collegato qui, e voglio iniziare con un agente IA che mi tolga dalla giornata un lavoro ripetitivo del mio ruolo nel team.",
           "know": "1. Prima di chiedermi qualsiasi cosa, usa quello che sai già di me: le nostre conversazioni passate, la tua memoria e i file e le app a cui hai accesso. Capisci qual è il mio ruolo in {{org}}, con chi lavoro, quali app uso e quali attività ripeto ogni settimana.",
-          "send": "4. Manda le 3 opzioni con lo strumento propose_first_agents di agentes.chat, insieme a un riassunto di due o tre frasi su cosa faccio in {{org}}. Non creare nulla: scelgo io da dove iniziare."
+          "send": "4. Manda le 3 opzioni con lo strumento propose_first_agents di Incom Agents Chat, insieme a un riassunto di due o tre frasi su cosa faccio in {{org}}. Non creare nulla: scelgo io da dove iniziare."
         },
         "personal": {
-          "open": "Voglio iniziare a usare agentes.chat, che ho appena collegato qui, con un agente IA che mi tolga dalla giornata un lavoro ripetitivo, al lavoro o fuori.",
+          "open": "Voglio iniziare a usare Incom Agents Chat, che ho appena collegato qui, con un agente IA che mi tolga dalla giornata un lavoro ripetitivo, al lavoro o fuori.",
           "know": "1. Prima di chiedermi qualsiasi cosa, usa quello che sai già di me: le nostre conversazioni passate, la tua memoria e i file e le app a cui hai accesso. Capisci cosa faccio, com'è la mia settimana, quali app uso e quali attività ripeto.",
-          "send": "4. Manda le 3 opzioni con lo strumento propose_first_agents di agentes.chat, insieme a un riassunto di due o tre frasi su di me. Non creare nulla: scelgo io da dove iniziare."
+          "send": "4. Manda le 3 opzioni con lo strumento propose_first_agents di Incom Agents Chat, insieme a un riassunto di due o tre frasi su di me. Non creare nulla: scelgo io da dove iniziare."
         },
         "interview": "2. Se manca qualcosa di importante, intervistami: una domanda alla volta, al massimo 3, partendo da quella che cambia di più la raccomandazione. Se non so una risposta, vai avanti con la tua ipotesi migliore e dimmi qual era.",
         "design": "3. Scegli le 3 attività ripetitive che mi prendono più tempo. Per ciascuna, progetta un agente come un annuncio di lavoro: un nome breve, il ruolo, 3 responsabilità (cosa fa da solo, quando parte e quando mi chiama), le app che gli servono, la sua routine con giorno e ora e cosa può già consegnare il primo giorno. Ordinale dall'attività che mi prende più tempo a quella che me ne prende meno, e di' in una frase, da quello che hai visto, perché hai scelto ciascuna.",
         "json": {
-          "team": "Voglio iniziare a usare agentes.chat con un agente IA che mi tolga dalla giornata un lavoro ripetitivo.",
-          "member": "Ho appena iniziato a far parte dello spazio di lavoro di {{org}} su agentes.chat e voglio iniziare con un agente IA che mi tolga dalla giornata un lavoro ripetitivo del mio ruolo nel team.",
-          "personal": "Voglio iniziare a usare agentes.chat con un agente IA che mi tolga dalla giornata un lavoro ripetitivo, al lavoro o fuori.",
+          "team": "Voglio iniziare a usare Incom Agents Chat con un agente IA che mi tolga dalla giornata un lavoro ripetitivo.",
+          "member": "Ho appena iniziato a far parte dello spazio di lavoro di {{org}} su Incom Agents Chat e voglio iniziare con un agente IA che mi tolga dalla giornata un lavoro ripetitivo del mio ruolo nel team.",
+          "personal": "Voglio iniziare a usare Incom Agents Chat con un agente IA che mi tolga dalla giornata un lavoro ripetitivo, al lavoro o fuori.",
           "cron": "Indica anche il giorno e l'ora di ogni routine come cron a 5 campi, nel mio fuso orario.",
           "send": "4. Rispondi solo con un JSON in questo formato, senza testo prima o dopo:",
           "example": "{\"about\":\"…\",\"options\":[{\"name\":\"…\",\"role\":\"…\",\"why\":\"…\",\"tasks\":[\"…\",\"…\",\"…\"],\"apps\":[\"…\"],\"routine\":{\"title\":\"…\",\"schedule\":\"ogni lunedì alle 8:00\",\"cron\":\"0 8 * * 1\",\"prompt\":\"…\"},\"today\":[\"…\",\"…\"],\"instructions\":\"…\"}]}"
@@ -2159,7 +2159,7 @@
     "reload": "Ricarica",
     "search": "Cerca o chiedi",
     "look": "Clic destro",
-    "lookOurs": "agentes.chat",
+    "lookOurs": "Incom Agents Chat",
     "lookSystem": "Sistema",
     "markRead": "Segna come letto",
     "muteChannel": "Silenzia canale",
@@ -2184,8 +2184,8 @@
     "copied": "Copiato. Incollalo nel terminale.",
     "mac": {
       "why": "<b>L'app è in beta.</b> Per questo, la prima volta, il Mac ti chiede di confermare:",
-      "drag": "Trascina agentes.chat in Applicazioni.",
-      "dragLong": "Apri il file scaricato e trascina agentes.chat in Applicazioni.",
+      "drag": "Trascina Incom Agents Chat in Applicazioni.",
+      "dragLong": "Apri il file scaricato e trascina Incom Agents Chat in Applicazioni.",
       "blocked": "Apri l'app e fai clic su Fine.",
       "blockedSub": "Non fare clic su Sposta nel Cestino.",
       "settings": "In Impostazioni › Privacy e sicurezza, fai clic su Apri comunque.",
@@ -2212,17 +2212,17 @@
       "why": "Per Ubuntu, Debian e sistemi simili (x64). Linux non chiede nient'altro:",
       "apt": "Installa il .deb con un doppio clic, o dal terminale.",
       "aptLong": "Fai doppio clic sul file scaricato e poi su Installa, o incolla questo nel terminale:",
-      "open": "Apri agentes.chat dalle tue app.",
+      "open": "Apri Incom Agents Chat dalle tue app.",
       "otherTitle": "Usi Arch, Fedora o un altro sistema che non accetta i .deb?",
       "otherText": "Scarica l'AppImage: funziona su qualsiasi distribuzione e si aggiorna da sola. Poi incolla questo nel terminale, nella cartella in cui l'hai salvata:",
       "appImage": "Scarica l'AppImage"
     },
     "page": {
-      "docTitle": "Scarica l'app · agentes.chat",
-      "title": "Scarica l'app agentes.chat",
+      "docTitle": "Scarica l'app · Incom Agents Chat",
+      "title": "Scarica l'app Incom Agents Chat",
       "beta": "Beta",
       "text": "Il tuo spazio di lavoro in una finestra tutta sua, con le notifiche del tuo sistema. Con un clic, gli agenti lavorano su questo computer, in cartelle tutte loro.",
-      "open": "Apri agentes.chat",
+      "open": "Apri Incom Agents Chat",
       "version": "Versione {{version}}",
       "versionSize": "Versione {{version}} · {{size}}",
       "soon": "Non c'è ancora una versione per {{system}}.",
@@ -2232,7 +2232,7 @@
       "installOn": "Installa su {{system}}",
       "system": "Sistema",
       "whyTitle": "Perché il mio computer chiede di confermare?",
-      "whyText": "agentes.chat è in beta: la versione per Mac non è ancora autenticata da Apple, e il programma di installazione per Windows non ha ancora un certificato Microsoft. Senza di essi, il computer chiede una volta prima di aprire un'app scaricata da internet. Dopo, si apre subito e si aggiorna da sola. Prima della fine della beta, questo passaggio sparirà.",
+      "whyText": "Incom Agents Chat è in beta: la versione per Mac non è ancora autenticata da Apple, e il programma di installazione per Windows non ha ancora un certificato Microsoft. Senza di essi, il computer chiede una volta prima di aprire un'app scaricata da internet. Dopo, si apre subito e si aggiorna da sola. Prima della fine della beta, questo passaggio sparirà.",
       "openSource": "Codice aperto",
       "onlyHere": "Pubblicata solo qui e nelle release del progetto",
       "signedUpdates": "Aggiornamenti firmati"
@@ -2551,7 +2551,7 @@
     "addAccount": "Aggiungi un altro account",
     "addAccountHint": "L'accesso di un'altra persona su {{host}}, accanto al tuo",
     "yourServer": "Il tuo server",
-    "serverHere": "L’agentes.chat di questo {{device}}",
+    "serverHere": "L’Incom Agents Chat di questo {{device}}",
     "serverStopped": "fermo",
     "serverOffline": "offline dalle {{time}}",
     "serverSignedOut": "senza accesso",
@@ -2784,7 +2784,7 @@
     "tooMany_many": "Troppi codici di accesso nell'ultima ora. Potrai crearne un altro tra {{count}} minuti.",
     "tooMany_other": "Troppi codici di accesso nell'ultima ora. Potrai crearne un altro tra {{count}} minuti.",
     "localOnly": "Questo server si apre solo sul computer dove gira, quindi il telefono non lo raggiunge.",
-    "localOnlyHow": "Nell'app agentes.chat di quel computer, attiva Raggiungilo dal telefono e dai colleghi in Impostazioni › Server su questo {{device}}. Poi torna qui.",
+    "localOnlyHow": "Nell'app Incom Agents Chat di quel computer, attiva Raggiungilo dal telefono e dai colleghi in Impostazioni › Server su questo {{device}}. Poi torna qui.",
     "localOnlyHere": "Attiva Raggiungilo dal telefono e dai colleghi. Poi torna qui.",
     "title": "Apri su un altro dispositivo",
     "rowHint": "Accedi dal telefono o da un altro computer",
@@ -2890,7 +2890,7 @@
       }
     },
     "link": {
-      "consent": "{{assistant}} di agentes.chat può scriverti su {{surface}} riguardo ai tuoi spazi di lavoro, e chiamarti solo quando qualcosa è urgente e tu lo permetti. Scrivi stop per disattivarlo.",
+      "consent": "{{assistant}} di Incom Agents Chat può scriverti su {{surface}} riguardo ai tuoi spazi di lavoro, e chiamarti solo quando qualcosa è urgente e tu lo permetti. Scrivi stop per disattivarlo.",
       "title": "Parla con {{assistant}} su {{surface}}",
       "qr": "Codice QR che apre {{surface}} con il tuo codice già scritto",
       "making": "Creazione del tuo codice",
@@ -3563,8 +3563,8 @@
       "greetingPersonal": "Ciao, sono {{name}}. Preparo i tuoi agenti con te.",
       "lead": "Creo gli agenti, collego le app e invito le persone. Nulla cambia se non lo chiedi, e faccio solo quello che puoi fare tu.",
       "leadPersonal": "Creo i tuoi agenti e collego le tue app. Nulla cambia se non lo chiedi.",
-      "heldLead": "Scegli di cosa si occupa la tua azienda e il team appare qui. Gli agenti iniziano a lavorare quando il workspace ha un piano agentes.chat.",
-      "heldLeadPersonal": "Scegli in cosa vuoi aiuto e i tuoi agenti appaiono qui. Iniziano a lavorare quando hai un piano agentes.chat.",
+      "heldLead": "Scegli di cosa si occupa la tua azienda e il team appare qui. Gli agenti iniziano a lavorare quando il workspace ha un piano Incom Agents Chat.",
+      "heldLeadPersonal": "Scegli in cosa vuoi aiuto e i tuoi agenti appaiono qui. Iniziano a lavorare quando hai un piano Incom Agents Chat.",
       "connect": {
         "title": "Collega un’IA per il team",
         "titlePersonal": "Collega un'IA per i tuoi agenti",
@@ -4227,7 +4227,7 @@
       "plans_not_yours": "Il {{plan}} qui è solo di {{owner}}. Collega il tuo e rispondo.",
       "plan_unattended": "{{name}} non ha risposto: la richiesta non veniva da una persona, e il piano del workspace risponde solo al suo proprietario.",
       "runner_outdated": "{{name}} non può rispondere ora: il programma sul computer del piano va aggiornato.",
-      "plan_tools": "{{name}} si è fermato prima di rispondere: l'IA del piano su quel computer non è rimasta negli strumenti di agentes.chat.",
+      "plan_tools": "{{name}} si è fermato prima di rispondere: l'IA del piano su quel computer non è rimasta negli strumenti di Incom Agents Chat.",
       "model_limit": "{{name}} non può rispondere ora: {{model}} ha raggiunto il proprio limite nel piano. Gli altri modelli del piano continuano a funzionare.",
       "model_region": "{{name}} non può rispondere: {{model}} ha bisogno della regione Global attivata in OpenCode (Settings › Privacy).",
       "model_off": "{{name}} non può rispondere: OpenCode ha rifiutato {{model}} con questa chiave. Attiva il modello o l'account in OpenCode, oppure scegli un altro modello.",
@@ -4238,16 +4238,16 @@
     "kept": {
       "title": "Ho conservato il tuo messaggio",
       "wait": {
-        "payment": "Risponderò qui quando il workspace avrà un piano agentes.chat.",
-        "unpaid": "Risponderò qui quando il pagamento del piano agentes.chat andrà a buon fine.",
-        "ended": "Risponderò qui quando il workspace si abbonerà di nuovo ad agentes.chat."
+        "payment": "Risponderò qui quando il workspace avrà un piano Incom Agents Chat.",
+        "unpaid": "Risponderò qui quando il pagamento del piano Incom Agents Chat andrà a buon fine.",
+        "ended": "Risponderò qui quando il workspace si abbonerà di nuovo ad Incom Agents Chat."
       },
-      "askAdmin": "Risponderò qui quando un admin avrà sistemato il piano agentes.chat.",
-      "plan": "Il piano porta il computer degli agenti. L'IA è quella che paghi già: Claude, ChatGPT e altre, o una chiave API. Un tuo computer collegato qui non sostituisce il piano. Far girare agentes.chat sul tuo server o computer è gratis.",
+      "askAdmin": "Risponderò qui quando un admin avrà sistemato il piano Incom Agents Chat.",
+      "plan": "Il piano porta il computer degli agenti. L'IA è quella che paghi già: Claude, ChatGPT e altre, o una chiave API. Un tuo computer collegato qui non sostituisce il piano. Far girare Incom Agents Chat sul tuo server o computer è gratis.",
       "activeTitle": "Piano attivo",
       "activeLine": "Collega un'IA e {{name}} risponde qui.",
       "receipt": "Conservato",
-      "channel": "Conservato. Gli agenti rispondono quando il workspace ha un piano agentes.chat."
+      "channel": "Conservato. Gli agenti rispondono quando il workspace ha un piano Incom Agents Chat."
     },
     "receipt": "Nessuno risponderà: nessuna IA collegata",
     "notYours": {
@@ -4291,7 +4291,7 @@
       "gitMissing": "{{program}} ha bisogno di Git for Windows su {{computer}}.",
       "getGit": "Scarica Git for Windows",
       "cantStart": "{{program}} è su {{computer}}, ma non si avvia: {{message}}",
-      "outdated": "Aggiorna l'app agentes.chat su {{computer}} per installare da qui.",
+      "outdated": "Aggiorna l'app Incom Agents Chat su {{computer}} per installare da qui.",
       "asked": "Richiesta inviata. {{name}} riceve un pulsante per installarlo.",
       "runThis": "Esegui questo comando lì per installarlo.",
       "missingSystem": "{{program}} non è ancora su {{computer}} per gli agenti, che lavorano ognuno come un proprio utente. Esegui questo comando lì per installarlo per tutti.",
@@ -4374,8 +4374,8 @@
         "unshare": "Solo per me"
       }
     },
-    "billing": "Un piano accede sul computer del workspace, e il computer arriva con un piano agentes.chat attivo.",
-    "billingWeb": "Scegline uno sul web, su agentes.chat.",
+    "billing": "Un piano accede sul computer del workspace, e il computer arriva con un piano Incom Agents Chat attivo.",
+    "billingWeb": "Scegline uno sul web, su Incom Agents Chat.",
     "orPayGo": "Oppure paga a consumo",
     "pay": {
       "label": "Come paghi?",
@@ -4456,7 +4456,7 @@
       "untested": "Nessun modello di {{name}} ha ancora superato un test.",
       "testModels": "Prova i modelli",
       "savedUnchecked": "Salvata, ma {{provider}} non ha risposto, quindi non siamo riusciti a verificare la chiave. Se fallisce, la conversazione dice perché.",
-      "closed": "Le chiavi API si aprono con il piano agentes.chat del workspace.",
+      "closed": "Le chiavi API si aprono con il piano Incom Agents Chat del workspace.",
       "notPlan": "La chiave di un piano di coding va nella sua opzione qui sopra.",
       "billing": "Attiva la fatturazione per il progetto della chiave. Senza fatturazione, Google può usare quello che inviano i tuoi agenti.",
       "privacy": "{{provider}} passa ciò che inviano i tuoi agenti all'azienda che crea o ospita il modello, secondo i termini e le impostazioni sulla privacy di {{provider}}."
@@ -5290,7 +5290,7 @@
     "clearsAt": "Si cancella alle {{time}}",
     "clearsOn": "Si cancella {{when}}",
     "help": {
-      "auto": "Online mentre agentes.chat è aperto.",
+      "auto": "Online mentre Incom Agents Chat è aperto.",
       "away": "Via per un po': gli altri sanno che le risposte possono tardare.",
       "busy": "Tutti vedono che è meglio non interromperti ora.",
       "out": "Lontano dal lavoro (ferie, giorno libero): tutti lo vedono finché il tuo stato non sparisce.",
@@ -5869,7 +5869,7 @@
       "removeText_other": "I suoi {{count}} elementi escono dal Vault e i tuoi agenti smettono di usarli. In {{name}} non cambia niente.",
       "removed": "{{name}} scollegato",
       "listOf": "Collegamenti a {{name}}",
-      "note": "I tuoi agenti leggono ciò che c'è lì quando serve. In agentes.chat non viene copiato niente oltre a nomi e indirizzi.",
+      "note": "I tuoi agenti leggono ciò che c'è lì quando serve. In Incom Agents Chat non viene copiato niente oltre a nomi e indirizzi.",
       "error": {
         "auth_failed": "Accesso rifiutato",
         "locked": "Password sbagliata",
@@ -6791,7 +6791,7 @@
       "eyebrow": "Richiesta di approvazione",
       "close": "Chiudi",
       "exact": "L'azione esatta",
-      "builtIn": "Strumento di agentes.chat",
+      "builtIn": "Strumento di Incom Agents Chat",
       "orgConnector": "Connettore del tuo spazio di lavoro",
       "bound": "Solo per questi valori: qualsiasi modifica richiede una nuova approvazione.",
       "why": "Perché",
@@ -7280,7 +7280,7 @@
       "steps": {
         "title": "Manca un passaggio, su {{computer}} stesso",
         "waiting": "In attesa",
-        "one": "Fai clic sull'icona di agentes.chat vicino all'orologio",
+        "one": "Fai clic sull'icona di Incom Agents Chat vicino all'orologio",
         "two": "Impostazioni di questo {{device}}",
         "three": "Attiva Browser",
         "done": "Fatto. Questa pagina se ne accorge da sola, non serve ricaricare.",
@@ -7664,8 +7664,8 @@
         "blocked": {
           "brain": "Funziona solo quando l'agente usa Claude Code.",
           "system": "Su {{machine}} ogni agente lavora come un proprio utente, quindi non può leggere i tuoi.",
-          "sign_in": "Con un account salvato, aggiorna prima il programma agentes.chat su {{machine}}.",
-          "runner": "Aggiorna il programma agentes.chat su {{machine}} per usarlo."
+          "sign_in": "Con un account salvato, aggiorna prima il programma Incom Agents Chat su {{machine}}.",
+          "runner": "Aggiorna il programma Incom Agents Chat su {{machine}} per usarlo."
         },
         "empty": "Ancora nessun server MCP su {{machine}}. Aggiungine uno lì con `claude mcp add --scope user`.",
         "onlyPairer": "Solo chi possiede {{machine}} attiva un server o una chiave. Tu puoi disattivarli.",
@@ -8102,10 +8102,10 @@
       "afterPlanNext": "È il passo che viene dopo il piano.",
       "plan": {
         "todo": "Attiva il team.",
-        "todoDesc": "Con un piano agentes.chat, gli agenti iniziano a lavorare.",
+        "todoDesc": "Con un piano Incom Agents Chat, gli agenti iniziano a lavorare.",
         "action": "Vedi i piani",
         "todoPersonal": "Attiva i tuoi agenti.",
-        "todoDescPersonal": "Con un piano agentes.chat, i tuoi agenti iniziano a lavorare."
+        "todoDescPersonal": "Con un piano Incom Agents Chat, i tuoi agenti iniziano a lavorare."
       },
       "about": {
         "action": "Racconta",
@@ -9163,7 +9163,7 @@
     "linkEmpty": "Crea il link per copiarlo",
     "linkFailed": "Non è stato possibile creare il link. {{cause}}",
     "localOnly": "Questo server si apre solo sul computer dove gira, quindi le persone che inviti non riescono ad aprire l'invito.",
-    "localOnlyHow": "Nell'app agentes.chat di quel computer, attiva Raggiungilo dal telefono e dai colleghi in Impostazioni › Server su questo {{device}}, oppure fai girare agentes.chat su un server che possano aprire. Poi invitale.",
+    "localOnlyHow": "Nell'app Incom Agents Chat di quel computer, attiva Raggiungilo dal telefono e dai colleghi in Impostazioni › Server su questo {{device}}, oppure fai girare Incom Agents Chat su un server che possano aprire. Poi invitale.",
     "localOnlyHere": "Attiva Raggiungilo dal telefono e dai colleghi. Poi invitale.",
     "never": "Non scade",
     "untilDate": "Fino al {{date}}",
@@ -9258,14 +9258,14 @@
     "supportCode": "Codice per l'assistenza",
     "appVersion": "Versione {{version}}",
     "crashDetails": "Dettagli",
-    "unreachableTitle": "Impossibile raggiungere agentes.chat",
+    "unreachableTitle": "Impossibile raggiungere Incom Agents Chat",
     "unreachableText": "Potrebbe essere in riavvio. Questa pagina si riapre da sola appena torna disponibile.",
     "offlineTitle": "Sei offline",
     "offlineText": "Questa pagina si riapre da sola quando torni online.",
     "waitingConnection": "In attesa che torni la connessione",
     "unknownHostTitle": "Questo indirizzo non è ancora configurato",
     "unknownHostText": "Se è stato appena collegato, riprova tra qualche minuto.",
-    "unknownHostTab": "Indirizzo non configurato · agentes.chat"
+    "unknownHostTab": "Indirizzo non configurato · Incom Agents Chat"
   },
   "scopes": {
     "context_read": {
@@ -11157,7 +11157,7 @@
       "title": "File della missione",
       "folder": "cartella",
       "tabs": "File",
-      "missionSub": "Piano e regole · aggiornati da agentes.chat",
+      "missionSub": "Piano e regole · aggiornati da Incom Agents Chat",
       "decisionsSub": "Decisioni approvate",
       "notesSub": "Note di {{executor}}",
       "notesSub_female": "Note di {{executor}}",
@@ -11237,7 +11237,7 @@
       "title": "Nuova missione",
       "text": "Un progetto lungo per un agente. Propone un piano, lavora sul suo computer e chiede decisioni e revisioni nel thread.",
       "goal": "Obiettivo",
-      "goalPlaceholder": "Es. crea l'app mobile di agentes.chat in Expo, partendo dall'app web attuale.",
+      "goalPlaceholder": "Es. crea l'app mobile di Incom Agents Chat in Expo, partendo dall'app web attuale.",
       "agent": "Agente",
       "computer": "Computer",
       "noMachine": "Nessuno collegato",
@@ -12370,7 +12370,7 @@
   },
   "jev": {
     "title": "Jev",
-    "about": "Un modello veloce di TypeSafe, pensato per decisioni rapide. agentes.chat gli fa piccole domande, come chi deve rispondere. Paghi TypeSafe direttamente, oppure tramite OpenRouter allo stesso prezzo.",
+    "about": "Un modello veloce di TypeSafe, pensato per decisioni rapide. Incom Agents Chat gli fa piccole domande, come chi deve rispondere. Paghi TypeSafe direttamente, oppure tramite OpenRouter allo stesso prezzo.",
     "lead": "Aiuta i tuoi agenti a lavorare in team.",
     "how": "Come funziona Jev",
     "why": {
@@ -12634,7 +12634,7 @@
       "needsCloud": {
         "online": "{{computer}} si sta riavviando o riconnettendo. Questo cambia da solo appena torna.",
         "installing": "{{program}} è in installazione su {{computer}}. Questo cambia da solo quando ha finito.",
-        "runnerOld": "Il programma agentes.chat su {{computer}} non è aggiornato e l'aggiornamento è in arrivo. Questo cambia da solo quando ha finito.",
+        "runnerOld": "Il programma Incom Agents Chat su {{computer}} non è aggiornato e l'aggiornamento è in arrivo. Questo cambia da solo quando ha finito.",
         "execOff": "{{computer}} non può ancora eseguire {{program}}. Ci stiamo lavorando, e questo cambia da solo.",
         "toolOff": "{{program}} non è ancora consentito su {{computer}}. Dipende da noi: riprova più tardi.",
         "preparing": "{{computer}} si sta preparando. Questo cambia da solo quando ha finito.",
@@ -12649,7 +12649,7 @@
     },
     "page": {
       "title": "I tuoi piani",
-      "hint": "Ogni piano resta sul computer su cui è stato collegato, e chi gestisce quel computer può accedervi. agentes.chat conserva solo il nome, l'email e l'utilizzo.",
+      "hint": "Ogni piano resta sul computer su cui è stato collegato, e chi gestisce quel computer può accedervi. Incom Agents Chat conserva solo il nome, l'email e l'utilizzo.",
       "emptyTitle": "Usa il piano IA che già paghi",
       "emptyViewer": "Chi si occupa dell'IA dello spazio di lavoro collega un piano, e compare qui.",
       "connect": "Collega un'IA",
@@ -12977,7 +12977,7 @@
     "silent": "Non si è sentito nulla. Non è stato inviato niente.",
     "notSent": "Impossibile inviare l'audio.",
     "limit": "Il limite di audio di oggi è esaurito. Scrivi qui, o riprova domani.",
-    "plan": "I messaggi vocali sono inclusi in un piano agentes.chat. Puoi comunque scrivere qui.",
+    "plan": "I messaggi vocali sono inclusi in un piano Incom Agents Chat. Puoi comunque scrivere qui.",
     "micBlocked": "Il microfono è bloccato",
     "micBlockedHint": "Consenti il microfono nelle impostazioni del dispositivo per registrare.",
     "openSettings": "Apri impostazioni",
@@ -14511,7 +14511,7 @@
     "reasons": {
       "no_computer": "Scegli un computer collegato in Computer per usarlo.",
       "exec_off": "Il computer è stato collegato senza il permesso di eseguire programmi.",
-      "runner_old": "Aggiorna il programma agentes.chat sul computer per usarlo.",
+      "runner_old": "Aggiorna il programma Incom Agents Chat sul computer per usarlo.",
       "tool_offOne": "{{program}} è disattivato su {{computer}}.",
       "not_installed": "{{program}} non è installato su {{computer}}.",
       "cant_start": "{{program}} è su {{computer}}, ma non si avvia.",
@@ -14552,7 +14552,7 @@
     "free": "Gratis",
     "opencodeFreeHint": "Gli altri modelli gratuiti funzionano con OpenCode sul computer dell'agente.",
     "missingModel": {
-      "app_old": "Aggiorna l'app agentes.chat sul computer dell'agente per usare {{model}}.",
+      "app_old": "Aggiorna l'app Incom Agents Chat sul computer dell'agente per usare {{model}}.",
       "cli_old": "{{model}} richiede una versione più recente di Antigravity CLI sul computer dell'agente. Esegui agy update lì.",
       "plan": "{{model}} è incluso in Google AI Pro e Ultra. Nessun account Gemini sul computer dell'agente ha quel piano."
     },
@@ -14702,9 +14702,9 @@
     "asksMore_other": "e altri {{count}}",
     "asksLegend": "chiede l'approvazione",
     "customText": "Concesso strumento per strumento. Scegli un livello per semplificare.",
-    "lockedShell": "Disattivato: ragiona sul suo computer, ma agisce solo con gli strumenti di agentes.chat, senza terminale né file.",
+    "lockedShell": "Disattivato: ragiona sul suo computer, ma agisce solo con gli strumenti di Incom Agents Chat, senza terminale né file.",
     "filesOnlyShell": "Solo file: legge e modifica i file nelle sue cartelle con gli strumenti per i file del suo programma, senza terminale.",
-    "filesOnlyLocked": "Solo file: il programma di questo agente non si può limitare ai suoi strumenti per i file, quindi legge e modifica i file con gli strumenti di agentes.chat, senza terminale.",
+    "filesOnlyLocked": "Solo file: il programma di questo agente non si può limitare ai suoi strumenti per i file, quindi legge e modifica i file con gli strumenti di Incom Agents Chat, senza terminale.",
     "ownMcp": {
       "off": "Disattivati",
       "every": "Tutti i server lì",
@@ -15128,7 +15128,7 @@
   "storage": {
     "title": "Archiviazione",
     "options": "Dove conservare i file",
-    "agentes": "Archiviazione agentes.chat",
+    "agentes": "Archiviazione Incom Agents Chat",
     "agentesText": "I tuoi file restano nel nostro archivio, separati per spazio di lavoro.",
     "server": "Questo server",
     "serverText": {
@@ -15139,7 +15139,7 @@
     },
     "showFolder": "Mostra la cartella",
     "place": {
-      "agentes": "l'archiviazione agentes.chat",
+      "agentes": "l'archiviazione Incom Agents Chat",
       "server": "questo server"
     },
     "s3": "La tua archiviazione",
@@ -15268,7 +15268,7 @@
       "step": {
         "bucketTitle": "Crea un bucket",
         "keyTitle": "Crea la chiave di accesso",
-        "userTitle": "Crea un utente solo per agentes.chat",
+        "userTitle": "Crea un utente solo per Incom Agents Chat",
         "r2Bucket": "Nella dashboard di Cloudflare, apri <b>R2</b> e clicca su <b>Create bucket</b>. Va bene qualsiasi nome.",
         "r2Key": "Nella pagina di R2, sotto <b>API Tokens</b>, clicca su <b>Manage</b> e poi su <b>Create API Token</b>. Scegli il permesso <b>Object Read & Write</b> e il tuo bucket. Alla fine, Cloudflare mostra i tre valori qui sotto una sola volta.",
         "s3Bucket": "Nella console AWS, apri <b>S3</b> e clicca su <b>Create bucket</b>. Annota la regione che scegli.",
@@ -15346,11 +15346,11 @@
   },
   "githubApp": {
     "title": "Repository GitHub",
-    "text": "Dove l'app agentes.chat è installata, gli agenti aprono pull request, issue, commenti e commit come l'app, con il nome dell'agente e di chi l'ha chiesto.",
-    "install": "Installa l'app agentes.chat",
+    "text": "Dove l'app Incom Agents Chat è installata, gli agenti aprono pull request, issue, commenti e commit come l'app, con il nome dell'agente e di chi l'ha chiesto.",
+    "install": "Installa l'app Incom Agents Chat",
     "installMore": "Installa su un altro account",
     "none": "Ancora nessun account GitHub.",
-    "usingAccount": "Oggi gli agenti compaiono su GitHub come {{account}}. Installa l'app perché compaiano come l'app agentes.chat.",
+    "usingAccount": "Oggi gli agenti compaiono su GitHub come {{account}}. Installa l'app perché compaiano come l'app Incom Agents Chat.",
     "allRepos": "Tutti i repository",
     "someRepos": "Repository selezionati",
     "suspended": "Sospeso su GitHub",
@@ -15359,28 +15359,28 @@
     "remove": "Rimuovi",
     "removeName": "Rimuovi {{account}}",
     "removeTitle": "Rimuovere l'app da {{account}}?",
-    "removeText": "L'app agentes.chat viene disinstallata da {{account}} su GitHub, e gli agenti smettono di usare tramite lei i repository di quell'account.",
+    "removeText": "L'app Incom Agents Chat viene disinstallata da {{account}} su GitHub, e gli agenti smettono di usare tramite lei i repository di quell'account.",
     "removeLast": "È l'ultimo, quindi gli agenti restano senza GitHub finché qualcuno non installa l'app o collega un account.",
     "removed": "App rimossa da {{account}} e disinstallata su GitHub.",
     "notUninstalled": "App rimossa qui, ma GitHub non ha confermato la disinstallazione da {{account}}. Disinstallala lì.",
     "openPage": "Apri",
-    "installed": "App agentes.chat installata.",
+    "installed": "App Incom Agents Chat installata.",
     "requested": "Solo il titolare dell'account GitHub può installare l'app. Chiedigli di installarla da Connettori › GitHub in questo spazio di lavoro.",
     "notVisible": "Il tuo account GitHub non vede quell'installazione. Installala con un account che vi abbia accesso.",
     "otherWorkspace": "Questo account GitHub è già collegato a un altro spazio di lavoro. Rimuovi l'app da lì prima di installarla qui.",
-    "installedOutside": "L'app è stata installata su questo account GitHub fuori da agentes.chat. Rimuovila su GitHub e installala di nuovo da Connettori › GitHub.",
+    "installedOutside": "L'app è stata installata su questo account GitHub fuori da Incom Agents Chat. Rimuovila su GitHub e installala di nuovo da Connettori › GitHub.",
     "ownerUnknown": "GitHub non ha detto chi è proprietario di questa organizzazione. Chi gestisce il server deve aggiungere il permesso dell'organizzazione Members (sola lettura) all'app GitHub, poi la installi di nuovo.",
     "misconfigured": "L'app GitHub ha la chiave segreta sbagliata sul server, quindi l'installazione non può finire. Chi gestisce il server deve sostituire la chiave nelle impostazioni dell'app.",
     "connectAccount": "Collega un account GitHub",
     "ownerHint": "Il proprietario di questo server può creare l'app GitHub qui in Connettori.",
     "polled": "GitHub non riesce a inviare i suoi eventi a questo server, quindi gli agenti controllano GitHub ogni minuto, nei repository in cui hanno lavorato. Le menzioni dell'app in altri repository non arrivano.",
-    "viaApp": "Tramite l'app agentes.chat su {{accounts}}",
-    "disconnectApp": "L'app agentes.chat viene disinstallata anche da {{accounts}} su GitHub.",
-    "disconnectKeepsApp": "Gli agenti restano su GitHub tramite l'app agentes.chat su {{accounts}}.",
-    "keptApp": "Account GitHub scollegato. Gli agenti restano su GitHub tramite l'app agentes.chat.",
+    "viaApp": "Tramite l'app Incom Agents Chat su {{accounts}}",
+    "disconnectApp": "L'app Incom Agents Chat viene disinstallata anche da {{accounts}} su GitHub.",
+    "disconnectKeepsApp": "Gli agenti restano su GitHub tramite l'app Incom Agents Chat su {{accounts}}.",
+    "keptApp": "Account GitHub scollegato. Gli agenti restano su GitHub tramite l'app Incom Agents Chat.",
     "signature": {
-      "forPerson": "{{agent}}, agente di {{person}} su agentes.chat",
-      "alone": "{{agent}}, un agente su agentes.chat"
+      "forPerson": "{{agent}}, agente di {{person}} su Incom Agents Chat",
+      "alone": "{{agent}}, un agente su Incom Agents Chat"
     },
     "create": {
       "title": "Crea l'app GitHub",
@@ -17233,7 +17233,7 @@
     "continueInComposio": "Continua su Composio",
     "github": {
       "how": "Come gli agenti raggiungono GitHub",
-      "app": "L'app agentes.chat",
+      "app": "L'app Incom Agents Chat",
       "recommended": "Consigliato",
       "appText": "Gli agenti compaiono come l'app, e scegli i repository su GitHub.",
       "account": "Un account GitHub",
@@ -17254,7 +17254,7 @@
     "composioHelp": "Accedi nella pagina di Composio, in inglese, e torni qui. {{name}} mostra il permesso come “Composio”.",
     "withKey": "Collega con una chiave API",
     "needsKey": "Questo server non supporta OAuth. Collegalo con una chiave API.",
-    "notApproved": "{{name}} consente l'accesso solo alle app che ha approvato, e agentes.chat non è ancora approvato. Se ti fornisce una chiave API, puoi collegarti con quella.",
+    "notApproved": "{{name}} consente l'accesso solo alle app che ha approvato, e Incom Agents Chat non è ancora approvato. Se ti fornisce una chiave API, puoi collegarti con quella.",
     "serverSaid": "Il server ha risposto: {{detail}}",
     "keyGuide": {
       "title": "Come ottenere la chiave API",
@@ -17269,7 +17269,7 @@
     "ownClient": {
       "title": "Usa la tua app OAuth",
       "addressFirst": "Inserisci prima l'indirizzo https del server.",
-      "notApproved": "{{name}} fa entrare solo le app che ha approvato, e agentes.chat non è ancora tra queste. Puoi collegarlo con la tua app.",
+      "notApproved": "{{name}} fa entrare solo le app che ha approvato, e Incom Agents Chat non è ancora tra queste. Puoi collegarlo con la tua app.",
       "askAdmin": "Un admin può collegarlo con l'app propria del workspace.",
       "help": "Crea un'app presso il provider, registra lì questo URI di reindirizzamento e incolla il suo ID client. Da quel momento ogni accesso lì dal workspace usa la tua app.",
       "guide": {
@@ -18105,7 +18105,7 @@
       "leadNotMember": "L’agente responsabile deve essere nel canale.",
       "groupNameInvalid": "Dalle un nome di massimo 80 caratteri, su una sola riga.",
       "mcpUnreachable": "Impossibile collegarsi al server MCP. Controlla il suo indirizzo e riprova.",
-      "notApproved": "Questo servizio non ha ancora approvato agentes.chat.",
+      "notApproved": "Questo servizio non ha ancora approvato Incom Agents Chat.",
       "alreadyInvited": "Questa persona ha già un invito.",
       "alreadyAsked": "Qualcuno ha già chiesto per questa persona.",
       "mailboxConnected": "Questa casella è già collegata.",
@@ -18301,7 +18301,7 @@
       "noComputer": "Questo agente non ha ancora un computer per le missioni.",
       "computerOffline": "Il computer dell'agente è offline.",
       "execDisabled": "I comandi sono disattivati su quel computer.",
-      "runnerOutdated": "Il programma sul computer è troppo vecchio per le missioni: aggiorna lì l'app agentes.chat, oppure esegui di nuovo il comando di installazione.",
+      "runnerOutdated": "Il programma sul computer è troppo vecchio per le missioni: aggiorna lì l'app Incom Agents Chat, oppure esegui di nuovo il comando di installazione.",
       "exists": "Questo thread ha già una missione.",
       "closed": "Questa missione è chiusa.",
       "wrongStatus": "La missione non è in uno stato che lo consente.",
@@ -18448,7 +18448,7 @@
       "proxyInvalid": "Usa un indirizzo proxy come socks5://utente:password@host:1080 o http://host:3128.",
       "proxyForbidden": "Solo chi ha collegato questo computer, o un admin, imposta il suo proxy.",
       "proxySourceGone": "Il messaggio con l’indirizzo del proxy non c’è più. Invialo di nuovo.",
-      "accountMethodUnsupported": "Questo computer non può ancora collegare Claude in questo modo. Aggiorna il programma agentes.chat che ha installato, oppure usa una chiave API.",
+      "accountMethodUnsupported": "Questo computer non può ancora collegare Claude in questo modo. Aggiorna il programma Incom Agents Chat che ha installato, oppure usa una chiave API.",
       "windowsOneGemini": "Su Windows, un computer usa un solo account Gemini alla volta. Rimuovi l'altro account Gemini da questo computer per accedere con questo.",
       "signedInAsGone": "{{email}} non è più connesso su quel computer. Accedi di nuovo.",
       "brainUnavailable": "Questa IA non è ancora configurata su {{computer}}. Configurala lì, oppure scegline un'altra.",
@@ -18607,13 +18607,13 @@
       "browser_download": "Non è stato possibile scaricare il browser degli agenti. Controlla la connessione di questo computer e riproverà al prossimo uso.",
       "browser_checksum": "Il download del browser degli agenti è arrivato danneggiato, quindi non è stato usato. Riproverà al prossimo uso.",
       "desktop_use_linux": "Le app sugli schermi degli agenti funzionano sui computer Linux con gli schermi degli agenti.",
-      "desktop_use_own_user": "Le app sugli schermi richiedono che ogni agente lavori con un proprio utente su questo computer (modalità sistema). Qui tutti gli agenti lavorano con lo stesso utente, quello con cui gira agentes.chat.",
+      "desktop_use_own_user": "Le app sugli schermi richiedono che ogni agente lavori con un proprio utente su questo computer (modalità sistema). Qui tutti gli agenti lavorano con lo stesso utente, quello con cui gira Incom Agents Chat.",
       "desktop_use_install": "Installa su questo computer ciò che serve alle app sugli schermi:",
       "desktop_unavailable": "Gli schermi degli agenti non possono funzionare su questo computer.",
       "desktop_linux": "Gli schermi degli agenti funzionano solo sui computer Linux.",
       "desktop_install": "Installa su questo computer gli schermi degli agenti:",
-      "not_as_root": "Gli schermi e i terminali degli agenti non girano mai come root. Avvia agentes.chat come utente normale.",
-      "runner_bun_old": "Serve agentes.chat su Bun 1.3.5 o più recente. Aggiorna agentes.chat su questo computer.",
+      "not_as_root": "Gli schermi e i terminali degli agenti non girano mai come root. Avvia Incom Agents Chat come utente normale.",
+      "runner_bun_old": "Serve Incom Agents Chat su Bun 1.3.5 o più recente. Aggiorna Incom Agents Chat su questo computer.",
       "terminal_unsupported": "I terminali funzionano solo sui computer Linux e Mac."
     },
     "egress": {
@@ -18704,7 +18704,7 @@
       "ask": "Chiedi a {{name}}",
       "asked": "Richiesta inviata. {{name}} riceve un pulsante per attivarlo.",
       "done": "Attivato su {{machine}}.",
-      "outdated": "Aggiorna l'app agentes.chat su {{machine}} per attivarlo da qui.",
+      "outdated": "Aggiorna l'app Incom Agents Chat su {{machine}} per attivarlo da qui.",
       "offline": "{{machine}} è offline. Appena torna, il pulsante attiva {{tool}}."
     },
     "remotePause": {
@@ -18718,13 +18718,13 @@
       "byYouUntil": "Messo in pausa da te fino alle {{time}}.",
       "byName": "Messo in pausa da {{name}}.",
       "byNameUntil": "Messo in pausa da {{name}} fino alle {{time}}.",
-      "outdated": "Aggiorna l'app agentes.chat su questo computer per metterlo in pausa da qui.",
+      "outdated": "Aggiorna l'app Incom Agents Chat su questo computer per metterlo in pausa da qui.",
       "paused": "{{name}} è in pausa",
       "resumed": "{{name}} è di nuovo al lavoro"
     },
     "runnerBehind": {
-      "command": "Il programma agentes.chat su {{computer}} non è aggiornato, quindi lì alcune cose non funzionano. Per aggiornarlo, esegui questo lì:",
-      "installer": "Il programma agentes.chat su {{computer}} non è aggiornato, quindi lì alcune cose non funzionano. Per aggiornarlo, esegui di nuovo lì il comando di installazione, come root."
+      "command": "Il programma Incom Agents Chat su {{computer}} non è aggiornato, quindi lì alcune cose non funzionano. Per aggiornarlo, esegui questo lì:",
+      "installer": "Il programma Incom Agents Chat su {{computer}} non è aggiornato, quindi lì alcune cose non funzionano. Per aggiornarlo, esegui di nuovo lì il comando di installazione, come root."
     },
     "seenNow": "connesso ora",
     "seen": "visto {{when}}",
@@ -18784,9 +18784,9 @@
     },
     "host": {
       "label": "Il computer di questo server",
-      "desc": "Dove è installato agentes.chat.",
-      "descUsers": "Dove è installato agentes.chat, un utente per agente.",
-      "descShared": "Il computer su cui è installato agentes.chat. Gli agenti lavorano come la persona che l'ha installato.",
+      "desc": "Dove è installato Incom Agents Chat.",
+      "descUsers": "Dove è installato Incom Agents Chat, un utente per agente.",
+      "descShared": "Il computer su cui è installato Incom Agents Chat. Gli agenti lavorano come la persona che l'ha installato.",
       "stop": "Smetti di usarlo in questo spazio di lavoro",
       "stopTitle": "Smettere di usare il computer di questo server?",
       "stopText": "Gli agenti di questo spazio di lavoro smettono subito di usare questo computer. Puoi riusarlo quando vuoi.",
@@ -18797,7 +18797,7 @@
     },
     "download": {
       "title": "Collega un altro computer",
-      "text": "Installa l'app agentes.chat sul computer.",
+      "text": "Installa l'app Incom Agents Chat sul computer.",
       "mac": "Scarica l'app per {{system}}",
       "version": "Versione {{version}}",
       "versionSize": "Versione {{version}} · {{size}}",
@@ -18808,7 +18808,7 @@
       "unavailable": "L'app non è ancora disponibile.",
       "unavailableCommand": "L'app non è ancora disponibile. Per ora usa il comando qui sotto.",
       "firstTime": "La prima volta",
-      "step1": "Apri il file scaricato e trascina agentes.chat in Applicazioni.",
+      "step1": "Apri il file scaricato e trascina Incom Agents Chat in Applicazioni.",
       "step1Install": "Apri il file scaricato per installarlo.",
       "otherText": "Esegui questo nel terminale del computer, poi conferma il codice che mostra.",
       "waiting": "In attesa che il computer si colleghi…"
@@ -18853,7 +18853,7 @@
       "ownFolder": "La cartella di ogni agente",
       "ownFolderText": "Sempre. Un agente non vede quella di un altro.",
       "noFolders": "Nessuna cartella in più. Ogni agente usa solo la propria cartella.",
-      "noReport": "Questo computer non ha ancora detto cosa consente. Aggiorna agentes.chat su quel computer.",
+      "noReport": "Questo computer non ha ancora detto cosa consente. Aggiorna Incom Agents Chat su quel computer.",
       "hidden": "Solo gli admin e chi l'ha collegato vedono le cartelle e gli strumenti di questo computer.",
       "nobody": "Nessun agente lo usa ancora",
       "usedBy": "Chi usa {{folder}}",
@@ -18900,16 +18900,16 @@
       "disableText": "Gli agenti smettono di usare {{tool}} su questo computer. Per riattivarlo: sul computer stesso, o qui da chi lo ha collegato.",
       "disabled": "{{tool}} disattivato.",
       "grantTitle": "Per consentire di più",
-      "grantText": "Si consente sul computer stesso: apri lì l'app agentes.chat (Impostazioni › Questo {{device}} › Cartelle e strumenti).",
+      "grantText": "Si consente sul computer stesso: apri lì l'app Incom Agents Chat (Impostazioni › Questo {{device}} › Cartelle e strumenti).",
       "grantTextTerminal": "Si consente sul computer stesso, nel suo Terminale:",
       "grantTextAdmin": "Si consente sul computer stesso, nel suo Terminale, come amministratore:",
       "grantTerminal": "Niente app? Nel terminale del computer:",
-      "pickText": "L'app agentes.chat apre la scelta della cartella su {{machine}}, perché scelga chi è lì.",
+      "pickText": "L'app Incom Agents Chat apre la scelta della cartella su {{machine}}, perché scelga chi è lì.",
       "pick": "Consenti una cartella",
       "picked": "Su {{machine}} si è aperta la scelta della cartella. Scegli la cartella lì.",
       "pickWaiting": "In attesa che venga scelta la cartella su {{machine}}",
       "grantTerminalMore": "Lì non c'è l'app? Usa il Terminale",
-      "noApp": "Questo computer non ha l'app agentes.chat per scegliere la cartella. Consentila dal suo Terminale.",
+      "noApp": "Questo computer non ha l'app Incom Agents Chat per scegliere la cartella. Consentila dal suo Terminale.",
       "requestDone": "Questa richiesta ha già avuto risposta o è scaduta.",
       "preferTerminal": "Preferisco il Terminale",
       "grantOnlyOwner": "Solo {{name}} può consentire di più, sul computer stesso. Se ti serve qualcosa, chiediglielo.",
@@ -18920,7 +18920,7 @@
   "devices": {
     "permission": {
       "title": "In attesa di {{permission}} su {{computer}}",
-      "next": "Consentilo nell’app agentes.chat su quel computer.",
+      "next": "Consentilo nell’app Incom Agents Chat su quel computer.",
       "askedBy": "Richiesto da {{agent}} per eseguire {{trigger}}",
       "asked": "Serve per eseguire {{trigger}}",
       "names": {
@@ -19073,7 +19073,7 @@
       "forbidden": "Non puoi vedere questo schermo",
       "forbiddenText": "Il proprietario sceglie chi può usare {{name}}.",
       "outdated": "L'app su {{host}} è troppo vecchia per questo",
-      "outdatedText": "Aggiorna agentes.chat su {{host}}, poi riprova.",
+      "outdatedText": "Aggiorna Incom Agents Chat su {{host}}, poi riprova.",
       "unavailable": "Questo schermo non si può mostrare",
       "unavailableText": "Controlla che su {{host}} sia installato adb o Xcode, poi riprova.",
       "needsHelper": "Completa la configurazione dell'iPhone sul Mac per aggiungere l'app di test che gli serve.",
@@ -19084,7 +19084,7 @@
       "held": "Questo spazio di lavoro è in pausa, quindi il controllo aspetta che torni attivo.",
       "lost": "Il controllo è finito. Stai di nuovo guardando {{name}}.",
       "controlLate": "Il controllo non è partito in tempo. {{host}} sta ancora preparando {{name}}: riprova tra un minuto.",
-      "controlFailed": "Impossibile prendere il controllo di {{name}}. Riprova, oppure riavvia l'app di agentes.chat su {{host}}.",
+      "controlFailed": "Impossibile prendere il controllo di {{name}}. Riprova, oppure riavvia l'app di Incom Agents Chat su {{host}}.",
       "typeLabel": "Scrivi su {{name}}"
     },
     "status": {
@@ -19106,7 +19106,7 @@
       "withHost": "con {{host}}",
       "lastSeen": "visto l'ultima volta {{time}}",
       "offlineUnresponsive": "non risponde dalle {{time}}",
-      "offlineStopped": "agentes.chat fermo dalle {{time}}",
+      "offlineStopped": "Incom Agents Chat fermo dalle {{time}}",
       "offlineDropped": "connessione caduta alle {{time}}",
       "offlineElsewhere": "collegato a un altro spazio di lavoro"
     },
@@ -19125,8 +19125,8 @@
       "offlineSeen": "Visto l'ultima volta {{time}}. Gli agenti aspettano che torni.",
       "offlineWithHost": "{{host}} è offline. Gli agenti aspettano che torni.",
       "offlineUnresponsive": "Non risponde dalle {{time}}, forse senza internet o sovraccarico. Controlla che sia acceso e connesso.",
-      "offlineStopped": "L'app agentes.chat si è fermata su questo computer alle {{time}}. Apri di nuovo l'app.",
-      "offlineStoppedCli": "agentes.chat si è fermato su questo computer alle {{time}}. Avvialo di nuovo lì.",
+      "offlineStopped": "L'app Incom Agents Chat si è fermata su questo computer alle {{time}}. Apri di nuovo l'app.",
+      "offlineStoppedCli": "Incom Agents Chat si è fermato su questo computer alle {{time}}. Avvialo di nuovo lì.",
       "offlineDropped": "La connessione è caduta alle {{time}}. Si ricollega da sola.",
       "offlineElsewhere": "Collegato a un altro spazio di lavoro. Gli agenti aspettano che torni."
     },
@@ -19259,7 +19259,7 @@
       "thisMac": "Questo Mac",
       "thisPc": "Questo PC",
       "thisComputer": "Questo computer",
-      "thisLine": "Con l'app agentes.chat",
+      "thisLine": "Con l'app Incom Agents Chat",
       "openApp": "Apri l'app",
       "server": "Un server o VPS",
       "serverLine": "Una riga da incollare nel suo terminale",
@@ -19274,7 +19274,7 @@
     },
     "computer": {
       "title": "Collega un altro computer",
-      "step1": "Installa lì l'app agentes.chat:",
+      "step1": "Installa lì l'app Incom Agents Chat:",
       "step2": "Aprila e accedi con il tuo account.",
       "step3": "Fai clic su Consenti quando chiede di far usare il computer agli agenti di {{org}}.",
       "shows": "Compare qui da solo, solo per te finché non lo condividi.",
@@ -19284,11 +19284,11 @@
       "noApp": "Non puoi installare l'app lì? Usa una riga nel terminale"
     },
     "thisApp": {
-      "text": "L'app agentes.chat lo collega con un clic, e prima te lo chiede.",
-      "open": "Apri l'app agentes.chat",
+      "text": "L'app Incom Agents Chat lo collega con un clic, e prima te lo chiede.",
+      "open": "Apri l'app Incom Agents Chat",
       "browserAsks": "Il browser chiede se può aprirla: scegli Apri, e Consenti sempre se lo propone.",
       "noApp": "Non hai l'app?",
-      "afterInstall": "Dopo l'installazione, premi di nuovo Apri l'app agentes.chat. Il link funziona una volta, per 10 minuti.",
+      "afterInstall": "Dopo l'installazione, premi di nuovo Apri l'app Incom Agents Chat. Il link funziona una volta, per 10 minuti.",
       "waiting": "In attesa dell'app su questo computer…",
       "expired": "Questo link è scaduto.",
       "again": "Crea un nuovo link",
@@ -19365,7 +19365,7 @@
       },
       "qrLabel": "Codice QR che apre questi passaggi sul telefono",
       "qrLine": "Fallo dal telefono",
-      "qrCaption": "Scansionalo per aprire questi passaggi nell'app agentes.chat, con un pulsante per ogni impostazione.",
+      "qrCaption": "Scansionalo per aprire questi passaggi nell'app Incom Agents Chat, con un pulsante per ogni impostazione.",
       "buildNumber": "Numero build",
       "buildNumberSub": "BP2A.250605.031",
       "usbRow": "Debug USB",
@@ -19409,23 +19409,23 @@
       "qrCaption": "Propone una rete Wi-Fi chiamata agentes-…, che non esiste. Tieni il telefono sulla rete Wi-Fi del computer.",
       "fail": {
         "mdns_off": "{{computer}} non riesce a cercare telefoni sul Wi-Fi. Aggiorna lì gli Android platform-tools, o usa un cavo.",
-        "mdns_offMac": "{{computer}} non riesce a cercare telefoni sul Wi-Fi. Su quel Mac, attiva agentes.chat in Impostazioni di Sistema › Privacy e sicurezza › Rete locale e riprova.",
+        "mdns_offMac": "{{computer}} non riesce a cercare telefoni sul Wi-Fi. Su quel Mac, attiva Incom Agents Chat in Impostazioni di Sistema › Privacy e sicurezza › Rete locale e riprova.",
         "same_wifi": "Il telefono non è raggiungibile. Non è sulla stessa rete di {{computer}}. Mettilo sulla stessa rete Wi-Fi e riprova.",
-        "same_wifiMac": "Il telefono non è raggiungibile. Mettilo sulla stessa rete Wi-Fi di {{computer}}. Su quel Mac, attiva anche agentes.chat in Impostazioni di Sistema › Privacy e sicurezza › Rete locale.",
+        "same_wifiMac": "Il telefono non è raggiungibile. Mettilo sulla stessa rete Wi-Fi di {{computer}}. Su quel Mac, attiva anche Incom Agents Chat in Impostazioni di Sistema › Privacy e sicurezza › Rete locale.",
         "refused": "Il telefono ha interrotto l'accoppiamento. Lascia aperta la sua schermata di accoppiamento e riprova.",
         "refusedCode": "Il telefono non ha accettato quel codice. Controlla codice e indirizzo, poi accoppia di nuovo.",
         "timed_out": "Nessun telefono si è accoppiato in 2 minuti. Se la fotocamera ha scansionato il codice o il telefono ha lasciato la rete Wi-Fi, rimettilo sulla stessa rete Wi-Fi di {{computer}} e scansiona da Debug wireless.",
-        "timed_outMac": "Nessun telefono si è accoppiato in 2 minuti. Se la fotocamera ha scansionato il codice o il telefono ha lasciato la rete Wi-Fi, rimettilo sulla stessa rete Wi-Fi di {{computer}} e scansiona da Debug wireless. Su quel Mac, attiva anche agentes.chat in Impostazioni di Sistema › Privacy e sicurezza › Rete locale.",
+        "timed_outMac": "Nessun telefono si è accoppiato in 2 minuti. Se la fotocamera ha scansionato il codice o il telefono ha lasciato la rete Wi-Fi, rimettilo sulla stessa rete Wi-Fi di {{computer}} e scansiona da Debug wireless. Su quel Mac, attiva anche Incom Agents Chat in Impostazioni di Sistema › Privacy e sicurezza › Rete locale.",
         "outdated": "L'accoppiamento via Wi-Fi richiede Android 14 o successivo con l'aggiornamento di sicurezza di maggio 2026. Aggiorna il telefono, o usa un cavo.",
         "adb_missing": "{{computer}} non ha gli Android platform-tools. Installa lì Android Studio, poi riprova.",
-        "update": "L'accoppiamento via Wi-Fi richiede un agentes.chat più recente su {{computer}}. Aggiornalo, poi riprova.",
+        "update": "L'accoppiamento via Wi-Fi richiede un Incom Agents Chat più recente su {{computer}}. Aggiornalo, poi riprova.",
         "canceled": "L'accoppiamento si è fermato. Riprova.",
         "failed": "L'accoppiamento non è riuscito. Riprova, o usa un cavo."
       }
     },
     "iphone": {
       "title": "Collega un iPhone",
-      "lead": "Gli iPhone si collegano tramite un Mac, dove l'app agentes.chat si occupa della configurazione.",
+      "lead": "Gli iPhone si collegano tramite un Mac, dove l'app Incom Agents Chat si occupa della configurazione.",
       "mac": "Mac",
       "noMac": "Gli agenti possono usare un iPhone solo tramite un Mac, e non ce n'è ancora nessuno collegato.",
       "noMacNote": "Niente Mac? Chiedi a qualcuno del team di collegare il suo.",
@@ -19464,9 +19464,9 @@
         "failedAny": "Impossibile correggere su {{mac}}.",
         "stillCommandLineTools": "La correzione è terminata, ma il Mac usa ancora i Command Line Tools. Riprova, oppure esegui questo nel Terminale, ti chiederà la password del Mac.",
         "stillLicense": "La correzione è terminata, ma Xcode su {{mac}} aspetta ancora che la sua licenza venga accettata. Riprova, oppure esegui questo nel Terminale, ti chiederà la password del Mac.",
-        "outdated": "Aggiorna l'app agentes.chat su {{mac}} per correggere con un clic. Oppure esegui questo nel suo Terminale, chiede la password del Mac.",
+        "outdated": "Aggiorna l'app Incom Agents Chat su {{mac}} per correggere con un clic. Oppure esegui questo nel suo Terminale, chiede la password del Mac.",
         "follows": "Questa finestra prosegue da sola quando il Mac ha finito.",
-        "window": "agentes.chat vuole mettere in uso Xcode per collegare gli iPhone.",
+        "window": "Incom Agents Chat vuole mettere in uso Xcode per collegare gli iPhone.",
         "ok": "OK"
       },
       "getXcode": "Scarica Xcode",
@@ -19492,7 +19492,7 @@
         "openXcode": "Apri Xcode",
         "opened": "Xcode si è aperto su {{mac}}. Guarda di nuovo nelle Impostazioni dell'iPhone, poi chiudi Xcode.",
         "unlock": "L'hai attivata e l'iPhone si è riavviato? Sbloccalo. L'avviso con Attiva compare solo dopo.",
-        "outdated": "L'app agentes.chat su {{mac}} non è aggiornata. Aggiorna l'app, oppure esegui questo nel Terminale se l'hai installata da lì."
+        "outdated": "L'app Incom Agents Chat su {{mac}} non è aggiornata. Aggiorna l'app, oppure esegui questo nel Terminale se l'hai installata da lì."
       },
       "uiAutomationText": "In Impostazioni › Sviluppatore, dopo il riavvio.",
       "helperText": "Creata e rinnovata dal Mac ogni 7 giorni. Basta un Apple Account gratuito in Xcode.",
@@ -19742,7 +19742,7 @@
     "unknownApp": "Un'app",
     "appTip": "{{name}} è un'app collegata a questo spazio di lavoro. Pubblica come se stessa, mai come una persona.",
     "sender": "da {{sender}}",
-    "senderTip": "Scritto da {{sender}} fuori da agentes.chat. {{name}} lo ha inoltrato.",
+    "senderTip": "Scritto da {{sender}} fuori da Incom Agents Chat. {{name}} lo ha inoltrato.",
     "connect": "Collega un'app",
     "emptyTitle": "Ancora nessuna app",
     "empty": "Un bot di assistenza, un modulo o un monitor pubblica qui come se stesso, con il proprio token.",
@@ -19905,7 +19905,7 @@
       "claude": {
         "lead": "claude.ai, Claude Desktop e telefono: un solo connettore funziona ovunque.",
         "step1": "Apri Personalizza › Connettori su claude.ai o Claude Desktop.",
-        "step2": "Fai clic su + Aggiungi, poi Aggiungi connettore personalizzato, chiamalo agentes.chat, incolla l'indirizzo e fai clic su Continua.",
+        "step2": "Fai clic su + Aggiungi, poi Aggiungi connettore personalizzato, chiamalo Incom Agents Chat, incolla l'indirizzo e fai clic su Continua.",
         "step3": "Scegli Accedi ora, fai clic su Aggiungi e autorizza nella pagina che si apre.",
         "phone": "Compare sul telefono una volta aggiunto sul computer.",
         "team": "Nei piani Team ed Enterprise, il Proprietario dell'organizzazione Claude aggiunge il connettore in Impostazioni dell'organizzazione › Connettori. Poi ogni persona fa clic su Collega in Personalizza › Connettori.",
@@ -19940,9 +19940,9 @@
         "open": "Apri {{place}}.",
         "click": "Fai clic su {{button}}.",
         "clickThen": "Fai clic su {{button}} e poi su {{next}}.",
-        "name": "Chiamalo agentes.chat e incolla l'indirizzo.",
-        "nameDescribe": "Chiamalo agentes.chat e aggiungi una descrizione.",
-        "nameConnect": "Chiamalo agentes.chat e fai clic su {{button}}.",
+        "name": "Chiamalo Incom Agents Chat e incolla l'indirizzo.",
+        "nameDescribe": "Chiamalo Incom Agents Chat e aggiungi una descrizione.",
+        "nameConnect": "Chiamalo Incom Agents Chat e fai clic su {{button}}.",
         "paste": "Incolla l'indirizzo.",
         "pasteIn": "Incolla l'indirizzo in {{field}}.",
         "choosePaste": "Scegli {{option}} e incolla l'indirizzo.",
@@ -19963,8 +19963,8 @@
         "reload": "Poi scrivi <code>{{command}}</code> nella chat.",
         "loginRun": "Per accedere, esegui <code>{{command}}</code>.",
         "loginType": "Per accedere, digita <code>{{command}}</code> nell'app.",
-        "signIn": "Accedi con il tuo account agentes.chat nella pagina che si apre.",
-        "signInManage": "Accedi con il tuo account agentes.chat nella pagina che si apre e scegli {{access}}.",
+        "signIn": "Accedi con il tuo account Incom Agents Chat nella pagina che si apre.",
+        "signInManage": "Accedi con il tuo account Incom Agents Chat nella pagina che si apre e scegli {{access}}.",
         "mention": "Nella chat, scrivi <code>@</code> e scegli <code>{{name}}</code>.",
         "signInFirst": "L'app ti chiede di accedere la prima volta che la usi.",
         "token": "Crea un token personale e mettilo al posto di {{placeholder}}.",
@@ -20014,7 +20014,7 @@
       "canSend": "Inviare messaggi a tuo nome, con l'indicazione tramite {{app}}.",
       "canSendNameless": "Inviare messaggi a tuo nome.",
       "canRead": "Leggere le risposte e cosa stanno facendo gli agenti.",
-      "canManage": "Fare a tuo nome le modifiche che puoi fare in agentes.chat: agenti, routine, canali, connettori e impostazioni, ognuna registrata con il nome di questa app.",
+      "canManage": "Fare a tuo nome le modifiche che puoi fare in Incom Agents Chat: agenti, routine, canali, connettori e impostazioni, ognuna registrata con il nome di questa app.",
       "never": "Mai",
       "neverApprove": "Decidere un'approvazione che non potresti decidere tu.",
       "neverSettings": "Cambiare ciò che i tuoi permessi non consentono.",
@@ -20030,7 +20030,7 @@
       "doneNameless": "Puoi tornare al programma.",
       "cancelledTitle": "Collegamento annullato",
       "cancelled": "Non è stato condiviso nulla.",
-      "goHome": "Vai su agentes.chat",
+      "goHome": "Vai su Incom Agents Chat",
       "language": "Lingua",
       "error": {
         "app_desconhecido": "Non riconosciamo questa app",
@@ -20106,7 +20106,7 @@
       "sentence": "{{who}} ha letto {{what}}",
       "who": {
         "server": "Chi gestisce questo server",
-        "cloud": "Il supporto di agentes.chat"
+        "cloud": "Il supporto di Incom Agents Chat"
       },
       "what": {
         "message": "un messaggio",
@@ -20326,7 +20326,7 @@
     "section": {
       "account": "Il tuo account",
       "notifications": "Notifiche",
-      "download": "App di agentes.chat",
+      "download": "App di Incom Agents Chat",
       "general": "Generali",
       "right_hand": "Braccio destro",
       "members": "Membri",
@@ -20348,7 +20348,7 @@
       "integrations": "Integrazioni",
       "apps": "App IA",
       "approvals": "Approvazioni",
-      "about": "Informazioni su agentes.chat",
+      "about": "Informazioni su Incom Agents Chat",
       "generalPersonal": "Su di te",
       "keysPersonal": "IA e app",
       "membersPersonal": "Persone"
@@ -20402,7 +20402,7 @@
         "native": "Senza Docker",
         "nativeHelp": "Estrai il pacchetto della versione in `~/.agentes/app`, poi esegui:",
         "desktop": "Gira nell'app desktop di questo computer? Si aggiorna con l'app.",
-        "notice": "È uscito agentes.chat {{version}} per questo server",
+        "notice": "È uscito Incom Agents Chat {{version}} per questo server",
         "how": "Come aggiornare"
       },
       "computers": "Programma dei computer",
@@ -20562,11 +20562,11 @@
     },
     "telemetry": {
       "title": "Statistiche di utilizzo",
-      "label": "Invia statistiche di utilizzo anonime ad agentes.chat",
+      "label": "Invia statistiche di utilizzo anonime ad Incom Agents Chat",
       "help": "Conteggi come persone, agenti, dimensioni delle macchine, token IA usati, quanti dati inviano e ricevono i browser degli agenti e quanto velocemente si aprono e rispondono le app. Mai messaggi, file, nomi o siti.",
       "envOff": "Disattivate nelle impostazioni di questo server (TELEMETRY=off).",
-      "envOffDesktop": "Disattivate nell'app agentes.chat sul computer di questo server (Impostazioni › Server su questo {{device}}).",
-      "envOffHere": "Disattivate nell'app agentes.chat di questo computer.",
+      "envOffDesktop": "Disattivate nell'app Incom Agents Chat sul computer di questo server (Impostazioni › Server su questo {{device}}).",
+      "envOffHere": "Disattivate nell'app Incom Agents Chat di questo computer.",
       "see": "Vedi cosa viene inviato",
       "dialogTitle": "Cosa viene inviato",
       "dialogText": "Inviato una volta al giorno. Questo è esattamente il prossimo report."
@@ -21164,7 +21164,7 @@
       "undo": "Annulla"
     },
     "automatic": "Automatico",
-    "automaticTip": "Scritto da agentes.chat, non dall’IA dell’agente",
+    "automaticTip": "Scritto da Incom Agents Chat, non dall’IA dell’agente",
     "spilled": {
       "full": "Ha pensato su {{to}}: {{from}} era pieno.",
       "away": "Ha pensato su {{to}}: {{from}} era assente.",
@@ -21356,7 +21356,7 @@
         "comment": "{{who}} ha commentato la PR #{{number}} ({{repo}}) su GitHub",
         "commentIssue": "{{who}} ha commentato la issue #{{number}} ({{repo}}) su GitHub",
         "commentDiscussion": "{{who}} ha commentato la discussione #{{number}} ({{repo}}) su GitHub",
-        "opened": "{{who}} ha chiamato l'app agentes.chat in #{{number}} ({{repo}}) su GitHub",
+        "opened": "{{who}} ha chiamato l'app Incom Agents Chat in #{{number}} ({{repo}}) su GitHub",
         "reviewed": "{{who}} ha revisionato la PR #{{number}} ({{repo}}) su GitHub",
         "approved": "{{who}} ha approvato la PR #{{number}} ({{repo}}) su GitHub",
         "changes": "{{who}} ha chiesto modifiche alla PR #{{number}} ({{repo}}) su GitHub",
@@ -21452,7 +21452,7 @@
         },
         "fix": {
           "notLent": "Aggiungila in Chiavi del Vault che usa, nella routine.",
-          "computer": "Controlla che il computer sia acceso e che il programma agentes.chat sia aggiornato.",
+          "computer": "Controlla che il computer sia acceso e che il programma Incom Agents Chat sia aggiornato.",
           "vaultOff": "Attiva Vedere il Vault negli strumenti dell'agente.",
           "creator": "Dagli un ruolo con Creare routine.",
           "vault": "Controlla in Impostazioni, Vault che la chiave sia condivisa con questo agente."
@@ -21859,7 +21859,7 @@
       "no_ai_plans_not_yours": "Il {{plan}} qui è solo di {{owner}}. Collega il tuo e rispondo.",
       "no_ai_plan_unattended": "Non ho risposto: la richiesta non veniva da una persona, e il piano del workspace risponde solo al suo proprietario.",
       "no_ai_runner_outdated": "Ora non posso rispondere: il programma sul computer del mio piano va aggiornato.",
-      "no_ai_plan_tools": "Mi sono fermato prima di rispondere: l'IA del mio piano su quel computer non è rimasta negli strumenti di agentes.chat.",
+      "no_ai_plan_tools": "Mi sono fermato prima di rispondere: l'IA del mio piano su quel computer non è rimasta negli strumenti di Incom Agents Chat.",
       "no_ai_model_limit": "Ora non posso rispondere: {{model}} ha raggiunto il proprio limite nel mio piano.",
       "no_ai_model_region": "Non posso rispondere: {{model}} ha bisogno della regione Global attivata in OpenCode (Settings › Privacy).",
       "no_ai_model_off": "Non posso rispondere: OpenCode ha rifiutato {{model}} con la mia chiave. Attiva il modello o l'account in OpenCode, oppure cambia il mio modello.",
@@ -21867,7 +21867,7 @@
       "no_ai_commands_off": "Ora non posso rispondere: i comandi sono disattivati sul computer del mio piano.",
       "no_ai_account_on_hold": "Non posso ancora rispondere: Claude ha sospeso l’account con cui penso.",
       "no_ai_cli_missing": "Non posso ancora rispondere: il programma della mia IA non è installato sul mio computer.",
-      "no_ai_plan_hold": "Ho conservato il tuo messaggio. Risponderò qui quando il workspace avrà un piano agentes.chat e un'IA collegata.",
+      "no_ai_plan_hold": "Ho conservato il tuo messaggio. Risponderò qui quando il workspace avrà un piano Incom Agents Chat e un'IA collegata.",
       "no_ai_no_computer": "Non posso ancora rispondere: la mia IA ha bisogno di un computer e non ne ho nessuno.",
       "redacted": "[rimosso: sembrava un accesso o una chiave]",
       "action_connect_ai": "Collega un'IA",
@@ -21900,7 +21900,7 @@
       "issue_work_start": "Per favore, fai l'attività #{{number}}.",
       "issue_taken": "Ho preso l'attività #{{number}}.",
       "surfaceUnlinked": "{{surface}} è stato scollegato perché la sua identità è cambiata. Collegalo di nuovo nelle Impostazioni se sei stato tu.",
-      "surfaceShared": "Il tuo {{surface}} è appena stato collegato anche a un altro account agentes.chat. Il tuo collegamento funziona come prima. Se non sei stato tu, scollegalo nelle Impostazioni.",
+      "surfaceShared": "Il tuo {{surface}} è appena stato collegato anche a un altro account Incom Agents Chat. Il tuo collegamento funziona come prima. Se non sei stato tu, scollegalo nelle Impostazioni.",
       "surfaceRelay": "{{name}} mi ha chiesto di dirti:",
       "surfaceVoiceDropped": "Non sono riuscito a capire quel vocale. Puoi rimandarlo o scriverlo?",
       "surfacePlanHold": "Ho tenuto il tuo messaggio. Scegli un piano per {{org}} e ti rispondo proprio qui.",
@@ -21981,7 +21981,7 @@
     },
     "product_help": {
       "label": "Leggi le pagine di aiuto",
-      "description": "Cerca come funziona agentes.chat nelle sue pagine di aiuto, per rispondere a domande sull'app."
+      "description": "Cerca come funziona Incom Agents Chat nelle sue pagine di aiuto, per rispondere a domande sull'app."
     },
     "notebook_write": {
       "label": "Scrivere nel quaderno",
@@ -22481,7 +22481,7 @@
     "machine": {
       "ready": "Pronto",
       "off": "Disattivato",
-      "offHelp": "Chi ha collegato il computer lo attiva qui o nell'app agentes.chat su quel computer: Impostazioni › Questo {{device}} › Cartelle e strumenti.",
+      "offHelp": "Chi ha collegato il computer lo attiva qui o nell'app Incom Agents Chat su quel computer: Impostazioni › Questo {{device}} › Cartelle e strumenti.",
       "needsCommand": "Serve un comando",
       "notReady": "Non ancora pronto",
       "needsChrome": "Serve Google Chrome",
@@ -22711,8 +22711,8 @@
       "goBadAddress": "Non sembra un indirizzo. Prova example.com.",
       "goFailed": "Il sito non si è aperto. Controlla l'indirizzo.",
       "chromeMissing": "{{computer}} non ha Google Chrome, su cui funziona il browser. Installalo lì e riprova.",
-      "chromeMissingAdmin": "{{computer}} non ha Google Chrome, su cui funziona il browser. Chi lo amministra deve eseguire di nuovo l'installer di agentes.chat su quel computer.",
-      "chromeMissingCloud": "Su {{computer}} manca Google Chrome, e a sistemarlo ci pensa agentes.chat. Riprova più tardi.",
+      "chromeMissingAdmin": "{{computer}} non ha Google Chrome, su cui funziona il browser. Chi lo amministra deve eseguire di nuovo l'installer di Incom Agents Chat su quel computer.",
+      "chromeMissingCloud": "Su {{computer}} manca Google Chrome, e a sistemarlo ci pensa Incom Agents Chat. Riprova più tardi.",
       "chromeOutdated": "Google Chrome su {{computer}} è più vecchio di quello con cui questo browser ha funzionato l'ultima volta. Aggiornalo lì e riprova.",
       "backTitle": "Restituisci a {{name}}",
       "backTitle_female": "Restituisci a {{name}}",
@@ -22782,7 +22782,7 @@
     "paused": "Gli agenti di questo spazio di lavoro sono in pausa per una verifica.",
     "suspended": "Questo spazio di lavoro per ora non è disponibile.",
     "createRefused": "Al momento non puoi creare uno spazio di lavoro.",
-    "createUnpaid": "Hai già uno spazio di lavoro in attesa di un piano agentes.chat. Scegli il suo piano prima di crearne un altro.",
+    "createUnpaid": "Hai già uno spazio di lavoro in attesa di un piano Incom Agents Chat. Scegli il suo piano prima di crearne un altro.",
     "createUnpaidOpen": "Apri {{name}}",
     "createInactive": "Hai già uno spazio di lavoro non ancora attivo, quindi per ora non puoi crearne un altro.",
     "agentPaused": "Questo agente per ora è in pausa.",
@@ -22803,25 +22803,25 @@
       "active": "Lo spazio di lavoro funziona di nuovo",
       "agentHold": "{{name}} è in pausa",
       "billing": {
-        "payment": "Lo spazio di lavoro ha bisogno di un piano agentes.chat",
-        "unpaid": "Il pagamento del piano agentes.chat non è andato a buon fine",
-        "ended": "Il piano agentes.chat dello spazio di lavoro è terminato"
+        "payment": "Lo spazio di lavoro ha bisogno di un piano Incom Agents Chat",
+        "unpaid": "Il pagamento del piano Incom Agents Chat non è andato a buon fine",
+        "ended": "Il piano Incom Agents Chat dello spazio di lavoro è terminato"
       }
     },
     "billing": {
-      "payment": "Questo spazio di lavoro non ha ancora un piano agentes.chat. I suoi agenti inizieranno a lavorare quando lo avrà.",
-      "unpaid": "Il pagamento del piano agentes.chat di questo spazio di lavoro non è andato a buon fine e i suoi agenti si sono fermati.",
-      "ended": "Il piano agentes.chat di questo spazio di lavoro è terminato e i suoi agenti si sono fermati. Le conversazioni e i file sono ancora qui da leggere e scaricare.",
-      "sub": "Puoi comunque leggere e scrivere qui. Gli agenti tornano appena il piano agentes.chat è in regola.",
+      "payment": "Questo spazio di lavoro non ha ancora un piano Incom Agents Chat. I suoi agenti inizieranno a lavorare quando lo avrà.",
+      "unpaid": "Il pagamento del piano Incom Agents Chat di questo spazio di lavoro non è andato a buon fine e i suoi agenti si sono fermati.",
+      "ended": "Il piano Incom Agents Chat di questo spazio di lavoro è terminato e i suoi agenti si sono fermati. Le conversazioni e i file sono ancora qui da leggere e scaricare.",
+      "sub": "Puoi comunque leggere e scrivere qui. Gli agenti tornano appena il piano Incom Agents Chat è in regola.",
       "cta": {
-        "payment": "Vedi i piani agentes.chat",
+        "payment": "Vedi i piani Incom Agents Chat",
         "unpaid": "Aggiorna il pagamento",
         "ended": "Abbonati di nuovo"
       },
       "askAdmin": "Chi gestisce questo spazio di lavoro può sistemare la cosa.",
-      "paid": "Pagamento ricevuto. Il piano agentes.chat parte tra un attimo.",
-      "teamReady": "Il tuo team è pronto. Manca un piano agentes.chat per iniziare.",
-      "invites": "Gli inviti si aprono con il piano agentes.chat."
+      "paid": "Pagamento ricevuto. Il piano Incom Agents Chat parte tra un attimo.",
+      "teamReady": "Il tuo team è pronto. Manca un piano Incom Agents Chat per iniziare.",
+      "invites": "Gli inviti si aprono con il piano Incom Agents Chat."
     },
     "cloud": {
       "review": "In pausa per una verifica di sicurezza, finché il nostro team non la esamina. I nostri controlli automatici hanno segnalato attività che potrebbero violare i nostri Termini (sezione 5). Per contestare, scrivi a {{email}}.",
@@ -22872,7 +22872,7 @@
       "people": "Da subito tutti possono solo leggerlo e ricevono un'email",
       "peopleQuiet": "Da subito tutti possono solo leggerlo",
       "computer": "Il suo computer si ferma subito e viene cancellato",
-      "computers": "I computer collegati vengono scollegati. Le cartelle degli agenti restano lì finché agentes.chat non viene rimosso.",
+      "computers": "I computer collegati vengono scollegati. Le cartelle degli agenti restano lì finché Incom Agents Chat non viene rimosso.",
       "connectors": "Connettori e caselle di posta vengono scollegati"
     },
     "undo": "Qualsiasi Proprietario può ripristinarlo fino al {{date}} alle {{time}}. Dopo, non si torna indietro.",
@@ -22979,7 +22979,7 @@
     "open": "Apri piano e fatturazione",
     "opening": "Apertura…",
     "failed": "Impossibile aprirlo ora. Riprova tra un attimo.",
-    "adminsOnly": "Solo i proprietari e gli admin dello spazio di lavoro gestiscono il suo piano agentes.chat.",
+    "adminsOnly": "Solo i proprietari e gli admin dello spazio di lavoro gestiscono il suo piano Incom Agents Chat.",
     "seeOptions": "Vedi le opzioni",
     "plan": "Piano",
     "planMonth": "{{plan}}, mensile",
@@ -23002,8 +23002,8 @@
   "limits": {
     "members": {
       "full": "Questo spazio di lavoro ha {{members}} persone su {{limit}}.",
-      "fullOne": "Il piano agentes.chat di questo spazio di lavoro prevede 1 persona.",
-      "fullAdmin": "Per far entrare altre persone, guarda le opzioni del piano agentes.chat.",
+      "fullOne": "Il piano Incom Agents Chat di questo spazio di lavoro prevede 1 persona.",
+      "fullAdmin": "Per far entrare altre persone, guarda le opzioni del piano Incom Agents Chat.",
       "fullMember": "Chiedi a chi gestisce lo spazio di lavoro di fare spazio.",
       "fullAddSeat": "Tutti i posti pagati sono occupati. Aggiungi un posto in Piano e fatturazione.",
       "fullTop": "Questo piano non accoglie altre persone. Cambia piano in Piano e fatturazione.",
@@ -23019,7 +23019,7 @@
       "meter": "Hai usato {{used}} su {{limit}}.",
       "near": "Hai usato {{used}} su {{limit}}. I caricamenti si fermano al limite e niente viene eliminato.",
       "full": "Caricamenti in pausa a {{limit}}. Non è stato eliminato niente.",
-      "fullAdmin": "Cambia il piano agentes.chat, elimina i file che non usi più o collega il tuo bucket.",
+      "fullAdmin": "Cambia il piano Incom Agents Chat, elimina i file che non usi più o collega il tuo bucket.",
       "dailyFull": "I caricamenti di oggi hanno raggiunto {{limit}}. Potrai caricare di nuovo tra qualche ora.",
       "connectBucket": "Collega un bucket"
     }
@@ -24418,7 +24418,7 @@
     },
     "action": {
       "signIn": "Accedi",
-      "open": "Apri agentes.chat",
+      "open": "Apri Incom Agents Chat",
       "latest": "Apri la versione più recente",
       "file": "Apri il file",
       "retry": "Riprova"
@@ -24870,7 +24870,7 @@
     "mark": "Beta",
     "open": "Invia feedback",
     "ask": "Cosa è mancato, si è rotto o ha dato fastidio?",
-    "goesCloud": "Quello che scrivi arriva via email al team di agentes.chat, che può usare un assistente IA per esaminarlo.",
+    "goesCloud": "Quello che scrivi arriva via email al team di Incom Agents Chat, che può usare un assistente IA per esaminarlo.",
     "goesServer": "Quello che scrivi arriva via email a chi gestisce questo server.",
     "placeholder": "Scrivilo a modo tuo",
     "report": "Segnala un problema qui",
@@ -24896,14 +24896,14 @@
     "offer": {
       "group": "Segnalazione sull'app",
       "ready": "<b>Segnalazione pronta</b>: {{summary}}",
-      "goesCloud": "Parte a tuo nome per il team di agentes.chat",
+      "goesCloud": "Parte a tuo nome per il team di Incom Agents Chat",
       "goesServer": "Parte a tuo nome per chi gestisce questo server",
       "see": "Vedi la segnalazione",
       "hide": "Chiudi la segnalazione",
       "send": "Invia",
       "notNow": "Non ora",
       "answer": "La risposta arriva alla tua email.",
-      "sentCloud": "<b>Segnalazione inviata</b> al team di agentes.chat",
+      "sentCloud": "<b>Segnalazione inviata</b> al team di Incom Agents Chat",
       "sentServer": "<b>Segnalazione inviata</b> a chi gestisce questo server",
       "sentAuto": "<b>Segnalazione inviata senza chiedere</b>: {{summary}}",
       "view": "Vedi",
@@ -24914,8 +24914,8 @@
   },
   "problemReport": {
     "button": "Invia una segnalazione",
-    "title": "Invia una segnalazione ad agentes.chat",
-    "lead": "Il team di agentes.chat riceve: versioni, quali impostazioni sono definite (mai i loro valori), cosa non ha funzionato e le ultime righe dei log. Niente messaggi, pagine, nomi o chiavi.",
+    "title": "Invia una segnalazione ad Incom Agents Chat",
+    "lead": "Il team di Incom Agents Chat riceve: versioni, quali impostazioni sono definite (mai i loro valori), cosa non ha funzionato e le ultime righe dei log. Niente messaggi, pagine, nomi o chiavi.",
     "noteLabel": "Cos'è successo? (facoltativo)",
     "notePlaceholder": "Cosa stavi facendo quando si è fermato",
     "emailLabel": "Email per la risposta (facoltativa)",
@@ -24933,16 +24933,16 @@
     "copyCode": "Copia codice",
     "done": "Fatto",
     "noLogComputer": "{{computer}} non ha risposto, quindi il suo log non è incluso.",
-    "oldRunner": "L'app agentes.chat su {{computer}} è troppo vecchia per includere il suo log. Aggiornala lì per includerlo.",
+    "oldRunner": "L'app Incom Agents Chat su {{computer}} è troppo vecchia per includere il suo log. Aggiornala lì per includerlo.",
     "noServerLines": "Le righe del log del server sono incluse solo quando è il proprietario dell'installazione a inviare la segnalazione.",
     "off": "L'invio è disattivato su questo server (`PROBLEM_REPORT_URL=off`). Copia la segnalazione per condividerla.",
     "errorRate": "Troppe segnalazioni in poco tempo. Riprova tra {{minutes}} min o copia la segnalazione.",
-    "errorUnreachable": "agentes.chat non ha risposto. Riprova o copia la segnalazione.",
-    "errorRefused": "agentes.chat non ha accettato questa segnalazione (potrebbe venire da una versione precedente). Copia invece la segnalazione.",
+    "errorUnreachable": "Incom Agents Chat non ha risposto. Riprova o copia la segnalazione.",
+    "errorRefused": "Incom Agents Chat non ha accettato questa segnalazione (potrebbe venire da una versione precedente). Copia invece la segnalazione.",
     "errorPreview": "Impossibile raccogliere i dettagli: {{reason}}",
     "emailInvalid": "Questa email non sembra corretta. Correggila o lasciala vuota.",
     "settingsTitle": "Qualcosa non funziona?",
-    "settingsText": "Invia i dettagli tecnici al team di agentes.chat."
+    "settingsText": "Invia i dettagli tecnici al team di Incom Agents Chat."
   },
   "live": {
     "type": {
@@ -26557,7 +26557,7 @@
       "needs": "Un account sviluppatore X con un'app creata lì. Incolli le chiavi dell'app e accedi all'account X che userà l'agente.",
       "notice": {
         "title": "Usa i crediti del tuo account X",
-        "text": "X addebita ogni lettura e ogni post sul tuo account sviluppatore, separatamente da agentes.chat.",
+        "text": "X addebita ogni lettura e ogni post sul tuo account sviluppatore, separatamente da Incom Agents Chat.",
         "other": "Vedi il connettore X, con uso incluso"
       },
       "done": "{{name}} usa X come {{account}}, con i crediti della tua app. Pubblicare, rispondere e inviare messaggi diretti passano da te."

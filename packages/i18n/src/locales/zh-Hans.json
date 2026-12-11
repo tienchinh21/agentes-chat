@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "agentes",
-    "tabTitle": "agentes.chat · 你的团队和智能体，在同一对话中"
+    "tabTitle": "Incom Agents Chat · 你的团队和智能体，在同一对话中"
   },
   "common": {
     "close": "关闭",
@@ -33,7 +33,7 @@
     "overLimit": "文本有 {{length}} 个字符，上限为 {{max}} 个。请缩短。",
     "ourSide": "我们这边出了点问题，请稍后再试。",
     "signedOut": "你的会话已结束，请重新登录以继续。",
-    "newVersion": "agentes.chat 有新版本了。",
+    "newVersion": "Incom Agents Chat 有新版本了。",
     "reload": "重新加载",
     "copy": "复制",
     "copied": "已复制",
@@ -60,7 +60,7 @@
     "notAllowed": "你没有权限执行此操作。",
     "tooMany": "尝试次数过多，请稍后再试。",
     "offline": "你已离线，请检查网络连接后重试。",
-    "unreachable": "暂时无法连接 agentes.chat，请稍后再试。"
+    "unreachable": "暂时无法连接 Incom Agents Chat，请稍后再试。"
   },
   "reconnect": {
     "device": "正在重新连接… 此设备没有网络连接。",
@@ -514,7 +514,7 @@
     "recommended": "推荐",
     "free": "免费 · 开源",
     "cloud": {
-      "name": "agentes.chat Cloud",
+      "name": "Incom Agents Chat Cloud",
       "short": "始终在线，无需安装。",
       "on": "智能体的电脑始终开机",
       "care": "更新和备份由我们负责",
@@ -534,7 +534,7 @@
       "address": "服务器地址",
       "connect": "连接",
       "invalid": "这不是一个地址。请像在浏览器中一样输入，例如 agentes.example.com。",
-      "unreachable": "在 {{host}} 没有找到 agentes.chat。请检查地址以及服务器是否开机。",
+      "unreachable": "在 {{host}} 没有找到 Incom Agents Chat。请检查地址以及服务器是否开机。",
       "none": "还没有服务器？",
       "noneLink": "看看如何免费拥有自己的服务器"
     },
@@ -556,7 +556,7 @@
       "here": "在这台电脑上"
     },
     "whyPaid": "为什么要付费？",
-    "whyPaidText": "Cloud 包含始终开机的智能体电脑，以及有人为你维护服务器。把你自己的电脑连接到 Cloud 工作区并不能代替套餐。在你自己的服务器或电脑上运行 agentes.chat 是免费的。"
+    "whyPaidText": "Cloud 包含始终开机的智能体电脑，以及有人为你维护服务器。把你自己的电脑连接到 Cloud 工作区并不能代替套餐。在你自己的服务器或电脑上运行 Incom Agents Chat 是免费的。"
   },
   "auth": {
     "email": "邮箱",
@@ -617,7 +617,7 @@
     "termsMiddle": "和",
     "privacy": "隐私政策",
     "termsAfter": "。",
-    "poweredBy": "由 agentes.chat 提供支持",
+    "poweredBy": "由 Incom Agents Chat 提供支持",
     "signOut": "退出登录",
     "earlyAccess": {
       "otherEmail": "这个邀请是发给另一个地址的。请使用收到邀请的地址注册。",
@@ -664,7 +664,7 @@
       "openMail": "打开 {{app}}",
       "ownerWaits": "这个服务器正在等待它的所有者。",
       "ownerWaitsLead": "在这台电脑或你的手机上，打开这个服务器的所有者链接（以 /owner#claim=… 结尾）。",
-      "noPassword": "这个账号通过 agentes.chat 应用登录。",
+      "noPassword": "这个账号通过 Incom Agents Chat 应用登录。",
       "noPasswordLead": "在运行这个服务器的电脑上，打开应用，在 设置 › 你的账号 中选择“添加密码”。",
       "noPasswordEmail": "这个账号还没有密码。",
       "noPasswordEmailLead": "我会通过邮件发给你一个登录验证码。",
@@ -677,7 +677,7 @@
       "codeResent": "已重新发送。请再查看一下邮箱。",
       "backToSignIn": "返回登录",
       "backToAccount": "返回 {{name}}",
-      "toAuthorizeApp": "用于把应用连接到 agentes.chat。"
+      "toAuthorizeApp": "用于把应用连接到 Incom Agents Chat。"
     },
     "desktop": {
       "browser": "在浏览器中继续",
@@ -691,7 +691,7 @@
       "otherServer": "使用其他服务器",
       "opening": "正在打开 {{provider}}…",
       "confirm": "这是你的应用吗？",
-      "confirmLead": "这个代码应与你电脑上 agentes.chat 应用显示的代码一致。",
+      "confirmLead": "这个代码应与你电脑上 Incom Agents Chat 应用显示的代码一致。",
       "confirmYes": "是的，让应用登录",
       "confirmNo": "不是我",
       "done": "全部就绪。",
@@ -721,19 +721,19 @@
     },
     "desktopOwner": {
       "continue": "在这台{{device}}上继续",
-      "text": "你是在这台{{device}}上安装的 agentes.chat：无需密码。",
+      "text": "你是在这台{{device}}上安装的 Incom Agents Chat：无需密码。",
       "gone": "这个服务器的所有者删除了自己的账号，所以“在这台{{device}}上继续”无法让任何人登录。请改用你自己的邮箱登录。",
-      "none": "这台{{device}}上的 agentes.chat 已经没有任何账号了。请在打开的窗口里创建新的所有者。"
+      "none": "这台{{device}}上的 Incom Agents Chat 已经没有任何账号了。请在打开的窗口里创建新的所有者。"
     },
     "server": {
       "into": "正在登录 <b>{{server}}</b>",
-      "intoHere": "正在登录<b>这台 {{device}}</b> 上的 agentes.chat",
-      "intoCloud": "正在登录 <b>agentes.chat Cloud</b>",
+      "intoHere": "正在登录<b>这台 {{device}}</b> 上的 Incom Agents Chat",
+      "intoCloud": "正在登录 <b>Incom Agents Chat Cloud</b>",
       "change": "更换服务器"
     },
     "forgotHere": {
       "ownerTitle": "这里不需要密码。",
-      "ownerLead": "agentes.chat 是你安装在这台 {{device}} 上的。从这里进入，然后设置新密码。",
+      "ownerLead": "Incom Agents Chat 是你安装在这台 {{device}} 上的。从这里进入，然后设置新密码。",
       "notOwner": "不是安装者的账号？请向你的 workspace 所有者要一个新密码链接。",
       "title": "这台服务器不发送邮件。",
       "lead": "请向你的 workspace 所有者要一个新密码链接。所有者在「成员」中生成，链接 1 小时内有效。",
@@ -951,7 +951,7 @@
       },
       "plan": {
         "title": "开启你的团队",
-        "generic": "一个 agentes.chat 套餐",
+        "generic": "一个 Incom Agents Chat 套餐",
         "all": "查看所有套餐",
         "skipTitle": "不订阅套餐，继续吗？",
         "skipText": "没有套餐，{{agent}}不会开始工作，第一份成果也会等着。之后可以在工作区里订阅。",
@@ -988,9 +988,9 @@
     },
     "yourCompany": "你的公司",
     "purpose": {
-      "title": "你打算用 agentes.chat 做什么？",
+      "title": "你打算用 Incom Agents Chat 做什么？",
       "lead": "你可以随时在设置中切换工作区模式，不会丢失任何内容。",
-      "pick": "选择你想如何查看 agentes.chat。",
+      "pick": "选择你想如何查看 Incom Agents Chat。",
       "switchTitle": "随时都能切换。",
       "switchText": "工作区模式可在设置中更改，不会丢失任何内容。",
       "personal": "给我自己用",
@@ -1074,7 +1074,7 @@
         "leadDots": "MCP 让你的 dot 通过你在 ChatGPT 中添加的插件访问本工作区，它会自己在这里创建智能体。",
         "howTo": "逐个应用的连接方法",
         "paste": "把这段请求粘贴到应用中：",
-        "prompt": "使用你刚连接的 agentes.chat MCP 服务器（{{url}}），把你拥有的内容迁移到 agentes.chat。先调用 import_summary 查看那里已有的内容，避免重复。然后，对你拥有的每个智能体、指令、技能和例行工作，用 create_agent、create_skill 和 create_routine 创建对应的内容，并用 add_memory 保存每个智能体应记住的内容。",
+        "prompt": "使用你刚连接的 Incom Agents Chat MCP 服务器（{{url}}），把你拥有的内容迁移到 Incom Agents Chat。先调用 import_summary 查看那里已有的内容，避免重复。然后，对你拥有的每个智能体、指令、技能和例行工作，用 create_agent、create_skill 和 create_routine 创建对应的内容，并用 add_memory 保存每个智能体应记住的内容。",
         "promptLabel": "给你的 AI 应用的请求",
         "copy": "复制请求",
         "copied": "现在把它粘贴到你的 AI 应用中。",
@@ -1536,13 +1536,13 @@
     "keyStep": {
       "title": "它们将使用哪个 AI？",
       "lead": "用你的 AI 套餐登录：不需要 API 密钥。",
-      "paid": "你的 agentes.chat 套餐已生效。它们的电脑正在准备中。",
-      "confirming": "正在确认此工作区 agentes.chat 套餐的付款。",
+      "paid": "你的 Incom Agents Chat 套餐已生效。它们的电脑正在准备中。",
+      "confirming": "正在确认此工作区 Incom Agents Chat 套餐的付款。",
       "leadNoComputer": "你的智能体可以用 API 密钥思考，或者在你连接的电脑上用你的 AI 套餐思考。"
     },
     "jev": {
       "title": "帮你的智能体像团队一样协作",
-      "lead": "agentes.chat 搭配 Jev 效果最好。Jev 是 TypeSafe 的快速模型，负责团队的小决定。",
+      "lead": "Incom Agents Chat 搭配 Jev 效果最好。Jev 是 TypeSafe 的快速模型，负责团队的小决定。",
       "without": "没有它，智能体照常工作，你用 @ 叫每一个。",
       "viaOpenRouter": "改用 OpenRouter",
       "viaTypesafe": "改用 TypeSafe",
@@ -1552,7 +1552,7 @@
       "title": "每个智能体的支出上限",
       "label": "每个智能体每月上限（美元）",
       "perMonth": "/月",
-      "noteKey": "仅限 API 用量，由密钥的服务商收费，而不是 agentes.chat。智能体达到上限时会停下并告诉你。套餐不计入这里。",
+      "noteKey": "仅限 API 用量，由密钥的服务商收费，而不是 Incom Agents Chat。智能体达到上限时会停下并告诉你。套餐不计入这里。",
       "notePlatform": "仅限 API 用量。智能体达到上限时会停下并告诉你。"
     },
     "keySite": "在 {{site}} 创建密钥。",
@@ -1605,7 +1605,7 @@
     },
     "team": {
       "title": "还有谁和你一起工作？",
-      "payment": "选择 agentes.chat 套餐后，你就可以邀请团队了。",
+      "payment": "选择 Incom Agents Chat 套餐后，你就可以邀请团队了。",
       "lead": "通过邮件邀请他们，或分享链接。",
       "leadLink": "把邀请链接分享给他们。",
       "emails": "邮箱",
@@ -1657,10 +1657,10 @@
     "ask": {
       "title": "要一个你的第一个智能体",
       "titleMember": "要一个你的智能体",
-      "lead": "你的 AI 已经了解你的工作。连接 agentes.chat 后，它会找出你重复最多的任务，并为每项任务推荐一个智能体。从哪里开始由你决定。",
-      "leadPersonal": "你的 AI 已经了解你的日常。连接 agentes.chat 后，它会找出你重复最多的任务，工作内外都算，并为每项任务推荐一个智能体。从哪里开始由你决定。",
+      "lead": "你的 AI 已经了解你的工作。连接 Incom Agents Chat 后，它会找出你重复最多的任务，并为每项任务推荐一个智能体。从哪里开始由你决定。",
+      "leadPersonal": "你的 AI 已经了解你的日常。连接 Incom Agents Chat 后，它会找出你重复最多的任务，工作内外都算，并为每项任务推荐一个智能体。从哪里开始由你决定。",
       "apps": "你的助手",
-      "connect": "连接 agentes.chat",
+      "connect": "连接 Incom Agents Chat",
       "connected": "已连接",
       "paste": "把这段请求粘贴到一个新对话里",
       "pasteJson": "把这段请求粘贴到和 {{app}} 的新对话里",
@@ -1677,26 +1677,26 @@
       "stuck": "过了几分钟还没动静？检查那个对话里连接器是否已开启，然后再发一次请求。",
       "prompt": {
         "team": {
-          "open": "我想开始使用刚在这里连接的 agentes.chat，先用一个 AI 智能体帮我分担一项重复性的工作。",
+          "open": "我想开始使用刚在这里连接的 Incom Agents Chat，先用一个 AI 智能体帮我分担一项重复性的工作。",
           "know": "1. 在问我任何问题之前，先用你已经了解的关于我的信息：我们以前的对话、你的记忆，以及你能访问的文件和应用。弄清楚 {{org}} 做什么、为谁服务、我们用哪些应用，以及我每周重复哪些任务。",
-          "send": "4. 用 agentes.chat 的 propose_first_agents 工具发送这 3 个方案，并附上两三句话，概括 {{org}} 做什么。不要创建任何东西：从哪里开始由我来选。"
+          "send": "4. 用 Incom Agents Chat 的 propose_first_agents 工具发送这 3 个方案，并附上两三句话，概括 {{org}} 做什么。不要创建任何东西：从哪里开始由我来选。"
         },
         "member": {
-          "open": "我刚加入 agentes.chat 上 {{org}} 的工作区，已经在这里连接好，我想先用一个 AI 智能体，帮我分担我在团队角色里一项重复性的工作。",
+          "open": "我刚加入 Incom Agents Chat 上 {{org}} 的工作区，已经在这里连接好，我想先用一个 AI 智能体，帮我分担我在团队角色里一项重复性的工作。",
           "know": "1. 在问我任何问题之前，先用你已经了解的关于我的信息：我们以前的对话、你的记忆，以及你能访问的文件和应用。弄清楚我在 {{org}} 的角色、我和谁一起工作、我用哪些应用，以及我每周重复哪些任务。",
-          "send": "4. 用 agentes.chat 的 propose_first_agents 工具发送这 3 个方案，并附上两三句话，概括我在 {{org}} 做什么。不要创建任何东西：从哪里开始由我来选。"
+          "send": "4. 用 Incom Agents Chat 的 propose_first_agents 工具发送这 3 个方案，并附上两三句话，概括我在 {{org}} 做什么。不要创建任何东西：从哪里开始由我来选。"
         },
         "personal": {
-          "open": "我想开始使用刚在这里连接的 agentes.chat，先用一个 AI 智能体帮我分担一项重复性的事情，工作内外都算。",
+          "open": "我想开始使用刚在这里连接的 Incom Agents Chat，先用一个 AI 智能体帮我分担一项重复性的事情，工作内外都算。",
           "know": "1. 在问我任何问题之前，先用你已经了解的关于我的信息：我们以前的对话、你的记忆，以及你能访问的文件和应用。弄清楚我做什么、我的一周是什么样、我用哪些应用，以及我重复哪些任务。",
-          "send": "4. 用 agentes.chat 的 propose_first_agents 工具发送这 3 个方案，并附上两三句关于我的概括。不要创建任何东西：从哪里开始由我来选。"
+          "send": "4. 用 Incom Agents Chat 的 propose_first_agents 工具发送这 3 个方案，并附上两三句关于我的概括。不要创建任何东西：从哪里开始由我来选。"
         },
         "interview": "2. 如果缺少重要信息，就采访我：一次问一个问题，最多 3 个，先问最能改变推荐结果的那个。如果我答不上来，就按你最好的猜测继续，并说明你猜的是什么。",
         "design": "3. 选出最占我时间的 3 项重复性任务。为每一项设计一个智能体，写法像一份职位描述：一个简短的名字、角色、3 项职责（它自己做什么、什么时候运行、什么时候叫我）、需要的应用、带具体日期和时间的例行工作，以及第一天就能交付的东西。按最占我时间到最不占我时间的顺序排列，并根据你看到的情况，用一句话说明你为什么选每一项。",
         "json": {
-          "team": "我想开始使用 agentes.chat，先用一个 AI 智能体帮我分担一项重复性的工作。",
-          "member": "我刚加入 agentes.chat 上 {{org}} 的工作区，我想先用一个 AI 智能体，帮我分担我在团队角色里一项重复性的工作。",
-          "personal": "我想开始使用 agentes.chat，先用一个 AI 智能体帮我分担一项重复性的事情，工作内外都算。",
+          "team": "我想开始使用 Incom Agents Chat，先用一个 AI 智能体帮我分担一项重复性的工作。",
+          "member": "我刚加入 Incom Agents Chat 上 {{org}} 的工作区，我想先用一个 AI 智能体，帮我分担我在团队角色里一项重复性的工作。",
+          "personal": "我想开始使用 Incom Agents Chat，先用一个 AI 智能体帮我分担一项重复性的事情，工作内外都算。",
           "cron": "另外，请把每个例行工作的日期和时间写成 5 个字段的 cron，用我的时区。",
           "send": "4. 只用下面这种格式的 JSON 回答，前后不要有任何文字：",
           "example": "{\"about\":\"…\",\"options\":[{\"name\":\"…\",\"role\":\"…\",\"why\":\"…\",\"tasks\":[\"…\",\"…\",\"…\"],\"apps\":[\"…\"],\"routine\":{\"title\":\"…\",\"schedule\":\"每周一 8:00\",\"cron\":\"0 8 * * 1\",\"prompt\":\"…\"},\"today\":[\"…\",\"…\"],\"instructions\":\"…\"}]}"
@@ -2007,7 +2007,7 @@
     "reload": "重新加载",
     "search": "搜索或提问",
     "look": "右键菜单",
-    "lookOurs": "agentes.chat",
+    "lookOurs": "Incom Agents Chat",
     "lookSystem": "系统",
     "markRead": "标为已读",
     "muteChannel": "将频道设为静音",
@@ -2032,8 +2032,8 @@
     "copied": "已复制。请粘贴到终端中。",
     "mac": {
       "why": "<b>应用还在测试阶段。</b>所以第一次打开时，Mac 会要求你确认：",
-      "drag": "把 agentes.chat 拖到“应用程序”。",
-      "dragLong": "打开下载的文件，把 agentes.chat 拖到“应用程序”。",
+      "drag": "把 Incom Agents Chat 拖到“应用程序”。",
+      "dragLong": "打开下载的文件，把 Incom Agents Chat 拖到“应用程序”。",
       "blocked": "打开应用，然后点击“完成”。",
       "blockedSub": "不要点击“移到废纸篓”。",
       "settings": "在“设置 › 隐私与安全性”中点击“仍要打开”。",
@@ -2060,17 +2060,17 @@
       "why": "适用于 Ubuntu、Debian 及类似系统（x64）。Linux 不需要额外确认：",
       "apt": "双击 .deb 文件安装，或在终端中安装。",
       "aptLong": "双击下载的文件并点击“安装”，或把这段粘贴到终端中：",
-      "open": "从你的应用中打开 agentes.chat。",
+      "open": "从你的应用中打开 Incom Agents Chat。",
       "otherTitle": "使用 Arch、Fedora 或其他不支持 .deb 的系统？",
       "otherText": "下载 AppImage：它可在任何发行版上运行，并会自动更新。然后在保存它的文件夹中，将以下内容粘贴到终端：",
       "appImage": "下载 AppImage"
     },
     "page": {
-      "docTitle": "下载应用 · agentes.chat",
-      "title": "下载 agentes.chat 应用",
+      "docTitle": "下载应用 · Incom Agents Chat",
+      "title": "下载 Incom Agents Chat 应用",
       "beta": "Beta",
       "text": "你的工作区拥有独立的窗口，并使用系统通知。只需点击一下，智能体就能在这台电脑上各自的文件夹中工作。",
-      "open": "打开 agentes.chat",
+      "open": "打开 Incom Agents Chat",
       "version": "版本 {{version}}",
       "versionSize": "版本 {{version}} · {{size}}",
       "soon": "还没有 {{system}} 版本。",
@@ -2080,7 +2080,7 @@
       "installOn": "在 {{system}} 上安装",
       "system": "系统",
       "whyTitle": "为什么我的电脑要求确认？",
-      "whyText": "agentes.chat 还在测试阶段：Mac 版本还没有经过 Apple 公证，Windows 安装程序也还没有 Microsoft 证书。没有这些，电脑在打开从网上下载的应用之前会询问一次。之后它会直接打开，并自动更新。测试阶段结束前，这一步会取消。",
+      "whyText": "Incom Agents Chat 还在测试阶段：Mac 版本还没有经过 Apple 公证，Windows 安装程序也还没有 Microsoft 证书。没有这些，电脑在打开从网上下载的应用之前会询问一次。之后它会直接打开，并自动更新。测试阶段结束前，这一步会取消。",
       "openSource": "开源",
       "onlyHere": "只在这里和项目的发布页发布",
       "signedUpdates": "签名更新"
@@ -2399,7 +2399,7 @@
     "addAccount": "添加另一个账户",
     "addAccountHint": "另一个人在 {{host}} 上的登录，与你的并存",
     "yourServer": "你的服务器",
-    "serverHere": "这台 {{device}} 上的 agentes.chat",
+    "serverHere": "这台 {{device}} 上的 Incom Agents Chat",
     "serverStopped": "已停止",
     "serverOffline": "自 {{time}} 起离线",
     "serverSignedOut": "未登录",
@@ -2600,7 +2600,7 @@
     "failed": "无法生成二维码。",
     "tooMany_other": "过去一小时内创建的登录码过多。{{count}} 分钟后可以创建新的登录码。",
     "localOnly": "这台服务器只能在运行它的电脑上打开，所以你的手机无法访问它。",
-    "localOnlyHow": "在那台电脑的 agentes.chat 应用中，打开设置 › 这台 {{device}} 上的服务器里的“从你的手机和队友那里访问”，然后回到这里。",
+    "localOnlyHow": "在那台电脑的 Incom Agents Chat 应用中，打开设置 › 这台 {{device}} 上的服务器里的“从你的手机和队友那里访问”，然后回到这里。",
     "localOnlyHere": "打开“从你的手机和队友那里访问”，然后回到这里。",
     "title": "在其他设备上打开",
     "rowHint": "在手机或另一台电脑上登录",
@@ -2706,7 +2706,7 @@
       }
     },
     "link": {
-      "consent": "agentes.chat 的 {{assistant}} 可能会在 {{surface}} 上给你发关于你的工作区的消息，只有在事情紧急且你允许时才会给你打电话。发送 stop 即可关闭。",
+      "consent": "Incom Agents Chat 的 {{assistant}} 可能会在 {{surface}} 上给你发关于你的工作区的消息，只有在事情紧急且你允许时才会给你打电话。发送 stop 即可关闭。",
       "title": "在{{surface}}上和{{assistant}}聊天",
       "qr": "打开{{surface}}并填好你的代码的二维码",
       "making": "正在生成你的代码",
@@ -3286,8 +3286,8 @@
       "greetingPersonal": "你好，我是 {{name}}。我和你一起准备你的智能体。",
       "lead": "我创建智能体、连接应用、邀请成员。没有你的要求，什么都不会变，而且我只做你能做的事。",
       "leadPersonal": "我创建你的智能体、连接你的应用。没有你的要求，什么都不会变。",
-      "heldLead": "选择你的公司业务，团队就会出现在这里。工作区有 agentes.chat 套餐后，智能体就会开始工作。",
-      "heldLeadPersonal": "选择你想要帮忙的事，你的智能体就会出现在这里。有了 agentes.chat 套餐后，它们就会开始工作。",
+      "heldLead": "选择你的公司业务，团队就会出现在这里。工作区有 Incom Agents Chat 套餐后，智能体就会开始工作。",
+      "heldLeadPersonal": "选择你想要帮忙的事，你的智能体就会出现在这里。有了 Incom Agents Chat 套餐后，它们就会开始工作。",
       "connect": {
         "title": "为团队连接 AI",
         "titlePersonal": "为你的智能体连接 AI",
@@ -3888,7 +3888,7 @@
       "plans_not_yours": "这里的 {{plan}} 只属于 {{owner}}。连接你自己的，我就会回复。",
       "plan_unattended": "{{name}} 没有回复：这个请求不是由人发出的，而工作区的套餐只回复其所有者。",
       "runner_outdated": "{{name}} 现在无法回复：套餐所在电脑上的程序需要更新。",
-      "plan_tools": "{{name}} 在回复前停下了：那台电脑上套餐的 AI 没有只使用 agentes.chat 的工具。",
+      "plan_tools": "{{name}} 在回复前停下了：那台电脑上套餐的 AI 没有只使用 Incom Agents Chat 的工具。",
       "model_limit": "{{name}} 现在无法回答：{{model}} 已达到它在套餐中的自身上限。套餐中的其他模型仍可使用。",
       "model_region": "{{name}} 无法回答：{{model}} 需要在 OpenCode 中开启 Global 区域（Settings › Privacy）。",
       "model_off": "{{name}} 无法回复：OpenCode 拒绝了用这个密钥调用 {{model}}。请在 OpenCode 中开启该模型或账号，或选择其他模型。",
@@ -3899,16 +3899,16 @@
     "kept": {
       "title": "我保留了你的消息",
       "wait": {
-        "payment": "工作区有了 agentes.chat 套餐后，我会在这里回复。",
-        "unpaid": "agentes.chat 套餐付款成功后，我会在这里回复。",
-        "ended": "工作区重新订阅 agentes.chat 后，我会在这里回复。"
+        "payment": "工作区有了 Incom Agents Chat 套餐后，我会在这里回复。",
+        "unpaid": "Incom Agents Chat 套餐付款成功后，我会在这里回复。",
+        "ended": "工作区重新订阅 Incom Agents Chat 后，我会在这里回复。"
       },
-      "askAdmin": "管理员处理好 agentes.chat 套餐后，我会在这里回复。",
-      "plan": "套餐包含智能体的电脑。AI 用的是你已经付费的：Claude、ChatGPT 等，或 API 密钥。在这里连接你自己的电脑并不能代替套餐。在你自己的服务器或电脑上运行 agentes.chat 是免费的。",
+      "askAdmin": "管理员处理好 Incom Agents Chat 套餐后，我会在这里回复。",
+      "plan": "套餐包含智能体的电脑。AI 用的是你已经付费的：Claude、ChatGPT 等，或 API 密钥。在这里连接你自己的电脑并不能代替套餐。在你自己的服务器或电脑上运行 Incom Agents Chat 是免费的。",
       "activeTitle": "套餐已生效",
       "activeLine": "连接 AI 后，{{name}} 会在这里回复。",
       "receipt": "已保留",
-      "channel": "已保留。工作区有 agentes.chat 套餐后，智能体就会回复。"
+      "channel": "已保留。工作区有 Incom Agents Chat 套餐后，智能体就会回复。"
     },
     "receipt": "没有人会回复：未连接 AI",
     "notYours": {
@@ -3952,7 +3952,7 @@
       "gitMissing": "{{program}} 需要 {{computer}} 上的 Git for Windows。",
       "getGit": "下载 Git for Windows",
       "cantStart": "{{program}} 在 {{computer}} 上，但无法启动：{{message}}",
-      "outdated": "更新 {{computer}} 上的 agentes.chat 应用，即可从这里安装。",
+      "outdated": "更新 {{computer}} 上的 Incom Agents Chat 应用，即可从这里安装。",
       "asked": "请求已发送。{{name}} 会收到一个安装按钮。",
       "runThis": "在那里运行这条命令来安装。",
       "missingSystem": "{{computer}} 上还没有给智能体用的 {{program}}，每个智能体都以自己的用户身份工作。在那里运行这条命令，为所有智能体安装。",
@@ -4024,8 +4024,8 @@
         "unshare": "仅我自己"
       }
     },
-    "billing": "套餐登录在工作区的电脑上，而这台电脑需要有效的 agentes.chat 套餐才会提供。",
-    "billingWeb": "请在网页上的 agentes.chat 选择一个。",
+    "billing": "套餐登录在工作区的电脑上，而这台电脑需要有效的 Incom Agents Chat 套餐才会提供。",
+    "billingWeb": "请在网页上的 Incom Agents Chat 选择一个。",
     "orPayGo": "或按量付费",
     "pay": {
       "label": "你怎么付费？",
@@ -4104,7 +4104,7 @@
       "untested": "{{name}} 的模型还没有通过测试。",
       "testModels": "测试模型",
       "savedUnchecked": "已保存，但 {{provider}} 没有回应，因此我们无法检查这个密钥。如果它失败，对话里会说明原因。",
-      "closed": "API 密钥随工作区的 agentes.chat 套餐开放。",
+      "closed": "API 密钥随工作区的 Incom Agents Chat 套餐开放。",
       "notPlan": "编程套餐的密钥请填在上方它自己的选项里。",
       "billing": "请为密钥所属的项目开通结算。不开通结算的话，Google 可能会使用你的智能体发送的内容。",
       "privacy": "{{provider}} 会把你的智能体发送的内容转交给开发或托管该模型的公司，并遵循 {{provider}} 的隐私条款和设置。"
@@ -4914,7 +4914,7 @@
     "clearsAt": "将于 {{time}} 清除",
     "clearsOn": "将于{{when}}清除",
     "help": {
-      "auto": "打开 agentes.chat 时显示在线。",
+      "auto": "打开 Incom Agents Chat 时显示在线。",
       "away": "暂时离开：大家会知道你的回复可能会慢一些。",
       "busy": "所有人都会看到现在最好不要打扰你。",
       "out": "不在工作（休假、休息日）：在你的状态消失前所有人都能看到。",
@@ -5454,7 +5454,7 @@
       "removeText_other": "{{count}} 个项目将离开 Vault，你的智能体也不再使用它们。{{name}} 中不会有任何变化。",
       "removed": "已断开 {{name}}",
       "listOf": "与 {{name}} 的连接",
-      "note": "你的智能体需要时会读取那里的内容。除名称和地址外，不会向 agentes.chat 复制任何内容。",
+      "note": "你的智能体需要时会读取那里的内容。除名称和地址外，不会向 Incom Agents Chat 复制任何内容。",
       "error": {
         "auth_failed": "登录被拒绝",
         "locked": "密码错误",
@@ -6291,7 +6291,7 @@
       "eyebrow": "审批请求",
       "close": "关闭",
       "exact": "具体操作",
-      "builtIn": "agentes.chat 工具",
+      "builtIn": "Incom Agents Chat 工具",
       "orgConnector": "你工作区的连接器",
       "bound": "仅限这些参数：任何改动都需要重新审批。",
       "why": "原因",
@@ -6760,7 +6760,7 @@
       "steps": {
         "title": "还差一步，需在 {{computer}} 本机上完成",
         "waiting": "等待中",
-        "one": "点击时钟旁的 agentes.chat 图标",
+        "one": "点击时钟旁的 Incom Agents Chat 图标",
         "two": "这台 {{device}} 的设置",
         "three": "开启“浏览器”",
         "done": "完成了。此页面会自动检测，无需刷新。",
@@ -7117,8 +7117,8 @@
         "blocked": {
           "brain": "仅在智能体使用 Claude Code 时可用。",
           "system": "在 {{machine}} 上每个智能体都以自己的用户身份运行，因此无法读取你的设置。",
-          "sign_in": "使用已保存的账号时，请先更新 {{machine}} 上的 agentes.chat 程序。",
-          "runner": "在 {{machine}} 上更新 agentes.chat 程序即可使用。"
+          "sign_in": "使用已保存的账号时，请先更新 {{machine}} 上的 Incom Agents Chat 程序。",
+          "runner": "在 {{machine}} 上更新 Incom Agents Chat 程序即可使用。"
         },
         "empty": "{{machine}} 上还没有 MCP 服务器。在那里用 `claude mcp add --scope user` 添加一个。",
         "onlyPairer": "只有 {{machine}} 的主人才能打开服务器或密钥。你可以关闭它们。",
@@ -7533,10 +7533,10 @@
       "afterPlanNext": "这是开通套餐后的下一步。",
       "plan": {
         "todo": "开启团队。",
-        "todoDesc": "有了 agentes.chat 套餐，智能体就会开始工作。",
+        "todoDesc": "有了 Incom Agents Chat 套餐，智能体就会开始工作。",
         "action": "查看套餐",
         "todoPersonal": "开启你的智能体。",
-        "todoDescPersonal": "有了 agentes.chat 套餐，你的智能体就会开始工作。"
+        "todoDescPersonal": "有了 Incom Agents Chat 套餐，你的智能体就会开始工作。"
       },
       "about": {
         "action": "告诉我",
@@ -8530,7 +8530,7 @@
     "linkEmpty": "创建链接后即可复制",
     "linkFailed": "无法创建链接。{{cause}}",
     "localOnly": "这台服务器只能在运行它的电脑上打开，所以你邀请的人打不开邀请。",
-    "localOnlyHow": "在那台电脑的 agentes.chat 应用中，打开设置 › 这台 {{device}} 上的服务器里的“从你的手机和队友那里访问”，或者在他们能打开的服务器上运行 agentes.chat。然后再邀请他们。",
+    "localOnlyHow": "在那台电脑的 Incom Agents Chat 应用中，打开设置 › 这台 {{device}} 上的服务器里的“从你的手机和队友那里访问”，或者在他们能打开的服务器上运行 Incom Agents Chat。然后再邀请他们。",
     "localOnlyHere": "打开“从你的手机和队友那里访问”，然后再邀请他们。",
     "never": "永不过期",
     "untilDate": "至 {{date}}",
@@ -8613,14 +8613,14 @@
     "supportCode": "支持代码",
     "appVersion": "版本 {{version}}",
     "crashDetails": "详情",
-    "unreachableTitle": "无法连接 agentes.chat",
+    "unreachableTitle": "无法连接 Incom Agents Chat",
     "unreachableText": "它可能正在重启。恢复后此页面会自动打开。",
     "offlineTitle": "你已离线",
     "offlineText": "恢复联网后此页面会自动打开。",
     "waitingConnection": "正在等待连接恢复",
     "unknownHostTitle": "此地址尚未设置",
     "unknownHostText": "如果刚刚完成连接，请过几分钟再试。",
-    "unknownHostTab": "地址未设置 · agentes.chat"
+    "unknownHostTab": "地址未设置 · Incom Agents Chat"
   },
   "scopes": {
     "context_read": {
@@ -10370,7 +10370,7 @@
       "title": "专项任务文件",
       "folder": "文件夹",
       "tabs": "文件",
-      "missionSub": "计划和规则 · 由 agentes.chat 更新",
+      "missionSub": "计划和规则 · 由 Incom Agents Chat 更新",
       "decisionsSub": "已批准的决定",
       "notesSub": "{{executor}} 的笔记",
       "synced": "{{when}}已同步",
@@ -10443,7 +10443,7 @@
       "title": "新建专项任务",
       "text": "交给智能体的长期项目。它会提出计划，在自己的电脑上工作，并在话题中请你做决定和审核。",
       "goal": "目标",
-      "goalPlaceholder": "例如：基于现有的网页版，用 Expo 开发 agentes.chat 移动应用。",
+      "goalPlaceholder": "例如：基于现有的网页版，用 Expo 开发 Incom Agents Chat 移动应用。",
       "agent": "智能体",
       "computer": "电脑",
       "noMachine": "没有已连接的电脑",
@@ -11464,7 +11464,7 @@
   },
   "jev": {
     "title": "Jev",
-    "about": "TypeSafe 推出的快速模型，专为快速决策而生。agentes.chat 会问它一些小问题，比如该由谁来回复。费用直接付给 TypeSafe，或以同样的价格通过 OpenRouter 支付。",
+    "about": "TypeSafe 推出的快速模型，专为快速决策而生。Incom Agents Chat 会问它一些小问题，比如该由谁来回复。费用直接付给 TypeSafe，或以同样的价格通过 OpenRouter 支付。",
     "lead": "帮你的智能体像团队一样协作。",
     "how": "Jev 如何工作",
     "why": {
@@ -11720,7 +11720,7 @@
       "needsCloud": {
         "online": "{{computer}} 正在重启或重新连接。它回来后这里会自动更新。",
         "installing": "正在 {{computer}} 上安装 {{program}}。完成后这里会自动更新。",
-        "runnerOld": "{{computer}} 上的 agentes.chat 程序版本较旧，更新正在路上。完成后这里会自动更新。",
+        "runnerOld": "{{computer}} 上的 Incom Agents Chat 程序版本较旧，更新正在路上。完成后这里会自动更新。",
         "execOff": "{{computer}} 暂时还不能运行 {{program}}。我们正在处理，这里会自动更新。",
         "toolOff": "{{computer}} 上还未允许 {{program}}。这是我们这边的问题：请稍后再试。",
         "preparing": "{{computer}} 正在准备中。完成后这里会自动更新。",
@@ -11735,7 +11735,7 @@
     },
     "page": {
       "title": "你的套餐",
-      "hint": "每个套餐都保存在连接它的那台电脑上，管理那台电脑的人可以访问它。agentes.chat 只保存它的名称、邮箱和用量。",
+      "hint": "每个套餐都保存在连接它的那台电脑上，管理那台电脑的人可以访问它。Incom Agents Chat 只保存它的名称、邮箱和用量。",
       "emptyTitle": "使用你已付费的 AI 套餐",
       "emptyViewer": "负责工作区 AI 的成员连接套餐后，它会显示在这里。",
       "connect": "连接 AI",
@@ -12037,7 +12037,7 @@
     "silent": "什么都没听到。没有发送任何内容。",
     "notSent": "语音发送失败。",
     "limit": "今天的语音额度已用完。请在这里打字，或明天再试。",
-    "plan": "语音消息需要 agentes.chat 套餐。你仍然可以在这里打字。",
+    "plan": "语音消息需要 Incom Agents Chat 套餐。你仍然可以在这里打字。",
     "micBlocked": "麦克风已被阻止",
     "micBlockedHint": "请在设备设置中允许使用麦克风，才能录音。",
     "openSettings": "打开设置",
@@ -13474,7 +13474,7 @@
     "reasons": {
       "no_computer": "在“电脑”中选择一台已连接的电脑即可使用。",
       "exec_off": "这台电脑连接时没有授予运行程序的权限。",
-      "runner_old": "在电脑上更新 agentes.chat 程序即可使用。",
+      "runner_old": "在电脑上更新 Incom Agents Chat 程序即可使用。",
       "tool_offOne": "{{computer}} 上的 {{program}} 已关闭。",
       "not_installed": "{{computer}} 上没有安装 {{program}}。",
       "cant_start": "{{program}} 在 {{computer}} 上，但无法启动。",
@@ -13515,7 +13515,7 @@
     "free": "免费",
     "opencodeFreeHint": "其他免费模型通过智能体电脑上的 OpenCode 运行。",
     "missingModel": {
-      "app_old": "请更新代理电脑上的 agentes.chat 应用，以使用 {{model}}。",
+      "app_old": "请更新代理电脑上的 Incom Agents Chat 应用，以使用 {{model}}。",
       "cli_old": "{{model}} 需要在代理的电脑上使用更新版本的 Antigravity CLI。请在那台电脑上运行 agy update。",
       "plan": "{{model}} 包含在 Google AI Pro 和 Ultra 中。代理电脑上的 Gemini 账号都没有这个方案。"
     },
@@ -13649,9 +13649,9 @@
     "asksMore_other": "等另外 {{count}} 项",
     "asksLegend": "需要审批",
     "customText": "已逐个工具授权。选择一个级别即可简化。",
-    "lockedShell": "关闭：它在自己的电脑上思考，但只通过 agentes.chat 的工具行动，不使用终端或文件。",
+    "lockedShell": "关闭：它在自己的电脑上思考，但只通过 Incom Agents Chat 的工具行动，不使用终端或文件。",
     "filesOnlyShell": "仅文件：用其程序自带的文件工具读取和编辑自己文件夹中的文件，不使用终端。",
-    "filesOnlyLocked": "仅文件：此智能体的程序无法只限于文件工具，因此通过 agentes.chat 的工具读取和编辑文件，不使用终端。",
+    "filesOnlyLocked": "仅文件：此智能体的程序无法只限于文件工具，因此通过 Incom Agents Chat 的工具读取和编辑文件，不使用终端。",
     "ownMcp": {
       "off": "已关闭",
       "every": "那里的所有服务器",
@@ -14031,7 +14031,7 @@
   "storage": {
     "title": "存储",
     "options": "文件存放位置",
-    "agentes": "agentes.chat 存储",
+    "agentes": "Incom Agents Chat 存储",
     "agentesText": "你的文件保存在我们的存储中，每个工作区彼此隔离。",
     "server": "这台服务器",
     "serverText": {
@@ -14042,7 +14042,7 @@
     },
     "showFolder": "显示文件夹",
     "place": {
-      "agentes": "agentes.chat 存储",
+      "agentes": "Incom Agents Chat 存储",
       "server": "这台服务器"
     },
     "s3": "你自己的存储",
@@ -14171,7 +14171,7 @@
       "step": {
         "bucketTitle": "创建存储桶",
         "keyTitle": "创建访问密钥",
-        "userTitle": "创建 agentes.chat 专用用户",
+        "userTitle": "创建 Incom Agents Chat 专用用户",
         "r2Bucket": "在 Cloudflare 控制台中打开 <b>R2</b>，点击 <b>Create bucket</b>。名称随意。",
         "r2Key": "在 R2 页面的 <b>API Tokens</b> 下，点击 <b>Manage</b>，然后点击 <b>Create API Token</b>。选择 <b>Object Read & Write</b> 权限和你的存储桶。最后，Cloudflare 只会显示一次下面的三个值。",
         "s3Bucket": "在 AWS 控制台中打开 <b>S3</b>，点击 <b>Create bucket</b>。记下你选择的区域。",
@@ -14249,11 +14249,11 @@
   },
   "githubApp": {
     "title": "GitHub 仓库",
-    "text": "在安装了 agentes.chat 应用的地方，智能体以应用的身份提交 pull request、issue、评论和 commit，并附上智能体的名字和提出请求的人。",
-    "install": "安装 agentes.chat 应用",
+    "text": "在安装了 Incom Agents Chat 应用的地方，智能体以应用的身份提交 pull request、issue、评论和 commit，并附上智能体的名字和提出请求的人。",
+    "install": "安装 Incom Agents Chat 应用",
     "installMore": "安装到另一个账号",
     "none": "还没有 GitHub 账号。",
-    "usingAccount": "目前智能体在 GitHub 上显示为 {{account}}。安装应用后，它们会显示为 agentes.chat 应用。",
+    "usingAccount": "目前智能体在 GitHub 上显示为 {{account}}。安装应用后，它们会显示为 Incom Agents Chat 应用。",
     "allRepos": "所有仓库",
     "someRepos": "已选仓库",
     "suspended": "已在 GitHub 上暂停",
@@ -14262,28 +14262,28 @@
     "remove": "移除",
     "removeName": "移除 {{account}}",
     "removeTitle": "从 {{account}} 移除应用？",
-    "removeText": "agentes.chat 应用会从 GitHub 上的 {{account}} 卸载，智能体也不再通过它使用该账号的仓库。",
+    "removeText": "Incom Agents Chat 应用会从 GitHub 上的 {{account}} 卸载，智能体也不再通过它使用该账号的仓库。",
     "removeLast": "这是最后一个，所以在有人安装应用或连接账号之前，智能体都无法使用 GitHub。",
     "removed": "已从 {{account}} 移除应用，并在 GitHub 上卸载。",
     "notUninstalled": "已在这里移除应用，但 GitHub 没有确认从 {{account}} 卸载。请在 GitHub 上卸载。",
     "openPage": "打开",
-    "installed": "agentes.chat 应用已安装。",
+    "installed": "Incom Agents Chat 应用已安装。",
     "requested": "只有该 GitHub 账号的所有者可以安装应用。请让对方在这个工作区的 连接器 › GitHub 中安装。",
     "notVisible": "你的 GitHub 账号看不到那个安装。请用有权访问它的账号安装。",
     "otherWorkspace": "这个 GitHub 账号已关联到另一个工作区。请先在那里移除应用，再在这里安装。",
-    "installedOutside": "这个 GitHub 账号上的应用是在 agentes.chat 之外安装的。请在 GitHub 上移除它，再从 连接器 › GitHub 重新安装。",
+    "installedOutside": "这个 GitHub 账号上的应用是在 Incom Agents Chat 之外安装的。请在 GitHub 上移除它，再从 连接器 › GitHub 重新安装。",
     "ownerUnknown": "GitHub 没有说明谁是这个组织的所有者。运行服务器的人需要给 GitHub 应用添加组织权限 Members（只读），然后你再重新安装。",
     "misconfigured": "服务器上的 GitHub 应用密钥不对，所以无法完成安装。运行服务器的人需要在应用的设置中更换密钥。",
     "connectAccount": "连接 GitHub 账号",
     "ownerHint": "这台服务器的所有者可以在这里的连接器中创建 GitHub 应用。",
     "polled": "GitHub 无法向此服务器发送事件，因此智能体改为每分钟在它们工作过的仓库中查看 GitHub。在其他仓库中提及该应用不会被收到。",
-    "viaApp": "通过 {{accounts}} 上的 agentes.chat 应用",
-    "disconnectApp": "agentes.chat 应用也会从 GitHub 上的 {{accounts}} 卸载。",
-    "disconnectKeepsApp": "智能体会继续通过 {{accounts}} 上的 agentes.chat 应用使用 GitHub。",
-    "keptApp": "GitHub 账号已断开连接。智能体会继续通过 agentes.chat 应用使用 GitHub。",
+    "viaApp": "通过 {{accounts}} 上的 Incom Agents Chat 应用",
+    "disconnectApp": "Incom Agents Chat 应用也会从 GitHub 上的 {{accounts}} 卸载。",
+    "disconnectKeepsApp": "智能体会继续通过 {{accounts}} 上的 Incom Agents Chat 应用使用 GitHub。",
+    "keptApp": "GitHub 账号已断开连接。智能体会继续通过 Incom Agents Chat 应用使用 GitHub。",
     "signature": {
-      "forPerson": "{{agent}}，{{person}} 在 agentes.chat 上的智能体",
-      "alone": "{{agent}}，agentes.chat 上的智能体"
+      "forPerson": "{{agent}}，{{person}} 在 Incom Agents Chat 上的智能体",
+      "alone": "{{agent}}，Incom Agents Chat 上的智能体"
     },
     "create": {
       "title": "创建 GitHub 应用",
@@ -16086,7 +16086,7 @@
     "continueInComposio": "在 Composio 上继续",
     "github": {
       "how": "智能体如何访问 GitHub",
-      "app": "agentes.chat 应用",
+      "app": "Incom Agents Chat 应用",
       "recommended": "推荐",
       "appText": "智能体显示为应用，仓库在 GitHub 上选择。",
       "account": "GitHub 账号",
@@ -16107,7 +16107,7 @@
     "composioHelp": "你会在 Composio 的英文页面上登录，然后回到这里。{{name}} 会把这项权限显示为“Composio”。",
     "withKey": "用 API 密钥连接",
     "needsKey": "此服务器不支持 OAuth，请用 API 密钥连接。",
-    "notApproved": "{{name}} 只允许它批准过的应用登录，而 agentes.chat 还未获批。如果它提供 API 密钥，你可以用密钥连接。",
+    "notApproved": "{{name}} 只允许它批准过的应用登录，而 Incom Agents Chat 还未获批。如果它提供 API 密钥，你可以用密钥连接。",
     "serverSaid": "服务器返回：{{detail}}",
     "keyGuide": {
       "title": "如何获取 API 密钥",
@@ -16122,7 +16122,7 @@
     "ownClient": {
       "title": "使用你自己的 OAuth 应用",
       "addressFirst": "请先输入服务器的 https 地址。",
-      "notApproved": "{{name}} 只允许它批准过的应用登录，而 agentes.chat 还不在其中。你可以用自己的应用来连接它。",
+      "notApproved": "{{name}} 只允许它批准过的应用登录，而 Incom Agents Chat 还不在其中。你可以用自己的应用来连接它。",
       "askAdmin": "管理员可以用工作区自己的应用来连接它。",
       "help": "在服务提供方创建一个应用，在其中登记这个重定向 URI，然后粘贴它的客户端 ID。之后，工作区在那里的每次登录都会使用你的应用。",
       "guide": {
@@ -16912,7 +16912,7 @@
       "leadNotMember": "负责的智能体必须在该频道中。",
       "groupNameInvalid": "请起一个不超过 80 个字符的名字，写在一行内。",
       "mcpUnreachable": "无法连接到 MCP 服务器。请检查地址后重试。",
-      "notApproved": "这项服务尚未批准 agentes.chat。",
+      "notApproved": "这项服务尚未批准 Incom Agents Chat。",
       "alreadyInvited": "此人已有邀请。",
       "alreadyAsked": "已有人为此人提出申请。",
       "mailboxConnected": "这个邮箱已连接。",
@@ -17108,7 +17108,7 @@
       "noComputer": "这个智能体还没有用于专项任务的电脑。",
       "computerOffline": "智能体的电脑已离线。",
       "execDisabled": "那台电脑上的命令已关闭。",
-      "runnerOutdated": "电脑上的程序版本过旧，无法运行专项任务：请在那台电脑上更新 agentes.chat 应用，或重新运行它的安装命令。",
+      "runnerOutdated": "电脑上的程序版本过旧，无法运行专项任务：请在那台电脑上更新 Incom Agents Chat 应用，或重新运行它的安装命令。",
       "exists": "这个话题已经有一个专项任务。",
       "closed": "这个专项任务已关闭。",
       "wrongStatus": "专项任务当前的状态不允许此操作。",
@@ -17255,7 +17255,7 @@
       "proxyInvalid": "请使用类似 socks5://user:password@host:1080 或 http://host:3128 的代理地址。",
       "proxyForbidden": "只有连接这台电脑的人或管理员可以设置它的代理。",
       "proxySourceGone": "包含代理地址的消息已不在了。请重新发送。",
-      "accountMethodUnsupported": "这台电脑暂时无法用这种方式连接 Claude。请更新电脑上的 agentes.chat 程序，或使用 API 密钥。",
+      "accountMethodUnsupported": "这台电脑暂时无法用这种方式连接 Claude。请更新电脑上的 Incom Agents Chat 程序，或使用 API 密钥。",
       "windowsOneGemini": "在 Windows 上，一台电脑一次只能使用一个 Gemini 账号。要用这个账号登录，请先从这台电脑移除另一个 Gemini 账号。",
       "signedInAsGone": "{{email}} 已不在那台电脑上登录。请重新登录。",
       "brainUnavailable": "{{computer}} 上还没有设置这个 AI。请在那里设置，或选择另一个。",
@@ -17412,13 +17412,13 @@
       "browser_download": "无法下载智能体浏览器。请检查这台电脑的网络连接，下次使用时会再试一次。",
       "browser_checksum": "智能体浏览器的下载文件已损坏，因此没有使用。下次使用时会再试一次。",
       "desktop_use_linux": "智能体屏幕上的应用可在带有智能体屏幕的 Linux 电脑上运行。",
-      "desktop_use_own_user": "智能体屏幕上的应用需要每个智能体在这台电脑上以自己的用户身份工作（系统模式）。这里所有智能体都以同一个用户身份工作，也就是运行 agentes.chat 的用户。",
+      "desktop_use_own_user": "智能体屏幕上的应用需要每个智能体在这台电脑上以自己的用户身份工作（系统模式）。这里所有智能体都以同一个用户身份工作，也就是运行 Incom Agents Chat 的用户。",
       "desktop_use_install": "请在这台电脑上安装智能体屏幕上的应用所需的组件：",
       "desktop_unavailable": "智能体屏幕无法在这台电脑上运行。",
       "desktop_linux": "智能体屏幕只能在 Linux 电脑上运行。",
       "desktop_install": "请在这台电脑上安装智能体屏幕：",
-      "not_as_root": "智能体的屏幕和终端从不以 root 身份运行。请以普通用户身份运行 agentes.chat。",
-      "runner_bun_old": "这需要运行在 Bun 1.3.5 或更新版本上的 agentes.chat。请更新这台电脑上的 agentes.chat。",
+      "not_as_root": "智能体的屏幕和终端从不以 root 身份运行。请以普通用户身份运行 Incom Agents Chat。",
+      "runner_bun_old": "这需要运行在 Bun 1.3.5 或更新版本上的 Incom Agents Chat。请更新这台电脑上的 Incom Agents Chat。",
       "terminal_unsupported": "终端只能在 Linux 和 Mac 电脑上运行。"
     },
     "egress": {
@@ -17509,7 +17509,7 @@
       "ask": "请 {{name}} 打开",
       "asked": "已发送请求。{{name}} 会收到一个打开它的按钮。",
       "done": "已在 {{machine}} 上打开。",
-      "outdated": "请更新 {{machine}} 上的 agentes.chat 应用，才能在这里打开。",
+      "outdated": "请更新 {{machine}} 上的 Incom Agents Chat 应用，才能在这里打开。",
       "offline": "{{machine}} 已离线。它一回来，按钮就会打开{{tool}}。"
     },
     "remotePause": {
@@ -17523,13 +17523,13 @@
       "byYouUntil": "你暂停了它，直到 {{time}}。",
       "byName": "{{name}} 暂停了它。",
       "byNameUntil": "{{name}} 暂停了它，直到 {{time}}。",
-      "outdated": "更新这台电脑上的 agentes.chat 应用，才能从这里暂停它。",
+      "outdated": "更新这台电脑上的 Incom Agents Chat 应用，才能从这里暂停它。",
       "paused": "{{name}} 已暂停",
       "resumed": "{{name}} 已恢复工作"
     },
     "runnerBehind": {
-      "command": "{{computer}} 上的 agentes.chat 程序已经过时，所以那里有些功能用不了。要更新它，请在那台电脑上运行：",
-      "installer": "{{computer}} 上的 agentes.chat 程序已经过时，所以那里有些功能用不了。要更新它，请在那台电脑上以 root 身份重新运行安装命令。"
+      "command": "{{computer}} 上的 Incom Agents Chat 程序已经过时，所以那里有些功能用不了。要更新它，请在那台电脑上运行：",
+      "installer": "{{computer}} 上的 Incom Agents Chat 程序已经过时，所以那里有些功能用不了。要更新它，请在那台电脑上以 root 身份重新运行安装命令。"
     },
     "seenNow": "当前已连接",
     "seen": "上次在线 {{when}}",
@@ -17589,9 +17589,9 @@
     },
     "host": {
       "label": "此服务器所在的电脑",
-      "desc": "agentes.chat 安装所在的位置。",
-      "descUsers": "agentes.chat 安装所在的位置，每个智能体一个用户。",
-      "descShared": "安装 agentes.chat 的电脑。智能体以安装者的身份工作。",
+      "desc": "Incom Agents Chat 安装所在的位置。",
+      "descUsers": "Incom Agents Chat 安装所在的位置，每个智能体一个用户。",
+      "descShared": "安装 Incom Agents Chat 的电脑。智能体以安装者的身份工作。",
       "stop": "在此工作区停止使用",
       "stopTitle": "停止使用此服务器所在的电脑？",
       "stopText": "此工作区的智能体会立即停止使用这台电脑。你随时可以再次使用它。",
@@ -17602,7 +17602,7 @@
     },
     "download": {
       "title": "连接另一台电脑",
-      "text": "在这台电脑上安装 agentes.chat 应用。",
+      "text": "在这台电脑上安装 Incom Agents Chat 应用。",
       "mac": "下载 {{system}} 版应用",
       "version": "版本 {{version}}",
       "versionSize": "版本 {{version}} · {{size}}",
@@ -17613,7 +17613,7 @@
       "unavailable": "应用暂未提供。",
       "unavailableCommand": "应用暂未提供。目前请使用下面的命令。",
       "firstTime": "首次使用",
-      "step1": "打开下载的文件，把 agentes.chat 拖到“应用程序”中。",
+      "step1": "打开下载的文件，把 Incom Agents Chat 拖到“应用程序”中。",
       "step1Install": "打开下载的文件进行安装。",
       "otherText": "在这台电脑的终端中运行以下命令，然后确认它显示的代码。",
       "waiting": "正在等待电脑连接…"
@@ -17654,7 +17654,7 @@
       "ownFolder": "每个智能体的文件夹",
       "ownFolderText": "始终允许。智能体看不到其他智能体的文件夹。",
       "noFolders": "没有额外的文件夹。每个智能体只使用自己的文件夹。",
-      "noReport": "这台电脑还没有说明它允许的内容。请在上面更新 agentes.chat。",
+      "noReport": "这台电脑还没有说明它允许的内容。请在上面更新 Incom Agents Chat。",
       "hidden": "只有管理员和连接者能看到这台电脑的文件夹和工具。",
       "nobody": "还没有智能体使用它",
       "usedBy": "谁在使用 {{folder}}",
@@ -17701,16 +17701,16 @@
       "disableText": "智能体将不再在这台电脑上使用{{tool}}。要重新打开：在那台电脑上，或由连接它的人在这里打开。",
       "disabled": "{{tool}} 已关闭。",
       "grantTitle": "要允许更多",
-      "grantText": "允许需要在那台电脑上操作：在那里打开 agentes.chat 应用（设置 › 这台 {{device}} › 文件夹和工具）。",
+      "grantText": "允许需要在那台电脑上操作：在那里打开 Incom Agents Chat 应用（设置 › 这台 {{device}} › 文件夹和工具）。",
       "grantTextTerminal": "允许操作需要在这台电脑上进行，在它的终端中：",
       "grantTextAdmin": "允许操作需要在这台电脑上进行，以管理员身份在它的终端中：",
       "grantTerminal": "没有应用？在这台电脑的终端中：",
-      "pickText": "agentes.chat 应用会在 {{machine}} 上打开文件夹选择窗口，由那里的人来选。",
+      "pickText": "Incom Agents Chat 应用会在 {{machine}} 上打开文件夹选择窗口，由那里的人来选。",
       "pick": "允许一个文件夹",
       "picked": "{{machine}} 上已打开文件夹选择窗口。请在那里选择文件夹。",
       "pickWaiting": "正在等待在 {{machine}} 上选择文件夹",
       "grantTerminalMore": "那里没有应用？使用终端",
-      "noApp": "这台电脑没有可以选择文件夹的 agentes.chat 应用。请在它的终端里允许。",
+      "noApp": "这台电脑没有可以选择文件夹的 Incom Agents Chat 应用。请在它的终端里允许。",
       "requestDone": "这个请求已经回复过或已过期。",
       "preferTerminal": "我更想用终端",
       "grantOnlyOwner": "只有 {{name}} 可以在这台电脑上允许更多内容。如有需要，请联系对方。",
@@ -17721,7 +17721,7 @@
   "devices": {
     "permission": {
       "title": "正在等待 {{computer}} 上的“{{permission}}”权限",
-      "next": "请在那台电脑上的 agentes.chat 应用中允许。",
+      "next": "请在那台电脑上的 Incom Agents Chat 应用中允许。",
       "askedBy": "{{agent}} 运行 {{trigger}} 时需要",
       "asked": "运行 {{trigger}} 时需要",
       "names": {
@@ -17868,7 +17868,7 @@
       "forbidden": "你不能查看这个屏幕",
       "forbiddenText": "由所有者决定谁可以使用 {{name}}。",
       "outdated": "{{host}} 上的应用版本太旧",
-      "outdatedText": "请在 {{host}} 上更新 agentes.chat，然后重试。",
+      "outdatedText": "请在 {{host}} 上更新 Incom Agents Chat，然后重试。",
       "unavailable": "无法显示这个屏幕",
       "unavailableText": "请确认 {{host}} 已安装 adb 或 Xcode，然后重试。",
       "needsHelper": "请在 Mac 上完成 iPhone 设置，添加所需的测试助手。",
@@ -17879,7 +17879,7 @@
       "held": "此工作区已暂停，恢复后才能控制。",
       "lost": "控制已结束。你又在观看 {{name}} 了。",
       "controlLate": "未能及时开始控制。{{host}} 仍在准备 {{name}}，请一分钟后再试。",
-      "controlFailed": "无法控制 {{name}}。请重试，或在 {{host}} 上重新启动 agentes.chat 应用。",
+      "controlFailed": "无法控制 {{name}}。请重试，或在 {{host}} 上重新启动 Incom Agents Chat 应用。",
       "typeLabel": "在 {{name}} 上输入"
     },
     "status": {
@@ -17901,7 +17901,7 @@
       "withHost": "与 {{host}} 一起",
       "lastSeen": "上次在线 {{time}}",
       "offlineUnresponsive": "{{time}} 起无响应",
-      "offlineStopped": "agentes.chat 于 {{time}} 停止",
+      "offlineStopped": "Incom Agents Chat 于 {{time}} 停止",
       "offlineDropped": "连接于 {{time}} 断开",
       "offlineElsewhere": "已连接到另一个工作区"
     },
@@ -17918,8 +17918,8 @@
       "offlineSeen": "上次在线 {{time}}。智能体会等它回来。",
       "offlineWithHost": "{{host}} 已离线。智能体会等它回来。",
       "offlineUnresponsive": "{{time}} 起无响应，可能没有网络或负载过高。请确认它已开机并连上网络。",
-      "offlineStopped": "这台电脑上的 agentes.chat 应用于 {{time}} 停止运行。请重新打开应用。",
-      "offlineStoppedCli": "这台电脑上的 agentes.chat 于 {{time}} 停止运行。请在这台电脑上重新启动它。",
+      "offlineStopped": "这台电脑上的 Incom Agents Chat 应用于 {{time}} 停止运行。请重新打开应用。",
+      "offlineStoppedCli": "这台电脑上的 Incom Agents Chat 于 {{time}} 停止运行。请在这台电脑上重新启动它。",
       "offlineDropped": "连接于 {{time}} 断开，会自动重连。",
       "offlineElsewhere": "已连接到另一个工作区。智能体会等它回来。"
     },
@@ -18048,7 +18048,7 @@
       "thisMac": "这台 Mac",
       "thisPc": "这台 PC",
       "thisComputer": "这台电脑",
-      "thisLine": "通过 agentes.chat 应用",
+      "thisLine": "通过 Incom Agents Chat 应用",
       "openApp": "打开应用",
       "server": "服务器或 VPS",
       "serverLine": "在它的终端里粘贴一行命令",
@@ -18063,7 +18063,7 @@
     },
     "computer": {
       "title": "连接另一台电脑",
-      "step1": "在那台电脑上安装 agentes.chat 应用：",
+      "step1": "在那台电脑上安装 Incom Agents Chat 应用：",
       "step2": "打开应用，用你自己的账号登录。",
       "step3": "当它询问是否让 {{org}} 的智能体使用它时，点击“允许”。",
       "shows": "它会自动出现在这里，在你共享之前只有你能用。",
@@ -18073,11 +18073,11 @@
       "noApp": "无法在上面安装应用？改用终端里的一行命令"
     },
     "thisApp": {
-      "text": "agentes.chat 应用一键即可连接，并会先征求你的同意。",
-      "open": "打开 agentes.chat 应用",
+      "text": "Incom Agents Chat 应用一键即可连接，并会先征求你的同意。",
+      "open": "打开 Incom Agents Chat 应用",
       "browserAsks": "浏览器会询问是否打开：选择“打开”，如果有“始终允许”也一并选择。",
       "noApp": "还没有应用？",
-      "afterInstall": "安装完成后，再点一次“打开 agentes.chat 应用”。链接只能用一次，10 分钟内有效。",
+      "afterInstall": "安装完成后，再点一次“打开 Incom Agents Chat 应用”。链接只能用一次，10 分钟内有效。",
       "waiting": "正在等待这台电脑上的应用…",
       "expired": "这个链接已过期。",
       "again": "生成新链接",
@@ -18154,7 +18154,7 @@
       },
       "qrLabel": "在手机上打开这些步骤的二维码",
       "qrLine": "在手机上操作",
-      "qrCaption": "扫码即可在 agentes.chat 应用中打开这些步骤，每项设置都有对应的按钮。",
+      "qrCaption": "扫码即可在 Incom Agents Chat 应用中打开这些步骤，每项设置都有对应的按钮。",
       "buildNumber": "版本号",
       "buildNumberSub": "BP2A.250605.031",
       "usbRow": "USB 调试",
@@ -18198,23 +18198,23 @@
       "qrCaption": "相机会显示一个名为 agentes-… 的 Wi-Fi 网络，但它并不存在。让手机保持连接电脑所在的 Wi-Fi。",
       "fail": {
         "mdns_off": "{{computer}} 无法在 Wi-Fi 中查找手机。请在那台电脑上更新 Android platform-tools，或改用数据线。",
-        "mdns_offMac": "{{computer}} 无法在 Wi-Fi 中查找手机。请在那台 Mac 的 系统设置 › 隐私与安全性 › 本地网络 中打开 agentes.chat，然后重试。",
+        "mdns_offMac": "{{computer}} 无法在 Wi-Fi 中查找手机。请在那台 Mac 的 系统设置 › 隐私与安全性 › 本地网络 中打开 Incom Agents Chat，然后重试。",
         "same_wifi": "无法连接到手机。它与 {{computer}} 不在同一个网络中。请把它连到同一个 Wi-Fi，然后重试。",
-        "same_wifiMac": "无法连接到手机。请把它连到与 {{computer}} 相同的 Wi-Fi。还需在那台 Mac 的 系统设置 › 隐私与安全性 › 本地网络 中打开 agentes.chat。",
+        "same_wifiMac": "无法连接到手机。请把它连到与 {{computer}} 相同的 Wi-Fi。还需在那台 Mac 的 系统设置 › 隐私与安全性 › 本地网络 中打开 Incom Agents Chat。",
         "refused": "手机停止了配对。请保持手机上的配对界面打开，然后重试。",
         "refusedCode": "手机没有接受这个配对码。请检查配对码和地址，然后重新配对。",
         "timed_out": "2 分钟内没有手机完成配对。如果是用相机扫描的二维码，或手机断开了 Wi-Fi，请把手机连到与 {{computer}} 相同的 Wi-Fi，并在无线调试中扫描。",
-        "timed_outMac": "2 分钟内没有手机完成配对。如果是用相机扫描的二维码，或手机断开了 Wi-Fi，请把手机连到与 {{computer}} 相同的 Wi-Fi，并在无线调试中扫描。还需在那台 Mac 的 系统设置 › 隐私与安全性 › 本地网络 中打开 agentes.chat。",
+        "timed_outMac": "2 分钟内没有手机完成配对。如果是用相机扫描的二维码，或手机断开了 Wi-Fi，请把手机连到与 {{computer}} 相同的 Wi-Fi，并在无线调试中扫描。还需在那台 Mac 的 系统设置 › 隐私与安全性 › 本地网络 中打开 Incom Agents Chat。",
         "outdated": "通过 Wi-Fi 配对需要 Android 14 或更高版本，并已安装 2026 年 5 月的安全更新。请更新手机，或改用数据线。",
         "adb_missing": "{{computer}} 上没有 Android platform-tools。请在那台电脑上安装 Android Studio，然后重试。",
-        "update": "通过 Wi-Fi 配对需要 {{computer}} 上的 agentes.chat 更新到较新版本。请更新后重试。",
+        "update": "通过 Wi-Fi 配对需要 {{computer}} 上的 Incom Agents Chat 更新到较新版本。请更新后重试。",
         "canceled": "配对已停止。请重试。",
         "failed": "配对没有成功。请重试，或改用数据线。"
       }
     },
     "iphone": {
       "title": "连接 iPhone",
-      "lead": "iPhone 通过 Mac 连接，由 Mac 上的 agentes.chat 应用完成设置。",
+      "lead": "iPhone 通过 Mac 连接，由 Mac 上的 Incom Agents Chat 应用完成设置。",
       "mac": "Mac",
       "noMac": "智能体只能通过 Mac 使用 iPhone，但还没有连接任何 Mac。",
       "noMacNote": "没有 Mac？请同事连接他们的 Mac。",
@@ -18253,9 +18253,9 @@
         "failedAny": "无法在 {{mac}} 上修复。",
         "stillCommandLineTools": "修复已完成，但这台 Mac 仍在使用 Command Line Tools。请重试，或在终端中运行下面的命令，它会要求输入 Mac 的密码。",
         "stillLicense": "修复已完成，但 {{mac}} 上的 Xcode 仍在等待接受其许可协议。请重试，或在终端中运行下面的命令，它会要求输入 Mac 的密码。",
-        "outdated": "在 {{mac}} 上更新 agentes.chat 应用，即可一键修复。或者在它的终端中运行下面的命令，它会要求输入 Mac 的密码。",
+        "outdated": "在 {{mac}} 上更新 Incom Agents Chat 应用，即可一键修复。或者在它的终端中运行下面的命令，它会要求输入 Mac 的密码。",
         "follows": "Mac 完成后，这个窗口会自动继续。",
-        "window": "agentes.chat 想启用 Xcode 来连接 iPhone。",
+        "window": "Incom Agents Chat 想启用 Xcode 来连接 iPhone。",
         "ok": "好"
       },
       "getXcode": "获取 Xcode",
@@ -18281,7 +18281,7 @@
         "openXcode": "打开 Xcode",
         "opened": "Xcode 已在 {{mac}} 上打开。请再看看 iPhone 的设置，之后关闭 Xcode。",
         "unlock": "已经打开并且 iPhone 重新启动了？请解锁。带有“打开”的提示只在那之后出现。",
-        "outdated": "{{mac}} 上的 agentes.chat 应用已过时。请更新应用，如果你是从终端安装的，就在那里运行下面的命令。"
+        "outdated": "{{mac}} 上的 Incom Agents Chat 应用已过时。请更新应用，如果你是从终端安装的，就在那里运行下面的命令。"
       },
       "uiAutomationText": "重启后，在 设置 › 开发者 中。",
       "helperText": "由 Mac 构建，并每 7 天续期一次。在 Xcode 中登录免费的 Apple 账户即可。",
@@ -18513,7 +18513,7 @@
     "unknownApp": "某个应用",
     "appTip": "{{name}} 是连接到此工作区的应用。它以自己的身份发帖，从不以某个人的身份。",
     "sender": "来自 {{sender}}",
-    "senderTip": "由 {{sender}} 在 agentes.chat 之外撰写，{{name}} 转发了它。",
+    "senderTip": "由 {{sender}} 在 Incom Agents Chat 之外撰写，{{name}} 转发了它。",
     "connect": "连接应用",
     "emptyTitle": "还没有应用",
     "empty": "客服机器人、表单或监控工具以自己的身份在这里发帖，使用自己的令牌。",
@@ -18664,7 +18664,7 @@
       "claude": {
         "lead": "claude.ai、Claude Desktop 和手机：一个连接器到处可用。",
         "step1": "在 claude.ai 或 Claude Desktop 中打开 自定义 › 连接器。",
-        "step2": "点击 + 添加，然后选择“添加自定义连接器”，命名为 agentes.chat，粘贴地址并点击“继续”。",
+        "step2": "点击 + 添加，然后选择“添加自定义连接器”，命名为 Incom Agents Chat，粘贴地址并点击“继续”。",
         "step3": "选择“立即登录”，点击“添加”，然后在打开的页面上授权。",
         "phone": "在电脑上添加后，手机上也会显示。",
         "team": "在 Team 和 Enterprise 套餐中，由 Claude 组织的所有者在 组织设置 › 连接器 中添加连接器。然后每个人在 自定义 › 连接器 中点击“连接”。",
@@ -18699,9 +18699,9 @@
         "open": "打开 {{place}}。",
         "click": "点击“{{button}}”。",
         "clickThen": "点击“{{button}}”，然后点击“{{next}}”。",
-        "name": "命名为 agentes.chat 并粘贴地址。",
-        "nameDescribe": "命名为 agentes.chat 并写一段描述。",
-        "nameConnect": "命名为 agentes.chat 并点击“{{button}}”。",
+        "name": "命名为 Incom Agents Chat 并粘贴地址。",
+        "nameDescribe": "命名为 Incom Agents Chat 并写一段描述。",
+        "nameConnect": "命名为 Incom Agents Chat 并点击“{{button}}”。",
         "paste": "粘贴地址。",
         "pasteIn": "把地址粘贴到“{{field}}”。",
         "choosePaste": "选择“{{option}}”并粘贴地址。",
@@ -18722,8 +18722,8 @@
         "reload": "然后在聊天中输入 <code>{{command}}</code>。",
         "loginRun": "要登录，请运行 <code>{{command}}</code>。",
         "loginType": "要登录，请在应用中输入 <code>{{command}}</code>。",
-        "signIn": "在打开的页面中用你的 agentes.chat 账号登录。",
-        "signInManage": "在打开的页面中用你的 agentes.chat 账号登录，并选择“{{access}}”。",
+        "signIn": "在打开的页面中用你的 Incom Agents Chat 账号登录。",
+        "signInManage": "在打开的页面中用你的 Incom Agents Chat 账号登录，并选择“{{access}}”。",
         "mention": "在聊天中输入 <code>@</code>，然后选择 <code>{{name}}</code>。",
         "signInFirst": "首次使用时，应用会要求你登录。",
         "token": "创建一个个人令牌，替换 {{placeholder}}。",
@@ -18773,7 +18773,7 @@
       "canSend": "以你的身份发送消息，并标注“通过 {{app}}”。",
       "canSendNameless": "以你的身份发送消息。",
       "canRead": "读取回复以及智能体正在做的事。",
-      "canManage": "以你的身份进行你在 agentes.chat 中能做的更改：智能体、例行工作、频道、连接器和设置，每项更改都会以此应用的名称记录。",
+      "canManage": "以你的身份进行你在 Incom Agents Chat 中能做的更改：智能体、例行工作、频道、连接器和设置，每项更改都会以此应用的名称记录。",
       "never": "绝不",
       "neverApprove": "决定你自己无法决定的审批。",
       "neverSettings": "更改你的权限不允许更改的内容。",
@@ -18789,7 +18789,7 @@
       "doneNameless": "你可以返回该程序了。",
       "cancelledTitle": "已取消连接",
       "cancelled": "没有分享任何内容。",
-      "goHome": "前往 agentes.chat",
+      "goHome": "前往 Incom Agents Chat",
       "language": "语言",
       "error": {
         "app_desconhecido": "无法识别这个应用",
@@ -18865,7 +18865,7 @@
       "sentence": "{{who}}查看了{{what}}",
       "who": {
         "server": "运行此服务器的人",
-        "cloud": "agentes.chat 支持团队"
+        "cloud": "Incom Agents Chat 支持团队"
       },
       "what": {
         "message": "一条消息",
@@ -19077,7 +19077,7 @@
     "section": {
       "account": "你的账号",
       "notifications": "通知",
-      "download": "agentes.chat 应用",
+      "download": "Incom Agents Chat 应用",
       "general": "常规",
       "right_hand": "得力助手",
       "members": "成员",
@@ -19099,7 +19099,7 @@
       "integrations": "集成",
       "apps": "AI 应用",
       "approvals": "审批",
-      "about": "关于 agentes.chat",
+      "about": "关于 Incom Agents Chat",
       "generalPersonal": "关于你",
       "keysPersonal": "AI 和应用",
       "membersPersonal": "成员"
@@ -19153,7 +19153,7 @@
         "native": "不使用 Docker",
         "nativeHelp": "将该版本的安装包解压到 `~/.agentes/app`，然后运行：",
         "desktop": "在这台电脑的桌面应用中运行？它会随应用一起更新。",
-        "notice": "此服务器的 agentes.chat {{version}} 已发布",
+        "notice": "此服务器的 Incom Agents Chat {{version}} 已发布",
         "how": "如何更新"
       },
       "computers": "电脑上的程序",
@@ -19311,11 +19311,11 @@
     },
     "telemetry": {
       "title": "使用统计",
-      "label": "向 agentes.chat 发送匿名使用统计",
+      "label": "向 Incom Agents Chat 发送匿名使用统计",
       "help": "成员数、智能体数、机器规格、使用的 AI token 数、智能体浏览器收发的数据量，以及应用打开和运行的速度等计数。绝不包括消息、文件、名称或网站。",
       "envOff": "已在此服务器的设置中关闭（TELEMETRY=off）。",
-      "envOffDesktop": "已在这台服务器所在电脑的 agentes.chat 应用中关闭（设置 › 这台 {{device}} 上的服务器）。",
-      "envOffHere": "已在这台电脑的 agentes.chat 应用中关闭。",
+      "envOffDesktop": "已在这台服务器所在电脑的 Incom Agents Chat 应用中关闭（设置 › 这台 {{device}} 上的服务器）。",
+      "envOffHere": "已在这台电脑的 Incom Agents Chat 应用中关闭。",
       "see": "查看发送的内容",
       "dialogTitle": "发送的内容",
       "dialogText": "每天发送一次。下面就是下一份报告的完整内容。"
@@ -19879,7 +19879,7 @@
       "undo": "撤销"
     },
     "automatic": "自动",
-    "automaticTip": "由 agentes.chat 撰写，而不是智能体的 AI",
+    "automaticTip": "由 Incom Agents Chat 撰写，而不是智能体的 AI",
     "spilled": {
       "full": "在 {{to}} 上思考：{{from}} 已满载。",
       "away": "在 {{to}} 上思考：{{from}} 不在线。",
@@ -20063,7 +20063,7 @@
         "comment": "{{who}} 在 GitHub 上评论了 PR #{{number}}（{{repo}}）",
         "commentIssue": "{{who}} 在 GitHub 上评论了 issue #{{number}}（{{repo}}）",
         "commentDiscussion": "{{who}} 在 GitHub 上评论了讨论 #{{number}}（{{repo}}）",
-        "opened": "{{who}} 在 GitHub 的 #{{number}}（{{repo}}）中呼叫了 agentes.chat 应用",
+        "opened": "{{who}} 在 GitHub 的 #{{number}}（{{repo}}）中呼叫了 Incom Agents Chat 应用",
         "reviewed": "{{who}} 在 GitHub 上审查了 PR #{{number}}（{{repo}}）",
         "approved": "{{who}} 在 GitHub 上批准了 PR #{{number}}（{{repo}}）",
         "changes": "{{who}} 在 GitHub 上要求修改 PR #{{number}}（{{repo}}）",
@@ -20155,7 +20155,7 @@
         },
         "fix": {
           "notLent": "在例行工作的“使用的 Vault 密钥”中添加它。",
-          "computer": "请确认电脑已开机，且 agentes.chat 程序是最新版本。",
+          "computer": "请确认电脑已开机，且 Incom Agents Chat 程序是最新版本。",
           "vaultOff": "在智能体的工具中打开“查看 Vault”。",
           "creator": "请给此人一个带有“创建例行工作”的角色。",
           "vault": "请在设置的 Vault 中确认密钥已与此智能体共享。"
@@ -20560,7 +20560,7 @@
       "no_ai_plans_not_yours": "这里的 {{plan}} 只属于 {{owner}}。连接你自己的，我就会回复。",
       "no_ai_plan_unattended": "我没有回复：这个请求不是由人发出的，而工作区的套餐只回复其所有者。",
       "no_ai_runner_outdated": "我现在无法回复：我的套餐所在电脑上的程序需要更新。",
-      "no_ai_plan_tools": "我在回复前停下了：那台电脑上我的套餐的 AI 没有只使用 agentes.chat 的工具。",
+      "no_ai_plan_tools": "我在回复前停下了：那台电脑上我的套餐的 AI 没有只使用 Incom Agents Chat 的工具。",
       "no_ai_model_limit": "我现在无法回答：{{model}} 已达到它在我套餐中的自身上限。",
       "no_ai_model_region": "我无法回答：{{model}} 需要在 OpenCode 中开启 Global 区域（Settings › Privacy）。",
       "no_ai_model_off": "我无法回复：OpenCode 拒绝了用我的密钥调用 {{model}}。请在 OpenCode 中开启该模型或账号，或更换我的模型。",
@@ -20568,7 +20568,7 @@
       "no_ai_commands_off": "我现在无法回答：我套餐所在电脑上的命令已关闭。",
       "no_ai_account_on_hold": "我暂时无法回复：Claude 暂停了我用来思考的账号。",
       "no_ai_cli_missing": "我还无法回答：我的 AI 程序没有安装在我的电脑上。",
-      "no_ai_plan_hold": "我保留了你的消息。 工作区有了 agentes.chat 套餐并连接 AI 后，我会在这里回复。",
+      "no_ai_plan_hold": "我保留了你的消息。 工作区有了 Incom Agents Chat 套餐并连接 AI 后，我会在这里回复。",
       "no_ai_no_computer": "我还无法回答：我的 AI 需要一台电脑，而我没有。",
       "redacted": "[已删除：看起来像登录信息或密钥]",
       "action_connect_ai": "连接 AI",
@@ -20601,7 +20601,7 @@
       "issue_work_start": "请完成任务 #{{number}}。",
       "issue_taken": "接手了任务 #{{number}}。",
       "surfaceUnlinked": "{{surface}} 因身份变更已解除关联。如果是你，请在设置中重新关联。",
-      "surfaceShared": "你的 {{surface}} 刚刚又关联到了另一个 agentes.chat 账号。你自己的关联照常可用。如果不是你，请在设置中解除关联。",
+      "surfaceShared": "你的 {{surface}} 刚刚又关联到了另一个 Incom Agents Chat 账号。你自己的关联照常可用。如果不是你，请在设置中解除关联。",
       "surfaceRelay": "{{name}} 让我转告你：",
       "surfaceVoiceDropped": "我没听清那条语音消息。可以再发一次，或者打字告诉我吗？",
       "surfacePlanHold": "你的消息我先留着了。为 {{org}} 选择一个套餐，我就在这里回复你。",
@@ -20676,7 +20676,7 @@
     },
     "product_help": {
       "label": "阅读帮助页面",
-      "description": "在帮助页面中查找 agentes.chat 的用法，用来回答关于应用的问题。"
+      "description": "在帮助页面中查找 Incom Agents Chat 的用法，用来回答关于应用的问题。"
     },
     "notebook_write": {
       "label": "写入笔记本",
@@ -21170,7 +21170,7 @@
     "machine": {
       "ready": "就绪",
       "off": "已关闭",
-      "offHelp": "由连接这台电脑的人在这里或在它上面的 agentes.chat 应用中开启：设置 › 这台 {{device}} › 文件夹和工具。",
+      "offHelp": "由连接这台电脑的人在这里或在它上面的 Incom Agents Chat 应用中开启：设置 › 这台 {{device}} › 文件夹和工具。",
       "needsCommand": "需要运行命令",
       "notReady": "尚未就绪",
       "needsChrome": "需要 Google Chrome",
@@ -21398,8 +21398,8 @@
       "goBadAddress": "这看起来不像地址。试试 example.com。",
       "goFailed": "网站没有打开。请检查地址。",
       "chromeMissing": "{{computer}} 没有浏览器运行所需的 Google Chrome。请在那台电脑上安装后再试。",
-      "chromeMissingAdmin": "{{computer}} 没有浏览器运行所需的 Google Chrome。需要由管理员在那台电脑上重新运行 agentes.chat 安装程序。",
-      "chromeMissingCloud": "{{computer}} 缺少 Google Chrome，这由 agentes.chat 负责修复。请稍后再试。",
+      "chromeMissingAdmin": "{{computer}} 没有浏览器运行所需的 Google Chrome。需要由管理员在那台电脑上重新运行 Incom Agents Chat 安装程序。",
+      "chromeMissingCloud": "{{computer}} 缺少 Google Chrome，这由 Incom Agents Chat 负责修复。请稍后再试。",
       "chromeOutdated": "{{computer}} 上的 Google Chrome 比这个浏览器上次运行时的版本旧。请在那台电脑上更新后再试。",
       "backTitle": "交还给 {{name}}",
       "backTitle_female": "交还给 {{name}}",
@@ -21469,7 +21469,7 @@
     "paused": "此工作区的智能体已暂停，等待审查。",
     "suspended": "此工作区暂时不可用。",
     "createRefused": "你现在无法创建工作区。",
-    "createUnpaid": "你已有一个工作区在等待选择 agentes.chat 套餐。请先为它选择套餐，再创建新的工作区。",
+    "createUnpaid": "你已有一个工作区在等待选择 Incom Agents Chat 套餐。请先为它选择套餐，再创建新的工作区。",
     "createUnpaidOpen": "打开 {{name}}",
     "createInactive": "你已有一个尚未激活的工作区，所以暂时无法创建新的工作区。",
     "agentPaused": "这个智能体暂时已暂停。",
@@ -21490,25 +21490,25 @@
       "active": "工作区已恢复正常",
       "agentHold": "{{name}} 已暂停",
       "billing": {
-        "payment": "工作区需要一个 agentes.chat 套餐",
-        "unpaid": "agentes.chat 套餐付款未成功",
-        "ended": "工作区的 agentes.chat 套餐已结束"
+        "payment": "工作区需要一个 Incom Agents Chat 套餐",
+        "unpaid": "Incom Agents Chat 套餐付款未成功",
+        "ended": "工作区的 Incom Agents Chat 套餐已结束"
       }
     },
     "billing": {
-      "payment": "此工作区还没有 agentes.chat 套餐。开通后，智能体就会开始工作。",
-      "unpaid": "此工作区的 agentes.chat 套餐付款未成功，智能体已停止工作。",
-      "ended": "此工作区的 agentes.chat 套餐已结束，智能体已停止工作。对话和文件仍然保留，可以阅读和下载。",
-      "sub": "你仍然可以在这里阅读和发消息。agentes.chat 套餐恢复正常后，智能体就会回来。",
+      "payment": "此工作区还没有 Incom Agents Chat 套餐。开通后，智能体就会开始工作。",
+      "unpaid": "此工作区的 Incom Agents Chat 套餐付款未成功，智能体已停止工作。",
+      "ended": "此工作区的 Incom Agents Chat 套餐已结束，智能体已停止工作。对话和文件仍然保留，可以阅读和下载。",
+      "sub": "你仍然可以在这里阅读和发消息。Incom Agents Chat 套餐恢复正常后，智能体就会回来。",
       "cta": {
-        "payment": "查看 agentes.chat 套餐",
+        "payment": "查看 Incom Agents Chat 套餐",
         "unpaid": "更新付款方式",
         "ended": "重新订阅"
       },
       "askAdmin": "此工作区的管理者可以解决这个问题。",
-      "paid": "已收到付款。agentes.chat 套餐马上开始。",
-      "teamReady": "你的团队已就绪。还需要一个 agentes.chat 套餐才能开始。",
-      "invites": "邀请随 agentes.chat 套餐开放。"
+      "paid": "已收到付款。Incom Agents Chat 套餐马上开始。",
+      "teamReady": "你的团队已就绪。还需要一个 Incom Agents Chat 套餐才能开始。",
+      "invites": "邀请随 Incom Agents Chat 套餐开放。"
     },
     "cloud": {
       "review": "已暂停以进行安全审查，直到我们的团队查看为止。我们的自动检查发现了可能违反服务条款（第 5 节）的活动。如有异议，请写信至 {{email}}。",
@@ -21559,7 +21559,7 @@
       "people": "所有人立即只能查看，并会收到邮件",
       "peopleQuiet": "所有人立即只能查看",
       "computer": "它的电脑立即停止并被清空",
-      "computers": "已连接的电脑会断开连接。智能体的文件夹会保留在电脑上，直到从中移除 agentes.chat。",
+      "computers": "已连接的电脑会断开连接。智能体的文件夹会保留在电脑上，直到从中移除 Incom Agents Chat。",
       "connectors": "连接器和邮箱会断开连接"
     },
     "undo": "在 {{date}} {{time}} 之前，任何所有者都可以恢复它。之后将无法撤销。",
@@ -21660,7 +21660,7 @@
     "open": "打开套餐和账单",
     "opening": "正在打开…",
     "failed": "暂时无法打开，请稍后再试。",
-    "adminsOnly": "只有工作区的所有者和管理员可以管理 agentes.chat 套餐。",
+    "adminsOnly": "只有工作区的所有者和管理员可以管理 Incom Agents Chat 套餐。",
     "seeOptions": "查看选项",
     "plan": "套餐",
     "planMonth": "{{plan}}，按月付费",
@@ -21681,8 +21681,8 @@
   "limits": {
     "members": {
       "full": "此工作区已有 {{members}} 人，上限 {{limit}} 人。",
-      "fullOne": "此工作区的 agentes.chat 套餐只容纳 1 人。",
-      "fullAdmin": "要邀请更多人加入，请查看 agentes.chat 套餐的选项。",
+      "fullOne": "此工作区的 Incom Agents Chat 套餐只容纳 1 人。",
+      "fullAdmin": "要邀请更多人加入，请查看 Incom Agents Chat 套餐的选项。",
       "fullMember": "请联系工作区的负责人腾出名额。",
       "fullAddSeat": "已付费的席位都已占满。请在“套餐和账单”中添加席位。",
       "fullTop": "当前套餐无法再容纳更多成员。请在“套餐和账单”中更换套餐。",
@@ -21698,7 +21698,7 @@
       "meter": "已使用 {{used}}，共 {{limit}}。",
       "near": "已使用 {{used}}，共 {{limit}}。达到上限后上传会暂停，不会删除任何内容。",
       "full": "上传已在 {{limit}} 处暂停。没有删除任何内容。",
-      "fullAdmin": "更换 agentes.chat 套餐、删除不再使用的文件，或连接你自己的存储桶。",
+      "fullAdmin": "更换 Incom Agents Chat 套餐、删除不再使用的文件，或连接你自己的存储桶。",
       "dailyFull": "今天的上传量已达 {{limit}}。几小时后可以再次上传。",
       "connectBucket": "连接存储桶"
     }
@@ -23028,7 +23028,7 @@
     },
     "action": {
       "signIn": "登录",
-      "open": "打开 agentes.chat",
+      "open": "打开 Incom Agents Chat",
       "latest": "打开最新版本",
       "file": "打开文件",
       "retry": "重试"
@@ -23474,7 +23474,7 @@
     "mark": "Beta",
     "open": "发送反馈",
     "ask": "缺了什么、哪里坏了，或者哪里让你不顺手？",
-    "goesCloud": "你写的内容会通过邮件发给 agentes.chat 团队，团队可能会使用 AI 助手来查看。",
+    "goesCloud": "你写的内容会通过邮件发给 Incom Agents Chat 团队，团队可能会使用 AI 助手来查看。",
     "goesServer": "你写的内容会通过邮件发给管理这台服务器的人。",
     "placeholder": "随意写就好",
     "report": "在这里报告问题",
@@ -23500,14 +23500,14 @@
     "offer": {
       "group": "关于应用的报告",
       "ready": "<b>报告已备好</b>：{{summary}}",
-      "goesCloud": "会以你的名义发给 agentes.chat 团队",
+      "goesCloud": "会以你的名义发给 Incom Agents Chat 团队",
       "goesServer": "会以你的名义发给管理这台服务器的人",
       "see": "查看报告",
       "hide": "收起报告",
       "send": "发送",
       "notNow": "暂时不用",
       "answer": "回复会发到你的邮箱。",
-      "sentCloud": "<b>报告已发送</b>给 agentes.chat 团队",
+      "sentCloud": "<b>报告已发送</b>给 Incom Agents Chat 团队",
       "sentServer": "<b>报告已发送</b>给管理这台服务器的人",
       "sentAuto": "<b>报告已直接发送，未再询问</b>：{{summary}}",
       "view": "查看",
@@ -23518,8 +23518,8 @@
   },
   "problemReport": {
     "button": "发送报告",
-    "title": "向 agentes.chat 发送报告",
-    "lead": "agentes.chat 团队会收到：版本、哪些设置已配置（不含其值）、出错的内容，以及日志的最后几行。不包含消息、页面、名称或密钥。",
+    "title": "向 Incom Agents Chat 发送报告",
+    "lead": "Incom Agents Chat 团队会收到：版本、哪些设置已配置（不含其值）、出错的内容，以及日志的最后几行。不包含消息、页面、名称或密钥。",
     "noteLabel": "发生了什么？（可选）",
     "notePlaceholder": "停止时你正在做什么",
     "emailLabel": "用于回复的邮箱（可选）",
@@ -23537,16 +23537,16 @@
     "copyCode": "复制代码",
     "done": "完成",
     "noLogComputer": "{{computer}} 没有响应，因此未包含它的日志。",
-    "oldRunner": "{{computer}} 上的 agentes.chat 应用版本太旧，无法包含其日志。请在那台电脑上更新应用后再试。",
+    "oldRunner": "{{computer}} 上的 Incom Agents Chat 应用版本太旧，无法包含其日志。请在那台电脑上更新应用后再试。",
     "noServerLines": "只有安装的所有者发送报告时，才会包含服务器的日志行。",
     "off": "此服务器已关闭发送（`PROBLEM_REPORT_URL=off`）。请复制报告来分享。",
     "errorRate": "短时间内报告太多。请在 {{minutes}} 分钟后重试，或复制报告。",
-    "errorUnreachable": "agentes.chat 没有响应。请重试，或复制报告。",
-    "errorRefused": "agentes.chat 未接受此报告（可能来自旧版本）。请改为复制报告。",
+    "errorUnreachable": "Incom Agents Chat 没有响应。请重试，或复制报告。",
+    "errorRefused": "Incom Agents Chat 未接受此报告（可能来自旧版本）。请改为复制报告。",
     "errorPreview": "无法收集详细信息：{{reason}}",
     "emailInvalid": "这个邮箱看起来不对。请修改或留空。",
     "settingsTitle": "有功能不正常吗？",
-    "settingsText": "将技术详细信息发送给 agentes.chat 团队。"
+    "settingsText": "将技术详细信息发送给 Incom Agents Chat 团队。"
   },
   "live": {
     "type": {
@@ -25111,7 +25111,7 @@
       "needs": "一个 X 开发者账号，并在其中创建一个应用。你粘贴应用的密钥，再登录智能体要使用的 X 账号。",
       "notice": {
         "title": "使用你 X 账号的额度",
-        "text": "X 会就每次读取和每条帖子向你的开发者账号收费，与 agentes.chat 分开计费。",
+        "text": "X 会就每次读取和每条帖子向你的开发者账号收费，与 Incom Agents Chat 分开计费。",
         "other": "查看已含用量的 X 连接器"
       },
       "done": "{{name}} 以 {{account}} 的身份使用 X，费用从你们应用的额度中扣除。发帖、回复和发私信前会先问你。"

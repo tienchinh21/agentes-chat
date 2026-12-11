@@ -129,7 +129,7 @@ export function PlaceScene({
             <span className="ac-place__brand">
               <Avatar
                 kind="agent"
-                name="agentes.chat"
+                name="Incom Agents Chat"
                 appearance={{ color: "sky", eyes: "round" }}
                 size="xl"
                 framed={false}

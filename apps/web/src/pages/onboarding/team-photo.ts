@@ -42,8 +42,8 @@ const MUTED = "#5c5c58";
 const FAINT = "#6f6f6a";
 const LINE = "rgba(23, 23, 22, 0.07)";
 /** The wordmark (the `Logo` component's): a brand name, never translated. */
-const WORD = "agentes";
-const TLD = ".chat";
+const WORD = "Incom Agents Chat";
+const TLD = "";
 
 /** The words under the photo: size, weight, line height and color, the app's box title, eyebrow and lead scaled up. */
 const EYEBROW = { size: 32, weight: 600, line: 44, color: FAINT, max: 1 };
@@ -421,10 +421,12 @@ export async function drawTeamPhoto(input: TeamPhotoInput): Promise<Blob> {
   const nameX = PAD + MARK + 8;
   const nameY = baselineOf(g, markTop, MARK);
   g.fillText(WORD, nameX, nameY);
-  const wordW = g.measureText(WORD).width;
-  g.font = fontOf(600, Math.round(BRAND * 0.62), fonts.dot);
-  g.fillStyle = MUTED;
-  g.fillText(TLD, nameX + wordW + 2, nameY);
+  if (TLD) {
+    const wordW = g.measureText(WORD).width;
+    g.font = fontOf(600, Math.round(BRAND * 0.62), fonts.dot);
+    g.fillStyle = MUTED;
+    g.fillText(TLD, nameX + wordW + 2, nameY);
+  }
 
   return new Promise((resolve, reject) =>
     canvas.toBlob((png) => (png ? resolve(png) : reject(new Error("png"))), "image/png"),
