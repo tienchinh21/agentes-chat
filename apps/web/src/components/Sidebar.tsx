@@ -127,6 +127,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";
 import { VoiceRoster } from "@/calls/VoiceRoster";
+import { GroupNameDialog } from "@/components/AgentGroups";
 import { useNewAgent } from "@/components/new-agent/new-agent-context";
 import { categoryCreateChannelEntries, matchGroupIdForSection } from "@/custom/channel-category-create";
 import { useArrived } from "@/hooks/useArrived";
@@ -298,6 +299,7 @@ export const Sidebar = memo(function Sidebar() {
   const channels = useChannels(orgId);
   const overview = useOverview(orgId);
   const [creatingChannel, setCreatingChannel] = useState(false);
+  const [creatingCategory, setCreatingCategory] = useState(false);
   const [creatingChannelTarget, setCreatingChannelTarget] = useState<{
     sectionId?: string | null;
     groupId?: string | null;
@@ -618,6 +620,10 @@ export const Sidebar = memo(function Sidebar() {
   const newChannelItem = can(org, "create_channels")
     ? [item("new-channel", t(modeKey(org, "shell.sidebarMenu.newChannel")), "channel", () => setCreatingChannel(true))]
     : [];
+  const newCategoryItem =
+    !personal && can(org, "manage_agents")
+      ? [item("new-category", t("agentGroups.newGroup"), "layers", () => setCreatingCategory(true))]
+      : [];
   const archivedItem =
     archivedChannels.length > 0
       ? [item("archived-channels", t("channel.archivedTitle"), "archive", () => setShowArchived(true))]
@@ -635,6 +641,7 @@ export const Sidebar = memo(function Sidebar() {
     item("customize", t("shell.customizeSidebar"), "settings", () => setCustomizing(true)),
     { kind: "separator" },
     ...newChannelItem,
+    ...newCategoryItem,
     { kind: "separator" },
     ...createAgentItem,
     ...(invites ? [item("invite", t("sidebarDms.invite"), "personAdd", () => invite?.open())] : []),
@@ -649,7 +656,7 @@ export const Sidebar = memo(function Sidebar() {
       sections={sections}
       onNewChannel={() => setCreatingChannel(true)}
       headProps={personal ? sectionMenu("channels") : undefined}
-      addEntries={[...newChannelItem, ...archivedItem]}
+      addEntries={[...newChannelItem, ...newCategoryItem, ...archivedItem]}
     />
   );
 
@@ -1028,9 +1035,15 @@ export const Sidebar = memo(function Sidebar() {
         }}
         defaultGroupId={creatingChannelTarget?.groupId}
         onCreated={(channel) => {
-          if (creatingChannelTarget?.sectionId) channelRows.addToSection(creatingChannelTarget.sectionId, channel.id);
+          if (creatingChannelTarget?.sectionId) {
+            channelRows.addToSection(creatingChannelTarget.sectionId, channel.id);
+          } else if (channel.groupId) {
+            const group = sectors?.find((g) => g.id === channel.groupId);
+            if (group) channelRows.placeInGroupSection(group.name, channel.id);
+          }
         }}
       />
+      {creatingCategory && <GroupNameDialog purpose={{ mode: "create" }} onClose={() => setCreatingCategory(false)} />}
       <SidebarSetupDialog open={customizing} onClose={() => setCustomizing(false)} />
 
       {/* Beta: the way to the feedback form, a row of its own at the bottom, where this server takes it. Not beside
@@ -1659,6 +1672,13 @@ function useChannelSections({
     })),
     renaming,
     addToSection: (sectionId: string, channelId: string) => save((now) => placeInSection(now, channelId, sectionId)),
+    placeInGroupSection: (groupName: string, channelId: string) =>
+      save((now) => {
+        const needle = groupName.trim().toLowerCase();
+        const hit = now.find((s) => s.name.trim().toLowerCase() === needle);
+        if (hit) return placeInSection(now, channelId, hit.id);
+        return addSection(now, groupName, [channelId]).sections;
+      }),
     rename: (id: string, name: string | null) => {
       setRenaming(null);
       if (name !== null) save((now) => renameSection(now, id, name));

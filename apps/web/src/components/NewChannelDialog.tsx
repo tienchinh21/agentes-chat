@@ -1,4 +1,6 @@
 import { type Channel, keys, type OrgRole, useAgentGroups, useChannels, useRoles } from "@agenteschat/client";
+import { ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
+import { managesAgent } from "@agenteschat/client/lib/audience";
 import {
   accessInput,
   accessValid,
@@ -6,7 +8,9 @@ import {
   type ChannelAccessMode,
 } from "@agenteschat/client/lib/channel-access";
 import { useHeldWhile } from "@agenteschat/client/lib/hold";
+import { can } from "@agenteschat/client/lib/permissions";
 import { rolePicksInSight } from "@agenteschat/client/lib/personal-view";
+import { joinsChannels } from "@agenteschat/client/lib/right-hand";
 import { isEveryone, sortRoles } from "@agenteschat/client/lib/roles";
 import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
 import {
@@ -32,7 +36,10 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";
 import { useCalls } from "@/calls/CallProvider";
+import { categoryChannelDefaults, pickCreatedGroupId } from "@/custom/channel-category-create";
+import { useDirectory } from "@/hooks/useDirectory";
 import { usePersonalView } from "@/hooks/usePersonalView";
+import { GroupNameDialog } from "./AgentGroups";
 import { GroupFace } from "./GroupFace";
 import { memberOf, PeoplePicker, type PickKey } from "./MemberPicker";
 import { useOrg } from "./org-context";
@@ -279,11 +286,13 @@ export function NewChannelDialog({
   onCreated?: (channel: Channel) => void;
 }) {
   const { t } = useTranslation();
-  const { org } = useOrg();
+  const { org, me } = useOrg();
   const api = useApi();
   const qc = useQueryClient();
   const navigate = useNavigate();
   const channels = useChannels(org.id);
+  const dir = useDirectory(org.id);
+  const roles = useRoles(org.id);
   const { solo } = usePersonalView();
   const [name, setName] = useState("");
   const [topic, setTopic] = useState("");
@@ -292,10 +301,30 @@ export function NewChannelDialog({
   );
   const sectors = useAgentGroups(org.id).data ?? [];
   const [groupId, setGroupId] = useState<string | null>(defaultGroupId ?? null);
+  const [creatingGroup, setCreatingGroup] = useState(false);
   const [selected, setSelected] = useState<Set<PickKey>>(new Set());
   const [touched, setTouched] = useState(false);
   const [voice, setVoice] = useState(false);
   const callsOn = Boolean(useCalls()?.available);
+  // A personal workspace's group conversation takes its name as written and shows its agents as its face (ADR 0159).
+  const personal = isPersonal(org);
+  const canCreateGroup = !personal && can(org, "manage_agents");
+  const applyGroupDefaults = (nextGroupId: string | null, groupList = sectors) => {
+    setGroupId(nextGroupId);
+    if (!nextGroupId || roleIds?.length) return;
+    const preset = categoryChannelDefaults({
+      group: groupList.find((g) => g.id === nextGroupId),
+      roles: roles.data?.roles ?? [],
+      members: dir.members,
+      agents: dir.agents,
+      currentUserId: me.user.id,
+      canPlaceAgent: (a) =>
+        joinsChannels(a) && (ownsAgentAs(a, me.user.id, dir.rolesOf(me.user.id)) || managesAgent(a)),
+    });
+    if (!preset) return;
+    setAccess(preset.access);
+    setSelected(preset.selected);
+  };
   const create = useMutation({
     mutationFn: async () => {
       return api.chat.createChannel(org.id, {
@@ -319,7 +348,7 @@ export function NewChannelDialog({
       await navigate({ to: "/org/$orgId/c/$channelId", params: { orgId: org.id, channelId: channel.id } });
     },
   });
-  // biome-ignore lint/correctness/useExhaustiveDependencies: the cargos it opens with are read once per opening
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the cargos and group defaults it opens with are read once per opening
   useEffect(() => {
     if (!open) return;
     setName("");
@@ -327,12 +356,11 @@ export function NewChannelDialog({
     setAccess(roleIds?.length ? { mode: "roles", roleIds } : { mode: "public", roleIds: [] });
     setGroupId(defaultGroupId ?? null);
     setSelected(new Set());
+    if (defaultGroupId && !roleIds?.length) applyGroupDefaults(defaultGroupId);
     setTouched(false);
     create.reset();
   }, [open, create.reset]);
   const taken = useHeldWhile(new Set((channels.data ?? []).map((c) => c.name)), create.isPending || create.isSuccess);
-  // A personal workspace's group conversation takes its name as written and shows its agents as its face (ADR 0159).
-  const personal = isPersonal(org);
   const error = channelNameError(name, taken, personal);
   const pickedAgents = [...selected].filter((k) => k.startsWith("agent:")).map((k) => k.slice(6));
 
@@ -404,7 +432,7 @@ export function NewChannelDialog({
                 </SettingRow>
               </SettingRows>
             )}
-            {sectors.length > 0 && (
+            {(sectors.length > 0 || canCreateGroup) && (
               <Field
                 label={t("agentGroups.group")}
                 id="ch-sector"
@@ -412,8 +440,15 @@ export function NewChannelDialog({
                   name: t("common.about", { label: t("agentGroups.group") }),
                   text: t("channelCategories.categoryHelp"),
                 }}
+                labelAside={
+                  canCreateGroup ? (
+                    <Button type="button" variant="ghost" size="sm" onClick={() => setCreatingGroup(true)}>
+                      {t("agentGroups.newGroup")}
+                    </Button>
+                  ) : undefined
+                }
               >
-                <SectorSelect value={groupId} onChange={setGroupId} />
+                <SectorSelect value={groupId} onChange={(next) => applyGroupDefaults(next)} />
               </Field>
             )}
             {!(solo && access.mode === "public") && (
@@ -440,6 +475,18 @@ export function NewChannelDialog({
           </Button>
         </DialogFooter>
       </form>
+      {creatingGroup && (
+        <GroupNameDialog
+          purpose={{
+            mode: "create",
+            onCreated: (nextGroups) => {
+              const createdId = pickCreatedGroupId(sectors, nextGroups);
+              if (createdId) applyGroupDefaults(createdId, nextGroups);
+            },
+          }}
+          onClose={() => setCreatingGroup(false)}
+        />
+      )}
     </Dialog>
   );
 }

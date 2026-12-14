@@ -32,7 +32,7 @@ import "./roles/roles.css";
 
 /** What Equipe's group dialog is for: a new group (with these agents or channels in it), or renaming one. */
 export type GroupDialogFor =
-  | { mode: "create"; agentIds?: string[]; channelIds?: string[] }
+  | { mode: "create"; agentIds?: string[]; channelIds?: string[]; onCreated?: (groups: AgentGroup[]) => void }
   | { mode: "rename"; group: AgentGroup };
 
 /** "Novo setor" and "Editar setor" (ADR 0148): its name, color and icon. Mounted while open. */
@@ -70,7 +70,12 @@ export function GroupNameDialog({ purpose, onClose }: { purpose: GroupDialogFor;
         agentIds: purpose.mode === "create" ? purpose.agentIds : undefined,
         channelIds: purpose.mode === "create" ? purpose.channelIds : undefined,
       },
-      { onSuccess: onClose },
+      {
+        onSuccess: (groups) => {
+          if (purpose.mode === "create") purpose.onCreated?.(groups);
+          onClose();
+        },
+      },
     );
   };
   return (

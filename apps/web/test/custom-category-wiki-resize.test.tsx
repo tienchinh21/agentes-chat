@@ -3,7 +3,7 @@ import { setupDom } from "@agenteschat/ui/testing/dom";
 
 setupDom();
 
-import { cleanup, fireEvent, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
 import { STORAGE_KEYS } from "@/lib/storage";
 import { createFakeApi, ENG_ID, GENERAL_ID, ORG_ID, seedState } from "./fake-api";
 import { renderApp, settle } from "./render";
@@ -81,6 +81,117 @@ describe("custom category channel creation & Wiki sidebar resize", () => {
     await waitFor(() => {
       const created = state.channels.find((c) => c.name === "retail-sub");
       expect(created?.groupId).toBe(SECTOR_ID);
+    });
+  });
+
+  test("creates a new category from Sidebar + menu and auto-fills role, members, and agents on channel create", async () => {
+    const state = seedState();
+    const RETAIL_ROLE_ID = "00000000-0000-4000-8000-0000000000e1";
+    const RETAIL_DEV_ID = "u-retail-dev";
+    const RETAIL_BOT_ID = state.agents[0]?.id ?? "a-1";
+    const RETAIL_GROUP_ID = "00000000-0000-4000-8000-0000000000f9";
+
+    state.roles = [
+      ...(state.roles ?? []),
+      {
+        id: RETAIL_ROLE_ID,
+        kind: "custom",
+        name: "Core Retail",
+        icon: "bolt",
+        color: "indigo",
+        position: 5,
+        permissions: ["post"],
+        mentionable: true,
+        hoist: false,
+        people: 1,
+        editable: true,
+        givable: true,
+        channelIds: [],
+        hiddenChannels: 0,
+        agentIds: [RETAIL_BOT_ID],
+      },
+    ];
+    state.members.push({
+      userId: RETAIL_DEV_ID,
+      name: "Dev Retail User",
+      email: "dev-retail@example.com",
+      image: null,
+      role: "member",
+      roleIds: [RETAIL_ROLE_ID],
+      joinedAt: new Date().toISOString(),
+      handle: "devretail",
+      timezone: "Asia/Ho_Chi_Minh",
+    });
+    state.agentGroups = [
+      { id: RETAIL_GROUP_ID, name: "Core Retail", agentIds: [RETAIL_BOT_ID], color: "indigo", icon: "chat" },
+    ];
+
+    const api = createFakeApi(state);
+    await renderApp(`/org/${ORG_ID}/c/${GENERAL_ID}`, { api });
+    await settle(8);
+
+    // 1. Create a new category directly from Sidebar's Channels + menu
+    const addBtn = document.querySelector('[data-section="channels"] .sidebar__section-add') as HTMLElement | null;
+    expect(addBtn).toBeTruthy();
+    addBtn?.focus();
+    await act(async () => {
+      fireEvent.keyDown(addBtn as HTMLElement, { key: "Enter" });
+      fireEvent.keyUp(addBtn as HTMLElement, { key: "Enter" });
+    });
+    await settle(4);
+
+    const newCatItem = await within(document.body).findByRole("menuitem", { name: "Phòng ban mới" });
+    fireEvent.click(newCatItem);
+    await settle(4);
+
+    const catDialog = await within(document.body).findByRole("dialog");
+    fireEvent.change(within(catDialog).getByLabelText("Tên"), { target: { value: "Core Loyalty" } });
+    fireEvent.click(within(catDialog).getByRole("button", { name: /Tạo phòng ban/i }));
+    await waitFor(() => {
+      expect(state.agentGroups?.some((g) => g.name === "Core Loyalty")).toBe(true);
+    });
+
+    // 2. Creating a channel in Core Retail auto-fills Core Retail role, member, and group agents
+    addBtn?.focus();
+    await act(async () => {
+      fireEvent.keyDown(addBtn as HTMLElement, { key: "Enter" });
+      fireEvent.keyUp(addBtn as HTMLElement, { key: "Enter" });
+    });
+    await settle(4);
+    fireEvent.click(await within(document.body).findByRole("menuitem", { name: "Kênh mới" }));
+    await settle(4);
+
+    const chDialog = await within(document.body).findByRole("dialog");
+    expect(within(chDialog).getByRole("button", { name: "Phòng ban mới" })).toBeTruthy();
+
+    fireEvent.change(within(chDialog).getByLabelText("Tên"), { target: { value: "retail-clone-x" } });
+    const sectorCombo = within(chDialog).getByRole("combobox", { name: "Phòng ban" });
+    sectorCombo.focus();
+    await act(async () => fireEvent.keyDown(sectorCombo, { key: "Enter" }));
+    fireEvent.click(await within(document.body).findByRole("option", { name: "Core Retail" }));
+    await settle(4);
+
+    fireEvent.click(within(chDialog).getByRole("button", { name: /Tạo/i }));
+    await waitFor(() => {
+      const createCall = state.calls.find((c) => c.method === "chat.createChannel");
+      expect(createCall).toBeTruthy();
+      const input = createCall?.args[1] as {
+        visibility?: string;
+        audienceRoleIds?: string[];
+        groupId?: string;
+        members?: ({ userId: string } | { agentId: string })[];
+      };
+      expect(input.groupId).toBe(RETAIL_GROUP_ID);
+      expect(input.visibility).toBe("private");
+      expect(input.audienceRoleIds).toEqual([RETAIL_ROLE_ID]);
+      expect(input.members).toContainEqual({ userId: RETAIL_DEV_ID });
+      expect(input.members).toContainEqual({ agentId: RETAIL_BOT_ID });
+    });
+
+    const created = state.channels.find((c) => c.name === "retail-clone-x");
+    await waitFor(() => {
+      const retailSection = state.sidebarView?.sections?.find((s) => s.name === "Core Retail");
+      expect(retailSection?.channelIds).toContain(created?.id);
     });
   });
 
