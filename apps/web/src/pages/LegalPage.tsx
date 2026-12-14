@@ -1,10 +1,13 @@
+import { useAuthConfig } from "@agenteschat/client";
+import { supportLineOf } from "@agenteschat/client/lib/errors";
 import { type LegalBlock, type LegalKind, legalDocument, legalInline } from "@agenteschat/i18n/legal";
-import { Logo, Select } from "@agenteschat/ui";
+import { Button, Disclosure, Logo, PHONE_QUERY, useMatchMedia } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
-import { Fragment, useState } from "react";
+import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
+import { NoticeScreen } from "@/components/ErrorScreen";
 import { SupportLine } from "@/components/Standing";
-import { type LocaleCode, locales, usePageT } from "@/i18n";
+import { type LocaleCode, usePageT } from "@/i18n";
 import { useDocumentTitle } from "@/lib/desktop";
 import "./legal.css";
 
@@ -14,7 +17,7 @@ import "./legal.css";
  * switch shows Portuguese here only.
  */
 export function LegalPage({ kind }: { kind: LegalKind }) {
-  const [lang, setLang] = useState<LocaleCode>("en");
+  const lang: LocaleCode = "en";
   const t = usePageT(lang);
   const doc = legalDocument(kind, lang);
   const other = legalDocument(kind === "terms" ? "privacy" : "terms", lang);
@@ -22,6 +25,30 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
     new Date(`${doc.updated}T00:00:00Z`),
   );
   useDocumentTitle(`${doc.title} · Incom Agents Chat`);
+  // On a phone the contents take a screen and a half: folded under their name, the text starts in sight.
+  const phone = useMatchMedia(PHONE_QUERY);
+  const contents = (
+    <ol>
+      {doc.sections.map((s) => {
+        // "7. Model providers…": the number apart, so a heading that wraps hangs under its words, not its number.
+        const [, n, words] = /^(\d+\.)\s+(.+)$/.exec(s.heading) ?? [];
+        return (
+          <li key={s.id}>
+            <a href={`#${s.id}`}>
+              {n ? (
+                <>
+                  <span className="legal__toc-n tabular">{n}</span>
+                  <span>{words}</span>
+                </>
+              ) : (
+                s.heading
+              )}
+            </a>
+          </li>
+        );
+      })}
+    </ol>
+  );
 
   return (
     <div className="legal" lang={lang}>
@@ -29,13 +56,6 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
         <Link to="/" aria-label={t("legal.home")}>
           <Logo size={24} />
         </Link>
-        <Select
-          size="sm"
-          aria-label={t("shell.language")}
-          value={lang}
-          onValueChange={(v) => setLang(v as LocaleCode)}
-          options={locales.map((l) => ({ value: l.code, label: l.label }))}
-        />
       </header>
       <main className="page page--narrow">
         <header className="legal__head">
@@ -45,13 +65,7 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
           {doc.courtesy && <p className="legal__courtesy">{doc.courtesy}</p>}
         </header>
         <nav className="legal__toc" aria-label={t("legal.contents")}>
-          <ol>
-            {doc.sections.map((s) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`}>{s.heading}</a>
-              </li>
-            ))}
-          </ol>
+          {phone ? <Disclosure summary={t("legal.contents")}>{contents}</Disclosure> : contents}
         </nav>
         <article className="md legal__doc">
           {doc.sections.map((s) => (
@@ -72,25 +86,25 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
   );
 }
 
-/** `/terms` or `/privacy` on a server with no page of its own for it, and where to ask. */
+/**
+ * `/terms` or `/privacy` on a server with no page of its own for it: an address that leads nowhere, in the not-found
+ * page's look, with where to ask and the way back.
+ */
 export function NoLegalPage({ kind }: { kind: LegalKind }) {
   const { t } = useTranslation();
+  const asks = supportLineOf(useAuthConfig().data) !== null;
   return (
-    <div className="legal">
-      <header className="legal__bar">
-        <Link to="/" aria-label={t("legal.home")}>
-          <Logo size={24} />
-        </Link>
-      </header>
-      <main className="page page--narrow">
-        <header className="legal__head">
-          <h1 className="page-title">{t(`legal.none.${kind}`)}</h1>
-          <p className="page-sub">
-            <SupportLine />
-          </p>
-        </header>
-      </main>
-    </div>
+    <NoticeScreen
+      languages
+      face="notFound"
+      title={t(`legal.none.${kind}`)}
+      text={asks ? <SupportLine /> : undefined}
+      action={
+        <Button asChild variant="primary" size="lg">
+          <Link to="/">{t("empty.goHome")}</Link>
+        </Button>
+      }
+    />
   );
 }
 

@@ -19,7 +19,6 @@ import { composioOffText, composioUsageText, nearComposioLimit } from "@agentesc
 import {
   type ConnectedItem,
   connectedItems,
-  connectionActs,
   isMcpItem,
   itemName,
   personalAllowed,
@@ -63,14 +62,13 @@ import {
 import type { HeaderAction } from "@/ui/headerActions";
 import { router } from "@/ui/navigation";
 import { chooseAction, confirmAction } from "../settings/parts";
-import { FirstUse, LoadFailed } from "../shared/FirstUse";
+import { FirstUse, LoadFailed, NoResults } from "../shared/FirstUse";
 import { useColors, useDirectory, useErrorToast, useMeId, useOrgId, usePullRefresh } from "../shared/hooks";
 import { PushedLargeTitle } from "../shared/PushedLargeTitle";
 import { useSurface } from "../shared/parts";
 import { SheetHostProvider, useSheet } from "../shared/SheetHost";
-import { openConnection } from "./ConnectionScreen";
 import { ConnectorIcon } from "./ConnectorIcon";
-import { AddressSheet, ConnectSheet, ServerSheet } from "./ConnectSheet";
+import { openAddress as openAddressScreen, openConnection, useConnectNow } from "./connect";
 import { FeaturedCards } from "./FeaturedCards";
 import { ServerAppStep } from "./GitHubApp";
 import { KindTag, type StoreKind, useKindWord } from "./KindTag";
@@ -142,8 +140,9 @@ export function useStoreWords() {
  * sideways, three services a column (the mark at 44, the name, one line of what it is, the kit's "Conectar"): the
  * suggestions first, then each category, "Ver todos" opening the whole category on a screen of its own. A search
  * lists what matches the same way, one column; a pasted address connects a server from the search itself. What isn't
- * open yet is left out rather than shown dead. A service not connected opens a sheet over the gallery with the flow
- * in steps; a connection opens its own screen; a mailbox, of any kind, opens a sheet of who uses it.
+ * open yet is left out rather than shown dead. A service opens its own page, whose Conectar goes straight to its
+ * sign-in; "+" pushes connecting a server by its address; a connection opens its own screen; a mailbox, of any kind,
+ * opens a sheet of who uses it.
  */
 export function ConnectorsScreen() {
   return (
@@ -209,13 +208,12 @@ export function useGallery(picked: ConnectionTab | null) {
     connections,
     servers,
     mailAccounts,
-    everything,
     tabs,
     personal,
     list,
-    me,
     frozen,
     manages,
+    members,
     open,
     pluginCatalog,
     installs,
@@ -236,11 +234,9 @@ function Gallery() {
     connections,
     servers,
     mailAccounts,
-    everything,
     tabs,
     personal,
     list,
-    me,
     frozen,
     manages,
     open,
@@ -313,8 +309,8 @@ function Gallery() {
   // Without Composio here, the services that connect only through it are left out: admins read why.
   const composioOff = admin ? composioOffText(t, list, SUGGESTED) : null;
   // Connecting by an address: the one typed in the search when it is one.
-  const openAddress = () =>
-    sheet.open(<AddressSheet personal={personal} {...(isServerUrl(q.trim()) ? { url: q.trim() } : {})} />);
+  const address = mayAdd && isServerUrl(q.trim()) ? q.trim() : undefined;
+  const openAddress = () => openAddressScreen({ url: address, personal });
   // A connection opens its own screen (a server connected by an address we don't know included).
   const openItem = (item: ConnectedItem) => openConnection(item.id);
   const mailRow = (a: (typeof mailboxes)[number]) => (
@@ -331,9 +327,10 @@ function Gallery() {
       onPress={() => sheet.open(<MailboxSheet accountId={a.id} />)}
     />
   );
-  // From an agent's card in the chat (`?connect=<catalog id>` or `?mcp=<address>`, `?mcp=` alone: any address): the
-  // same sheet the gallery opens, once the catalog is in.
-  const { connected, connect, mcp } = useLocalSearchParams<{ connected?: string; connect?: string; mcp?: string }>();
+  // From an agent's card in the chat (`?connect=<catalog id>` or `?mcp=<address>`, `?mcp=` alone: any address): what
+  // its "Conectar" does in the gallery, once the catalog is in: straight to the service's page, or the address screen.
+  const { connect, mcp } = useLocalSearchParams<{ connect?: string; mcp?: string }>();
+  const connectNow = useConnectNow();
   const offeredOnce = useRef(false);
   useEffect(() => {
     if (offeredOnce.current || (connect === undefined && mcp === undefined) || !catalog.data || frozen) return;
@@ -343,27 +340,11 @@ function Gallery() {
     const def = connect ? catalog.data.connectors.find((d) => d.id === connect) : undefined;
     const theirs = !manages || personal;
     if (!manages) setPicked("personal");
-    if (def) sheet.open(<ConnectSheet def={def} personal={theirs} />);
-    else sheet.open(<AddressSheet url={mcp || undefined} personal={theirs} />);
+    if (def) void connectNow.run({ def, personal: theirs });
+    else openAddressScreen({ url: mcp || undefined, personal: theirs });
   });
-  // Back from a sign-in that finished on the link route (`?connected=<id>`): the confirmation, as the web shows
-  // for the connection that just came in (admins; anyone else had the toast).
-  const returned = useRef<string | null>(null);
-  useEffect(() => {
-    if (!connected || returned.current === connected || !connections.data || !servers.data || !catalog.data) return;
-    returned.current = connected;
-    const item = everything.find((i) => i.id === connected);
-    if (!item || frozen || !connectionActs(item, me, manages).change) return;
-    if (item.ownerUserId) setPicked("personal");
-    sheet.open(
-      item.def ? (
-        <ConnectSheet def={item.def} item={item} start="done" personal={Boolean(item.ownerUserId)} />
-      ) : (
-        <ServerSheet item={item} start="done" />
-      ),
-    );
-  }, [connected, connections.data, servers.data, catalog.data, everything, me, manages, frozen, sheet]);
   const shelfTitle = (shelf: Shelf<StoreDef>) => t(`connectors.category.${shelf.key}`);
+  const catalogFailed = catalog.isError && !catalog.data;
   // As a section sheet's first screen (the iPhone's toolbar) the sheet's close leads the bar (`SheetClose`).
   const bar: HeaderAction[] = mayAdd
     ? [{ icon: "plus", sf: "plus", label: t("connectors.otherConnect"), onPress: openAddress }]
@@ -384,10 +365,12 @@ function Gallery() {
           {composioUsageText(t, i18n.language, composio.data)}
         </Text>
       ) : null}
-      {tabs.shown && connections.isSuccess && servers.isSuccess ? (
+      {/* A catalog that didn't load leaves nothing to switch between or search: only what happened and its retry. */}
+      {tabs.shown && connections.isSuccess && servers.isSuccess && !catalogFailed ? (
         <View style={styles.tabs}>
           <Segmented
             wide
+            size="page"
             items={[
               { key: "team", label: t(modeKey(org, "vault.tab.team")), count: tabs.team },
               { key: "personal", label: t("vault.tab.personal"), count: tabs.mine },
@@ -397,37 +380,35 @@ function Gallery() {
           />
         </View>
       ) : null}
-      <View style={styles.search}>
-        <SearchField
-          value={q}
-          onChangeText={setQ}
-          placeholder={t("mobile.connectors.search")}
-          accessibilityLabel={t("mobile.connectors.search")}
-          returnKeyType="search"
-        />
-      </View>
+      {catalogFailed ? null : (
+        <View style={styles.search}>
+          <SearchField
+            value={q}
+            onChangeText={setQ}
+            placeholder={t("mobile.connectors.search")}
+            accessibilityLabel={t("mobile.connectors.search")}
+            returnKeyType="search"
+          />
+        </View>
+      )}
       {catalog.isLoading || connections.isLoading || servers.isLoading ? (
         // Loading: the rows' own shape, never a spinner.
         <SkeletonList rows={4} />
       ) : catalog.isError && !catalog.data ? (
         // A catalog that didn't load is not an empty one: what happened, and the way to ask again.
-        <LoadFailed onRetry={() => void catalog.refetch()} />
+        <LoadFailed onRetry={() => void catalog.refetch()} size="panel" />
       ) : searching ? (
         <>
           {/* A pasted address connects a server by it, from the search itself. */}
-          {mayAdd && isServerUrl(q.trim()) ? <AddressRow url={q.trim()} onPress={openAddress} /> : null}
+          {address ? <AddressRow url={address} onPress={openAddress} /> : null}
           {results.length === 0 ? (
-            <EmptyState
-              size="inline"
-              title={t("mobile.connectors.noResults")}
-              action={
-                mayAdd ? (
-                  <Button variant="secondary" size="sm" label={t("connectors.otherConnect")} onPress={openAddress} />
-                ) : (
-                  <Button variant="secondary" size="sm" label={t("filters.clearSearch")} onPress={() => setQ("")} />
-                )
-              }
-            />
+            address ? null : (
+              <NoResults
+                title={t("mobile.connectors.noResults")}
+                label={mayAdd ? t("connectors.otherConnect") : t("filters.clearSearch")}
+                onPress={mayAdd ? openAddress : () => setQ("")}
+              />
+            )
           ) : (
             <Locked when={frozen} readable keepKeyboard style={styles.results}>
               {results.map(({ def: d, connected: isConnected }, i) => (
@@ -735,7 +716,7 @@ function UsedBy({ names }: { names: string }) {
 function AddressRow({ url, onPress }: { url: string; onPress: () => void }) {
   const { t } = useTranslation();
   const surface = useSurface();
-  // The suggestions' own card, with "Conectar" where the eye lands: it opens the sheet, so no haptic of its own.
+  // The suggestions' own card, with "Conectar" where the eye lands: it pushes a screen, so no haptic of its own.
   return (
     <PressScale
       haptic={false}

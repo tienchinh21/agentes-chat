@@ -63,7 +63,6 @@ import { StartChoice } from "@/components/StartChoice";
 import { ZoneSelect } from "@/components/ZoneSelect";
 import { useDirectory } from "@/hooks/useDirectory";
 import { useSignInAgain } from "@/hooks/useSignInAgain";
-import { localePatch, rememberLocale } from "@/i18n";
 import { picksAppIcon } from "@/lib/app-icon";
 import { type MenuLook, menuLook, onMenuLookChange, setMenuLook } from "@/lib/context-menu";
 import { inDesktopApp } from "@/lib/desktop";
@@ -73,7 +72,6 @@ import { onSoundChoiceChange, type SoundChoice, setSoundChoice, soundChoice } fr
 import { STORAGE_KEYS, sessionStore } from "@/lib/storage";
 import { type ThemePreference, useTheme } from "@/lib/theme";
 import { useToast } from "@/lib/toast";
-import { LanguageSelect } from "./LanguageSelect";
 
 /**
  * Configurações › Sua conta: your profile in this workspace, your time zone, whether agents' work shows under their replies,
@@ -145,29 +143,26 @@ export function AccountSection() {
               aria-label={t("settings.account.activity")}
             />
           </SettingRow>
-          {/* A server from before the choice sends no `agentStyle` and can't keep one. */}
-          {org.agentStyle !== undefined && (
-            <SettingRow
-              id="account-agent-style"
-              title={t("settings.account.agentStyle")}
-              hint={t("settings.account.agentStyleHelp")}
-            >
-              <Segmented
-                size="sm"
-                label={t("settings.account.agentStyle")}
-                value={org.agentStyle ?? "simple"}
-                onValueChange={(v) =>
-                  agentStyle.mutate(v as AgentStyle, {
-                    onError: () => toast.show(t("settings.account.activityFailed")),
-                  })
-                }
-                options={[
-                  { value: "simple", label: t("settings.account.agentStyleSimple") },
-                  { value: "technical", label: t("settings.account.agentStyleTechnical") },
-                ]}
-              />
-            </SettingRow>
-          )}
+          <SettingRow
+            id="account-agent-style"
+            title={t("settings.account.agentStyle")}
+            hint={t("settings.account.agentStyleHelp")}
+          >
+            <Segmented
+              size="sm"
+              label={t("settings.account.agentStyle")}
+              value={org.agentStyle ?? "simple"}
+              onValueChange={(v) =>
+                agentStyle.mutate(v as AgentStyle, {
+                  onError: () => toast.show(t("settings.account.activityFailed")),
+                })
+              }
+              options={[
+                { value: "simple", label: t("settings.account.agentStyleSimple") },
+                { value: "technical", label: t("settings.account.agentStyleTechnical") },
+              ]}
+            />
+          </SettingRow>
           <SettingRow id="account-start" title={t("home.start.label")}>
             <StartChoice />
           </SettingRow>
@@ -207,15 +202,18 @@ export function AccountSection() {
                 title={p.name}
                 status={<PlanMeter compact usage={p.usage} text={planMeterText(t, i18n.language)} />}
                 onOpen={() =>
-                  void navigate({ to: "/org/$orgId/settings/$section", params: { orgId: org.id, section: "usage" } })
+                  void navigate({
+                    to: "/org/$orgId/settings/$section",
+                    params: { orgId: org.id, section: "usage" },
+                    search: { tab: "accounts" },
+                  })
                 }
               />
             ))}
           </SettingRows>
         </Card>
       )}
-      {/* A server from before the choice sends no `chatPrefs` and can't keep one. */}
-      {org.chatPrefs !== undefined && <ChatLookSettings />}
+      <ChatLookSettings />
       <Card aria-labelledby="account-device">
         <CardHeader id="account-device" title={t("settings.account.device")} />
         <SettingRows>
@@ -241,15 +239,6 @@ export function AccountSection() {
               onOpen={() => setIconPicker(true)}
             />
           )}
-          <SettingRow id="account-language" title={t("shell.language")}>
-            <LanguageSelect
-              signedIn
-              align="end"
-              onPick={(choice) =>
-                void api.account.updateMe(localePatch(choice)).catch(() => rememberLocale(choice, true))
-              }
-            />
-          </SettingRow>
           <SettingRow id="account-sounds" title={t("shell.sounds")}>
             <Segmented
               size="sm"
@@ -463,7 +452,7 @@ export function EmailDialog({ open, onClose }: { open: boolean; onClose: () => v
                   labelAside={
                     <button
                       type="button"
-                      className="ac-link ac-link--muted small"
+                      className="ac-link ac-link--muted"
                       disabled={left > 0 || change.isPending}
                       onClick={() => change.mutate({ newEmail })}
                     >

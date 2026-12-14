@@ -402,13 +402,6 @@ fn own_page(url: &Url) -> bool {
     }
 }
 
-/// The window's inner size in points (see cover.rs `window_points`).
-fn window_points(app: &AppHandle) -> Option<LogicalSize<f64>> {
-    let window = app.get_window(main_window::LABEL)?;
-    let scale = window.scale_factor().ok()?;
-    Some(window.inner_size().ok()?.to_logical(scale))
-}
-
 /// Puts `route` on screen: the main window (made if needed, blank with no server yet), the layer made and told the
 /// route, then shown once it painted it. Never waits on the calling thread (menu events run on the main thread, which
 /// the layer needs to paint).
@@ -445,7 +438,7 @@ fn reveal(app: &AppHandle, seq: u64) {
         (inner.route.clone(), inner.mode)
     };
     let Some(layer) = app.get_webview(LABEL) else { return };
-    if let Some(size) = window_points(app) {
+    if let Some(Ok(size)) = app.get_window(main_window::LABEL).map(|w| main_window::window_points(&w)) {
         let _ = layer.set_size(size);
     }
     let _ = layer.show();
@@ -539,9 +532,13 @@ pub fn site_changed(app: &AppHandle) {
     emit_state(app);
 }
 
-/// The site's title changed: kept for when the layer steps aside. False while the layer names the window itself.
+/// The site's title changed: kept for when the layer steps aside. False while the layer names the window itself,
+/// or when the title did not change (avoids redundant AppKit title-bar relayouts and traffic-light repositions).
 pub fn site_title(app: &AppHandle, title: &str) -> bool {
     let mut inner = lock(app);
+    if inner.site_title.as_deref() == Some(title) {
+        return false;
+    }
     inner.site_title = Some(title.to_string());
     !(inner.shown && inner.mode == Mode::Full && inner.route.as_ref().and_then(Route::title_key).is_some())
 }

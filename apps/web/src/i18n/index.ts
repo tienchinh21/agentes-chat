@@ -1,4 +1,4 @@
-import { type LocaleState, useLocaleSync } from "@agenteschat/client/lib/locale-sync";
+import type { LocaleState } from "@agenteschat/client/lib/locale-sync";
 import { resources } from "@agenteschat/i18n";
 import { loadStrings } from "@agenteschat/i18n/load";
 import {
@@ -138,20 +138,17 @@ export function chooseLocale(choice: AppLocale | "auto", instance: I18n, signedI
 export const localePatch = (choice: AppLocale | "auto") =>
   choice === "auto" ? { locale: detectedLocale(), auto: true } : { locale: choice, auto: false };
 
-/** The signed-in person's language on this browser and on the server, matched once their `/me` arrives (ADR 0122). */
+/** Locks the signed-in workspace to Vietnamese (`vi`) and syncs user locale to `vi` if needed. */
 export function useServerLocale(user: { id: string; locale?: string | null; localeAuto?: boolean } | undefined) {
   const { i18n: instance } = useTranslation();
   const api = useApi();
-  useLocaleSync({
-    user,
-    read: readLocaleState,
-    detected: () => detectedLocale(),
-    apply: (code, store) => {
-      rememberLocale(store, false);
-      if (code !== instance.language) setLocale(code, instance);
-    },
-    send: (patch) => api.account.updateMe(patch),
-  });
+  useEffect(() => {
+    rememberLocale("vi", false);
+    if (instance.language !== "vi") setLocale("vi", instance);
+    if (user && (user.locale !== "vi" || user.localeAuto)) {
+      void api.account.updateMe({ locale: "vi", auto: false }).catch(() => {});
+    }
+  }, [user, instance, api]);
 }
 
 const options = (lng: LocaleCode): InitOptions => ({

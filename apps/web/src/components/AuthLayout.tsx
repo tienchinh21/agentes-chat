@@ -6,7 +6,6 @@ import { type ReactNode, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { AuthHorizon } from "@/components/Sky";
 import { useWorkspaceAccent } from "@/lib/theme";
-import { LanguageSelect } from "./LanguageSelect";
 import "./auth.css";
 
 /**
@@ -36,21 +35,15 @@ export function AuthFrame({
 }) {
   const col = useRef<HTMLElement>(null);
   const logo = useRef<HTMLSpanElement>(null);
-  const lang = useRef<HTMLSpanElement>(null);
   const { t } = useTranslation();
   return (
     <div className={host ? "auth auth--host" : "auth"}>
       {/* Signed out only: a `languages={false}` screen shows inside a workspace, whose shell paints its own accent. */}
       {host && languages && <HostAccent accent={host.accent} />}
-      <AuthHorizon clear={() => [col.current, logo.current, lang.current]} />
+      <AuthHorizon clear={() => [col.current, logo.current]} />
       <span className="auth__logo" ref={logo}>
         {host ? <HostLockup host={host} /> : <Logo size={24} />}
       </span>
-      {languages && (
-        <span className="auth__lang" ref={lang}>
-          <LanguageSelect signedIn={false} align="end" />
-        </span>
-      )}
       <main className="auth__col" ref={col}>
         {children}
         {host?.poweredBy && (

@@ -5,6 +5,7 @@ import {
   type AgentColor,
   agentGradient,
   agentTones,
+  bootSky,
   cloudAt,
   cx,
   formingField,
@@ -217,12 +218,18 @@ export function facePool(
   clear: Clear | undefined,
   at = 0.1,
 ): () => [number, number] {
+  let cached: [number, number] | null = null;
+  let cachedAt = -1;
   return () => {
+    const now = typeof performance !== "undefined" ? performance.now() : Date.now();
+    if (cached && now - cachedAt < 400) return cached;
     const face = clear?.()[0];
     const box = host.current?.getBoundingClientRect();
     if (!face || !box?.width || !box.height) return [at, 0.83];
     const f = face.getBoundingClientRect();
-    return [(f.left + f.width / 2 - box.left) / box.width, (f.top + f.height / 4 - box.top) / box.height];
+    cached = [(f.left + f.width / 2 - box.left) / box.width, (f.top + f.height / 4 - box.top) / box.height];
+    cachedAt = now;
+    return cached;
   };
 }
 
@@ -333,7 +340,8 @@ export function ComputerSky({ color, clear, still = false }: { color: AgentColor
           surface: "--raised",
           palette: (bg) => (isDarkSurface(bg) ? softTones(color, bg) : agentTones(color)),
           body: spriteTone(color),
-          // `still`: no agents passing, where the sky is too small to hold one whole (a DM column's cover).
+          // `still`: no agents passing, and draw once without a 30fps loop (a DM column's cover).
+          still,
           sprites: still ? 0 : { area: 1400, max: 12 },
           clear,
           light: 0,
@@ -461,25 +469,19 @@ export function BootSplash() {
   const { t } = useTranslation();
   const [start] = useState(() => (typeof performance === "undefined" ? 0 : performance.now()));
   const mark = useRef<HTMLDivElement>(null);
+  const words = useRef<HTMLSpanElement>(null);
   return (
     <div className="sky-boot" role="status" aria-live="polite">
       <PixelSky
-        options={{
-          pixel: 4,
-          palette: SKY_TONES,
-          sprites: { area: 700, max: 40 },
-          rise: 2.2,
-          light: 0.12,
+        options={() => ({
+          ...bootSky(performance.now() - start),
           clear: () => [mark.current],
-          base: (u, v, tt) => {
-            const fill = Math.min(1, (performance.now() - start) / 1800);
-            return -0.3 + 1.15 * fill * (0.35 + 0.65 * v) + 0.05 * S(u * 6 + tt);
-          },
-        }}
+          under: () => words.current,
+        })}
       />
       <div className="sky-boot__in" ref={mark}>
         <Logo size={40} />
-        <span>{t("sky.boot")}</span>
+        <span ref={words}>{t("sky.boot")}</span>
       </div>
     </div>
   );

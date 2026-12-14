@@ -41,9 +41,17 @@ const EVER_ASKED = {
     "settings",
     "thisMacHealth",
     "localNetwork",
+    // An MCP sign-in that returns to this computer (ADR 0299).
+    "relayArm",
+    "relayOpen",
+    // Native in-memory + atomic disk cache for conversation snapshots.
+    "cacheGet",
+    "cacheSet",
+    "cacheRemove",
+    "cacheClear",
   ],
   prefsTabs: ["folders", "tools", "updates", "servers"],
-  privacyPanes: ["microphone", "network"],
+  privacyPanes: ["microphone", "camera", "network"],
 };
 
 const ROOT = join(import.meta.dir, "../../..");
@@ -100,7 +108,11 @@ describe("an older server's web app still finds every app command it asks for", 
   });
 
   test("each of this_mac's requests passes Rust's check and someone answers it", () => {
-    const checked = strings(rustFn("checked"), /Some\("(\w+)"\) =>/g);
+    const checked = [
+      ...strings(rustFn("checked"), /Some\("(\w+)"\) =>/g),
+      // Arms that bind several kinds at once: `Some(kind @ ("a" | "b")) =>`.
+      ...(rustFn("checked").match(/Some\(\w+ @ \(([^)]*)\)\) =>/g) ?? []).flatMap((arm) => strings(arm, /"(\w+)"/g)),
+    ];
     // What Rust answers itself, before it hands the rest to the popover (`answerThisMac`).
     const rust = strings(/pub async fn this_mac\([\s\S]*?\n\}\n/.exec(mainWindow)?.[0] ?? "", /Some\("(\w+)"\) =>/g);
     // The popover's: every kind of `ThisMacRequest`, which `answerThisMac` answers through to its last, `connect`.

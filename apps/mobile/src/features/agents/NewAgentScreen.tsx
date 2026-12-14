@@ -35,6 +35,7 @@ import { defaultPolicy, toMailLevel } from "@agenteschat/client/lib/mail";
 import {
   type CardLevel,
   cardLevelFor,
+  NAMED_CREATE,
   PERSONAL_STARTERS,
   presetChannels,
   ROLE_DEFAULTS,
@@ -358,7 +359,7 @@ function StartList() {
       <PageHead title={t("newAgent.steps.role.title")} lead={t("newAgent.steps.role.lead")} />
       <GroupedList>
         <GroupedRow
-          leading={<Tile icon="plus" size={36} />}
+          leading={<Tile icon="plus" size={GROUPED_ROW.lead} />}
           label={t("newAgentCard.zero")}
           sub={t("newAgentCard.zeroSub")}
           media
@@ -374,7 +375,7 @@ function StartList() {
             {PERSONAL_STARTERS.map((s) => (
               <GroupedRow
                 key={s.id}
-                leading={<AgentAvatar agent={fullLook(s.look)} size={36} live={false} />}
+                leading={<AgentAvatar agent={fullLook(s.look)} size={GROUPED_ROW.lead} live={false} />}
                 label={t(`teamTemplates.agents.${s.id}.role`)}
                 sub={t(`teamTemplates.agents.${s.id}.line`)}
                 subLines={2}
@@ -393,7 +394,7 @@ function StartList() {
             {group.roles.map((id) => (
               <GroupedRow
                 key={id}
-                leading={<AgentAvatar agent={fullLook(ROLE_DEFAULTS[id].look)} size={36} live={false} />}
+                leading={<AgentAvatar agent={fullLook(ROLE_DEFAULTS[id].look)} size={GROUPED_ROW.lead} live={false} />}
                 label={t(`newAgent.roles.${id}.name`)}
                 sub={t(`newAgent.roles.${id}.desc`)}
                 subLines={2}
@@ -657,7 +658,11 @@ function CardBody({ d }: { d: NewAgentDraft }) {
     });
 
   const ready = cardReady({ pick, name, handle, what, instructions });
-  const createLabel = name.trim() ? t("newAgentCard.create", { name: name.trim() }) : t("newAgentCard.createBlank");
+  const createName = name.trim();
+  const createLabel =
+    createName && createName.length <= NAMED_CREATE
+      ? t("newAgentCard.create", { name: createName })
+      : t("newAgentCard.createBlank");
   const howLabel = name.trim() ? t("newAgentCard.how", g) : t("newAgentCard.howBlank");
 
   const refuse = () => {
