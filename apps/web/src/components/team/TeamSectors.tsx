@@ -16,9 +16,13 @@ import {
   GroupMenu,
   GroupNameDialog,
   useAgentDrag,
+  useGroupEntries,
 } from "@/components/AgentGroups";
+import { NewChannelDialog } from "@/components/NewChannelDialog";
 import { useOrg } from "@/components/org-context";
 import { colorOf } from "@/components/Sky";
+import { categoryCreateChannelEntries } from "@/custom/channel-category-create";
+import { entityMenu } from "@/lib/entity-menu";
 import { useToast } from "@/lib/toast";
 import { useWhen } from "@/pages/RoutinesPage";
 import { useSetReportsTo } from "./ReportsTo";
@@ -41,9 +45,11 @@ export function TeamSectors({ team, groups }: { team: Team; groups: AgentGroup[]
   const navigate = useNavigate();
   const look = useTeamLookups(groups);
   const arranges = can(org, "manage_agents");
+  const mayCreateChannel = can(org, "create_channels");
   const drag = useAgentDrag(groups);
   const [dialog, setDialog] = useState<GroupDialogFor | null>(null);
   const [deleting, setDeleting] = useState<AgentGroup | null>(null);
+  const [creatingChannelGroupId, setCreatingChannelGroupId] = useState<string | null>(null);
   const agents = team.agents.filter((a) => !look.isLodi(a));
   const placed = new Set(groups.flatMap((g) => g.agentIds));
   const outside = agents.filter((a) => !placed.has(a.id));
@@ -78,10 +84,16 @@ export function TeamSectors({ team, groups }: { team: Team; groups: AgentGroup[]
             <SectorCard
               key={g.id}
               group={g}
+              index={i}
+              count={groups.length}
               team={team}
               groups={groups}
               drag={drag}
               arranges={arranges}
+              mayCreateChannel={mayCreateChannel}
+              onRename={() => setDialog({ mode: "rename", group: g })}
+              onDelete={() => setDeleting(g)}
+              onNewChannel={() => setCreatingChannelGroupId(g.id)}
               menu={
                 arranges && (
                   <GroupMenu
@@ -90,6 +102,7 @@ export function TeamSectors({ team, groups }: { team: Team; groups: AgentGroup[]
                     count={groups.length}
                     onRename={() => setDialog({ mode: "rename", group: g })}
                     onDelete={() => setDeleting(g)}
+                    onNewChannel={mayCreateChannel ? () => setCreatingChannelGroupId(g.id) : undefined}
                   />
                 )
               }
@@ -119,6 +132,13 @@ export function TeamSectors({ team, groups }: { team: Team; groups: AgentGroup[]
       )}
       {dialog && <GroupNameDialog purpose={dialog} onClose={() => setDialog(null)} />}
       {deleting && <DeleteGroupDialog group={deleting} onClose={() => setDeleting(null)} />}
+      <NewChannelDialog
+        open={creatingChannelGroupId !== null}
+        onOpenChange={(open) => {
+          if (!open) setCreatingChannelGroupId(null);
+        }}
+        defaultGroupId={creatingChannelGroupId}
+      />
     </section>
   );
 }
@@ -155,22 +175,35 @@ function AgentChips({ agents, drag }: { agents: TeamAgent[]; drag: Drag | null }
 
 function SectorCard({
   group,
+  index,
+  count,
   team,
   groups,
   drag,
   arranges,
+  mayCreateChannel,
+  onRename,
+  onDelete,
+  onNewChannel,
   menu,
 }: {
   group: AgentGroup;
+  index: number;
+  count: number;
   team: Team;
   groups: AgentGroup[];
   drag: Drag;
   arranges: boolean;
+  mayCreateChannel: boolean;
+  onRename: () => void;
+  onDelete: () => void;
+  onNewChannel: () => void;
   menu: ReactNode;
 }) {
   const { t } = useTranslation();
   const { org } = useOrg();
   const look = useTeamLookups(groups);
+  const groupEntries = useGroupEntries();
   const action = useAgentGroupAction(org.id);
   const toast = useToast();
   const when = useWhen();
@@ -214,6 +247,22 @@ function SectorCard({
   const channels = [...own, ...reach.channelIds.flatMap((id) => look.channelById.get(id) ?? [])].filter(
     (c, i, all) => all.indexOf(c) === i,
   );
+  const headMenu =
+    arranges || mayCreateChannel
+      ? entityMenu(() => [
+          { kind: "header", label: group.name },
+          ...(arranges
+            ? groupEntries({
+                group,
+                index,
+                count,
+                onRename,
+                onDelete,
+                onNewChannel: mayCreateChannel ? onNewChannel : undefined,
+              })
+            : categoryCreateChannelEntries(true, t("shell.sidebarMenu.newChannel"), onNewChannel, false)),
+        ])
+      : undefined;
   return (
     <Card
       className="team-sector-card"
@@ -221,7 +270,7 @@ function SectorCard({
       aria-label={group.name}
       {...(arranges ? drag.zone(group.id) : {})}
     >
-      <header className="team-sector-card__head ac-mediarow">
+      <header className="team-sector-card__head ac-mediarow" {...headMenu}>
         <span className="ac-mediarow__face">
           <SectorMark group={group} size={32} />
         </span>

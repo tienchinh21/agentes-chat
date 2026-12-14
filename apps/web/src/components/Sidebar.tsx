@@ -128,6 +128,7 @@ import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";
 import { VoiceRoster } from "@/calls/VoiceRoster";
 import { useNewAgent } from "@/components/new-agent/new-agent-context";
+import { categoryCreateChannelEntries, matchGroupIdForSection } from "@/custom/channel-category-create";
 import { useArrived } from "@/hooks/useArrived";
 import { useDirectory } from "@/hooks/useDirectory";
 import { useEverTrue } from "@/hooks/useEverTrue";
@@ -297,6 +298,10 @@ export const Sidebar = memo(function Sidebar() {
   const channels = useChannels(orgId);
   const overview = useOverview(orgId);
   const [creatingChannel, setCreatingChannel] = useState(false);
+  const [creatingChannelTarget, setCreatingChannelTarget] = useState<{
+    sectionId?: string | null;
+    groupId?: string | null;
+  } | null>(null);
   // Archived channels this person may bring back: "Canais arquivados" in Canais' + while there are some.
   const archivedChannels = useArchivedChannels(orgId).data ?? [];
   const [showArchived, setShowArchived] = useState(false);
@@ -507,6 +512,13 @@ export const Sidebar = memo(function Sidebar() {
     // A personal workspace keeps its favorite conversations on top of its list (ADR 0159), with no sections.
     pinned: personal ? pins.channels : [],
     onPrefetch: prefetch,
+    onNewChannelInSection: (sectionId, sectionName) => {
+      setCreatingChannelTarget({
+        sectionId,
+        groupId: matchGroupIdForSection(sectionName, sectors ?? []),
+      });
+      setCreatingChannel(true);
+    },
   });
   const agentRow = (a: Agent, opts: { move?: HTMLAttributes<HTMLAnchorElement> } = {}) => {
     const dm = dmOf.get(a.id);
@@ -833,6 +845,22 @@ export const Sidebar = memo(function Sidebar() {
             sections={sections}
             className="sidebar__section--part"
             summary={unreadIn(rows) > 0 && <UnreadCount count={unreadIn(rows)} />}
+            headProps={
+              can(org, "create_channels")
+                ? entityMenu(() => [
+                    { kind: "header", label: group.name },
+                    ...categoryCreateChannelEntries(
+                      true,
+                      t(modeKey(org, "shell.sidebarMenu.newChannel")),
+                      () => {
+                        setCreatingChannelTarget({ groupId: group.id });
+                        setCreatingChannel(true);
+                      },
+                      false,
+                    ),
+                  ])
+                : undefined
+            }
           >
             {rows.map(dmRowOf)}
           </SidebarSection>
@@ -992,7 +1020,17 @@ export const Sidebar = memo(function Sidebar() {
       )}
 
       <ArchivedChannelsDialog open={showArchived} onClose={() => setShowArchived(false)} />
-      <NewChannelDialog open={creatingChannel} onOpenChange={setCreatingChannel} />
+      <NewChannelDialog
+        open={creatingChannel}
+        onOpenChange={(open) => {
+          setCreatingChannel(open);
+          if (!open) setCreatingChannelTarget(null);
+        }}
+        defaultGroupId={creatingChannelTarget?.groupId}
+        onCreated={(channel) => {
+          if (creatingChannelTarget?.sectionId) channelRows.addToSection(creatingChannelTarget.sectionId, channel.id);
+        }}
+      />
       <SidebarSetupDialog open={customizing} onClose={() => setCustomizing(false)} />
 
       {/* Beta: the way to the feedback form, a row of its own at the bottom, where this server takes it. Not beside
@@ -1320,11 +1358,13 @@ function useChannelSections({
   loading,
   pinned,
   onPrefetch,
+  onNewChannelInSection,
 }: {
   channels: Channel[];
   loading: boolean;
   pinned: readonly string[];
   onPrefetch: (channelId: string) => void;
+  onNewChannelInSection?: (sectionId: string, sectionName: string) => void;
 }) {
   const { t } = useTranslation();
   const { org, me } = useOrg();
@@ -1559,11 +1599,16 @@ function useChannelSections({
       ...rest.map((c) => row(c)),
     ];
   };
-  /** A section's header menu: rename, move, delete. */
+  /** A section's header menu: create channel in category, rename, move, delete. */
   const sectionMenu = (s: SidebarChannelSection): MenuEntry[] => {
     const i = saved.findIndex((x) => x.id === s.id);
     return [
       { kind: "header", label: s.name },
+      ...categoryCreateChannelEntries(
+        can(org, "create_channels"),
+        t(modeKey(org, "shell.sidebarMenu.newChannel")),
+        onNewChannelInSection ? () => onNewChannelInSection(s.id, s.name) : undefined,
+      ),
       { kind: "item", id: "rename", label: t("sidebarSections.rename"), icon: "edit", run: () => setRenaming(s.id) },
       {
         kind: "item",
@@ -1613,6 +1658,7 @@ function useChannelSections({
       },
     })),
     renaming,
+    addToSection: (sectionId: string, channelId: string) => save((now) => placeInSection(now, channelId, sectionId)),
     rename: (id: string, name: string | null) => {
       setRenaming(null);
       if (name !== null) save((now) => renameSection(now, id, name));

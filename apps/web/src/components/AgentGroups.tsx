@@ -22,6 +22,7 @@ import {
 } from "@agenteschat/ui";
 import { type DragEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { categoryCreateChannelEntries } from "@/custom/channel-category-create";
 import { useDirectory } from "@/hooks/useDirectory";
 import type { MenuEntry } from "@/lib/context-menu";
 import { useToast } from "@/lib/toast";
@@ -200,6 +201,7 @@ interface GroupChoices {
   count: number;
   onRename: () => void;
   onDelete: () => void;
+  onNewChannel?: () => void;
 }
 
 /** A group's choices (owners and admins): rename, move among the groups, delete. Its "…" and its header's right click. */
@@ -207,9 +209,10 @@ export function useGroupEntries() {
   const { t } = useTranslation();
   const { org } = useOrg();
   const action = useAgentGroupAction(org.id);
-  return ({ group, index, count, onRename, onDelete }: GroupChoices): MenuEntry[] => {
+  return ({ group, index, count, onRename, onDelete, onNewChannel }: GroupChoices): MenuEntry[] => {
     const move = (to: number) => action.mutate({ type: "update", groupId: group.id, index: to });
     return [
+      ...categoryCreateChannelEntries(true, t("shell.sidebarMenu.newChannel"), onNewChannel),
       { kind: "item", id: "rename", label: t("agentGroups.rename"), icon: "edit", run: onRename },
       ...(count > 1
         ? ([

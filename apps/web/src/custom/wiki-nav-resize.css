@@ -1,0 +1,16 @@
+/*
+ * Custom desktop resize support for the Wiki navigation sidebar (kept separate to avoid merge conflicts).
+ */
+
+.wiki:has(> .wiki-nav__resize) {
+  grid-template-columns: var(--wiki-nav-w, 268px) minmax(0, 1fr);
+}
+
+.wiki-nav__resize {
+  position: absolute;
+  z-index: var(--z-raised);
+  top: 0;
+  bottom: 0;
+  left: var(--wiki-nav-w, 268px);
+  transform: translateX(-50%);
+}

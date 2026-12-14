@@ -31,6 +31,7 @@ import { WikiAudienceDialog } from "@/components/wiki/WikiAudience";
 import { WikiBulkAgentsDialog, WikiBulkDeleteDialog, WikiTrash } from "@/components/wiki/WikiBulk";
 import { useVaultDrop, VaultDropOverlay, WikiImportDialog } from "@/components/wiki/WikiImport";
 import { AuthorAvatar, PageOutline, WikiReader } from "@/components/wiki/WikiReader";
+import { WikiNavGrip } from "@/custom/WikiNavGrip";
 import { useDirectory } from "@/hooks/useDirectory";
 import { useRightHandLook } from "@/hooks/useRightHandLook";
 import { copyText } from "@/lib/context-menu";
@@ -185,6 +186,7 @@ export function WikiPage({ slug, newTitle }: { slug?: string; newTitle?: string 
         onImport={() => setImporting({})}
         onClose={() => setNavOpen(false)}
       />
+      <WikiNavGrip />
       {navOpen && (
         <button
           type="button"

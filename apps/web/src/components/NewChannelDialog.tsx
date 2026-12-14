@@ -266,11 +266,17 @@ export function NewChannelDialog({
   open,
   onOpenChange,
   roleIds,
+  defaultGroupId,
+  onCreated,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   /** Opened from a cargo's Canais: it starts limited to these cargos. */
   roleIds?: string[];
+  /** Custom: pre-select a workspace group/category when opened from its context menu. */
+  defaultGroupId?: string | null;
+  /** Custom: invoked right after creating the channel so the caller can place it in a sidebar section. */
+  onCreated?: (channel: Channel) => void;
 }) {
   const { t } = useTranslation();
   const { org } = useOrg();
@@ -285,7 +291,7 @@ export function NewChannelDialog({
     roleIds?.length ? { mode: "roles", roleIds } : { mode: "public", roleIds: [] },
   );
   const sectors = useAgentGroups(org.id).data ?? [];
-  const [groupId, setGroupId] = useState<string | null>(null);
+  const [groupId, setGroupId] = useState<string | null>(defaultGroupId ?? null);
   const [selected, setSelected] = useState<Set<PickKey>>(new Set());
   const [touched, setTouched] = useState(false);
   const [voice, setVoice] = useState(false);
@@ -308,6 +314,7 @@ export function NewChannelDialog({
       );
       void qc.invalidateQueries({ queryKey: keys.channels(org.id) });
       if (groupId) void qc.invalidateQueries({ queryKey: keys.agentGroups(org.id) });
+      onCreated?.(channel);
       onOpenChange(false);
       await navigate({ to: "/org/$orgId/c/$channelId", params: { orgId: org.id, channelId: channel.id } });
     },
@@ -318,7 +325,7 @@ export function NewChannelDialog({
     setName("");
     setTopic("");
     setAccess(roleIds?.length ? { mode: "roles", roleIds } : { mode: "public", roleIds: [] });
-    setGroupId(null);
+    setGroupId(defaultGroupId ?? null);
     setSelected(new Set());
     setTouched(false);
     create.reset();
