@@ -125,14 +125,14 @@ describe("Button", () => {
     expect(close.textContent).toBe("");
   });
 
-  test("a tinted place: its main action filled with the color, its other words quiet, icon buttons as they are", () => {
+  test("a tinted place: its main action filled with the color, its other words on the card's well, their words alone, icon buttons as they are", () => {
     render(
       <>
         <Button variant="primary" tint="rgb(20, 60, 120)">
           Compartilhar
         </Button>
         <ButtonTint color="rgb(90, 30, 60)">
-          <Button variant="primary" size="sm">
+          <Button variant="primary" size="sm" icon="check">
             Aprovar
           </Button>
           <Button size="sm">Recusar</Button>
@@ -151,9 +151,12 @@ describe("Button", () => {
     expect(button("Compartilhar").style.getPropertyValue("--btn-tint")).toBe("rgb(20, 60, 120)");
     expect(button("Aprovar").className).toBe("ac-btn ac-btn--primary ac-btn--tint ac-btn--sm");
     expect(button("Aprovar").style.getPropertyValue("--btn-tint")).toBe("rgb(90, 30, 60)");
-    expect(button("Recusar").className).toBe("ac-btn ac-btn--quiet ac-btn--sm");
-    expect(button("Pular").className).toBe("ac-btn ac-btn--quiet ac-btn--sm");
+    // A decision's buttons side by side are their words alone: an icon would make one wrap before the other.
+    expect(button("Aprovar").querySelector("svg")).toBeNull();
+    expect(button("Recusar").className).toBe("ac-btn ac-btn--well ac-btn--sm");
+    expect(button("Pular").className).toBe("ac-btn ac-btn--well ac-btn--sm");
     expect(button("Mais").className).toBe("ac-btn ac-btn--ghost ac-btn--sm ac-btn--icon");
+    expect(button("Mais").querySelector("svg")).not.toBeNull();
     expect(button("Enviar").className).toBe("ac-btn ac-btn--primary");
   });
 
@@ -319,7 +322,8 @@ describe("ApprovalCard", () => {
       />,
     );
     const card = body().getByRole("group", { name: "Pedido de aprovação" });
-    expect(card.className).toBe("ac-approval");
+    // In the one frame of a message's cards.
+    expect(card.className).toBe("ac-approval ac-msgcard");
     expect(container.querySelector(".ac-chip--waiting")?.textContent).toBe("Aguardando você");
     expect(card.textContent).toContain("Fazer merge do PR #42 em main");
     expect(within(card).getByRole("button", { name: "Aprovar merge" })).toBeTruthy();
@@ -328,7 +332,8 @@ describe("ApprovalCard", () => {
   test("the detail sits in a well in both themes, never in the page's tone (the light card's own white)", async () => {
     const css = await Bun.file(new URL("../src/styles/components.css", import.meta.url).pathname).text();
     const rule = (selector: string) => css.split(`\n${selector} {`)[1]?.split("}")[0] ?? "";
-    expect(rule(".ac-approval")).toContain("background: var(--surface-raised);");
+    // The card's face is the frame's (`.ac-msgcard`, a kit card in a message too), a step above the page.
+    expect(rule(".ac-msgcard,\n.ac-msg__body > .ac-card")).toContain("background: var(--msg-card-face);");
     expect(rule(".ac-approval__detail")).toContain("background: var(--surface-sunken);");
   });
 

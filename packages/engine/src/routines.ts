@@ -110,6 +110,7 @@ import {
   routineHookKeys,
   WEBHOOK_EVENT,
 } from "./routine-hooks";
+import { inboundOfRun } from "./routine-inbound";
 import { afterRoutineRunEnded, endRoutineRun } from "./routine-ledger";
 import { startRoutineRun } from "./routine-room";
 import { pauseRoutine, personCanPost, type RoutinePausedReason } from "./routine-state";
@@ -2183,6 +2184,14 @@ export async function setRoutineActive(
 ): Promise<RoutineView> {
   const current = await loadRoutine(deps.db, orgId, id);
   await requireRoutineManager(deps.db, actorId, orgId, current.agentId);
+  const row = await switchRoutine(deps, current, active, actorId);
+  const [view] = await views(deps.db, row ? [row] : [], actorId, deps.hooks);
+  return view as RoutineView;
+}
+
+/** A pause or resume once it is allowed: `actorId` is who did it, null for an operator. */
+async function switchRoutine(deps: RoutineDeps, current: RoutineRow, active: boolean, actorId: string | null) {
+  const { orgId, id } = current;
   // A routine waiting on a person's own connection stays off unless it is theirs.
   const waitsOn = active ? await connectorOf(deps.db, current.id) : null;
   const refusal = waitsOn ? await connectorRefusal(deps.db, current, waitsOn.connectionId) : null;
@@ -2208,8 +2217,31 @@ export async function setRoutineActive(
   const connector = row ? await connectorOf(deps.db, row.id) : null;
   if (row && connector) await syncConnector(deps, row, connector);
   await publishListChanged(deps.pubsub, orgId, "routines");
-  const [view] = await views(deps.db, row ? [row] : [], actorId, deps.hooks);
-  return view as RoutineView;
+  return row;
+}
+
+/**
+ * The operator's pause (operator API, ADR 0056): a routine paused or resumed as a person does on its page, for an
+ * outage or a routine that harms its workspace. Recorded in the workspace's audit log as the operator's when it
+ * changes. Null: no routine with this id in this workspace.
+ */
+export async function setRoutinePausedByOperator(deps: RoutineDeps, orgId: string, id: string, paused: boolean) {
+  const [current] = await deps.db
+    .select()
+    .from(routines)
+    .where(and(eq(routines.id, id), eq(routines.orgId, orgId), isNull(routines.deletedAt)));
+  if (!current) return null;
+  if (current.active === paused) {
+    await switchRoutine(deps, current, !paused, null);
+    await recordAudit(deps.db, {
+      orgId,
+      actor: { type: "system", id: null },
+      action: "operator.routine_paused_changed",
+      target: { type: "routine", id },
+      details: { from: !current.active, to: paused },
+    });
+  }
+  return { routineId: id, paused };
 }
 
 /**
@@ -2698,6 +2730,8 @@ async function fireClaimedRun(deps: RoutineDeps, run: RunRow) {
           .from(schema.routineHooks)
           .where(eq(schema.routineHooks.routineId, routine.id))
       : [];
+  // Text anyone outside could have written (an email, a Telegram message, a connector's event, a fork's pull request).
+  const inbound = inboundOfRun(run.event ?? null, hook ?? null);
   const brief: RoutineBrief = {
     routineId: routine.id,
     routineRunId: run.id,
@@ -2709,6 +2743,7 @@ async function fireClaimedRun(deps: RoutineDeps, run: RunRow) {
     report: routineReportOf(routine.report),
     trigger: run.trigger,
     ...(run.event?.type === WEBHOOK_EVENT && !hook?.source && !hook?.trusted ? { webhook: true as const } : {}),
+    ...(inbound ? { inbound: true as const } : {}),
     dueAt: run.at.toISOString(),
     ...(widget ? { widget } : {}),
     ...(aiUserId !== undefined ? { aiUserId } : {}),

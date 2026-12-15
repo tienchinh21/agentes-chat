@@ -5,7 +5,6 @@
 import type {
   Agent,
   AgentQuestion,
-  Approval,
   ArtifactRef,
   Channel,
   HeldPlace,
@@ -54,13 +53,12 @@ import {
   useAddChannelMember,
   useAgentGroups,
   useAiStatus,
-  useApproval,
-  useApprovals,
+  useArtifact,
   useCachedMessages,
-  useCardApprovals,
   useChannelMembers,
   useChannels,
   useChannelThreads,
+  useChatApprovalCard,
   useConsultations,
   useCreateMission,
   useDmReads,
@@ -107,8 +105,8 @@ import type { AgentTab } from "@agenteschat/client/lib/agent-edit";
 import { foldTalk, TALK_LINE_CHARS, talksToAgent } from "@agenteschat/client/lib/agent-talk";
 import { returnsHere } from "@agenteschat/client/lib/agent-work";
 import { type FoundKey, looksLikeApiKey } from "@agenteschat/client/lib/api-key-text";
-import { approvalCardItems, asOfNow, cardDeadline } from "@agenteschat/client/lib/approval-card";
-import { artifactRefs } from "@agenteschat/client/lib/artifacts";
+import { asOfNow, cardDeadline } from "@agenteschat/client/lib/approval-card";
+import { artifactRefs, talkFileOf } from "@agenteschat/client/lib/artifacts";
 import { canTalk, planKeepsOut, unavailableNotice } from "@agenteschat/client/lib/audience";
 import { callRecapOf } from "@agenteschat/client/lib/call-card";
 import { accessInput, accessOf, accessValid, type ChannelAccess } from "@agenteschat/client/lib/channel-access";
@@ -124,7 +122,7 @@ import {
   screenAboveEnd,
   usageLine,
 } from "@agenteschat/client/lib/chat";
-import { firstUnreadId, opensAtLastRead, unreadThreadRootId } from "@agenteschat/client/lib/chat-look";
+import { dockRequestsOf, firstUnreadId, opensAtLastRead, unreadThreadRootId } from "@agenteschat/client/lib/chat-look";
 import { choiceReplyLine, choiceReplyRows } from "@agenteschat/client/lib/choices";
 import { draftKeyOf } from "@agenteschat/client/lib/composer-drafts";
 import { type ConsultPairItem, consultsForLine } from "@agenteschat/client/lib/consult-group";
@@ -188,6 +186,7 @@ import {
 import { leadTakesRoom, picksForMe, replyAloneKey } from "@agenteschat/client/lib/routing";
 import { ConversationSeat } from "@agenteschat/client/lib/seat-context";
 import { seenMessageId } from "@agenteschat/client/lib/seen";
+import { shownReceipts } from "@agenteschat/client/lib/shown-receipts";
 import { type TalkNotice, talkFolds, talkSides } from "@agenteschat/client/lib/talk-line";
 import { hiddenCount, tasksOf, todayStart } from "@agenteschat/client/lib/task-manager";
 import { closedByItself, hiddenByThreads, rangeCandidates, threadStartOf } from "@agenteschat/client/lib/threads";
@@ -235,6 +234,7 @@ import {
   MenuRadioGroup,
   MenuSeparator,
   Message,
+  MessageBubbleEnd,
   MessageLookContext,
   MessageText,
   MoreMenu,
@@ -281,7 +281,7 @@ import { RecapCard } from "@/calls/RecapCard";
 import { anchorShift, anchorsScroll, listMover, markDrawn, type RowResize, topInList } from "@/chat/anchor";
 import { tokenizeBody } from "@/chat/body";
 import { ChatMedia } from "@/chat/ChatMedia";
-import { ChatVoice } from "@/chat/ChatVoice";
+import { ChatVoice, voicePlays } from "@/chat/ChatVoice";
 import { ClippedBody } from "@/chat/ClippedBody";
 import { LinkPreviews } from "@/chat/LinkPreviews";
 import { LongDraftNotice } from "@/chat/LongDraftNotice";
@@ -307,9 +307,11 @@ import { ApprovalAsk, ApprovalGroupAsk } from "@/components/ApprovalAsk";
 import { AgentPanelContext, AgentPanelShownContext, useOpenAgentPanel } from "@/components/agent-panel-context";
 import { AgentSidebar } from "@/components/agents/AgentSidebar";
 import { ModelStandInLine } from "@/components/ai/ModelPicker";
+import { hasMediaCaption } from "@/components/artifacts/album";
 import { objectUrls } from "@/components/artifacts/FileView";
 import { ImageMaking } from "@/components/artifacts/ImageMaking";
 import { MessageFileCards } from "@/components/artifacts/MessageFileCards";
+import { useMaybeArtifactViewer } from "@/components/artifacts/viewer-context";
 import { HandedWorkLines, MessageWorkLine, RoutineRunLines } from "@/components/BackgroundWork";
 import { usePlanToast } from "@/components/BillingLinkButton";
 import { HeldBrowserCard, RunBrowserCard, useHeldTakeover } from "@/components/browser/BrowserCard";
@@ -323,12 +325,12 @@ import { ChannelPinnedBar } from "@/components/ChannelPins";
 import { InlineProposal, MemoryChangeCard, QuestionCard, SecretCard } from "@/components/ChatCards";
 import {
   AppAuthorTags,
-  AppViaTag,
+  AppViaMark,
   AskedByTag,
-  MessageHead,
   NoticeLine,
+  ReminderVia,
   RoutineReport,
-  RoutineTag,
+  RoutineVia,
   SpeedFallbackLine,
   SpilledLine,
   StopPill,
@@ -430,13 +432,14 @@ import {
   askOf,
   createAskRegistry,
   type PendingAsk,
-  RequestHeadContext,
+  RequestAloneContext,
   sameAsk,
   showRequest,
   useExpired,
   usePendingAsks,
   WaitMark,
 } from "@/components/RequestCard";
+import { createRequestDock, type RequestDock, RequestDockHost, RequestDockProvider } from "@/components/RequestDock";
 import { ReturnLine } from "@/components/ReturnLine";
 import { SecretItemsCard } from "@/components/SecretItemsCard";
 import { SectorSelect } from "@/components/SectorSelect";
@@ -685,12 +688,22 @@ function highlightMessage(scroller: HTMLElement | null, messageId: string) {
   requestAnimationFrame(() => setTimeout(() => el.scrollIntoView?.({ block: "center" }), 0));
   // A soft plate that fades (CSS; static with reduced motion), one at a time: a thread's root the conversation opened
   // at loses it when the thread sends the person on to a message of the conversation.
-  for (const lit of scroller?.querySelectorAll(".ac-msg--focus") ?? []) lit.classList.remove("ac-msg--focus");
-  el.classList.add("ac-msg--focus");
+  // The unread divider can regroup a row after it lands. React replaces its class list then, so the
+  // temporary highlight lives on a separate attribute, independent of the layout.
+  for (const lit of scroller?.querySelectorAll("[data-message-focus]") ?? []) lit.removeAttribute("data-message-focus");
+  el.setAttribute("data-message-focus", "");
   // Its time counts from the first frame that draws it, where its fade starts: counted from here, it also took what runs
   // before that frame (a page of rows just landed), and a tab in the background lost it before it was ever seen.
-  requestAnimationFrame(() => setTimeout(() => el.classList.remove("ac-msg--focus"), HIGHLIGHT_MS));
+  requestAnimationFrame(() => setTimeout(() => el.removeAttribute("data-message-focus"), HIGHLIGHT_MS));
   return true;
+}
+
+/**
+ * With requests over the composer, the box the dock pulls up over the tray's last corner (request-dock.css). A data
+ * attribute, no class of its own: the composer keeps being named by the conversation's own box.
+ */
+function DockedField({ on, children }: { on: boolean; children: ReactNode }) {
+  return on ? <div data-docked-field="">{children}</div> : children;
 }
 
 /**
@@ -1429,6 +1442,7 @@ function ChannelView({
   const toast = useToast();
   const planToast = usePlanToast();
   const qc = useQueryClient();
+  const viewer = useMaybeArtifactViewer();
   const post = usePostMessage(org.id, channel.id, {
     me: { id: me.user.id },
     mentioned,
@@ -2220,6 +2234,9 @@ function ChannelView({
   // Requests waiting for you that scrolled out of view: the same line says so first (waiting beats working).
   // Their cards register with this view's scroller (`RowsProvider` around it, not around the panels).
   const [askRegistry] = useState(createAskRegistry);
+  // The requests waiting for the viewer here, docked over the composer (`RequestDock`).
+  const [requestDock] = useState(createRequestDock);
+  const dockOn = dockRequestsOf(org.chatPrefs);
   const asksOut = useAsksOutOfView(scroller, askRegistry, isMember);
   // …and all of them, in view or not: the bar says a hand-off waits on me from them.
   const pendingAsks = usePendingAsks(askRegistry);
@@ -3080,7 +3097,11 @@ function ChannelView({
       : (message) => {
           if (profileKeeps()) return;
           setSearchOpen(false);
-          setPanel({ id: message.threadId ?? message.id, reply: true });
+          const file = message.threadId
+            ? null
+            : talkFileOf(artifactRefs(message.meta), (id) => qc.getQueryData(keys.artifact(org.id, id)));
+          if (file && viewer) viewer.open(file, undefined, undefined, {});
+          else setPanel({ id: message.threadId ?? message.id, reply: true });
         },
     openThread: (id, focus) => {
       if (profileKeeps()) return;
@@ -3180,6 +3201,13 @@ function ChannelView({
   const columnDocked = !filePlace && (dmDocked || membersDocked);
   // The work's sheet the page stands on, where the docked column goes beside it.
   const pages = page?.parentElement?.classList.contains("shell__pages") ? page.parentElement : null;
+  // The column needs `page`, so it comes one commit after the mount: re-pin in the commit that narrows the list, not a
+  // resize later.
+  const columnShown = columnDocked && Boolean(page);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-pins when the column beside the list comes or goes
+  useLayoutEffect(() => {
+    if (stick.current && Date.now() >= autoScrollUntil.current) follow();
+  }, [columnShown]);
   const sideColumn =
     dmDocked && dmAgent ? (
       <AgentSidebar agent={dmAgent} channelId={channel.id} onClose={side?.toggle} />
@@ -3268,9 +3296,6 @@ function ChannelView({
                         onClose={arrival.close}
                       />
                     )}
-                    {!chrome && isMember && !arriving && (
-                      <ChannelWelcome channelId={channel.id} messages={messages.data} agents={channelAgents} />
-                    )}
 
                     {!readable ? (
                       <div className="channel__empty">
@@ -3304,6 +3329,7 @@ function ChannelView({
                         {olderState !== "loading" && <DatePill scroller={scroller} ref={datePill} />}
                         <RowsProvider
                           asks={askRegistry}
+                          dock={dockOn ? requestDock : null}
                           stop={stopTarget?.runId}
                           drawn={rowDrawn}
                           seat={{
@@ -3514,26 +3540,33 @@ function ChannelView({
                             )}
                           </section>
                         </RowsProvider>
-                        <ToLatest
-                          shown={!adjustThreadId && (far || pillOn || gap)}
-                          count={unseenSummary.count}
-                          mentionsMe={unseenSummary.mentionsMe}
-                          label={
-                            pillText.length > 0
-                              ? t("channel.newPill.label", { text: pillText.join(" · ") })
-                              : t("channel.toLatest")
-                          }
-                          onClick={() => toBottom(true)}
-                        />
-                        {holding && (
-                          <div className="channel__pill">
-                            <Button size="sm" className="ac-new-messages" onClick={() => toBottom(true)}>
-                              <Icon name="chevronDown" size={16} />
-                              {t("channel.endOfReply")}
-                            </Button>
-                          </div>
-                        )}
                         <div className="channel__composer">
+                          {/* Over its top edge, stacked up from there and taking no room in the conversation: the
+                              day's greeting stands on it, the ways down to the latest messages float over that. */}
+                          <div className="channel__floor">
+                            <ToLatest
+                              shown={!adjustThreadId && (far || pillOn || gap)}
+                              count={unseenSummary.count}
+                              mentionsMe={unseenSummary.mentionsMe}
+                              label={
+                                pillText.length > 0
+                                  ? t("channel.newPill.label", { text: pillText.join(" · ") })
+                                  : t("channel.toLatest")
+                              }
+                              onClick={() => toBottom(true)}
+                            />
+                            {holding && (
+                              <div className="channel__pill">
+                                <Button size="sm" className="ac-new-messages" onClick={() => toBottom(true)}>
+                                  <Icon name="chevronDown" size={16} />
+                                  {t("channel.endOfReply")}
+                                </Button>
+                              </div>
+                            )}
+                            {!chrome && isMember && !arriving && (
+                              <ChannelWelcome channelId={channel.id} messages={messages.data} onRead={jumpTo} />
+                            )}
+                          </div>
                           {chrome?.composerSky}
                           {!chrome?.intro && !org.deletion && (
                             <NoAiBanner agentIds={channelAgents.map((a) => a.id)} dmAgentId={chrome?.dmAgentId} />
@@ -3554,6 +3587,7 @@ function ChannelView({
                             handoffsInView={handoffsInView}
                             member={isMember}
                           />
+                          {dockOn ? <RequestDockHost dock={requestDock} /> : null}
                           {adjustThreadId ? (
                             <RangeBar adjust={adjust} />
                           ) : org.deletion ? (
@@ -3594,135 +3628,136 @@ function ChannelView({
                                   onQuote={(text, messageId) => actions.quote?.(text, { kind: "message", messageId })}
                                 />
                               )}
-                              <DraftComposer
-                                draft={draft}
-                                handed={handed}
-                                uploading={uploading}
-                                finishingHint={
-                                  <div className="composer-quote" role="note">
-                                    <Icon name="edit" size={16} />
-                                    <span className="composer-quote__who">{t("teamPlan.firstTask.finish")}</span>
-                                  </div>
-                                }
-                                longNotice={(text) => (
-                                  <LongDraftNotice
-                                    length={text.trim().length}
-                                    onAsFile={
-                                      chrome?.locked || files.length >= MAX_ATTACHMENTS ? undefined : draftAsFile
-                                    }
-                                  />
-                                )}
-                                onTyped={(v) => {
-                                  if (v.trim()) sendTyping(v);
-                                }}
-                                onFocus={() => sendIntent("focus")}
-                                header={
-                                  quote ? (
-                                    <>
-                                      <QuoteBar
-                                        name={dir.authorName(quote.author, quote.meta)}
-                                        onCancel={() => {
-                                          setQuote(null);
-                                          composer.current?.focus();
-                                        }}
-                                      />
-                                      {aboutBar}
-                                    </>
-                                  ) : (
-                                    aboutBar
-                                  )
-                                }
-                                attachments={
-                                  files.length > 0
-                                    ? files.map((f) => (
-                                        <ComposerFile
-                                          key={f.key}
-                                          name={f.name}
-                                          icon={f.icon}
-                                          preview={f.preview}
-                                          detail={formatBytes(i18n.language, f.size)}
-                                          status={f.status}
-                                          progress={f.progress}
-                                          statusLabel={
-                                            f.status === "uploading"
-                                              ? t("channel.uploading")
-                                              : f.status === "failed"
-                                                ? t("channel.uploadFailed")
-                                                : undefined
-                                          }
-                                          removeLabel={t("channel.removeFile", { name: f.name })}
-                                          onRemove={() => dropFiles((x) => x.key !== f.key)}
+                              <DockedField on={dockOn}>
+                                <DraftComposer
+                                  draft={draft}
+                                  handed={handed}
+                                  uploading={uploading}
+                                  finishingHint={
+                                    <div className="composer-quote" role="note">
+                                      <Icon name="edit" size={16} />
+                                      <span className="composer-quote__who">{t("teamPlan.firstTask.finish")}</span>
+                                    </div>
+                                  }
+                                  longNotice={(text) => (
+                                    <LongDraftNotice
+                                      length={text.trim().length}
+                                      onAsFile={
+                                        chrome?.locked || files.length >= MAX_ATTACHMENTS ? undefined : draftAsFile
+                                      }
+                                    />
+                                  )}
+                                  onTyped={(v) => {
+                                    if (v.trim()) sendTyping(v);
+                                  }}
+                                  onFocus={() => sendIntent("focus")}
+                                  header={
+                                    quote ? (
+                                      <>
+                                        <QuoteBar
+                                          name={dir.authorName(quote.author, quote.meta)}
+                                          onCancel={() => {
+                                            setQuote(null);
+                                            composer.current?.focus();
+                                          }}
                                         />
-                                      ))
-                                    : undefined
-                                }
-                                onFiles={canAttach ? addFiles : undefined}
-                                canSendEmpty={attached.length > 0}
-                                format={formatLabels}
-                                emoji={mediaTabs ? { ...emojiLabels, button: mediaTabs.button } : emojiLabels}
-                                pickerTabs={mediaTabs?.tabs}
-                                pickerLabels={mediaTabs?.labels}
-                                id={`composer-${thread?.id ?? channel.id}`}
-                                textareaRef={composer}
-                                keepsEsc={Boolean(stopTarget) && !chrome?.panel}
-                                onSend={onSend}
-                                working={chrome?.locked ? null : working}
-                                agentBusy={Boolean(busyTarget)}
-                                voice={voice}
-                                disabled={Boolean(chrome?.locked)}
-                                label={
-                                  chrome?.composerLabel ??
-                                  (composerTarget
-                                    ? t("channel.composerDm", { name: composerTarget })
-                                    : t("channel.composerLabel", { channel: channel.name }))
-                                }
-                                placeholder={
-                                  // DMs and a personal workspace's group conversations name who or what ("Mensagem para
-                                  // Theo"); channels keep "#nome".
-                                  chrome?.composerLabel ??
-                                  (composerTarget
-                                    ? t("channel.composerDm", { name: composerTarget })
-                                    : t("channel.composerPlaceholder", { channel: channel.name }))
-                                }
-                                sendLabel={t("channel.send")}
-                                sendText={t("channel.send")}
-                                attachLabel={t("channel.attach")}
-                                add={{
-                                  button: t("composer.add.button"),
-                                  tip: addTip,
-                                  mention: t("composer.add.mention"),
-                                }}
-                                pills={composerPills}
-                                links={{
-                                  listLabel: t("wiki.editor.suggest"),
-                                  search: (q) =>
-                                    (wikiPages.data ?? [])
-                                      .filter((p) => p.title.toLowerCase().includes(q.trim().toLowerCase()))
-                                      .slice(0, 8)
-                                      .map((p) => ({
-                                        key: `wiki:${p.slug}`,
-                                        insert: p.title,
-                                        label: p.title,
-                                        description: p.folder || undefined,
-                                        leading: <Icon name="book" size={16} />,
-                                      })),
-                                }}
-                                commands={
-                                  commands.length > 0
-                                    ? { listLabel: t("composer.commands"), list: commands }
-                                    : undefined
-                                }
-                                channels={{ search: channelSearch, listLabel: t("channelRefs.list") }}
-                                mentions={{
-                                  search: mentionSearch,
-                                  listLabel: t("mentions.list"),
-                                  onPick: (item) => {
-                                    if (item.key.startsWith("agent:")) sendIntent("mention", item.key.slice(6));
-                                    // Only a channel's list carries the note (a DM takes no new member).
-                                    if (item.note && item.key.startsWith("agent:")) setOffer(item.key.slice(6));
-                                  },
-                                }}
-                              />
+                                        {aboutBar}
+                                      </>
+                                    ) : (
+                                      aboutBar
+                                    )
+                                  }
+                                  attachments={
+                                    files.length > 0
+                                      ? files.map((f) => (
+                                          <ComposerFile
+                                            key={f.key}
+                                            name={f.name}
+                                            icon={f.icon}
+                                            preview={f.preview}
+                                            detail={formatBytes(i18n.language, f.size)}
+                                            status={f.status}
+                                            progress={f.progress}
+                                            statusLabel={
+                                              f.status === "uploading"
+                                                ? t("channel.uploading")
+                                                : f.status === "failed"
+                                                  ? t("channel.uploadFailed")
+                                                  : undefined
+                                            }
+                                            removeLabel={t("channel.removeFile", { name: f.name })}
+                                            onRemove={() => dropFiles((x) => x.key !== f.key)}
+                                          />
+                                        ))
+                                      : undefined
+                                  }
+                                  onFiles={canAttach ? addFiles : undefined}
+                                  canSendEmpty={attached.length > 0}
+                                  format={formatLabels}
+                                  emoji={mediaTabs ? { ...emojiLabels, button: mediaTabs.button } : emojiLabels}
+                                  pickerTabs={mediaTabs?.tabs}
+                                  pickerLabels={mediaTabs?.labels}
+                                  id={`composer-${thread?.id ?? channel.id}`}
+                                  textareaRef={composer}
+                                  keepsEsc={Boolean(stopTarget) && !chrome?.panel}
+                                  onSend={onSend}
+                                  working={chrome?.locked ? null : working}
+                                  agentBusy={Boolean(busyTarget)}
+                                  voice={voice}
+                                  disabled={Boolean(chrome?.locked)}
+                                  label={
+                                    chrome?.composerLabel ??
+                                    (composerTarget
+                                      ? t("channel.composerDm", { name: composerTarget })
+                                      : t("channel.composerLabel", { channel: channel.name }))
+                                  }
+                                  placeholder={
+                                    // Who or where, alone: the @ menu teaches itself when the person types @.
+                                    chrome?.composerLabel ??
+                                    (composerTarget
+                                      ? t("channel.composerDm", { name: composerTarget })
+                                      : t("channel.composerLabel", { channel: channel.name }))
+                                  }
+                                  sendLabel={t("channel.send")}
+                                  sendText={t("channel.send")}
+                                  attachLabel={t("channel.attach")}
+                                  add={{
+                                    button: t("composer.add.button"),
+                                    tip: addTip,
+                                    mention: t("composer.add.mention"),
+                                  }}
+                                  pills={composerPills}
+                                  links={{
+                                    listLabel: t("wiki.editor.suggest"),
+                                    search: (q) =>
+                                      (wikiPages.data ?? [])
+                                        .filter((p) => p.title.toLowerCase().includes(q.trim().toLowerCase()))
+                                        .slice(0, 8)
+                                        .map((p) => ({
+                                          key: `wiki:${p.slug}`,
+                                          insert: p.title,
+                                          label: p.title,
+                                          description: p.folder || undefined,
+                                          leading: <Icon name="book" size={16} />,
+                                        })),
+                                  }}
+                                  commands={
+                                    commands.length > 0
+                                      ? { listLabel: t("composer.commands"), list: commands }
+                                      : undefined
+                                  }
+                                  channels={{ search: channelSearch, listLabel: t("channelRefs.list") }}
+                                  mentions={{
+                                    search: mentionSearch,
+                                    listLabel: t("mentions.list"),
+                                    onPick: (item) => {
+                                      if (item.key.startsWith("agent:")) sendIntent("mention", item.key.slice(6));
+                                      // Only a channel's list carries the note (a DM takes no new member).
+                                      if (item.note && item.key.startsWith("agent:")) setOffer(item.key.slice(6));
+                                    },
+                                  }}
+                                />
+                              </DockedField>
                               {offer && (
                                 <AddToChannelOffer
                                   channelId={channel.id}
@@ -3796,7 +3831,6 @@ function ChannelView({
                       agentId={tasksAgentId}
                       channelId={channel.id}
                       tasks={agentTasks}
-                      ended={taskView.data?.ended ?? []}
                       hidden={hiddenCount(taskView.data?.hidden, tasksAgentId)}
                       onClose={() => setTasksOpen(false)}
                     />
@@ -4224,13 +4258,24 @@ const Timeline = memo(function Timeline({
       afterRelayed = true;
       continue;
     }
-    const grouped = item.kind === "message" && item.grouped && !afterUnshown() && !afterRelayed && !blocks;
+    const grouped =
+      item.kind === "message" &&
+      item.grouped &&
+      divider?.key !== item.key &&
+      !afterUnshown() &&
+      !afterRelayed &&
+      !blocks;
     afterRelayed = false;
     const after = items[at + 1];
-    // Where it sits in its author's run: my own rows' bubbles square the corners they share.
+    // A divider, a live block or a quoted reply in place of a message ends both halves of a join.
     const run = runPosition(
       grouped,
-      after?.kind === "message" && after.grouped && !unshown.has(item.key) && !blocksBefore.has(at + 1),
+      after?.kind === "message" &&
+        after.grouped &&
+        divider?.key !== after.key &&
+        !consultGroups.relayed.has(after.message.id) &&
+        !unshown.has(item.key) &&
+        !blocksBefore.has(at + 1),
     );
     if (divider?.key === item.key) {
       rows.push(
@@ -4532,6 +4577,7 @@ const RowDrawnContext = createContext<(() => void) | undefined>(undefined);
  */
 function RowsProvider({
   asks,
+  dock,
   stop,
   drawn,
   seat,
@@ -4539,6 +4585,8 @@ function RowsProvider({
   children,
 }: {
   asks: AskRegistry;
+  /** Null: the person keeps requests in their messages (`chatPrefs.dockRequests`). */
+  dock: RequestDock | null;
   stop: string | undefined;
   drawn: () => void;
   seat: Omit<Parameters<typeof ConversationSeat>[0], "children">;
@@ -4549,9 +4597,11 @@ function RowsProvider({
     <ConversationSeat {...seat}>
       <CodeConversation.Provider value={code}>
         <AskRegistryProvider value={asks}>
-          <RowDrawnContext.Provider value={drawn}>
-            <RowStopContext.Provider value={stop}>{children}</RowStopContext.Provider>
-          </RowDrawnContext.Provider>
+          <RequestDockProvider value={dock}>
+            <RowDrawnContext.Provider value={drawn}>
+              <RowStopContext.Provider value={stop}>{children}</RowStopContext.Provider>
+            </RowDrawnContext.Provider>
+          </RequestDockProvider>
         </AskRegistryProvider>
       </CodeConversation.Provider>
     </ConversationSeat>
@@ -5178,7 +5228,7 @@ export const TimelineMessage = memo(function TimelineMessage({
   helping?: RunConsultation;
   /** Shown where the person can't act on it (a question opened in the panel): no feedback, reactions or menu. */
   readOnly?: boolean;
-  /** Its place in its author's run (`runPosition`): on my own rows, which bubble corners square off. */
+  /** Its place in its author’s run (`runPosition`), for the corners on the speaker’s side. */
   run?: RunPosition;
   /** The newest message, or one after my latest (`answerIds`): it shows whole however long. */
   answer?: boolean;
@@ -5259,8 +5309,7 @@ export const TimelineMessage = memo(function TimelineMessage({
 
   // From the conversation: a row that read the channels list would draw again at every unread count that moves.
   const channelName = actions?.channelName;
-  // A plain reminder: the agent's own message, opening with "Reminder" and whom it is for (`MessageHead`), or with a
-  // small "Reminder" label on Compacta's one line.
+  // A plain reminder: the agent's own message, "Reminder" and whom it is for on its name's line (`ReminderVia`).
   const reminder = isReminderMessage(m.meta);
   const via = m.author.type === "person" ? appVia(m.meta) : null;
   const viaSurface = m.author.type === "person" ? surfaceVia(m.meta) : null;
@@ -5329,6 +5378,10 @@ export const TimelineMessage = memo(function TimelineMessage({
   // In a code session a phone's recording or screenshot is a line that opens its tab (ADR 0215 §18), not a card.
   const captures = screenPanel ? artifacts.filter(isPhoneCapture) : [];
   const fileCards = captures.length > 0 ? artifacts.filter((r) => !isPhoneCapture(r)) : artifacts;
+  // One picture, video, PDF or page: its comments are the message's talk, the only line under it.
+  const one = fileCards.length === 1 && !fileCards[0]?.deleted ? fileCards[0] : undefined;
+  const oneFile = useArtifact(org.id, one?.id ?? null).data;
+  const talkFile = talkFileOf(fileCards, () => oneFile);
   // A GIF or a sticker (ADR 0091); with no words, the message is the picture alone.
   const media = useMemo(() => messageMediaOf(m.meta), [m.meta]);
   // A voice message is its recording: the player, under the text typed beside it if any (ADR 0100).
@@ -5391,6 +5444,9 @@ export const TimelineMessage = memo(function TimelineMessage({
   const issueWork = issueWorkOf(meta);
   // Mount the actions and their channel, account and machine queries only on replies that carry them.
   const savedAgent = m.author.type === "agent" && !m.local;
+  const changes = savedAgent && !live && m.actions?.length ? shownReceipts(m) : [];
+  // The face follows the last bubble, above files and reactions. A request or work update comes after the changes.
+  const laterBubble = Boolean(!live && (approvalId || question || secretRequest || m.longWork || m.meta?.routineRuns));
   const reach = savedAgent ? reachOf(meta) : [];
   const offer = savedAgent ? feedbackOfferFor(meta, me.user.id) : null;
   const toolOff = m.author.type === "agent" ? messageToolOff(meta) : null;
@@ -5439,13 +5495,14 @@ export const TimelineMessage = memo(function TimelineMessage({
     keptAll && onCards.length > 0
       ? keptAll.filter((w) => !(w.kind === "call" && onCards.some((s) => isScreenTool(w.tool, s))))
       : keptAll;
-  // What's in a `MessageText`, for the bubbles: the name opens the first, the time ends the last (a row with none keeps
-  // them above its cards). At work, nothing: its words show whole once posted.
+  // A bubble needs words. A reply in progress shows them all at once when it lands.
   const bodyShown = live
     ? false
     : !missionCard &&
       // A request says its action itself ("Pedido de aprovação: …" would repeat it).
       !approvalId &&
+      // A call's recap card is titled with the call: "Call recap: Standup" above it would say it twice.
+      !callRecap &&
       // A secret request's card names the key itself: its fallback text ("Theo asked for a key") is for pushes.
       !secretRequest &&
       !issueWork &&
@@ -5457,35 +5514,21 @@ export const TimelineMessage = memo(function TimelineMessage({
       !(voice && !body.trim()) &&
       !choiceReply &&
       Boolean(body.trim() || (!card && !stopped.canceled && artifacts.length === 0 && !media));
-  // A routine's or a reminder's message opens with its head (`MessageHead`) wherever its words stand in a column, as on
-  // the phone; on Compacta's one line, and on a row with no words, it stays a tag beside the name.
+  // A routine's or a reminder's message says so on its name's line, in every look (ADR 0273, addendum of 2026-12-14,
+  // second round): its words stay the message's alone.
   const reminding = reminder ? reminderOf(m.meta) : null;
   const headLook = (helpingLook ?? look)?.style;
-  const headed = Boolean(routine || reminding) && headLook !== "compact" && bodyShown;
-  // An unfolded report sits between the head and the words, as on the phone; over a bubble, outside it.
-  const reportUnderHead = headed && headLook !== "bubbles";
+  // A voice in a bubble (every one in Bolhas, mine in Confortável, where my row is a bubble): its player and its words
+  // are the bubble's own, under the words typed beside it, never a card inside it (ADR 0100, addendum of 2026-12-14).
+  const voiceInBubble =
+    voice !== null &&
+    voicePlays(m) &&
+    (headLook === "bubbles" || (own && (headLook ?? "comfortable") === "comfortable"));
   // Whom a reminder is for: me, or someone the workspace names (else the handle its words opened with). Its words lose
-  // the mentions they open with: the head says it.
+  // the mentions they open with: its name's line says it.
   const remindsMe = reminding?.forUserId ? reminding.forUserId === me.user.id : mentionsMe;
   const reminds = reminding?.forUserId ? dir.memberById.get(reminding.forUserId)?.name : undefined;
-  const shownBody = reminding && headed ? reminderWords(body) : body;
-  const head = !headed ? null : routine ? (
-    <MessageHead
-      of={{
-        kind: "routine",
-        routine,
-        report: report ? { open: reportOpen, onToggle: () => setReportOpen((o) => !o) } : null,
-      }}
-    />
-  ) : reminding ? (
-    <MessageHead
-      of={{
-        kind: "reminder",
-        routineId: reminding.routineId,
-        forName: remindsMe ? null : reminds || leadingMention(body) || t("channel.unknownPerson"),
-      }}
-    />
-  ) : null;
+  const shownBody = reminding ? reminderWords(body) : body;
   // People see name, time and text; the date, model and tokens wait behind the time. An agent's sticker after its
   // reply carries the reply's run: its model and tokens are the reply's, never said twice.
   const usage = m.author.type === "agent" && !mediaAfter ? messageUsage(m) : null;
@@ -5503,22 +5546,28 @@ export const TimelineMessage = memo(function TimelineMessage({
         <ProfileTrigger
           actor={{ type: m.author.type, id: m.author.id }}
           label={t("profile.of", { name })}
-          className="profile-trigger--name"
+          className="profile-trigger--name ac-msg__name"
         >
           {name}
         </ProfileTrigger>
         {/* The author's written status: its emoji, its words on hover (ADR 0084). */}
         <AuthorStatus actor={{ type: m.author.type, id: m.author.id }} />
-        {reminder && !headed && (
-          <span className="msg-reminder">
-            <Icon name="bell" size={14} />
-            {t("channel.reminder")}
-          </span>
+      </>
+    ) : (
+      name
+    );
+  const authorTags =
+    m.author.type !== "app" && m.author.id && (reminding || routine || asker || talker || helping) ? (
+      <>
+        {reminding && (
+          <ReminderVia
+            routineId={reminding.routineId}
+            forName={remindsMe ? null : reminds || leadingMention(body) || t("channel.unknownPerson")}
+          />
         )}
-        {routine && !headed && (
-          <RoutineTag routine={routine} report={report} open={reportOpen} onToggle={() => setReportOpen((o) => !o)} />
+        {routine && (
+          <RoutineVia routine={routine} report={report} open={reportOpen} onToggle={() => setReportOpen((o) => !o)} />
         )}
-        {via && <AppViaTag via={via} person={name} />}
         {asker && <AskedByTag person={asker} agent={name} mine={askerId === me.user.id} />}
         {talker && (
           <span
@@ -5530,14 +5579,19 @@ export const TimelineMessage = memo(function TimelineMessage({
         )}
         {helping && <ConsultHelpingTag consultation={helping} />}
       </>
-    ) : (
-      name
-    );
+    ) : null;
   // A message that is only a request (an approval, a question, a secret) says one time at most, never two (ADR 0273,
-  // addendum of 2026-12-03). In bubbles it is a bubble of its own: its name leads the card's first line, which says no
-  // time while it waits. In the other looks its name line keeps the asked time until the card ends with its own
-  // (request-card.css). A grouped row and Compact keep their own times.
+  // addendum of 2026-12-03): its name line keeps the asked time until the card ends with its own (request-card.css).
+  // In bubbles it is a bubble of its own, named over it as any. A grouped row and Compact keep their own times.
   const rowLook = helpingLook ?? look;
+  const captioned =
+    headLook === "bubbles" && bodyShown && !quoted && !media && !voice && !choiceReply && hasMediaCaption(fileCards);
+  const caption = captioned ? (own ? "end" : "start") : undefined;
+  const attachments = fileCards.length > 0 && <MessageFileCards refs={fileCards} caption={caption} />;
+  // A run of rows shares its app (`sameByline`): its "via" line stands once, where the run's time is seen. Under the
+  // last bubble, or my last row in Confortável, else on the first row's head.
+  const footsRun = rowLook?.style === "bubbles" || (own && (rowLook?.style ?? "comfortable") === "comfortable");
+  const viaHere = footsRun ? run !== "start" && run !== "mid" : !(grouped && !waiting && !pair);
   const askOnly =
     !live &&
     !own &&
@@ -5547,8 +5601,33 @@ export const TimelineMessage = memo(function TimelineMessage({
     !media &&
     !voice &&
     [approvalId, question, secretRequest].filter(Boolean).length === 1;
-  const bubbled = rowLook?.style === "bubbles";
-  const requestHead = askOnly ? { who: bubbled && rowLook?.names !== false ? authorNode : null } : null;
+  // What it did to get there (with the workspace's "show the agents' work"): before its words, as the work that led to
+  // them, the same place live, kept and saved, never between its words and what it asks after them, where it would
+  // break the reading. Compact keeps its words on the name's line: there it comes after them and their cards.
+  const workFirst = rowLook?.style !== "compact";
+  const keptWork =
+    keptSteps?.length && seenLive ? (
+      <LiveTools work={keptSteps} agentName={name} color={colorOf(agent)} done stopped={stopped.canceled} />
+    ) : null;
+  // A question to another agent (in their DM) carries the asking run: its work shows on that run's reply. A work's
+  // updates are steps of one work: the trace stays on its report.
+  const savedWork =
+    m.author.type === "agent" &&
+    replyRun &&
+    !card &&
+    !m.local &&
+    !keptAll &&
+    !m.meta?.consultation &&
+    !m.meta?.workUpdate ? (
+      <SavedTools
+        runId={replyRun}
+        messageId={m.id}
+        meta={m.meta}
+        agentName={agent?.name ?? name}
+        color={colorOf(agent)}
+        skipScreens={onCards}
+      />
+    ) : null;
   const row = (
     <>
       {pair}
@@ -5571,8 +5650,8 @@ export const TimelineMessage = memo(function TimelineMessage({
         grouped={grouped && !waiting && !pair}
         own={own}
         run={run}
-        bare={waiting || !bodyShown}
-        cardHead={askOnly && bubbled}
+        bare={waiting || (!bodyShown && !voiceInBubble)}
+        bubbleTail={changes.length > 0 || laterBubble}
         quote={
           quoted || liveRef ? (
             <>
@@ -5587,7 +5666,7 @@ export const TimelineMessage = memo(function TimelineMessage({
         streaming={Boolean(live) && !liveFailed && !liveWaiting}
         className={cx(
           local && `ac-msg--local ac-msg--${local}`,
-          // The mention's tint: never on a reminder, whose head ("For you") or tag already says it.
+          // The mention's tint: never on a reminder, whose name's line ("For you") already says it.
           mentionsMe && !reminder && "ac-msg--mentions-me",
           wide && "ac-msg--wide",
         )}
@@ -5627,13 +5706,21 @@ export const TimelineMessage = memo(function TimelineMessage({
           )
         }
         author={authorNode}
+        authorLabel={name}
+        tags={authorTags}
         time={
           live ? <RunClock run={live} /> : <time dateTime={m.createdAt}>{formatTime(i18n.language, m.createdAt)}</time>
         }
         gutterTime={live ? undefined : <time dateTime={m.createdAt}>{formatClock(i18n.language, m.createdAt)}</time>}
         meta={m.local || live ? undefined : details}
         note={joinedTip ? { label: t("chat.joined.label"), tip: joinedTip } : undefined}
-        mark={viaSurface ? <SurfaceViaMark via={viaSurface} person={name} /> : undefined}
+        mark={
+          via && viaHere ? (
+            <AppViaMark via={via} person={name} />
+          ) : viaSurface ? (
+            <SurfaceViaMark via={viaSurface} person={name} />
+          ) : undefined
+        }
         // Its words arriving: its time and its stop after the time it started (the bar no longer says them).
         status={
           liveWaiting
@@ -5713,42 +5800,49 @@ export const TimelineMessage = memo(function TimelineMessage({
             <RunPhoneLine run={live} />
           </Parts>
         ) : (
-          <RequestHeadContext.Provider value={requestHead}>
+          <RequestAloneContext.Provider value={askOnly}>
             <Parts resetKey={m}>
-              {routine && report && reportOpen && !reportUnderHead && <RoutineReport text={report} />}
-              {bodyShown && (
-                <MessageText key="body" style={workOver ? { opacity: 0.6 } : undefined}>
-                  {head}
-                  {routine && report && reportOpen && reportUnderHead && (
-                    <div className="msg-head__unfolded">
-                      <RoutineReport text={report} />
-                    </div>
+              {workFirst && keptWork}
+              {workFirst && savedWork}
+              {routine && report && reportOpen && <RoutineReport text={report} />}
+              {captioned && attachments}
+              {(bodyShown || voiceInBubble) && (
+                <MessageText
+                  key="body"
+                  style={{
+                    opacity: workOver ? 0.6 : undefined,
+                    borderStartStartRadius: caption === "start" ? "var(--bubble-r-joined)" : undefined,
+                    borderStartEndRadius: caption === "end" ? "var(--bubble-r-joined)" : undefined,
+                  }}
+                >
+                  {bodyShown && (
+                    <ClippedBody id={m.id} addressed={answer || mentionsMe} lead={talk?.lead}>
+                      {(clip, lead) => (
+                        <MessageBody
+                          className={clip}
+                          body={lead ?? shownBody}
+                          resolveMention={dir.mentionName}
+                          mentionTone={dir.mentionTone}
+                          renderMention={renderMention}
+                          wikiLink={renderWikiLink}
+                          channelRefs={channelRefsOf(m.meta)}
+                          accent={colorOf(agent)}
+                          pinFrom={
+                            m.author.type === "agent" && m.author.id && !m.local && !readOnly
+                              ? { messageId: m.id, agentId: m.author.id }
+                              : null
+                          }
+                        />
+                      )}
+                    </ClippedBody>
                   )}
-                  <ClippedBody id={m.id} addressed={answer || mentionsMe} lead={talk?.lead}>
-                    {(clip, lead) => (
-                      <MessageBody
-                        className={clip}
-                        body={lead ?? shownBody}
-                        resolveMention={dir.mentionName}
-                        mentionTone={dir.mentionTone}
-                        renderMention={renderMention}
-                        wikiLink={renderWikiLink}
-                        channelRefs={channelRefsOf(m.meta)}
-                        accent={colorOf(agent)}
-                        pinFrom={
-                          m.author.type === "agent" && m.author.id && !m.local && !readOnly
-                            ? { messageId: m.id, agentId: m.author.id }
-                            : null
-                        }
-                      />
-                    )}
-                  </ClippedBody>
+                  {voiceInBubble && <ChatVoice message={m} voice={voice} bubble />}
                 </MessageText>
               )}
               {choiceReply && <ChoiceReply body={body} meta={m.meta} />}
               {media && <ChatMedia media={media} />}
               {bodyShown && !m.local && <LinkPreviews body={shownBody} messageId={m.id} />}
-              {voice && <ChatVoice message={m} voice={voice} />}
+              {voice && !voiceInBubble && <ChatVoice message={m} voice={voice} />}
               {callRecap && <RecapCard message={m} card={callRecap} />}
               {m.author.type === "agent" && meta.speedFallback === true && <SpeedFallbackLine agent={agent} />}
               {m.author.type === "agent" && standIn && <ModelStandInLine text={standIn} agent={agent} meta={meta} />}
@@ -5791,7 +5885,8 @@ export const TimelineMessage = memo(function TimelineMessage({
                   )}
                 </div>
               )}
-              {m.author.type === "agent" && !m.local && <AgentActionReceipts message={m} />}
+              {changes.length > 0 && <AgentActionReceipts message={m} list={changes} />}
+              {changes.length > 0 && !laterBubble && <MessageBubbleEnd />}
               {m.author.type === "agent" && !m.local && <HandedTaskChips message={m} />}
               {m.author.type === "agent" && !m.local && <ViewChips message={m} />}
               {m.author.type === "agent" && !m.local && <TeamChecks message={m} />}
@@ -5842,30 +5937,8 @@ export const TimelineMessage = memo(function TimelineMessage({
               {issueWork && (
                 <IssueWorkCard work={issueWork} authorId={m.author.type === "person" ? (m.author.id ?? null) : null} />
               )}
-              {fileCards.length > 0 && <MessageFileCards refs={fileCards} />}
-              {/* Its tools after its words and what it changed: the same place live, kept and saved. */}
-              {keptSteps?.length && seenLive ? (
-                <LiveTools work={keptSteps} agentName={name} color={colorOf(agent)} done stopped={stopped.canceled} />
-              ) : null}
-              {/* A question to another agent (in their DM) carries the asking run: its work shows on that run's reply. */}
-              {m.author.type === "agent" &&
-                replyRun &&
-                !card &&
-                !m.local &&
-                !keptAll &&
-                !m.meta?.consultation &&
-                // A work's updates are steps of one work: the trace stays on its report.
-                !m.meta?.workUpdate && (
-                  <SavedTools
-                    runId={replyRun}
-                    messageId={m.id}
-                    meta={m.meta}
-                    agentName={agent?.name ?? name}
-                    color={colorOf(agent)}
-                    skipScreens={onCards}
-                  />
-                )}
-              {/* What waits for a person's click comes last, after the words and the tools. */}
+              {!captioned && attachments}
+              {/* What waits for a person's click comes last, after the words. */}
               {approvalId && (
                 <MessageApproval messageId={m.id} approvalId={approvalId} agent={agent} members={dir.memberById} />
               )}
@@ -5900,8 +5973,8 @@ export const TimelineMessage = memo(function TimelineMessage({
               {missionDelivery && <MissionDeliveryCard message={missionDelivery} />}
               {missionCommand && <MissionCommandCard command={missionCommand} />}
               {missionSuggestion && <MissionSuggestionBar message={m} suggestion={missionSuggestion} />}
-              {/* Everyone's reactions (👍/👎 on an agent's reply are its feedback, in the same pills). */}
-              {!m.local && !readOnly && <MessageReactions reactions={reactions} />}
+              {!workFirst && keptWork}
+              {!workFirst && savedWork}
               {/* Long work (ADR 0121): how it stands, under the agent's "Vou cuidar disso". */}
               {m.longWork && !m.local && (
                 <MessageWorkLine
@@ -5912,15 +5985,13 @@ export const TimelineMessage = memo(function TimelineMessage({
               )}
               {/* A routine the agent started from here (`meta.routineRuns`): it works in its own room, its card here. */}
               {m.author.type === "agent" && !m.local && m.meta?.routineRuns ? <RoutineRunLines message={m} /> : null}
+              {laterBubble && <MessageBubbleEnd />}
+              {/* Everyone's reactions (👍/👎 on an agent's reply are its feedback, in the same pills). */}
+              {!m.local && !readOnly && <MessageReactions reactions={reactions} />}
               {/* A "Responder" thread went on from here: its line (opens the panel). */}
-              {threadLine &&
-                (closedByItself(threadLine.thread) ? (
-                  <ClosedThreadLine thread={threadLine.thread} under />
-                ) : (
-                  <ThreadReplyLine thread={threadLine.thread} count={threadLine.count} />
-                ))}
+              {threadLine && !talkFile && <ThreadReplyLine thread={threadLine.thread} count={threadLine.count} />}
               {/* Its agents answer in its thread (ADR 0214) and no reply is there yet: who is replying. */}
-              {inChannel && !threadLine && !m.threadId && !m.local && !threadKnown && (
+              {inChannel && !threadLine && !talkFile && !m.threadId && !m.local && !threadKnown && (
                 <ThreadReplyingLine messageId={m.id} channelId={m.channelId} />
               )}
               {/* A comment on a picture, a video or a PDF that was resolved (ADR 0208): by whom, when. */}
@@ -5945,7 +6016,7 @@ export const TimelineMessage = memo(function TimelineMessage({
               )}
               {menu.dialog}
             </Parts>
-          </RequestHeadContext.Provider>
+          </RequestAloneContext.Provider>
         )}
       </Message>
       {/* Work this run handed over, reporting here: its talk lines right under the reply that handed it, across the
@@ -5992,20 +6063,12 @@ function MessageApproval({
   members: Map<string, Member>;
 }) {
   const { org } = useOrg();
-  const approvals = useApprovals(org.id);
-  const listed: Approval | undefined = approvals.data?.find((a) => a.id === approvalId);
-  const one = useApproval(org.id, approvalId, !listed && approvals.isSuccess);
-  // Older than the list reaches: its card's requests by the card (the list holds everything newer than the first).
-  const card = useCardApprovals(org.id, messageId, !listed && approvals.isSuccess);
-  const approval = listed ?? one.data;
-  const items = approvalCardItems([...(approvals.data ?? []), ...(card.data ?? [])], messageId, approval);
-  // Drawn again when the card's earliest deadline passes.
-  useExpired(cardDeadline(items));
+  const { approval, items } = useChatApprovalCard(org.id, approvalId, messageId);
+  const current = items.map((item) => asOfNow(item));
+  useExpired(cardDeadline(current));
   if (!approval) return null;
-  // One card, waiting or decided: several requests list on it, each row with how it ended.
-  if (items.length > 1)
-    return <ApprovalGroupAsk items={items.map((a) => asOfNow(a))} agent={agent} members={members} />;
-  return <ApprovalAsk approval={approval} agent={agent} members={members} />;
+  if (current.length > 1) return <ApprovalGroupAsk items={current} agent={agent} members={members} />;
+  return <ApprovalAsk approval={asOfNow(approval)} agent={agent} members={members} />;
 }
 
 /** Above this many members the channel details list gets a search field. */

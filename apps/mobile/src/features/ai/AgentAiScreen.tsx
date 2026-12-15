@@ -648,7 +648,14 @@ function AgentAiPage({ agentId, from, adding: addingNow = false }: AgentAiProps)
           <LoadFailed onRetry={() => void brain.refetch()} />
         ) : (
           <>
-            <GroupedHeader>{t("agentPage.work.brain.account")}</GroupedHeader>
+            {/* Where it goes at its limit is read on a tap: the rows say what it thinks with now. */}
+            <GroupedHeader
+              {...(limitLine
+                ? { hint: { name: t("common.about", { label: t("agentPage.work.brain.account") }), text: limitLine } }
+                : {})}
+            >
+              {t("agentPage.work.brain.account")}
+            </GroupedHeader>
             {choice.loading && rows.length === 0 ? (
               <SkeletonList rows={2} />
             ) : (
@@ -747,9 +754,7 @@ function AgentAiPage({ agentId, from, adding: addingNow = false }: AgentAiProps)
                 {t("connectAi.accountsLocked", { name: pairer?.name.split(" ")[0] ?? "", computer })}
               </Note>
             ) : null}
-            {accountNote || limitLine ? (
-              <GroupedFooter>{[accountNote, limitLine].filter(Boolean).join("\n")}</GroupedFooter>
-            ) : null}
+            {accountNote ? <GroupedFooter>{accountNote}</GroupedFooter> : null}
             {kind && (ownFirst || addsOne) ? (
               <>
                 <Gap />
@@ -894,6 +899,7 @@ function EffortDock({
   const { orgId } = useOrg();
   const view = useAgentBrain(orgId, agentId, true, false, scope).data;
   const effort = useEffortChoice(agentId, view?.effort, scope);
+  const catalog = useModels().data?.models;
   const out = useSharedValue(shown ? 0 : 1);
   const height = useSharedValue(0);
   // A drawer's slide (`motion.sheet`); with reduced motion it is simply there or gone.
@@ -913,6 +919,7 @@ function EffortDock({
               view.brain,
               view.brain === "model" ? dir.agentById.get(agentId)?.model : view.effectiveModel,
               view.options,
+              { catalog, provider: view.accounts.find((a) => a.id === view.account)?.provider },
             )
           : []
       }

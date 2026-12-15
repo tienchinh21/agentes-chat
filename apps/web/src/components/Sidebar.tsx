@@ -126,6 +126,7 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";
+import { InCallLine, useInCallLine } from "@/calls/presence";
 import { VoiceRoster } from "@/calls/VoiceRoster";
 import { GroupNameDialog } from "@/components/AgentGroups";
 import { useNewAgent } from "@/components/new-agent/new-agent-context";
@@ -168,6 +169,7 @@ import { AgentAvatar } from "./AgentAvatar";
 import { AgentWorkLine } from "./AgentWorkLine";
 import { AgoraButton } from "./Agora";
 import { ArchivedChannelsDialog } from "./ArchivedChannelsDialog";
+import { AppStoreLink } from "./app-store-context";
 import { FeedbackMark } from "./arrival/FeedbackDialog";
 import { MenuEntries } from "./DesktopMenus";
 import { useAgentMenu, useChannelMenu, usePersonMenu } from "./entity-menus";
@@ -243,7 +245,7 @@ export function channelInitials(name: string) {
 
 /**
  * The workspace sidebar. A team's (ADR 0260) is a tool column at its left edge (Ir para, Início, the tools in sight,
- * Mais; Agora and the collapse at its foot) and the list beside it: Inbox, Favoritos, Canais with the
+ * the app store, Mais; Agora and the collapse at its foot) and the list beside it: Inbox, Favoritos, Canais with the
  * person's own sections, Mensagens diretas with people and agents together. A personal workspace (ADR 0159) has the
  * person on top (their menu, the bell and the collapse beside it), Go to as the list's first row and no foot; what
  * sits in sight changes, never what can be reached.
@@ -341,7 +343,10 @@ export const Sidebar = memo(function Sidebar() {
     (id) => personal || id !== "waiting",
   );
   const listed = toolOrder.filter((id) => inSidebarList(sidebarPlace(sidebarItems, id, personal), counts[id] ?? 0));
-  const inMore = toolOrder.filter((id) => !listed.includes(id));
+  // Routines lives inside Calendar. Keep a direct shortcut when the person pinned it.
+  const inMore = toolOrder.filter((id) => id !== "routines" && !listed.includes(id));
+  const viewingRoutines = useRouterState({ select: (s) => s.location.pathname.endsWith("/routines") });
+  const calendarActive = viewingRoutines && !listed.includes("routines");
   const countOf = (id: SidebarItem) =>
     id === "waiting" && waitingOnMe > 0 ? (
       <CountBadge aria-label={t("notifications.summaryWaiting", { count: waitingOnMe })}>
@@ -361,6 +366,8 @@ export const Sidebar = memo(function Sidebar() {
       to={SIDEBAR_TOOLS[id].to}
       params={{ orgId }}
       className="sidebar__item"
+      data-status={id === "calendar" && calendarActive ? "active" : undefined}
+      aria-current={id === "calendar" && calendarActive ? "page" : undefined}
       title={id === "threads" && unreadThreads > 0 ? t("shell.unreadThreads", { count: unreadThreads }) : undefined}
       data-unread={
         (id === "waiting" && unreadNotifications > 0) ||
@@ -392,6 +399,8 @@ export const Sidebar = memo(function Sidebar() {
         to={SIDEBAR_TOOLS[id].to}
         params={{ orgId }}
         className="sidebar__tile"
+        data-status={id === "calendar" && calendarActive ? "active" : undefined}
+        aria-current={id === "calendar" && calendarActive ? "page" : undefined}
         aria-label={
           mark
             ? t(`sidebarColumn.${mark.kind === "dot" ? "unread" : mark.kind}Count`, { name, count: mark.count })
@@ -399,7 +408,7 @@ export const Sidebar = memo(function Sidebar() {
         }
         data-mark={mark?.kind}
       >
-        <Icon name={SIDEBAR_TOOLS[id].icon} />
+        <Icon name={SIDEBAR_TOOLS[id].icon} className="sidebar__tile-icon" />
         {mark &&
           (mark.kind === "dot" ? (
             <span className="sidebar__tile-dot" aria-hidden="true" />
@@ -666,9 +675,11 @@ export const Sidebar = memo(function Sidebar() {
     return { top, rest: sortAgents(rest, view.agentSort, me.user.id, busy) };
   })();
   const personalBlocks: Record<SectionKey, ReactNode> = {
-    tools: listed.length > 0 && (
+    // The tools in sight, the app store's row after them (with the inbox alone, right under it).
+    tools: (
       <div className="sidebar__group sidebar__tools">
-        <ToolList items={listed} row={toolRow} />
+        {listed.length > 0 && <ToolList items={listed} row={toolRow} />}
+        <AppStoreRow />
       </div>
     ),
     channels: channelsPart,
@@ -877,7 +888,7 @@ export const Sidebar = memo(function Sidebar() {
   );
   const teamList = (
     <>
-      {/* The inbox heads the list: what waits on me, counted, then the conversations. */}
+      {/* The inbox heads the list: what waits on me, counted, then the conversations (the app store is in the column). */}
       <div className="sidebar__block" data-section="tools">
         <div className="sidebar__group sidebar__tools">{toolRow("waiting")}</div>
       </div>
@@ -1103,6 +1114,7 @@ export const Sidebar = memo(function Sidebar() {
               <Icon name="home" />
             </Link>
             <ToolList items={listed} row={toolTile} />
+            <AppStoreTile />
             <MoreTools items={inMore} row={toolTile} countOf={countOf} onCustomize={() => setCustomizing(true)} tile />
             {railList}
             <span className="sidebar__col-gap" />
@@ -1118,6 +1130,33 @@ export const Sidebar = memo(function Sidebar() {
     </nav>
   );
 });
+
+/**
+ * The app store under the inbox of a personal workspace's list (ADR 0016 addendum of 2026-12-13): a row like a tool's, a
+ * link to the page it is on with the store open over it (`AppStoreLink`).
+ */
+function AppStoreRow() {
+  const { t } = useTranslation();
+  return (
+    <AppStoreLink className="sidebar__item">
+      <Icon name="apps" />
+      <RowLabel>{t("shell.appStore")}</RowLabel>
+    </AppStoreLink>
+  );
+}
+
+/**
+ * The app store in a team's tool column (ADR 0016 addendum of 2026-12-13): a tile of its own right above More, after the
+ * tools in sight, where no choice of tools moves it; its name in the tip, as every tile's.
+ */
+function AppStoreTile() {
+  const { t } = useTranslation();
+  return (
+    <AppStoreLink className="sidebar__tile sidebar__store" aria-label={t("shell.appStore")}>
+      <Icon name="apps" />
+    </AppStoreLink>
+  );
+}
 
 /** Create agent as one of the rail's tiles (the full sidebar creates from the Agents header's +). */
 /**
@@ -2045,7 +2084,9 @@ function AgentRow({
   // in the tip when cut, `data-tip-whole`), its presence on its face's badge. The compact list and the rail show no
   // line: there its status (what it does, why it is out, what it waits for); the detailed one, while its line is its
   // last message, where it works now or its own line.
-  const status = doingTitle ?? out ?? waitTip;
+  // In a call, that is what it does: said over its work, as in the members column.
+  const inCall = useInCallLine("agent", a.id);
+  const status = inCall ?? doingTitle ?? out ?? waitTip;
   const tip = list === "detailed" && !rail ? (status ? null : (now ?? line?.text)) : (status ?? now ?? line?.text);
   const count = useFaceCount(unread);
   const presence = working && shown?.presence === "working" ? null : (shown?.presence ?? null);
@@ -2096,7 +2137,9 @@ function AgentRow({
             tag={tag}
             time={lastLine?.time}
             line={
-              doing ? (
+              inCall ? (
+                <InCallLine text={inCall} className="sidebar__preview" />
+              ) : doing ? (
                 <AgentWorkLine
                   line={doing}
                   className="sidebar__preview"
@@ -2171,6 +2214,7 @@ function RightHandRow({
   const lastLine = useLastLine(last);
   const count = useFaceCount(unread);
   const word = shown ? agentFaceWord(t, shown.presence) : undefined;
+  const inCall = useInCallLine("agent", a.id);
   // Its name and label are on the row (said whole in its tip when cut, `RowName`), its presence on its face's badge,
   // unless a count covers it: then the tip says it.
   return (
@@ -2178,7 +2222,11 @@ function RightHandRow({
       to="/org/$orgId/dm/agent/$agentId"
       params={{ orgId: org.id, agentId: a.id }}
       className={cx("sidebar__item", list === "detailed" ? "sidebar__item--lines" : "sidebar__item--line")}
-      title={count.badge && shown?.presence !== "working" ? word : undefined}
+      title={
+        [count.badge && shown?.presence !== "working" ? word : null, list === "detailed" ? null : inCall]
+          .filter(Boolean)
+          .join(" · ") || undefined
+      }
       onMouseEnter={onPrefetch}
       onPointerDown={onPrefetch}
       onFocus={onPrefetch}
@@ -2197,7 +2245,12 @@ function RightHandRow({
         badge={count.badge}
       />
       {list === "detailed" ? (
-        <ListLines name={a.name} tag={label} time={lastLine?.time} line={<LastLine last={lastLine} />} />
+        <ListLines
+          name={a.name}
+          tag={label}
+          time={lastLine?.time}
+          line={inCall ? <InCallLine text={inCall} className="sidebar__preview" /> : <LastLine last={lastLine} />}
+        />
       ) : (
         <>
           <RowName name={a.name} tag={label} />
@@ -2931,7 +2984,7 @@ function WorkspaceMenuOptions({ onDone }: { onDone: () => void }) {
           {t("shell.members")}
         </MenuOverlayItem>
         <MenuOverlayItem
-          icon="plug"
+          icon="apps"
           shortcut={next()}
           count={connections.data?.length || undefined}
           onSelect={go("connectors")}

@@ -48,6 +48,7 @@ describe("the sign-in page", () => {
     // On a Cloud server too: no line naming the product's service, no way to its chooser.
     await settle(4);
     expect(document.querySelector(".auth__place")).toBeNull();
+    expect(screen().queryByRole("button", { name: "Trocar de servidor" })).toBeNull();
   });
 
   test("on a registered host whose logo has light ink: the lockup says so, for its plate", async () => {
@@ -85,7 +86,7 @@ describe("the sign-in page", () => {
     expect(screen().getByRole("button", { name: /Continuar com GitHub/ })).toBeTruthy();
     expect(agentVar()).toBe("");
     await settle(4);
-    expect(document.querySelector(".auth__place")?.textContent).toContain("Entrando no Incom Agents Chat Cloud");
+    expect(screen().getByRole("button", { name: "Trocar de servidor" })).toBeTruthy();
   });
 });
 
@@ -118,13 +119,13 @@ test("a suspended workspace's screen keeps the workspace's accent, on any host, 
       );
       await settle(6);
     };
-    expect(screen().getByRole("heading", { name: "Acme está indisponível" })).toBeTruthy();
+    expect(screen().getByRole("heading", { name: "Acme không khả dụng" })).toBeTruthy();
     // A new reason renders the screen again.
     await standing({ state: "suspended", reason: "uso fora dos termos" });
     expect(document.documentElement.getAttribute("data-accent")).toBe(WORKSPACE);
     expect(agentVar()).toBe(workspaceAgent);
     await standing({ state: "active", reason: null });
-    expect(screen().queryByRole("heading", { name: "Acme está indisponível" })).toBeNull();
+    expect(screen().queryByRole("heading", { name: "Acme không khả dụng" })).toBeNull();
     expect(document.documentElement.getAttribute("data-accent")).toBe(WORKSPACE);
     expect(agentVar()).toBe(workspaceAgent);
     cleanup();

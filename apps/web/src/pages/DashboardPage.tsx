@@ -28,9 +28,10 @@ import {
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useDefaultDashboardAction } from "@/components/dashboards/DefaultDashboard";
 import { NewWidgetDialog } from "@/components/dashboards/NewWidgetDialog";
 import { ProposalBanner } from "@/components/dashboards/ProposalBanner";
-import { BoardFacts, VisibilityChip } from "@/components/dashboards/parts";
+import { BoardInfo } from "@/components/dashboards/parts";
 import { ShareDashboardDialog } from "@/components/dashboards/ShareDialog";
 import { ErrorState, LoadingCards } from "@/components/Loading";
 import { useOrg } from "@/components/org-context";
@@ -136,6 +137,7 @@ function Board({
   const title = isHome ? t("dashboards.home") : board.title;
   const list = useDashboards(org.id);
   const setHome = useSetHomeDashboard(org.id);
+  const workspaceDefault = useDefaultDashboardAction(board, list.data);
   const onHome = isHome ? !list.data?.homeDashboardId : list.data?.homeDashboardId === board.id;
   const toggleHome = () =>
     setHome.mutate(onHome || isHome ? null : board.id, {
@@ -150,7 +152,8 @@ function Board({
         <BackCrumb />
         <PageHeader
           title={title}
-          meta={board.about || t("dashboards.subtitle")}
+          count={<BoardInfo board={board} widgets={count} />}
+          {...(board.about ? { meta: board.about } : {})}
           actions={
             <>
               {board.canManage && !isHome && (
@@ -176,6 +179,11 @@ function Board({
                     {onHome ? t("dashboards.stopOnHome") : t("dashboards.useOnHome")}
                   </MenuItem>
                 )}
+                {workspaceDefault && (
+                  <MenuItem icon="globe" onSelect={workspaceDefault.ask}>
+                    {workspaceDefault.label}
+                  </MenuItem>
+                )}
                 {board.canEdit && !isHome && (
                   <MenuItem icon="edit" onSelect={() => setRenaming(true)}>
                     {t("dashboards.rename")}
@@ -195,12 +203,7 @@ function Board({
               </MoreMenu>
             </>
           }
-        >
-          <div className="db-meta">
-            <VisibilityChip board={board} />
-            <BoardFacts owner={board.owner} mine={board.mine} widgets={count} updatedAt={board.updatedAt} />
-          </div>
-        </PageHeader>
+        />
       </div>
       <ProposalBanner board={board} />
       {empty ? (
@@ -235,6 +238,7 @@ function Board({
         dashboardId={isHome ? null : board.id}
       />
       <ShareDashboardDialog board={board} open={sharing} onClose={() => setSharing(false)} />
+      {workspaceDefault?.dialog}
       <RenameDialog board={board} open={renaming} onClose={() => setRenaming(false)} />
       <DeleteDialog board={board} open={deleting} onClose={() => setDeleting(false)} />
     </div>

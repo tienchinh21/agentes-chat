@@ -1,11 +1,9 @@
 import {
-  type AgentStyle,
   ApiError,
   keys,
   useAiAccounts,
   useAnalyticsSwitch,
   useMe,
-  useSetAgentStyle,
   useSetShowActivity,
   useSettings,
 } from "@agenteschat/client";
@@ -38,7 +36,6 @@ import {
   Locked,
   PlanMeter,
   ProviderLogo,
-  Segmented,
   SettingRow,
   SettingRows,
   Switch,
@@ -46,14 +43,12 @@ import {
 } from "@agenteschat/ui";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { type ReactNode, useEffect, useState, useSyncExternalStore } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";
 import type { AuthResult } from "@/auth/client";
 import { useAuth } from "@/auth/context";
-import { AppIconDialog, AppIconPicture, useAppIcon, useAppIconName } from "@/components/AppIconPicker";
 import { ChangeAvatarDialog } from "@/components/AvatarBuilder";
-import { ChatLookSettings } from "@/components/ChatLookSettings";
 import { DeletionLine } from "@/components/DeleteWorkspace";
 import { OpenOnPhoneDialog } from "@/components/OpenOnPhone";
 import { useOrg } from "@/components/org-context";
@@ -63,21 +58,16 @@ import { StartChoice } from "@/components/StartChoice";
 import { ZoneSelect } from "@/components/ZoneSelect";
 import { useDirectory } from "@/hooks/useDirectory";
 import { useSignInAgain } from "@/hooks/useSignInAgain";
-import { picksAppIcon } from "@/lib/app-icon";
-import { type MenuLook, menuLook, onMenuLookChange, setMenuLook } from "@/lib/context-menu";
-import { inDesktopApp } from "@/lib/desktop";
 import { useOpenParam } from "@/lib/open-param";
 import { ownPlanLines, planMeterText } from "@/lib/plan-usage";
-import { onSoundChoiceChange, type SoundChoice, setSoundChoice, soundChoice } from "@/lib/sounds";
 import { STORAGE_KEYS, sessionStore } from "@/lib/storage";
-import { type ThemePreference, useTheme } from "@/lib/theme";
 import { useToast } from "@/lib/toast";
 
 /**
- * Configurações › Sua conta: your profile in this workspace, your time zone, whether agents' work shows under their replies,
- * how agents talk to you (ADR 0147), whether your browsers send usage data, opening the phone app and a password
- * for an account without one, your plans' limits (ADR 0063 §5), how conversations look to you, then what this device keeps for itself (theme,
- * the app icon (ADR 0179), language, sounds, the desktop app's menus), and last, deleting the account.
+ * Configurações › Sua conta: your profile in this workspace, your e-mail, time zone and language, whether agents' work
+ * shows under their replies, where the app opens, whether your browsers send usage data, opening the phone app and a
+ * password for an account without one, your plans' limits (ADR 0063 §5), and last, deleting the account. How the app
+ * and conversations look is Aparência's (`AppearanceSettings.tsx`, ADR 0159 addendum of 2026-12-13).
  */
 export function AccountSection() {
   const { t, i18n } = useTranslation();
@@ -87,7 +77,6 @@ export function AccountSection() {
   const api = useApi();
   const plans = ownPlanLines(t, useAiAccounts(org.id).data, dir.agents, me.user.id);
   const showActivity = useSetShowActivity(org.id);
-  const agentStyle = useSetAgentStyle(org.id);
   // Product analytics, about the person on every device: only where the server sends it.
   const usage = useAnalyticsSwitch();
   const toast = useToast();
@@ -95,14 +84,8 @@ export function AccountSection() {
   useEffect(() => {
     void api.machines.refreshAccountUsage(org.id).catch(() => undefined);
   }, [api, org.id]);
-  const theme = useTheme();
-  const look = useSyncExternalStore(onMenuLookChange, menuLook, () => "ours" as const);
-  const sounds = useSyncExternalStore(onSoundChoiceChange, soundChoice, soundChoice);
   const [profile, setProfile] = useState<"name" | "timezone" | null>(null);
   const [phone, setPhone] = useState(false);
-  const icon = useAppIcon();
-  const iconName = useAppIconName(icon);
-  const [iconPicker, setIconPicker] = useState(false);
   // The e-mail, adding a password and deleting the account: their dialogs are the account button's, kept in the address
   // so a sign-in again comes back to them, as deleting the workspace is (`?delete=1`).
   const [, setAccount] = useOpenParam("account");
@@ -143,26 +126,6 @@ export function AccountSection() {
               aria-label={t("settings.account.activity")}
             />
           </SettingRow>
-          <SettingRow
-            id="account-agent-style"
-            title={t("settings.account.agentStyle")}
-            hint={t("settings.account.agentStyleHelp")}
-          >
-            <Segmented
-              size="sm"
-              label={t("settings.account.agentStyle")}
-              value={org.agentStyle ?? "simple"}
-              onValueChange={(v) =>
-                agentStyle.mutate(v as AgentStyle, {
-                  onError: () => toast.show(t("settings.account.activityFailed")),
-                })
-              }
-              options={[
-                { value: "simple", label: t("settings.account.agentStyleSimple") },
-                { value: "technical", label: t("settings.account.agentStyleTechnical") },
-              ]}
-            />
-          </SettingRow>
           <SettingRow id="account-start" title={t("home.start.label")}>
             <StartChoice />
           </SettingRow>
@@ -176,12 +139,7 @@ export function AccountSection() {
               />
             </SettingRow>
           )}
-          <SettingRow
-            id="account-phone"
-            title={t("openOnPhone.title")}
-            status={t("openOnPhone.rowHint")}
-            onOpen={() => setPhone(true)}
-          />
+          <SettingRow id="account-phone" title={t("openOnPhone.title")} onOpen={() => setPhone(true)} />
           <SettingRow
             id="account-password"
             title={t(me.user.hasPassword === false ? "shell.addPassword" : "shell.newPassword")}
@@ -213,63 +171,6 @@ export function AccountSection() {
           </SettingRows>
         </Card>
       )}
-      <ChatLookSettings />
-      <Card aria-labelledby="account-device">
-        <CardHeader id="account-device" title={t("settings.account.device")} />
-        <SettingRows>
-          <SettingRow id="account-theme" title={t("shell.theme")}>
-            <Segmented
-              size="sm"
-              label={t("shell.theme")}
-              value={theme.preference}
-              onValueChange={(v) => theme.setPreference(v as ThemePreference)}
-              options={[
-                { value: "system", label: t("shell.themeSystem") },
-                { value: "light", label: t("shell.themeLight") },
-                { value: "dark", label: t("shell.themeDark") },
-              ]}
-            />
-          </SettingRow>
-          {picksAppIcon() && (
-            <SettingRow
-              id="account-app-icon"
-              lead={<AppIconPicture pick={icon} className="app-icon-pic--row" />}
-              title={t("appIcon.title")}
-              status={iconName}
-              onOpen={() => setIconPicker(true)}
-            />
-          )}
-          <SettingRow id="account-sounds" title={t("shell.sounds")}>
-            <Segmented
-              size="sm"
-              label={t("shell.sounds")}
-              value={sounds}
-              onValueChange={(v) => setSoundChoice(v as SoundChoice)}
-              options={[
-                { value: "tactile", label: t("shell.soundTactile") },
-                { value: "sky", label: t("shell.soundSky") },
-                { value: "pixel", label: t("shell.soundPixel") },
-                { value: "off", label: t("shell.soundOff") },
-              ]}
-            />
-          </SettingRow>
-          {inDesktopApp() && (
-            <SettingRow id="account-look" title={t("contextMenu.look")}>
-              <Segmented
-                size="sm"
-                label={t("contextMenu.look")}
-                value={look}
-                onValueChange={(v) => setMenuLook(v as MenuLook)}
-                options={[
-                  { value: "ours", label: t("contextMenu.lookOurs") },
-                  { value: "system", label: t("contextMenu.lookSystem") },
-                ]}
-              />
-            </SettingRow>
-          )}
-        </SettingRows>
-        <AppIconDialog open={iconPicker} onClose={() => setIconPicker(false)} />
-      </Card>
       <Card aria-label={t("deleteAccount.menu")} className="settings-danger">
         <DangerRow title={t("deleteAccount.menu")} text={t("deleteAccount.card.text")}>
           <ul className="deletion-lines">
