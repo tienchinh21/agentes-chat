@@ -13,7 +13,8 @@ build_image:
     - incom-chat-vps
   resource_group: vps-docker
   script:
-    - python3 scripts/ci-telegram-notify.py "🔨" "Bắt đầu Build Docker Image"
+    - date +%s > .ci_build_start
+    - python3 scripts/ci-telegram-notify.py build_start
     - |
       set -euo pipefail
       docker build \
@@ -23,10 +24,11 @@ build_image:
   after_script:
     - |
       if [ "${CI_JOB_STATUS:-}" = "success" ]; then
-        python3 scripts/ci-telegram-notify.py "✅" "Build xong — Chờ bạn vào GitLab bấm Deploy" "Mở link Pipeline bên dưới và nhấn Play (▶) tại job deploy_production."
+        python3 scripts/ci-telegram-notify.py build_success "incom/agentes-chat:build-${CI_COMMIT_SHORT_SHA}" ".ci_build_start"
       else
-        python3 scripts/ci-telegram-notify.py "❌" "Build thất bại (${CI_JOB_STATUS:-unknown})" "Kiểm tra log job build_image trên GitLab."
+        python3 scripts/ci-telegram-notify.py build_failed "" ".ci_build_start"
       fi
+      rm -f .ci_build_start
 
 deploy_production:
   stage: deploy
@@ -38,7 +40,8 @@ deploy_production:
   when: manual
   allow_failure: false
   script:
-    - python3 scripts/ci-telegram-notify.py "🚀" "Bắt đầu Deploy lên Production"
+    - date +%s > .ci_deploy_start
+    - python3 scripts/ci-telegram-notify.py deploy_start
     - |
       set -euo pipefail
       IMAGE_TAG="incom/agentes-chat:build-${CI_COMMIT_SHORT_SHA}"
@@ -67,20 +70,21 @@ deploy_production:
         sleep 3
       done
 
-      # Clean older build-* tags (keep latest + current + previous build tag)
-      docker images --format '{{.Repository}}:{{.Tag}} {{.CreatedAt}}' incom/agentes-chat \
+      # Keep :latest, current tag, and previous build tag
+      docker images --format '{{.CreatedAt}} {{.Repository}}:{{.Tag}}' incom/agentes-chat \
         | grep ':build-' \
         | grep -v ':build-latest$' \
-        | sort -r -k2 \
-        | awk -v cur="$IMAGE_TAG" 'NR>2 && $1!=cur {print $1}' \
+        | sort -r \
+        | awk -v cur="$IMAGE_TAG" 'NR>2 && $NF!=cur {print $NF}' \
         | xargs -r docker rmi || true
       docker image prune -f
       docker builder prune --reserved-space=4gb -f
   after_script:
     - |
       if [ "${CI_JOB_STATUS:-}" = "success" ]; then
-        DISK_INFO=$(df -h / | awk 'NR==2 {print $4 " trống (" $5 " đã dùng)"}')
-        python3 scripts/ci-telegram-notify.py "🎉" "Deploy thành công — Production đang chạy bản mới" "🌐 https://aiplatform.incom.vn | 💽 Ổ đĩa: ${DISK_INFO}"
+        DISK_INFO=$(df -h / | awk 'NR==2 {print $4 " trống (" $5 ")"}')
+        python3 scripts/ci-telegram-notify.py deploy_success "${DISK_INFO}" ".ci_deploy_start"
       else
-        python3 scripts/ci-telegram-notify.py "🔥" "Deploy thất bại (${CI_JOB_STATUS:-unknown})" "Kiểm tra log job deploy_production trên GitLab."
+        python3 scripts/ci-telegram-notify.py deploy_failed "" ".ci_deploy_start"
       fi
+      rm -f .ci_deploy_start
