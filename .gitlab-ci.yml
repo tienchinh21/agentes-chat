@@ -1,0 +1,86 @@
+stages:
+  - build
+  - deploy
+
+workflow:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "incom/main"'
+    - if: '$CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api"'
+
+build_image:
+  stage: build
+  tags:
+    - incom-chat-vps
+  resource_group: vps-docker
+  script:
+    - python3 scripts/ci-telegram-notify.py "🔨" "Bắt đầu Build Docker Image"
+    - |
+      set -euo pipefail
+      docker build \
+        -t "incom/agentes-chat:build-${CI_COMMIT_SHORT_SHA}" \
+        -t "incom/agentes-chat:build-latest" \
+        .
+  after_script:
+    - |
+      if [ "${CI_JOB_STATUS:-}" = "success" ]; then
+        python3 scripts/ci-telegram-notify.py "✅" "Build xong — Chờ bạn vào GitLab bấm Deploy" "Mở link Pipeline bên dưới và nhấn Play (▶) tại job deploy_production."
+      else
+        python3 scripts/ci-telegram-notify.py "❌" "Build thất bại (${CI_JOB_STATUS:-unknown})" "Kiểm tra log job build_image trên GitLab."
+      fi
+
+deploy_production:
+  stage: deploy
+  tags:
+    - incom-chat-vps
+  resource_group: vps-docker
+  needs:
+    - job: build_image
+  when: manual
+  allow_failure: false
+  script:
+    - python3 scripts/ci-telegram-notify.py "🚀" "Bắt đầu Deploy lên Production"
+    - |
+      set -euo pipefail
+      IMAGE_TAG="incom/agentes-chat:build-${CI_COMMIT_SHORT_SHA}"
+      if ! docker image inspect "$IMAGE_TAG" >/dev/null 2>&1; then
+        echo "Image $IMAGE_TAG not found locally; building from workspace..."
+        docker build -t "$IMAGE_TAG" .
+      fi
+
+      docker tag "$IMAGE_TAG" "incom/agentes-chat:latest"
+
+      cd /opt/agentes-chat/deploy
+      docker compose up -d
+
+      echo "Waiting for deploy-agentes-1 to become healthy..."
+      for i in $(seq 1 40); do
+        STATUS=$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' deploy-agentes-1 2>/dev/null || echo "missing")
+        if [ "$STATUS" = "healthy" ] && curl -fsS http://127.0.0.1:3005/api/health >/dev/null 2>&1; then
+          echo "Container healthy and /api/health returned 200 OK."
+          break
+        fi
+        if [ "$i" -eq 40 ]; then
+          echo "Timed out waiting for deploy-agentes-1 healthcheck (last status: $STATUS)" >&2
+          docker logs --tail 40 deploy-agentes-1 >&2 || true
+          exit 1
+        fi
+        sleep 3
+      done
+
+      # Clean older build-* tags (keep latest + current + previous build tag)
+      docker images --format '{{.Repository}}:{{.Tag}} {{.CreatedAt}}' incom/agentes-chat \
+        | grep ':build-' \
+        | grep -v ':build-latest$' \
+        | sort -r -k2 \
+        | awk -v cur="$IMAGE_TAG" 'NR>2 && $1!=cur {print $1}' \
+        | xargs -r docker rmi || true
+      docker image prune -f
+      docker builder prune --reserved-space=4gb -f
+  after_script:
+    - |
+      if [ "${CI_JOB_STATUS:-}" = "success" ]; then
+        DISK_INFO=$(df -h / | awk 'NR==2 {print $4 " trống (" $5 " đã dùng)"}')
+        python3 scripts/ci-telegram-notify.py "🎉" "Deploy thành công — Production đang chạy bản mới" "🌐 https://aiplatform.incom.vn | 💽 Ổ đĩa: ${DISK_INFO}"
+      else
+        python3 scripts/ci-telegram-notify.py "🔥" "Deploy thất bại (${CI_JOB_STATUS:-unknown})" "Kiểm tra log job deploy_production trên GitLab."
+      fi
