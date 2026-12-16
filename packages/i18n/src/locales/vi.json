@@ -26380,6 +26380,9 @@
     "showApps": "Hiện tất cả {{total}} ứng dụng",
     "fewer": "Thu gọn",
     "unavailable": "Không khả dụng",
+    "pluginAsk": "Quản trị viên sẽ cài đặt",
+    "installPlugin": "Cài đặt",
+    "pluginsRunCode": "Cài plugin sẽ bật quyền Chạy mã cho agent này.",
     "title": "Gói tác nhân",
     "install": "Cài đặt gói",
     "review": "Xem nội dung",
@@ -26448,6 +26451,12 @@
     "stage": "Cuộc gọi",
     "connecting": "Đang kết nối",
     "reconnecting": "Đang kết nối lại",
+    "drop": {
+      "title": "Đang kết nối lại…",
+      "body": "Bạn sẽ vào lại đúng chỗ vừa ngắt.",
+      "lost": "Không thể kết nối lại",
+      "lostBody": "Kết nối không khôi phục được sau 2 phút."
+    },
     "chip": {
       "thinking": "Đang suy nghĩ"
     },
