@@ -8,7 +8,6 @@ import {
   type ChannelAccessMode,
 } from "@agenteschat/client/lib/channel-access";
 import { useHeldWhile } from "@agenteschat/client/lib/hold";
-import { can } from "@agenteschat/client/lib/permissions";
 import { rolePicksInSight } from "@agenteschat/client/lib/personal-view";
 import { joinsChannels } from "@agenteschat/client/lib/right-hand";
 import { isEveryone, sortRoles } from "@agenteschat/client/lib/roles";
@@ -36,7 +35,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";
 import { useCalls } from "@/calls/CallProvider";
-import { categoryChannelDefaults, pickCreatedGroupId } from "@/custom/channel-category-create";
+import { canManageCategory, categoryChannelDefaults, pickCreatedGroupId } from "@/custom/channel-category-create";
 import { useDirectory } from "@/hooks/useDirectory";
 import { usePersonalView } from "@/hooks/usePersonalView";
 import { GroupNameDialog } from "./AgentGroups";
@@ -307,7 +306,7 @@ export function NewChannelDialog({
   const callsOn = Boolean(useCalls()?.available);
   // A personal workspace's group conversation takes its name as written and shows its agents as its face (ADR 0159).
   const personal = isPersonal(org);
-  const canCreateGroup = !personal && can(org, "manage_agents");
+  const canCreateGroup = !personal && canManageCategory(org);
   const applyGroupDefaults = (nextGroupId: string | null, groupList = sectors) => {
     setGroupId(nextGroupId);
     if (!nextGroupId || roleIds?.length) return;

@@ -17,7 +17,7 @@ import { channelsInSector, writeChannelOrder } from "./channel-sectors";
 import { channelAudienceSql, managesChannel } from "./channels";
 import { ForbiddenError, NotFoundError, ValidationError } from "./errors";
 import { publishOrgEvent } from "./events";
-import { getMembership, type Membership, requirePermission } from "./organizations";
+import { can, getMembership, type Membership, requireActiveMembership, requirePermission } from "./organizations";
 import { ROLE_COLORS, ROLE_ICONS } from "./permissions";
 import { forgetTeam } from "./team";
 
@@ -193,6 +193,14 @@ async function sectorsWithChannels(db: Database, userId: string, orgId: string) 
   return new Set(rows.map((r) => r.group_id));
 }
 
+async function requireCategoryPermission(db: Database, userId: string, orgId: string): Promise<Membership> {
+  const membership = await requireActiveMembership(db, userId, orgId);
+  if (!can(membership, "manage_agents") && !can(membership, "manage_channels")) {
+    throw new ForbiddenError();
+  }
+  return membership;
+}
+
 /**
  * Anyone in the workspace reads them, with only the agents their lists name (`listsAgentSql`). Who doesn't list every
  * agent (`listsAllAgents`) gets no group left without one of those or a channel they see (ADR 0240): they don't
@@ -215,7 +223,7 @@ export async function listAgentGroups(db: Database, userId: string, orgId: strin
     sectorsWithChannels(db, userId, orgId),
   ]);
   const listed = new Set(rows.map((r) => r.id));
-  const all = listsAllAgents(membership);
+  const all = listsAllAgents(membership) || can(membership, "manage_channels");
   return groups
     .map((g) => ({ ...g, agentIds: g.agentIds.filter((id) => listed.has(id)) }))
     .filter((g, i) => g.agentIds.length > 0 || withChannels.has(g.id) || (all && groups[i]?.agentIds.length === 0));
@@ -232,9 +240,10 @@ export async function createAgentGroup(
   orgId: string,
   input: { name: string; agentIds?: string[]; channelIds?: string[]; color?: string; icon?: string },
 ): Promise<AgentGroupView[]> {
-  const membership = await requirePermission(deps.db, userId, orgId, "manage_agents");
+  const membership = await requireCategoryPermission(deps.db, userId, orgId);
   const name = cleanName(input.name);
   const ids = [...new Set(input.agentIds ?? [])];
+  if (ids.length > 0 && !can(membership, "manage_agents")) throw new ForbiddenError();
   const channelIds = [...new Set(input.channelIds ?? [])];
   if (channelIds.length) await requireChannels(deps.db, orgId, channelIds, { userId, membership });
   const look = await lookOf(deps.db, orgId, { color: input.color, icon: input.icon });
@@ -267,7 +276,7 @@ export async function updateAgentGroup(
   groupId: string,
   patch: AgentGroupPatch,
 ): Promise<AgentGroupView[]> {
-  await requirePermission(deps.db, userId, orgId, "manage_agents");
+  await requireCategoryPermission(deps.db, userId, orgId);
   const groups = await groupRows(deps.db, orgId);
   const group = groups.find((g) => g.id === groupId);
   if (!group) throw groupNotFound();
@@ -300,7 +309,7 @@ export async function deleteAgentGroup(
   orgId: string,
   groupId: string,
 ): Promise<AgentGroupView[]> {
-  const membership = await requirePermission(deps.db, userId, orgId, "manage_agents");
+  const membership = await requireCategoryPermission(deps.db, userId, orgId);
   await deps.db.transaction(async (tx) => {
     // Locked, so no agent joins it between the check and the delete.
     const [group] = await tx

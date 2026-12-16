@@ -1,5 +1,6 @@
 import type {
   Agent,
+  AgentGroup,
   ApiClient,
   Availability,
   Channel,
@@ -80,6 +81,7 @@ import { badgeCount, looksUnread } from "@agenteschat/client/lib/unread";
 import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
 import {
   Avatar,
+  AvatarStack,
   Button,
   CountBadge,
   CountChip,
@@ -130,7 +132,16 @@ import { InCallLine, useInCallLine } from "@/calls/presence";
 import { VoiceRoster } from "@/calls/VoiceRoster";
 import { GroupNameDialog } from "@/components/AgentGroups";
 import { useNewAgent } from "@/components/new-agent/new-agent-context";
-import { categoryCreateChannelEntries, matchGroupIdForSection } from "@/custom/channel-category-create";
+import {
+  canManageCategory,
+  categoryCreateChannelEntries,
+  matchGroupIdForSection,
+} from "@/custom/channel-category-create";
+import {
+  buildChannelCategoryGroups,
+  GROUP_SECTION_PREFIX,
+  useAutoJoinRoleChannels,
+} from "@/custom/channel-category-sections";
 import { useArrived } from "@/hooks/useArrived";
 import { useDirectory } from "@/hooks/useDirectory";
 import { useEverTrue } from "@/hooks/useEverTrue";
@@ -193,6 +204,12 @@ import { SetStatusDialog, useSaveStatus } from "./StatusDialog";
 import { SupportChatRow, useSupportChat } from "./SupportChat";
 import { closeTabletSidebar, NEW_CHANNEL_EVENT, TABLET_QUERY, useSidebarCollapsed } from "./sidebar-state";
 import { useLocalServerHere } from "./ThisMac";
+// Load these styles with the sidebar. Attaching them on the first click makes WebKit restyle
+// the open conversation before showing Drive or Calendar. Both pages' code stays lazy.
+import "./view-options.css";
+import "../pages/drive.css";
+import "./calendar/agenda.css";
+import "../pages/calendar.css";
 
 // The account's dialogs come when one first opens: every workspace page holds the sidebar, and these bring the profile
 // and avatar editors, the look of the chat and the sign-in pages.
@@ -432,10 +449,6 @@ export const Sidebar = memo(function Sidebar() {
   // The agents' presence and lines (ADR 0084): the one place that polls them; every face reads the same list. Their
   // work for me, workspace-wide (the addendum of 2026-11-13): who works and who waits, wherever it runs.
   const agentStatuses = useAgentStatuses(orgId).data;
-  const workKey = (agentStatuses ?? [])
-    .flatMap((s) => (s.work && s.work.state !== "later" ? [`${s.agentId}:${s.work.state}`] : []))
-    .sort()
-    .join();
   // The tab's title: "(3) agentes.chat", what the sidebar's numbers add up to (agents it doesn't list left out).
   const hiddenAgents = useMemo(() => hiddenAgentIds(org, dir.agents), [org, dir.agents]);
   useUnreadTitle(orgId, hiddenAgents);
@@ -465,17 +478,17 @@ export const Sidebar = memo(function Sidebar() {
 
   // Who works now: a run this tab hears, or the agents' list (work handed off in two agents' DM too). Who waits on
   // someone or is in line.
-  const busyKey = useStreams((st) => [...runningAgents(st)].sort().join());
+  const running = useStreams((st) => [...runningAgents(st)]);
   const { busy, waits } = useMemo(() => {
-    const work = workKey ? workKey.split(",").map((w) => w.split(":") as [string, string]) : [];
-    return {
-      busy: new Set([
-        ...(busyKey ? busyKey.split(",") : []),
-        ...work.flatMap(([id, s]) => (s === "working" ? [id] : [])),
-      ]),
-      waits: new Set(work.flatMap(([id, s]) => (s === "working" ? [] : [id]))),
-    };
-  }, [busyKey, workKey]);
+    const busy = new Set(running);
+    const waits = new Set<string>();
+    for (const { agentId, work } of agentStatuses ?? []) {
+      if (!work || work.state === "later") continue;
+      if (work.state === "working") busy.add(agentId);
+      else waits.add(agentId);
+    }
+    return { busy, waits };
+  }, [running, agentStatuses]);
   // How many of the workspace's agents are working now: the sky at the bottom rises with it.
   const working = dir.agents.filter((a) => busy.has(a.id)).length;
   // Narrow screens: the sidebar is a drawer (id, open state, close on link / swipe).
@@ -516,17 +529,23 @@ export const Sidebar = memo(function Sidebar() {
   const listedChannels = (channels.data ?? []).filter(
     (c) => !dmChannels.has(c.id) && !(personal && alone && quietGeneral(c)),
   );
+  const sectors = useAgentGroups(orgId).data;
+  useAutoJoinRoleChannels(orgId, listedChannels, !personal);
   const isFavorite = (kind: "agent" | "channel" | "person", id: string) => !personal && favorites.isFavorite(kind, id);
   const channelRows = useChannelSections({
     channels: listedChannels.filter((c) => !isFavorite("channel", c.id)),
+    sectors: sectors ?? [],
     loading: channels.isLoading,
     // A personal workspace keeps its favorite conversations on top of its list (ADR 0159), with no sections.
     pinned: personal ? pins.channels : [],
     onPrefetch: prefetch,
     onNewChannelInSection: (sectionId, sectionName) => {
+      const fromGroup = sectionId.startsWith(GROUP_SECTION_PREFIX)
+        ? sectionId.slice(GROUP_SECTION_PREFIX.length)
+        : null;
       setCreatingChannelTarget({
-        sectionId,
-        groupId: matchGroupIdForSection(sectionName, sectors ?? []),
+        sectionId: fromGroup ? undefined : sectionId,
+        groupId: fromGroup ?? matchGroupIdForSection(sectionName, sectors ?? []),
       });
       setCreatingChannel(true);
     },
@@ -579,8 +598,8 @@ export const Sidebar = memo(function Sidebar() {
   // background (no sliding pill).
   const navRef = useRef<HTMLDivElement>(null);
   useRowsDrawIn(navRef);
-  // The list fades out at an edge only while there is more to scroll past it (no hard cut); re-checked as lists load.
-  useScrollEdges(navRef, [channels.data, dms.data, shownAgents.length, dir.members.length, rail]);
+  // The list fades out at an edge only while there is more to scroll past it (no hard cut); re-checked as list counts change.
+  useScrollEdges(navRef, [channels.data?.length, dms.data?.length, shownAgents.length, dir.members.length, rail]);
 
   // A tablet's open sidebar folds back on a new page, a width change, Esc (before the page sees it: Esc in a channel
   // would stop an agent; an open menu closes first), a press outside it and focus leaving it (Tab past its end would
@@ -630,7 +649,7 @@ export const Sidebar = memo(function Sidebar() {
     ? [item("new-channel", t(modeKey(org, "shell.sidebarMenu.newChannel")), "channel", () => setCreatingChannel(true))]
     : [];
   const newCategoryItem =
-    !personal && can(org, "manage_agents")
+    !personal && canManageCategory(org)
       ? [item("new-category", t("agentGroups.newGroup"), "layers", () => setCreatingCategory(true))]
       : [];
   const archivedItem =
@@ -755,7 +774,6 @@ export const Sidebar = memo(function Sidebar() {
     first: rightHand?.id,
     locale: i18n.language,
   });
-  const sectors = useAgentGroups(orgId).data;
   const agentRows = agentsApart
     ? dmList(agentListed, dms.data ?? [], { show: view.dms ?? "all", first: rightHand?.id, locale: i18n.language })
     : [];
@@ -1050,7 +1068,9 @@ export const Sidebar = memo(function Sidebar() {
             channelRows.addToSection(creatingChannelTarget.sectionId, channel.id);
           } else if (channel.groupId) {
             const group = sectors?.find((g) => g.id === channel.groupId);
-            if (group) channelRows.placeInGroupSection(group.name, channel.id);
+            if (group && channelRows.hasSavedSectionNamed(group.name)) {
+              channelRows.placeInGroupSection(group.name, channel.id);
+            }
           }
         }}
       />
@@ -1407,12 +1427,14 @@ const LOOSE = "loose";
  */
 function useChannelSections({
   channels: all,
+  sectors,
   loading,
   pinned,
   onPrefetch,
   onNewChannelInSection,
 }: {
   channels: Channel[];
+  sectors: readonly AgentGroup[];
   loading: boolean;
   pinned: readonly string[];
   onPrefetch: (channelId: string) => void;
@@ -1437,18 +1459,9 @@ function useChannelSections({
     orgId,
   );
   useArrivals();
-  const byId = new Map(channels.map((c) => [c.id, c]));
   const saved = personal ? [] : (view.sections ?? []);
-  // A section shows the channels the person still sees; one with none left shows nothing.
-  const shown = saved
-    .map((s) => ({ ...s, channels: s.channelIds.flatMap((id) => byId.get(id) ?? []) }))
-    .filter((s) => s.channels.length > 0);
-  const sectioned = new Set(shown.flatMap((s) => s.channelIds));
-  // The workspace's order (ADR 0080 §3), a channel still in a sector after the ones in none.
-  const loose = [
-    ...channels.filter((c) => !sectioned.has(c.id) && !c.groupId),
-    ...channels.filter((c) => !sectioned.has(c.id) && c.groupId),
-  ];
+  const { savedSections, groupSections, loose } = buildChannelCategoryGroups(channels, saved, personal ? [] : sectors);
+  const shown = savedSections;
   const save = (change: (now: SidebarChannelSection[]) => SidebarChannelSection[]) =>
     setView((now) => ({ ...now, sections: change(now.sections ?? []) }));
   const sectionOf = (channelId: string) => sectionOfChannel(saved, channelId);
@@ -1696,21 +1709,41 @@ function useChannelSections({
     looseRows,
     row,
     loose: zone(null),
-    sections: shown.map((s) => ({
-      ...s,
-      rows: s.channels.map((c) => row(c)),
-      unread: s.channels.reduce((n, c) => n + (c.mentionCount ?? 0), 0),
-      head: zone(s.id) as HTMLAttributes<HTMLDivElement>,
-      menu: () => sectionMenu(s),
-      onKeyDown: (e: ReactKeyboardEvent) => {
-        const step = moveStep(e);
-        if (!step) return;
-        e.preventDefault();
-        save((now) => moveSectionBy(now, s.id, step));
-      },
-    })),
+    sections: [
+      ...shown.map((s) => ({
+        ...s,
+        virtual: false as const,
+        rows: s.channels.map((c) => row(c)),
+        unread: s.channels.reduce((n, c) => n + (c.mentionCount ?? 0), 0),
+        head: zone(s.id) as HTMLAttributes<HTMLDivElement>,
+        menu: () => sectionMenu(s),
+        onKeyDown: (e: ReactKeyboardEvent) => {
+          const step = moveStep(e);
+          if (!step) return;
+          e.preventDefault();
+          save((now) => moveSectionBy(now, s.id, step));
+        },
+      })),
+      ...groupSections.map((s) => ({
+        ...s,
+        virtual: true as const,
+        rows: s.channels.map((c) => row(c)),
+        unread: s.channels.reduce((n, c) => n + (c.mentionCount ?? 0), 0),
+        head: undefined as HTMLAttributes<HTMLDivElement> | undefined,
+        menu: () =>
+          categoryCreateChannelEntries(
+            can(org, "create_channels"),
+            t(modeKey(org, "shell.sidebarMenu.newChannel")),
+            onNewChannelInSection ? () => onNewChannelInSection(s.id, s.name) : undefined,
+            false,
+          ),
+        onKeyDown: undefined as ((e: ReactKeyboardEvent) => void) | undefined,
+      })),
+    ],
     renaming,
     addToSection: (sectionId: string, channelId: string) => save((now) => placeInSection(now, channelId, sectionId)),
+    hasSavedSectionNamed: (groupName: string) =>
+      saved.some((s) => s.name.trim().toLowerCase() === groupName.trim().toLowerCase()),
     placeInGroupSection: (groupName: string, channelId: string) =>
       save((now) => {
         const needle = groupName.trim().toLowerCase();
@@ -1799,7 +1832,7 @@ function SidebarChannels({
         summary={mentions > 0 && <UnreadCount count={mentions} mentions />}
         action={<SectionAdd label={t(modeKey(org, "shell.sidebarMenu.addToChannels"))} entries={addEntries} />}
         // A channel dragged here leaves its section.
-        drop={rows.sections.length > 0 ? rows.loose : undefined}
+        drop={rows.sections.some((s) => !s.virtual) ? rows.loose : undefined}
       >
         {loading && <SidebarSkeleton count={3} label={t("common.loadingList")} />}
         {rows.looseRows()}
@@ -1839,6 +1872,7 @@ function SidebarChannels({
       {rows.sections.map((s) => {
         const id = `section:${s.id}` as const;
         const closedCount = sections.isOpen(id) ? 0 : s.unread;
+        const menuEntries = s.menu();
         return (
           <SidebarSection
             key={s.id}
@@ -1846,8 +1880,12 @@ function SidebarChannels({
             label={s.name}
             sections={sections}
             className="sidebar__section--category"
-            headProps={{ ...s.head, ...entityMenu(s.menu) }}
-            toggleProps={{ onKeyDown: s.onKeyDown, "aria-keyshortcuts": "Alt+Shift+ArrowUp Alt+Shift+ArrowDown" }}
+            headProps={menuEntries.length > 0 ? { ...(s.head ?? {}), ...entityMenu(s.menu) } : s.head}
+            toggleProps={
+              s.onKeyDown
+                ? { onKeyDown: s.onKeyDown, "aria-keyshortcuts": "Alt+Shift+ArrowUp Alt+Shift+ArrowDown" }
+                : undefined
+            }
             title={
               rows.renaming === s.id ? (
                 <SectionNameField name={s.name} onDone={(name) => rows.rename(s.id, name)} />
@@ -2024,8 +2062,7 @@ function AgentRow({
 }) {
   const { t, i18n } = useTranslation();
   const { org, me } = useOrg();
-  const state = useStreams((st) => agentStateIn(st, a.id));
-  const workingIn = useStreams((st) => agentWorkingIn(st, a.id));
+  const [state, workingIn] = useStreams((st) => [agentStateIn(st, a.id), agentWorkingIn(st, a.id)] as const);
   // Its presence from its work and its line (ADR 0084): the badge on its face, both in the row's title (no emoji in
   // the list: the line shows where the agent is opened).
   const shown = useAgentPresence(a.id);
@@ -2093,6 +2130,17 @@ function AgentRow({
   // A count on its face covers its presence badge: then the tip says it.
   const covered = count.badge && presence ? word : null;
   const rowTitle = [covered, tip].filter(Boolean).join(" · ") || undefined;
+  const asleep = isOutOfOffice(shown?.line);
+  const avatarState =
+    waitingFor || noInternet
+      ? "idle"
+      : state === "idle"
+        ? working
+          ? "thinking"
+          : asleep
+            ? "sleeping"
+            : "idle"
+        : state;
   const face = (
     <AgentAvatar
       agentId={a.id}
@@ -2102,8 +2150,9 @@ function AgentRow({
       presence={presence}
       presenceLabel={word ?? undefined}
       badge={count.badge}
-      asleep={isOutOfOffice(shown?.line)}
-      {...(waitingFor || noInternet ? { state: "idle" as const, expression: "closed" as const } : {})}
+      asleep={asleep}
+      state={avatarState}
+      {...(waitingFor || noInternet ? { expression: "closed" as const } : {})}
     />
   );
   return (
@@ -2523,7 +2572,9 @@ function AccountMenu({ personal = false, rail = false }: { personal?: boolean; r
       : navigate({ to: "/org/$orgId/settings", params: { orgId: org.id } }));
   // A dialog opens once the menu is gone and focus is back on this row, so closing the dialog lands here too.
   const afterMenu = useRef<(() => void) | null>(null);
-  const openAfter = (open: () => void) => () => {
+  const openAfter = (open: () => void, load?: () => Promise<unknown>) => () => {
+    // Fetch only the chosen editor while the menu closes. The dialog's render reuses the import or retries it.
+    void load?.().catch(() => undefined);
     afterMenu.current = open;
   };
   // How you appear, then what you're up to: the dialog, with your line in it when you wrote one (it shows on top).
@@ -2601,7 +2652,7 @@ function AccountMenu({ personal = false, rail = false }: { personal?: boolean; r
         }
       >
         <div className="profile-card__head profile-menu__head">
-          <MenuFace label={t("photo.change")} onSelect={openAfter(() => setPhoto(true))}>
+          <MenuFace label={t("photo.change")} onSelect={openAfter(() => setPhoto(true), ChangeAvatarDialog.load)}>
             <MyFace size="lg" presence={presence} presenceLabel={presenceWord} />
           </MenuFace>
           <span className="list-col">
@@ -2633,7 +2684,7 @@ function AccountMenu({ personal = false, rail = false }: { personal?: boolean; r
             {statusChoices}
           </MenuSub>
         )}
-        <MenuItem icon="edit" onSelect={openAfter(() => setProfile(true))}>
+        <MenuItem icon="edit" onSelect={openAfter(() => setProfile(true), ProfileDialog.load)}>
           {t("shell.editProfile")}
         </MenuItem>
         {personal && (
@@ -2903,14 +2954,14 @@ function WorkspaceMenu({ summary }: { summary: string | null }) {
             {summary}
             {/* The agents the summary counts: the right hand isn't one of them, so no face beside "0 agents". */}
             {dir.agents.some((a) => !isRightHand(a)) && (
-              <span className="sidebar__menu-crew">
+              <AvatarStack className="sidebar__menu-crew">
                 {dir.agents
                   .filter((a) => !isRightHand(a))
                   .slice(0, 4)
                   .map((a) => (
                     <AgentAvatar key={a.id} agent={a} name={a.name} size="xs" />
                   ))}
-              </span>
+              </AvatarStack>
             )}
           </>
         }

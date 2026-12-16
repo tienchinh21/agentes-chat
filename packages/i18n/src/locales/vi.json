@@ -6204,7 +6204,12 @@
     "hideDetails": "Ẩn chi tiết",
     "command": "Lệnh",
     "commandIn": "Lệnh bằng {{language}}",
-    "groupHead_other": "{{name}} xin {{count}} phê duyệt"
+    "groupHead_other": "{{name}} xin {{count}} phê duyệt",
+    "trigger": {
+      "from": "Trả lời {{name}}",
+      "plain": "Trả lời một tin nhắn",
+      "open": "Mở trong cuộc trò chuyện"
+    }
   },
   "home": {
     "greeting": {
@@ -7077,7 +7082,7 @@
         "limit": {
           "next": "Khi chạm giới hạn, tiếp tục bằng {{first}}.",
           "two": "Khi chạm giới hạn, tiếp tục bằng {{first}}, rồi đến {{second}}.",
-          "more_other": "Khi chạm giới hạn, tiếp tục bằng {{first}}, {{second}} và {{count}} tài\u00a0khoản\u00a0khác.",
+          "more_other": "Khi chạm giới hạn, tiếp tục bằng {{first}}, {{second}} và {{count}} tài khoản khác.",
           "waits": "Khi chạm giới hạn, chờ đến khi đặt lại.",
           "now": "Trong lúc chờ sẽ tiếp tục bằng {{account}}.",
           "waitsNow": "Đang chờ hạn mức được đặt lại.",
@@ -7561,7 +7566,36 @@
       "help": "Rời khỏi danh sách agent và các kênh, đồng thời các lịch trình sẽ dừng lại. Các cuộc trò chuyện, bộ nhớ và lịch sử vẫn được giữ lại.",
       "title": "Lưu trữ {{name}}?",
       "text": "{{name}} sẽ rời khỏi danh sách agent và các kênh, đồng thời các lịch trình sẽ dừng lại. Các cuộc trò chuyện, bộ nhớ và lịch sử vẫn được giữ lại.",
-      "done": "Đã lưu trữ {{name}}."
+      "done": "Đã lưu trữ {{name}}.",
+      "intro": "{{name}} sẽ rời khỏi đội ngũ. Hãy chọn cách xử lý những phần đang phụ thuộc vào tác nhân này.",
+      "alone": "{{name}} sẽ rời khỏi đội ngũ. Không có phần nào đang phụ thuộc.",
+      "kept": "Được giữ lại: bộ nhớ, hội thoại, ứng dụng, khóa, máy tính và phiên đăng nhập. Khôi phục lưu trữ sẽ mang lại toàn bộ.",
+      "handTo": "Bàn giao cho {{name}}",
+      "takesOver": "{{name}} tiếp quản",
+      "keepPaused": "Giữ tạm dừng",
+      "unassigned": "Để chưa phân công",
+      "nobody": "Không ai",
+      "who": "Người tiếp quản: {{group}}",
+      "routinesKept_other": "{{count}} lịch trình vẫn đang tạm dừng.",
+      "groups": {
+        "routines": "Lịch trình tự động",
+        "widgets": "Tiện ích bảng điều khiển",
+        "tasks": "Công việc đang mở",
+        "channels": "Kênh",
+        "approvals": "Đang chờ phê duyệt"
+      },
+      "widgetsOn_other": "Trên các bảng {{boards}}",
+      "widgetsAny": "Trên các bảng điều khiển của không gian làm việc",
+      "channelsLeads": "Phụ trách {{channels}}",
+      "channelsAnswers": "Làm việc trong {{channels}}",
+      "channelsBoth": "Phụ trách {{leads}} và làm việc trong {{answers}}",
+      "approvalsText": "Các yêu cầu chưa có ai quyết định",
+      "surfacesText_other": "{{accounts}} ngừng trả lời",
+      "outcome": {
+        "widgets": "Đi cùng lịch trình",
+        "approvals": "Bị hủy",
+        "surfaces": "Giữ tạm dừng"
+      }
     },
     "delete": {
       "action": "Xóa {{name}}",
@@ -9274,6 +9308,10 @@
     "tiktok_videos_write": {
       "label": "Gửi video vào bản nháp",
       "description": "Gửi một video trong Drive vào bản nháp TikTok của nhà sáng tạo, nơi họ hoàn tất bài đăng. Mỗi lần tải lên sẽ xin phê duyệt."
+    },
+    "clarity_insights_read": {
+      "label": "Đọc bảng điều khiển",
+      "description": "Đọc số liệu dự án trong 1 đến 3 ngày gần nhất theo trình duyệt, thiết bị, quốc gia, nguồn, chiến dịch hoặc trang. Clarity cho phép 10 lượt đọc mỗi ngày cho mỗi dự án."
     }
   },
   "issues": {
@@ -11457,7 +11495,8 @@
         "needs_action": "Bạn được mời tham gia sự kiện này.",
         "accepted": "Bạn sẽ tham gia.",
         "declined": "Bạn không tham gia."
-      }
+      },
+      "going": "Bạn có tham gia không?"
     },
     "deadlineDetail": "Công việc đã đến hạn.",
     "reminderBy": "Đặt bởi {{name}}",
@@ -11510,7 +11549,13 @@
       "cancel": "Hủy",
       "create": "Tạo sự kiện",
       "created": "Đã tạo sự kiện.",
-      "save": "Lưu"
+      "save": "Lưu",
+      "noRepeat": "Không lặp lại",
+      "customRepeat": "Lặp lại tùy chỉnh",
+      "applyRepeat": "Áp dụng lịch lặp lại",
+      "addGuest": "Thêm",
+      "addLocation": "Thêm địa điểm hoặc liên kết",
+      "addDescription": "Thêm mô tả"
     },
     "every": {
       "hour": "mỗi giờ",
@@ -11541,7 +11586,9 @@
     "allRoutines": "Xem tất cả lịch trình",
     "seeDayRoutines": "Xem toàn bộ {{total}} lịch trong ngày",
     "next30": "30 ngày tới",
-    "emptyDay": "Không có lịch nào trong ngày này."
+    "emptyDay": "Không có lịch nào trong ngày này.",
+    "organizer": "Tổ chức bởi {{name}}",
+    "deleteAsk": "Xóa sự kiện này?"
   },
   "skills": {
     "installStep": {
@@ -14494,7 +14541,8 @@
       },
       "full": "Gần đầy, còn {{free}}. Agent có thể xóa bộ nhớ đệm và tệp tạm, đồng thời gỡ những gì không còn ai dùng.",
       "ask": "Giải phóng dung lượng trên máy tính không gian làm việc: xóa bộ nhớ đệm và tệp tạm (trình quản lý gói, trình duyệt, công cụ build), rồi cho tôi biết còn gì chiếm nhiều dung lượng nhất.",
-      "bigger": "Gói cao hơn đi kèm ổ đĩa {{gb}} GB."
+      "bigger": "Gói cao hơn đi kèm ổ đĩa {{gb}} GB.",
+      "inUse": "Đang dùng {{used}}"
     },
     "usage": {
       "files": "{{size}} tệp",
@@ -14676,6 +14724,10 @@
         "ap-southeast-5": "Châu Á - Thái Bình Dương (Malaysia)",
         "ap-southeast-7": "Châu Á - Thái Bình Dương (Thái Lan)"
       }
+    },
+    "split": {
+      "files": "Tệp",
+      "computer": "Máy tính không gian làm việc"
     }
   },
   "githubApp": {
@@ -15497,6 +15549,10 @@
       },
       "motherduck": {
         "1": "Truy vấn cơ sở dữ liệu MotherDuck"
+      },
+      "clarity": {
+        "1": "Xem lưu lượng và tương tác trong 3 ngày gần nhất",
+        "2": "Phát hiện lượt nhấp giận dữ, nhấp chết và lỗi"
       }
     },
     "connected": "Đã kết nối",
@@ -15686,7 +15742,8 @@
       "ramp": "Chi tiêu, thẻ, chứng từ, hóa đơn và hoàn ứng (chỉ đọc).",
       "hex": "Dự án phân tích: truy vấn dữ liệu và chạy báo cáo.",
       "clickhouse": "Truy vấn dữ liệu trên các dịch vụ ClickHouse Cloud.",
-      "motherduck": "Truy vấn dữ liệu trên MotherDuck và DuckDB."
+      "motherduck": "Truy vấn dữ liệu trên MotherDuck và DuckDB.",
+      "clarity": "Dữ liệu lưu lượng, mức độ tương tác và tín hiệu lỗi của một dự án Clarity trong 3 ngày gần nhất."
     },
     "needsApp": "Máy chủ này chưa có ứng dụng {{name}}: người vận hành cần đăng ký một ứng dụng với {{name}} và đặt các biến của nó (docs/social-apps-checklist.md).",
     "notReviewed": "Đang chờ xem xét",
@@ -16579,7 +16636,8 @@
       "search_files": "Tìm kiếm tệp",
       "read_widget": "Đọc tiện ích",
       "edit_widget": "Chỉnh sửa tiện ích",
-      "refresh_widget": "Cập nhật tiện ích"
+      "refresh_widget": "Cập nhật tiện ích",
+      "live_insights": "Đọc bảng điều khiển Clarity"
     }
   },
   "toolReview": {
@@ -16892,6 +16950,10 @@
         "copied": "Đã sao chép liên kết.",
         "share": "Chia sẻ"
       }
+    },
+    "clarity": {
+      "token": "API token",
+      "steps": "Trong Clarity, mở dự án của bạn, vào Settings › Data Export rồi chọn Generate new API token. Sao chép token và dán vào đây. Mỗi token đọc một dự án. Clarity cho phép 10 lượt đọc mỗi ngày cho mỗi dự án."
     }
   },
   "database": {
@@ -17997,7 +18059,8 @@
       "undoForbidden": "Chỉ người mà tác nhân đã làm việc cùng, chủ sở hữu của tác nhân hoặc quản trị viên mới có thể hoàn tác việc này.",
       "undoSkillsAdmins": "Chỉ người có quyền sửa tác nhân mới hoàn tác hoặc làm lại thay đổi với kỹ năng của nó.",
       "ownerBoth": "Chủ sở hữu là một người hoặc một vai trò, không phải cả hai. Chọn một.",
-      "ownerRoleUnknown": "Vai trò đó không còn trong không gian làm việc này. Chọn chủ sở hữu khác."
+      "ownerRoleUnknown": "Vai trò đó không còn trong không gian làm việc này. Chọn chủ sở hữu khác.",
+      "archiveSuccessor": "Hãy chọn một tác nhân trong đội ngũ để bàn giao phần việc này."
     },
     "account": {
       "notRestorable": "Không thể khôi phục tài khoản này nữa.",
@@ -22466,7 +22529,8 @@
     "noLimit": "Không giới hạn",
     "ownBucket": "Trên bucket riêng của bạn, không bị giới hạn từ chúng tôi",
     "connectors": "X trong tháng này",
-    "shareUsed": "đã dùng {{share}}"
+    "shareUsed": "đã dùng {{share}}",
+    "storage": "Lưu trữ"
   },
   "referrals": {
     "open": "Đối tác giới thiệu",
@@ -26450,6 +26514,9 @@
     "recap": "Tóm tắt",
     "transcript": "Bản ghi lời thoại",
     "noTranscript": "Cuộc gọi này không có bản ghi lời thoại.",
-    "due": "Hạn {{date}}"
+    "due": "Hạn {{date}}",
+    "writing": "Đang soạn tóm tắt",
+    "failed": "Không thể tạo bản tóm tắt",
+    "readTranscript": "Đọc bản ghi lời thoại"
   }
 }

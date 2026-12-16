@@ -45,7 +45,7 @@ const go = async (state: State = acme(), { api = createFakeApi(state), channel =
   await settle(8);
   return { ...r, state };
 };
-const nav = () => screen().getByRole("navigation", { name: "Navegação do workspace" });
+const nav = () => screen().getByRole("navigation", { name: "Điều hướng không gian làm việc" });
 /** A channel's row, in sight or not (a hidden one has no accessible name to find it by). */
 const channel = (name: string) => {
   const row = nav().querySelector(`a.sidebar__item [data-tip-whole="#${name}"]`)?.closest("a");
@@ -57,9 +57,9 @@ const click = async (el: Element) => {
   await settle(3);
 };
 describe("the sidebar (ADR 0260)", () => {
-  test("no sector shows in it: every channel is in Canais, a sector's too", async () => {
+  test("groups sector channels under their category while hiding empty sectors", async () => {
     await go();
-    expect(within(nav()).queryByRole("button", { name: "Suporte" })).toBeNull();
+    expect(within(nav()).getByRole("button", { name: "Suporte" })).toBeTruthy();
     expect(within(nav()).queryByRole("button", { name: "Vendas" })).toBeNull();
     for (const name of ["general", "eng", "design", "alerts"]) expect(channel(name)).toBeTruthy();
   });
@@ -68,20 +68,20 @@ describe("the sidebar (ADR 0260)", () => {
 describe("Criar canal", () => {
   test("picks the sector the channel starts in", async () => {
     const { state } = await go();
-    const plus = within(nav()).getByRole("button", { name: "Novo canal" });
+    const plus = within(nav()).getByRole("button", { name: /Thêm vào kênh|Kênh mới/i });
     await act(async () => {
       fireEvent.keyDown(plus, { key: "Enter" });
       fireEvent.keyUp(plus, { key: "Enter" });
     });
     await settle(2);
-    await click(within(screen().getByRole("menu")).getByRole("menuitem", { name: "Novo canal" }));
-    const dialog = screen().getByRole("dialog", { name: "Criar canal" });
-    await act(async () => fireEvent.change(within(dialog).getByLabelText("Nome"), { target: { value: "vendas" } }));
-    const picker = within(dialog).getByRole("combobox", { name: "Setor" });
+    await click(within(screen().getByRole("menu")).getByRole("menuitem", { name: "Kênh mới" }));
+    const dialog = screen().getByRole("dialog", { name: "Tạo kênh" });
+    await act(async () => fireEvent.change(within(dialog).getByLabelText("Tên"), { target: { value: "vendas" } }));
+    const picker = within(dialog).getByRole("combobox", { name: "Phòng ban" });
     picker.focus();
     await act(async () => fireEvent.keyDown(picker, { key: "Enter" }));
     await click(screen().getByRole("option", { name: "Vendas" }));
-    await click(within(dialog).getByRole("button", { name: "Criar #vendas" }));
+    await click(within(dialog).getByRole("button", { name: "Tạo #vendas" }));
     await settle(6);
     const made = state.calls.filter((c) => c.method === "chat.createChannel").map((c) => c.args[1]);
     expect(made).toEqual([expect.objectContaining({ name: "vendas", groupId: SALES })]);

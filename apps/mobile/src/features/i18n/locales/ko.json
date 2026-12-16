@@ -358,6 +358,9 @@
     "headerAgent": "{{who}}. 프로필 열기",
     "headerChannel": "{{who}}. 옵션",
     "headerMembers": "{{who}}. 참여자 보기",
+    "inPortrait": "그룹 이미지에 표시된 멤버",
+    "otherParticipants": "다른 멤버({{count}}명)",
+    "seeParticipants": "모든 멤버 보기({{count}}명)",
     "switchHint": "길게 눌러 대화 전환",
     "switchTitle": "대화 전환",
     "switchSearch": "대화 검색",
@@ -3219,7 +3222,6 @@
     "ringing": "전화가 왔습니다",
     "ringingIn": "{{place}}의 통화",
     "decline": "거절",
-    "reply": "메시지",
     "answer": "받기",
     "endedTitle": "통화 종료",
     "endedIdle": "한동안 조용해서 통화가 끝났습니다.",
@@ -3248,7 +3250,10 @@
       "tabRecap": "요약",
       "tabTranscript": "대화 기록",
       "noTranscript": "이 통화에는 대화 기록이 없습니다",
-      "missing": "채팅의 메시지에서 요약을 여세요"
+      "missing": "채팅의 메시지에서 요약을 여세요",
+      "writing": "요약을 쓰는 중",
+      "failed": "요약을 쓰지 못했습니다",
+      "readTranscript": "대화록 읽기"
     },
     "voice": {
       "title": "음성과 통화",

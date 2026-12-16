@@ -386,6 +386,9 @@
     "headerAgent": "{{who}}. Apri il profilo",
     "headerChannel": "{{who}}. Opzioni",
     "headerMembers": "{{who}}. Vedi chi c'è",
+    "inPortrait": "Nel mosaico",
+    "otherParticipants": "Altri partecipanti ({{count}})",
+    "seeParticipants": "Vedi tutti i partecipanti ({{count}})",
     "switchHint": "Tieni premuto per cambiare conversazione",
     "switchTitle": "Cambia conversazione",
     "switchSearch": "Cerca conversazioni",
@@ -3477,7 +3480,6 @@
     "ringing": "Ti sta chiamando",
     "ringingIn": "Una chiamata in {{place}}",
     "decline": "Rifiuta",
-    "reply": "Messaggio",
     "answer": "Rispondi",
     "endedTitle": "Chiamata terminata",
     "endedIdle": "La chiamata è terminata dopo un po' di silenzio.",
@@ -3512,7 +3514,10 @@
       "tabRecap": "Riepilogo",
       "tabTranscript": "Trascrizione",
       "noTranscript": "Questa chiamata non ha una trascrizione",
-      "missing": "Apri il riepilogo dal suo messaggio nella chat"
+      "missing": "Apri il riepilogo dal suo messaggio nella chat",
+      "writing": "Sto scrivendo il riepilogo",
+      "failed": "Non è stato possibile scrivere il riepilogo",
+      "readTranscript": "Leggi la trascrizione"
     },
     "voice": {
       "title": "Voce e chiamate",

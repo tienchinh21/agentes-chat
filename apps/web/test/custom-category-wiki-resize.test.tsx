@@ -189,10 +189,77 @@ describe("custom category channel creation & Wiki sidebar resize", () => {
     });
 
     const created = state.channels.find((c) => c.name === "retail-clone-x");
+    expect(created).toBeTruthy();
     await waitFor(() => {
-      const retailSection = state.sidebarView?.sections?.find((s) => s.name === "Core Retail");
-      expect(retailSection?.channelIds).toContain(created?.id);
+      const categoryToggle = within(document.body).getByRole("button", { name: "Core Retail" });
+      const categorySection = categoryToggle.closest(".sidebar__section--category");
+      expect(categorySection).toBeTruthy();
+      expect(categorySection?.textContent).toContain("retail-clone-x");
     });
+  });
+
+  test("auto-groups sector channels on login and lets BA create categories + auto-join role channels", async () => {
+    const state = seedState();
+    const SECTOR_ID = "00000000-0000-4000-8000-0000000000f5";
+    const ROLE_ID = "00000000-0000-4000-8000-0000000000e5";
+    const HIDDEN_CH_ID = "00000000-0000-4000-8000-0000000000c9";
+    const org = state.me?.organizations[0];
+    if (org) {
+      org.role = "member";
+      org.permissions = [
+        "read",
+        "post",
+        "create_channels",
+        "manage_channels",
+        "talk_to_agents",
+        "dm_agents",
+        "edit_wiki",
+        "upload_files",
+      ];
+    }
+    state.agentGroups = [{ id: SECTOR_ID, name: "Core Community", agentIds: [], color: "teal", icon: "chat" }];
+    const baseChannel = state.channels[0];
+    if (!baseChannel) throw new Error("no base channel");
+    state.channels.push({
+      ...baseChannel,
+      id: HIDDEN_CH_ID,
+      name: "du-an-hdnpdg",
+      topic: "",
+      visibility: "private",
+      audienceRoleIds: [ROLE_ID],
+      groupId: SECTOR_ID,
+      isMember: false,
+      seenAsAdmin: false,
+      unreadCount: 0,
+      mentionCount: 0,
+      muted: false,
+    });
+    // Ensure sidebarView.sections is completely empty (fresh user login)
+    state.sidebarView = { agentSort: "workspace", pins: null, sections: [] };
+
+    const api = createFakeApi(state);
+    await renderApp(`/org/${ORG_ID}/c/${GENERAL_ID}`, { api });
+    await settle(8);
+
+    // 1. Category renders automatically without manual sidebar sections
+    const catBtn = within(document.body).getByRole("button", { name: "Core Community" });
+    const catSection = catBtn.closest(".sidebar__section--category");
+    expect(catSection?.textContent).toContain("du-an-hdnpdg");
+
+    // 2. Private role-scoped channel triggers auto-join on login
+    await waitFor(() => {
+      const joinCalls = state.calls.filter((c) => c.method === "chat.join");
+      expect(joinCalls.some((c) => c.args[1] === HIDDEN_CH_ID)).toBe(true);
+    });
+
+    // 3. BA (manage_channels without manage_agents) still sees "Phòng ban mới" in Sidebar + menu
+    const plus = within(document.body).getByRole("button", { name: /Thêm vào kênh|Kênh mới/i });
+    await act(async () => {
+      fireEvent.keyDown(plus, { key: "Enter" });
+      fireEvent.keyUp(plus, { key: "Enter" });
+    });
+    await settle(2);
+    expect(within(document.body).getByRole("menuitem", { name: "Phòng ban mới" })).toBeTruthy();
   });
 
   test("Wiki sidebar renders resize handle and updates CSS width variable + persistence", async () => {

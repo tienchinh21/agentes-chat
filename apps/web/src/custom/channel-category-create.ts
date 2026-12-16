@@ -1,8 +1,14 @@
 import type { Agent, AgentGroup, Member, OrgRole } from "@agenteschat/client";
 import type { ChannelAccess } from "@agenteschat/client/lib/channel-access";
+import { can } from "@agenteschat/client/lib/permissions";
 import { isEveryone } from "@agenteschat/client/lib/roles";
 import type { PickKey } from "@/components/MemberPicker";
 import type { MenuEntry } from "@/lib/context-menu";
+
+/** Whether a user can create/rename channel categories without needing full agent-admin access. */
+export function canManageCategory(org: Parameters<typeof can>[0]): boolean {
+  return can(org, "manage_agents") || can(org, "manage_channels");
+}
 
 /** Menu item (with separator) to create a channel directly inside a category, section, or sector. */
 export function categoryCreateChannelEntries(

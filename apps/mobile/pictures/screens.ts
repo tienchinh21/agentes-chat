@@ -5,6 +5,7 @@ import {
   BROWSER_PROFILE_ID,
   CALL_LIVE_ID,
   CALL_RINGING_ID,
+  CALL_STAGE_ID,
   CONSULTATION_ID,
   DESIGN_ID,
   DM_ADA_ID,
@@ -854,6 +855,18 @@ const DAY_GREETING: Shot[] = [
   DG("Chat", "Conversation", "The day's greeting", main("chat/[channelId].tsx"), `/chat/${ENG_ID}`),
 ];
 
+/** The same group in the conversation list and on the channel's bar. */
+const GROUP_FACES: Shot[] = [
+  inWorld("group-faces")("Chat", "Chats", "Group portraits and mosaics", main("(tabs)/(chats)/index.tsx"), "/"),
+  inWorld("group-faces")(
+    "Chat",
+    "Conversation",
+    "Group with more members",
+    main("chat/[channelId].tsx"),
+    `/chat/${ENG_ID}`,
+  ),
+];
+
 /** Calls (ADR 0297): a recap in #eng, a call on in Ada's DM, Atlas calling, joining one, an agent's voice. */
 const CALLS: Shot[] = [
   inWorld("grouped")("Chat", "Conversation", "Grouped messages", main("chat/[channelId].tsx"), `/chat/${ENG_ID}`),
@@ -910,6 +923,28 @@ const CALLS: Shot[] = [
   C("Agents", "Agent profile", "In a call", main("agent/[id].tsx"), `/agent/${ADA_ID}`),
   C("Chat", "Chats", "In a call", main("(tabs)/(chats)/index.tsx"), "/"),
   inWorld("calls-free")("Agents", "Agents", "In a call", main("(tabs)/agents/index.tsx"), "/agents"),
+  inWorld("calls-recap-writing")(
+    "Chat",
+    "Conversation",
+    "A call's recap card, writing",
+    main("chat/[channelId].tsx"),
+    `/chat/${ENG_ID}`,
+  ),
+  inWorld("calls-recap-failed")(
+    "Chat",
+    "Conversation",
+    "A call's recap card, not written",
+    main("chat/[channelId].tsx"),
+    `/chat/${ENG_ID}`,
+  ),
+  inWorld("call-stage")(
+    "Chat",
+    "Call",
+    "In it: agents speaking, thinking and listening",
+    "(app)/call/[callId].tsx",
+    `/call/${CALL_STAGE_ID}`,
+    "sheet",
+  ),
 ];
 
 export const SHOTS: Shot[] = [
@@ -1267,9 +1302,25 @@ export const SHOTS: Shot[] = [
   },
   {
     area: "Chat",
+    screen: "Daily summary",
+    state: "One pending question",
+    world: "daily-summary",
+    route: "(app)/(main,sheet)/chat/[channelId].tsx",
+    path: `/chat/${DM_LODI_ID}`,
+  },
+  {
+    area: "Chat",
     screen: "Agent package",
     state: "Awaiting confirmation",
     world: "package-review",
+    route: "(app)/(main,sheet)/chat/[channelId].tsx",
+    path: `/chat/${DM_LODI_ID}`,
+  },
+  {
+    area: "Chat",
+    screen: "Agent package",
+    state: "More agents than visible portraits",
+    world: "package-large",
     route: "(app)/(main,sheet)/chat/[channelId].tsx",
     path: `/chat/${DM_LODI_ID}`,
   },
@@ -1406,6 +1457,7 @@ export const SHOTS: Shot[] = [
   ...FAILING,
   ...FIRST_RUN,
   ...STEPS,
+  ...GROUP_FACES,
   ...CALLS,
   ...STATUS,
   ...DAY_GREETING,
