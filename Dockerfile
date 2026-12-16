@@ -7,7 +7,7 @@ RUN pip install --no-cache-dir --root-user-action=ignore "fonttools[woff]==4.60.
 COPY scripts/fonts /fonts-src
 RUN python -I /fonts-src/build.py /fonts-src/fonts.lock.json /fonts
 
-FROM oven/bun:1.4.4 AS deps
+FROM oven/bun:1.4.4 AS manifests
 WORKDIR /app
 COPY package.json bun.lock bunfig.toml ./
 COPY patches ./patches
@@ -30,7 +30,13 @@ COPY packages/setup/package.json ./packages/setup/package.json
 COPY packages/tokens/package.json ./packages/tokens/package.json
 COPY packages/ui/package.json ./packages/ui/package.json
 COPY tools/catalog/package.json ./tools/catalog/package.json
+
+FROM manifests AS deps
 RUN bun install --frozen-lockfile --backend=copyfile \
+ && rm -rf /root/.bun/install/cache
+
+FROM manifests AS server-deps
+RUN bun install --frozen-lockfile --production --filter '@agenteschat/server' --backend=copyfile \
  && rm -rf /root/.bun/install/cache
 
 FROM deps AS shared-packages
@@ -57,17 +63,17 @@ COPY apps/server/runner ./apps/server/runner
 COPY packages/setup ./packages/setup
 RUN bun build apps/server/runner/main.ts --target=node --banner '#!/usr/bin/env node' --outfile /tmp/agentes-runner.mjs
 
-FROM deps AS builder
-COPY . .
-COPY --from=web-builder /app/apps/web/dist /app/apps/web/dist
-COPY --from=runner-builder /tmp/agentes-runner.mjs /app/apps/web/dist/runner/agentes-runner.mjs
-
 FROM oven/bun:1.4.4
 WORKDIR /app
 # A named volume mounted on an empty image directory takes its owner: FILES_DIR in docker-compose.yml.
 RUN install -d -o bun -g bun /data/files /data/speech
 COPY --from=fonts /fonts /app/fonts
-COPY --from=builder /app /app
+COPY --from=server-deps /app /app
+COPY tsconfig.base.json docker-compose.yml install.sh ./
+COPY packages ./packages
+COPY apps/server ./apps/server
+COPY --from=web-builder /app/apps/web/dist /app/apps/web/dist
+COPY --from=runner-builder /tmp/agentes-runner.mjs /app/apps/web/dist/runner/agentes-runner.mjs
 # The root filesystem can be read-only: the server writes only to /tmp and FILES_DIR, and the
 # base image already turns off Bun's transpiler cache (BUN_RUNTIME_TRANSPILER_CACHE_PATH=0).
 ENV NODE_ENV=production \
