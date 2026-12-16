@@ -7,13 +7,61 @@ RUN pip install --no-cache-dir --root-user-action=ignore "fonttools[woff]==4.60.
 COPY scripts/fonts /fonts-src
 RUN python -I /fonts-src/build.py /fonts-src/fonts.lock.json /fonts
 
-FROM oven/bun:1.4.4 AS builder
+FROM oven/bun:1.4.4 AS deps
 WORKDIR /app
-COPY . .
+COPY package.json bun.lock ./
+COPY patches ./patches
+COPY apps/browser-extension/package.json ./apps/browser-extension/package.json
+COPY apps/desktop/package.json ./apps/desktop/package.json
+COPY apps/mobile/package.json ./apps/mobile/package.json
+COPY apps/server/package.json ./apps/server/package.json
+COPY apps/web/package.json ./apps/web/package.json
+COPY packages/adapters/package.json ./packages/adapters/package.json
+COPY packages/analytics/package.json ./packages/analytics/package.json
+COPY packages/client/package.json ./packages/client/package.json
+COPY packages/config/package.json ./packages/config/package.json
+COPY packages/db/package.json ./packages/db/package.json
+COPY packages/engine/package.json ./packages/engine/package.json
+COPY packages/i18n/package.json ./packages/i18n/package.json
+COPY packages/live/package.json ./packages/live/package.json
+COPY packages/modules/package.json ./packages/modules/package.json
+COPY packages/providers/package.json ./packages/providers/package.json
+COPY packages/setup/package.json ./packages/setup/package.json
+COPY packages/tokens/package.json ./packages/tokens/package.json
+COPY packages/ui/package.json ./packages/ui/package.json
+COPY tools/catalog/package.json ./tools/catalog/package.json
 RUN bun install --frozen-lockfile --backend=copyfile \
- && bun run --filter '@agenteschat/web' build \
- && bun build apps/server/runner/main.ts --target=node --banner '#!/usr/bin/env node' --outfile apps/web/dist/runner/agentes-runner.mjs \
  && rm -rf /root/.bun/install/cache
+
+FROM deps AS web-builder
+COPY tsconfig.json ./
+COPY apps/browser-extension ./apps/browser-extension
+COPY apps/web ./apps/web
+COPY packages/adapters ./packages/adapters
+COPY packages/analytics ./packages/analytics
+COPY packages/client ./packages/client
+COPY packages/config ./packages/config
+COPY packages/db ./packages/db
+COPY packages/i18n ./packages/i18n
+COPY packages/live ./packages/live
+COPY packages/providers ./packages/providers
+COPY packages/tokens ./packages/tokens
+COPY packages/ui ./packages/ui
+RUN bun run --filter '@agenteschat/web' build
+
+FROM deps AS runner-builder
+COPY tsconfig.json ./
+COPY apps/server/runner ./apps/server/runner
+COPY packages/adapters ./packages/adapters
+COPY packages/config ./packages/config
+COPY packages/db ./packages/db
+COPY packages/setup ./packages/setup
+RUN bun build apps/server/runner/main.ts --target=node --banner '#!/usr/bin/env node' --outfile /tmp/agentes-runner.mjs
+
+FROM deps AS builder
+COPY . .
+COPY --from=web-builder /app/apps/web/dist /app/apps/web/dist
+COPY --from=runner-builder /tmp/agentes-runner.mjs /app/apps/web/dist/runner/agentes-runner.mjs
 
 FROM oven/bun:1.4.4
 WORKDIR /app

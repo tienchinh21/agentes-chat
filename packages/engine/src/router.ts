@@ -1307,6 +1307,11 @@ export async function routeMessage(
   const lastBefore = before[0];
   const quotedAuthor = (message.meta.replyTo as ReplyRef | undefined)?.author;
   const otherPerson = (userId: string | null | undefined) => !!userId && userId !== message.authorUserId;
+  const otherPersonRecent =
+    !byAgent &&
+    before.some(
+      (m) => otherPerson(m.authorUserId) && message.createdAt.getTime() - m.createdAt.getTime() <= PEOPLE_WINDOW_MS,
+    );
   const peopleTalking =
     toPerson ||
     (quotedAuthor?.type === "person" && otherPerson(quotedAuthor.id)) ||
@@ -1609,15 +1614,17 @@ export async function routeMessage(
     sole !== undefined &&
     !namesPerson &&
     !peopleTalking &&
+    ((decided.needsAgent ?? 1) >= NO_AGENT_NEED || Boolean(decided.social?.react)) &&
     recent.some((m) => m.authorAgentId === sole.agentId) &&
     isShortFollowUp(saidText);
+  const effectiveContinuityId = addressee ?? (otherPersonRecent && !repliedAgentId ? null : continuityAgentId);
   const selectedByPolicy = options.forSomeoneElse
     ? spokenTo
       ? [spokenTo]
       : []
     : namedAll
       ? listed.slice(0, policy.maxAgents)
-      : selectAgents(candidates, decided, policy, { continuityAgentId: addressee ?? continuityAgentId });
+      : selectAgents(candidates, decided, policy, { continuityAgentId: effectiveContinuityId });
   const picked = soleFollowUp && selectedByPolicy.length === 0 ? [sole.agentId] : selectedByPolicy;
   const scoreOf = (agentId: string | null) =>
     Math.max(0, ...decided.agents.filter((a) => a.agentId === agentId).map((a) => a.score));
@@ -1695,6 +1702,18 @@ export async function routeMessage(
         .split("\n")
         .at(-1) ?? "",
     );
+  // If the author explicitly @mentioned another person (not quoting/replying in an agent's thread or naming an
+  // agent) and the router explicitly judged no agent is needed (`< NO_AGENT_NEED`), an earlier agent question
+  // (`askedAgentId`) must not hijack the message away from the mentioned person.
+  const answeredPerson =
+    !byAgent &&
+    mentionsPeople &&
+    !quotedAgentId &&
+    !rootAgentId &&
+    addressee === null &&
+    !address.some((n) => n.agent && candidateIds.has(n.id)) &&
+    decided.needsAgent !== undefined &&
+    decided.needsAgent < NO_AGENT_NEED;
   const social = decided.social ? decided.social.react : isAck(decided.needsAgent ?? 0);
   const heldBack =
     !byAgent &&
@@ -1704,7 +1723,7 @@ export async function routeMessage(
       : only !== undefined &&
         !askedHere(only) &&
         (social || (followUp && !picked.includes(only) && (decided.needsAgent ?? 1) < NO_AGENT_NEED)));
-  const selected = forPeople || heldBack ? [] : pick;
+  const selected = forPeople || answeredPerson || heldBack ? [] : pick;
   // R5 (ADR 0074, "A message for the agents always gets one"): a person's message the policy gave nobody, that
   // is for the agents, gets one: never one for a person, one already answered, or an ack ("valeu"). The agent it
   // speaks to, as the step's own pick. Else, unless people talk among themselves: the agent they talk with, the
@@ -1721,6 +1740,7 @@ export async function routeMessage(
     selected.length === 0 &&
     !duplicate &&
     !toPerson &&
+    !answeredPerson &&
     !heldBack &&
     // "valeu" after an answer wakes nobody: it costs a run for nothing.
     !ack
@@ -1732,8 +1752,11 @@ export async function routeMessage(
       ((decided.forEveryone ?? 0) >= FOR_EVERYONE_THRESHOLD ||
         needs >= needGateOf(policy, members.length === 1) ||
         // Talking with an agent is no reason on its own: "vou almoçar agora, volto em uma hora" 15 minutes after a
-        // talk needs nobody. A question, or some need, is for the agent ("Entenderam?").
-        (!peopleTalking && ((talkingWith !== null && hasQuestionMark(saidText)) || needs >= DEFAULT_NEED))) &&
+        // talk needs nobody. A question, or some need, is for the agent ("Entenderam?"). When the router step read
+        // the message and another colleague spoke recently, keep ambiguous remarks quiet rather than falling back.
+        (!peopleTalking &&
+          !(result !== null && otherPersonRecent && !repliedAgentId) &&
+          ((talkingWith !== null && hasQuestionMark(saidText)) || needs >= DEFAULT_NEED))) &&
       (await underDefaultCap())
     ) {
       const agentId = talkingWith ?? bestPlaced(scoreOf, decided.best);
@@ -1834,7 +1857,7 @@ export async function routeMessage(
             fallback === "talk" ? "talking to" : fallback && !led ? "best" : null,
             followUp && resumes && selected.length > 0 ? "last talked to" : null,
             duplicate ? "already answered by another agent" : null,
-            forPeople ? "for people" : heldBack ? "held back" : null,
+            forPeople || answeredPerson ? "for people" : heldBack ? "held back" : null,
             // Why nobody got it when no marker above says: the need score decided, or the hour's cap did.
             chosen.length === 0 &&
             !duplicate &&

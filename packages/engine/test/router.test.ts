@@ -682,6 +682,54 @@ describe("routeMessage", () => {
       expect(await route((await post("pode sim, @bia confere depois")).id)).toEqual([f.agent.id]);
       expect(await route((await post("@bia")).id)).toEqual([]);
     });
+
+    test("@mentioning another person with text when the step sees no agent needed stays with people", async () => {
+      const { ask, route } = await room({
+        agents: [{ agentId: f.agent.id, score: 0.08 }],
+        needsAgent: 0.05,
+      });
+      await ask(1);
+      const sideNote = await post("@bia let me think on this a bit");
+      expect(await route(sideNote.id)).toEqual([]);
+      const [decision] = await f.db
+        .select()
+        .from(schema.routingDecisions)
+        .where(eq(schema.routingDecisions.messageId, sideNote.id));
+      expect(decision?.reason).toStartWith("for people");
+    });
+
+    test("an ambiguous remark right after a colleague and agent spoke stays quiet; a clear ask still reaches the agent", async () => {
+      const { bia, says, decide } = await room({
+        agents: [{ agentId: f.agent.id, score: 0.35 }],
+        needsAgent: 0.3,
+      });
+      await insertMessage(f.db, {
+        orgId: f.org.id,
+        channelId: f.general.id,
+        author: { type: "person", userId: bia.id },
+        body: "can I open a private group with PM and Dev?",
+        createdAt: new Date(Date.now() - 90_000),
+      });
+      await says("Yes, you can open one anytime.", 1);
+      const chatter = await post("it renders HTML files directly here without downloading");
+      expect((await decide(chatter.id)).selected).toEqual([]);
+      const directAsk = await post("dev, summarize the last deployment");
+      const asked = await routeMessage(
+        {
+          db: f.db,
+          strategy: {
+            name: "fixed",
+            decide: async () => ({
+              agents: [{ agentId: f.agent.id, score: 0.85 }],
+              needsAgent: 0.85,
+            }),
+          },
+          policy,
+        },
+        { orgId: f.org.id, messageId: directAsk.id },
+      );
+      expect(asked.selected).toEqual([f.agent.id]);
+    });
   });
 
   describe("a rule never answers for the step", () => {
@@ -1843,6 +1891,13 @@ describe("named agents, a lone agent's follow-ups and system lines", () => {
     // A thanks the step heard still gets the agent's reaction, not a run.
     const thanks = await say("valeu");
     expect((await route(quiet({ social: { react: true, emoji: "🙏" } }).strategy, thanks.id)).selected).toEqual([]);
+  });
+
+  test("a short follow-up when the step explicitly sees no agent needed (< NO_AGENT_NEED) wakes nobody", async () => {
+    f = await setup();
+    await byAgent(f.agent.id, "Publiquei o relatório da semana.", 120);
+    const side = await say("deixa comigo por enquanto");
+    expect((await route(quiet({ needsAgent: 0.05 }).strategy, side.id)).selected).toEqual([]);
   });
 
   test("a short message long after the lone agent spoke still needs the need score", async () => {
