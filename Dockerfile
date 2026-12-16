@@ -9,7 +9,7 @@ RUN python -I /fonts-src/build.py /fonts-src/fonts.lock.json /fonts
 
 FROM oven/bun:1.4.4 AS deps
 WORKDIR /app
-COPY package.json bun.lock ./
+COPY package.json bun.lock bunfig.toml ./
 COPY patches ./patches
 COPY apps/browser-extension/package.json ./apps/browser-extension/package.json
 COPY apps/desktop/package.json ./apps/desktop/package.json
@@ -34,7 +34,7 @@ RUN bun install --frozen-lockfile --backend=copyfile \
  && rm -rf /root/.bun/install/cache
 
 FROM deps AS web-builder
-COPY tsconfig.json ./
+COPY tsconfig.base.json ./
 COPY apps/browser-extension ./apps/browser-extension
 COPY apps/web ./apps/web
 COPY packages/adapters ./packages/adapters
@@ -50,7 +50,7 @@ COPY packages/ui ./packages/ui
 RUN bun run --filter '@agenteschat/web' build
 
 FROM deps AS runner-builder
-COPY tsconfig.json ./
+COPY tsconfig.base.json ./
 COPY apps/server/runner ./apps/server/runner
 COPY packages/adapters ./packages/adapters
 COPY packages/config ./packages/config
