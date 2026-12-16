@@ -33,28 +33,27 @@ COPY tools/catalog/package.json ./tools/catalog/package.json
 RUN bun install --frozen-lockfile --backend=copyfile \
  && rm -rf /root/.bun/install/cache
 
-FROM deps AS web-builder
+FROM deps AS shared-packages
 COPY tsconfig.base.json ./
-COPY apps/browser-extension ./apps/browser-extension
-COPY apps/web ./apps/web
 COPY packages/adapters ./packages/adapters
 COPY packages/analytics ./packages/analytics
 COPY packages/client ./packages/client
 COPY packages/config ./packages/config
 COPY packages/db ./packages/db
+COPY packages/engine/src/errors.ts packages/engine/src/format.ts packages/engine/src/zip.ts ./packages/engine/src/
 COPY packages/i18n ./packages/i18n
 COPY packages/live ./packages/live
 COPY packages/providers ./packages/providers
 COPY packages/tokens ./packages/tokens
 COPY packages/ui ./packages/ui
+
+FROM shared-packages AS web-builder
+COPY apps/browser-extension ./apps/browser-extension
+COPY apps/web ./apps/web
 RUN bun run --filter '@agenteschat/web' build
 
-FROM deps AS runner-builder
-COPY tsconfig.base.json ./
+FROM shared-packages AS runner-builder
 COPY apps/server/runner ./apps/server/runner
-COPY packages/adapters ./packages/adapters
-COPY packages/config ./packages/config
-COPY packages/db ./packages/db
 COPY packages/setup ./packages/setup
 RUN bun build apps/server/runner/main.ts --target=node --banner '#!/usr/bin/env node' --outfile /tmp/agentes-runner.mjs
 
