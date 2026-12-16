@@ -691,7 +691,6 @@ export const Sidebar = memo(function Sidebar() {
   // The person may list the agents apart (the chat settings' `agentList`), in either mode: a part per sector after the
   // agents in none.
   const agentsApart = agentListOf(org.chatPrefs) === "sections";
-  const sectors = useAgentGroups(orgId).data;
   const sectorOf = new Map((sectors ?? []).flatMap((g) => g.agentIds.map((id) => [id, g.id] as const)));
   const bySector = <T extends { id: string }>(rows: T[]) =>
     (sectors ?? [])
