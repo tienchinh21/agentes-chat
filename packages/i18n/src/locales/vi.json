@@ -3443,7 +3443,9 @@
     "nameHelp": "Thay đổi cho mọi người. Các liên kết cũ vẫn hoạt động.",
     "replyInThreadsHelp": "Một tác nhân được gọi trong kênh sẽ trả lời trong chuỗi hội thoại dưới tin nhắn đó, và kênh chỉ hiện một dòng cho nó. Việc đang diễn ra vẫn ở chỗ cũ.",
     "generalName": "#general giữ nguyên tên.",
-    "detailsSub": "{{category}} · {{visibility}}"
+    "detailsSub": "{{category}} · {{visibility}}",
+    "fileUploading": "Đang tải lên…",
+    "fileNotSent": "Chưa gửi"
   },
   "receipts": {
     "picked_other": "{{names}} sẽ trả lời",
@@ -4510,7 +4512,9 @@
     "never": {
       "title": "Không bao giờ hỏi",
       "text": "Không bao giờ hỏi, kể cả hợp nhất, triển khai và thanh toán. Một ngoại lệ: trong một lượt chạy do webhook của routine hoặc ứng dụng tích hợp khởi tạo, nó không chạy lệnh trên máy tính hoặc thay đổi các ứng dụng đã kết nối ngoài các hành động của chính routine, trừ khi webhook đến từ một trong các hệ thống của chính bạn.",
-      "when": "Không bao giờ"
+      "when": "Không bao giờ",
+      "short": "Không bao giờ hỏi, bao gồm cả merge, triển khai và thanh toán.",
+      "exception": "Một ngoại lệ: trong lượt chạy được kích hoạt bởi webhook của quy trình tự động hoặc ứng dụng tích hợp, agent không chạy lệnh trên máy tính hay thay đổi ứng dụng đã kết nối ngoài các thao tác của chính quy trình đó, trừ khi webhook đến từ hệ thống của riêng bạn."
     },
     "change": "Đổi lúc cần hỏi",
     "whenAsks": "Hỏi trước khi hành động",
@@ -6209,7 +6213,8 @@
       "from": "Trả lời {{name}}",
       "plain": "Trả lời một tin nhắn",
       "open": "Mở trong cuộc trò chuyện"
-    }
+    },
+    "runSeeAll_other": "Xem {{count}} yêu cầu"
   },
   "home": {
     "greeting": {
@@ -7230,7 +7235,8 @@
       "spent": "Đã chi tiêu trong {{month}}",
       "used": "đã dùng",
       "lessons": "Bài học kinh nghiệm",
-      "facts_other": "và {{count}} thông tin thực tế"
+      "facts_other": "và {{count}} thông tin thực tế",
+      "failures_zero": "không có lỗi"
     },
     "copyHandle": "Sao chép @{{handle}}",
     "copied": "Đã sao chép @{{handle}}.",
@@ -7278,7 +7284,22 @@
       "warnsOwner": "{{name}} sẽ nhận cảnh báo ở mức 80%.",
       "warnsAdmins": "Quản trị viên sẽ nhận cảnh báo ở mức 80%.",
       "who_female": "Ai phụ trách cô ấy",
-      "where_female": "Nơi cô ấy làm việc"
+      "where_female": "Nơi cô ấy làm việc",
+      "appsNow": {
+        "read": "{{agent}} giờ chỉ đọc {{name}}.",
+        "write": "{{agent}} giờ đọc và ghi trong {{name}}.",
+        "none": "{{agent}} không còn dùng {{name}} nữa."
+      },
+      "addFromWorkspace": "Trong không gian làm việc này",
+      "opensStore": "Mở kho ứng dụng",
+      "noAppsTitle": "{{name}} chưa dùng ứng dụng nào",
+      "noAppsText": "Cấp cho agent một ứng dụng để làm việc thay bạn.",
+      "noAppsText_female": "Cấp cho cô ấy một ứng dụng để làm việc thay bạn.",
+      "builtinCount_zero": "Đang tắt cả {{total}}",
+      "builtinCount_other": "Đang bật {{count}} / {{total}}",
+      "builtinChange": "Thay đổi",
+      "builtinSaved": "Đã lưu các công cụ tích hợp của {{name}}.",
+      "openInInstructions": "Mở trong Chỉ dẫn"
     },
     "instructions": {
       "showDiff": "Xem nội dung thay đổi",
@@ -7742,7 +7763,8 @@
     },
     "unverified": "Chưa xác minh",
     "verifiedTitle": "Được xác nhận bởi một người hoặc kết quả thực tế.",
-    "unverifiedTitle": "Chỉ có tác nhân nêu ra điều này. Nội dung được đưa vào ngữ cảnh dưới dạng gợi ý có đánh dấu."
+    "unverifiedTitle": "Chỉ có tác nhân nêu ra điều này. Nội dung được đưa vào ngữ cảnh dưới dạng gợi ý có đánh dấu.",
+    "used_zero": "chưa từng dùng"
   },
   "proposals": {
     "title": "Cải tiến của tác nhân",
@@ -8909,7 +8931,8 @@
       "until": "Có hiệu lực đến {{date}}",
       "renew": "Gia hạn",
       "renewed": "Liên kết có hiệu lực đến {{date}}. Liên kết vẫn giữ nguyên.",
-      "none": "Không có liên kết nào đang hoạt động."
+      "none": "Không có liên kết nào đang hoạt động.",
+      "turnOffText_zero": "Không còn ai mới có thể yêu cầu tham gia qua liên kết này."
     },
     "ownerLine": "Chủ sở hữu: {{name}}",
     "noOwner": "Chủ sở hữu: quản trị viên",
@@ -9021,7 +9044,8 @@
     "edit": "Sửa",
     "turnOff": "Tắt liên kết",
     "editLink": "Sửa liên kết",
-    "linkTurnedOff": "Đã tắt liên kết."
+    "linkTurnedOff": "Đã tắt liên kết.",
+    "joined_zero": "Chưa có ai tham gia"
   },
   "empty": {
     "thread": {
@@ -11926,7 +11950,8 @@
       "learnsHelp": "Khi {{name}} làm điều gì đó theo cùng một cách vài lần, nó giữ lại thành kỹ năng và cải thiện những cái nó dùng. Việc này hiện ở đây, kèm Hoàn tác.",
       "madeMoved_other": "{{count}} kỹ năng {{name}} đã tạo nằm ở tab Kỹ năng.",
       "seeSkills": "Xem kỹ năng"
-    }
+    },
+    "usedBy_zero": "chưa agent nào dùng"
   },
   "edit": {
     "unsaved": "Thay đổi chưa lưu",
@@ -13799,6 +13824,25 @@
       "saved_message": "đã lưu một tin nhắn",
       "created_from_message": "được tạo từ một tin nhắn",
       "imported": "đã nhập từ \"{{source}}\""
+    },
+    "scene": {
+      "views": "Chế độ bản đồ",
+      "brain": "Não bộ",
+      "town": "Thị trấn",
+      "lines": "Tuyến tàu",
+      "shelves": "Kệ sách",
+      "graph": "Đồ thị",
+      "other": "Khác",
+      "label_other": "{{view}} với {{count}} trang",
+      "live": "Trực tiếp",
+      "read": "{{agent}} đã đọc {{page}}",
+      "edited": "{{agent}} đã sửa {{page}}",
+      "pause": "Tạm dừng chuyển động",
+      "play": "Tiếp tục chuyển động",
+      "linked_other": "{{count}} trang liên kết",
+      "open": "Mở trang",
+      "capped": "Đang hiển thị {{shown}} trang liên kết nhiều nhất trong tổng số {{total}} trang",
+      "unavailable": "Chế độ xem này cần phiên bản máy chủ mới hơn. Đang hiển thị dạng đồ thị."
     }
   },
   "run": {
@@ -16897,7 +16941,8 @@
         "gitlab": "Một access token GitLab (cá nhân, nhóm hoặc dự án) với phạm vi api và write_repository. Nó ở lại trên máy chủ: máy tính của tác nhân không bao giờ nhận được.",
         "bitbucket": "Một access token của không gian làm việc hoặc kho lưu trữ với quyền ghi kho lưu trữ và ghi pull request. Với API token của riêng bạn, gõ email Atlassian của bạn, dấu hai chấm và token: you@company.com:TOKEN.",
         "git": "Token mà máy chủ nhận làm mật khẩu git. Nếu cần tên đăng nhập, gõ username:token."
-      }
+      },
+      "addressInvalid": "Dùng địa chỉ https:// hoặc tên máy chủ."
     },
     "telegram": {
       "token": "Token bot",
@@ -17666,7 +17711,8 @@
       "serverKey": "Khóa này được thiết lập trong cài đặt của máy chủ.",
       "input": "Không gửi được. Kiểm tra lại thông tin đã điền và thử lại.",
       "conflict": "Không thể thực hiện lúc này. Hãy làm mới và thử lại.",
-      "computer": "Máy tính hiện không thể thực hiện thao tác này. Kiểm tra xem máy tính đã bật chưa rồi thử lại."
+      "computer": "Máy tính hiện không thể thực hiện thao tác này. Kiểm tra xem máy tính đã bật chưa rồi thử lại.",
+      "hostNotFound": "Máy chủ chạy Incom Agents Chat không phân giải được tên máy chủ này. Hãy kiểm tra lại địa chỉ. Nếu máy chủ nằm trong mạng riêng tư, máy chủ ứng dụng cần phân giải được địa chỉ đó và tên máy chủ hoặc dải mạng phải được cho phép qua `OUTBOUND_ALLOW_HOSTS` hoặc `OUTBOUND_ALLOW_CIDRS`."
     },
     "codeSession": {
       "noComputer": "Tác nhân này chưa có máy tính. Cho nó một cái trong cài đặt để viết mã.",
@@ -20885,7 +20931,8 @@
       "helping": "đang hỗ trợ {{name}}",
       "see": "Xem cuộc trò chuyện",
       "whole": "Xem toàn bộ cuộc trò chuyện",
-      "relay": "Câu trả lời của {{name}}: {{excerpt}}. Xem cuộc trò chuyện"
+      "relay": "Câu trả lời của {{name}}: {{excerpt}}. Xem cuộc trò chuyện",
+      "missingWhy": "Nội dung đã bị xóa hoặc bạn không còn quyền xem nơi câu hỏi được gửi."
     },
     "unshown": "Không thể hiển thị tin nhắn này",
     "unshownPart": "Một phần của tin nhắn này không thể hiển thị",

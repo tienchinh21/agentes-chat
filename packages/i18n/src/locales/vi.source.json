@@ -64703,5 +64703,134 @@
   },
   "sidebarPins.full.people": {
     "value": "You already pinned 5 people. Unpin one to pin this one."
+  },
+  "channel.fileUploading": {
+    "value": "Uploading…"
+  },
+  "channel.fileNotSent": {
+    "value": "Not sent"
+  },
+  "approvalsLevel.never.short": {
+    "value": "Never asks, merge, deploy and payments included."
+  },
+  "approvalsLevel.never.exception": {
+    "value": "One exception: in a run started by a routine's webhook or an integration app, it doesn't run commands on the computer or change connected apps beyond the routine's own actions, unless the webhook comes from one of your own systems."
+  },
+  "approval.runSeeAll_other": {
+    "value": "See the {{count}} requests"
+  },
+  "agentPage.stats.failures_zero": {
+    "value": "no failures"
+  },
+  "agentPage.overview.appsNow.read": {
+    "value": "{{agent}} now only reads {{name}}."
+  },
+  "agentPage.overview.appsNow.write": {
+    "value": "{{agent}} now reads and writes in {{name}}."
+  },
+  "agentPage.overview.appsNow.none": {
+    "value": "{{agent}} no longer uses {{name}}."
+  },
+  "agentPage.overview.addFromWorkspace": {
+    "value": "In this workspace"
+  },
+  "agentPage.overview.opensStore": {
+    "value": "Opens the app store"
+  },
+  "agentPage.overview.noAppsTitle": {
+    "value": "{{name}} doesn't use any apps yet"
+  },
+  "agentPage.overview.noAppsText": {
+    "value": "Give him an app and he works in it for you."
+  },
+  "agentPage.overview.noAppsText_female": {
+    "value": "Give her an app and she works in it for you."
+  },
+  "agentPage.overview.builtinCount_zero": {
+    "value": "All {{total}} off"
+  },
+  "agentPage.overview.builtinCount_other": {
+    "value": "{{count}} of {{total}} on"
+  },
+  "agentPage.overview.builtinChange": {
+    "value": "Change"
+  },
+  "agentPage.overview.builtinSaved": {
+    "value": "{{name}}'s built-in tools saved."
+  },
+  "agentPage.overview.openInInstructions": {
+    "value": "Open in Instructions"
+  },
+  "memory.used_zero": {
+    "value": "never used"
+  },
+  "members.link.turnOffText_zero": {
+    "value": "Nobody new can ask with it."
+  },
+  "invites.joined_zero": {
+    "value": "Nobody joined yet"
+  },
+  "skills.usedBy_zero": {
+    "value": "no agent uses it"
+  },
+  "wiki.scene.views": {
+    "value": "Map view"
+  },
+  "wiki.scene.brain": {
+    "value": "Brain"
+  },
+  "wiki.scene.town": {
+    "value": "Town"
+  },
+  "wiki.scene.lines": {
+    "value": "Lines"
+  },
+  "wiki.scene.shelves": {
+    "value": "Shelves"
+  },
+  "wiki.scene.graph": {
+    "value": "Graph"
+  },
+  "wiki.scene.other": {
+    "value": "Other"
+  },
+  "wiki.scene.label_other": {
+    "value": "{{view}} with {{count}} pages"
+  },
+  "wiki.scene.live": {
+    "value": "Live"
+  },
+  "wiki.scene.read": {
+    "value": "{{agent}} read {{page}}"
+  },
+  "wiki.scene.edited": {
+    "value": "{{agent}} edited {{page}}"
+  },
+  "wiki.scene.pause": {
+    "value": "Pause motion"
+  },
+  "wiki.scene.play": {
+    "value": "Resume motion"
+  },
+  "wiki.scene.linked_other": {
+    "value": "{{count}} linked pages"
+  },
+  "wiki.scene.open": {
+    "value": "Open page"
+  },
+  "wiki.scene.capped": {
+    "value": "Showing the {{shown}} most linked of {{total}} pages"
+  },
+  "wiki.scene.unavailable": {
+    "value": "This view needs a newer server. Showing the graph."
+  },
+  "connectFlow.git.addressInvalid": {
+    "value": "Use an https:// address or a host name."
+  },
+  "errors.said.hostNotFound": {
+    "value": "The server running agentes.chat couldn't resolve this host. Check the address. If it is on a private network, that server must be able to resolve it, and the host or its range must be allowed with `OUTBOUND_ALLOW_HOSTS` or `OUTBOUND_ALLOW_CIDRS`."
+  },
+  "chat.consultPanel.missingWhy": {
+    "value": "It was deleted, or you no longer see where it was asked."
   }
 }
