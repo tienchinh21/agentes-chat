@@ -29,6 +29,7 @@ build_image:
         python3 scripts/ci-telegram-notify.py build_failed "" ".ci_build_start"
       fi
       rm -f .ci_build_start
+      docker builder prune -f --max-used-space=6gb || true
 
 deploy_production:
   stage: deploy
@@ -70,15 +71,15 @@ deploy_production:
         sleep 3
       done
 
-      # Keep :latest, current tag, and previous build tag
+      # Keep :latest and the current build tag (single-node 48GB VPS disk budget)
       docker images --format '{{.CreatedAt}} {{.Repository}}:{{.Tag}}' incom/agentes-chat \
         | grep ':build-' \
         | grep -v ':build-latest$' \
         | sort -r \
-        | awk -v cur="$IMAGE_TAG" 'NR>2 && $NF!=cur {print $NF}' \
+        | awk -v cur="$IMAGE_TAG" 'NR>1 && $NF!=cur {print $NF}' \
         | xargs -r docker rmi || true
       docker image prune -f
-      docker builder prune --reserved-space=4gb -f
+      docker builder prune -f --max-used-space=6gb || true
   after_script:
     - |
       if [ "${CI_JOB_STATUS:-}" = "success" ]; then
