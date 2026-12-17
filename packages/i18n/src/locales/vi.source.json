@@ -64919,5 +64919,32 @@
   },
   "call.roster.quiet": {
     "value": "Stopped from speaking"
+  },
+  "usageOverview.bar.label": {
+    "value": "Limits of {{name}}"
+  },
+  "usageOverview.bar.left": {
+    "value": "{{percent}} left"
+  },
+  "usageOverview.bar.budget": {
+    "value": "Budget"
+  },
+  "usageOverview.bar.renews": {
+    "value": "renews in {{time}}"
+  },
+  "usageOverview.bar.minutes": {
+    "value": "{{m}} min"
+  },
+  "usageOverview.bar.hours": {
+    "value": "{{h}} h"
+  },
+  "usageOverview.bar.hoursMinutes": {
+    "value": "{{h}} h {{m}} min"
+  },
+  "usageOverview.bar.days": {
+    "value": "{{d}} d"
+  },
+  "usageOverview.bar.daysHours": {
+    "value": "{{d}} d {{h}} h"
   }
 }

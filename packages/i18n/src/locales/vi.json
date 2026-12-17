@@ -26442,7 +26442,18 @@
       "output": "Đầu ra",
       "outputHint": "nội dung mô hình đã tạo"
     },
-    "empty": "Không có mức sử dụng AI trong giai đoạn này."
+    "empty": "Không có mức sử dụng AI trong giai đoạn này.",
+    "bar": {
+      "label": "Hạn mức của {{name}}",
+      "left": "Còn {{percent}}",
+      "budget": "Ngân sách",
+      "renews": "làm mới sau {{time}}",
+      "minutes": "{{m}} phút",
+      "hours": "{{h}} giờ",
+      "hoursMinutes": "{{h}} giờ {{m}} phút",
+      "days": "{{d}} ngày",
+      "daysHours": "{{d}} ngày {{h}} giờ"
+    }
   },
   "agentPackage": {
     "how": "Tạo tệp .agentes",
