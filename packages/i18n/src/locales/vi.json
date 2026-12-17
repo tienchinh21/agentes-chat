@@ -2697,7 +2697,13 @@
     "moved": "Đã chuyển {{name}} sang {{group}}",
     "movedOut": "{{name}} đã rời khỏi {{group}}",
     "undo": "Hoàn tác",
-    "dropHereAll": "Kéo tác nhân hoặc kênh vào đây"
+    "dropHereAll": "Kéo tác nhân hoặc kênh vào đây",
+    "manage": "Quản lý phòng ban",
+    "merge": "Gộp vào phòng ban khác",
+    "mergeTitle": "Gộp phòng ban {{name}}",
+    "mergeInto": "Gộp vào",
+    "mergeText": "Các tác nhân và kênh thuộc phòng ban này sẽ chuyển sang phòng ban bạn chọn, và {{name}} sẽ bị xóa.",
+    "mergeAction": "Gộp"
   },
   "sidebarAgents": {
     "more_other": "Thêm {{count}} tác nhân nữa trong Đội ngũ",
@@ -3184,7 +3190,8 @@
       "emptyTitle": "Sắp xếp đội ngũ theo mảng",
       "empty": "Mỗi phòng ban có một người phụ trách để mọi người đều biết ai lo việc gì.",
       "emptyViewerTitle": "Xem ai phụ trách việc gì",
-      "emptyViewer": "Người quản lý các tác nhân sẽ tạo phòng ban, và chúng sẽ hiển thị tại đây."
+      "emptyViewer": "Người quản lý các tác nhân sẽ tạo phòng ban, và chúng sẽ hiển thị tại đây.",
+      "sameName": "Đã có phòng ban khác dùng tên này."
     },
     "reportsTo": {
       "label": "Báo cáo cho",
@@ -3922,7 +3929,8 @@
       "delete_issue": "Xóa vĩnh viễn tác vụ <b>#{{number}} {{title}}</b> cùng cuộc trò chuyện của nó",
       "calendar_event_create": "Tạo sự kiện <b>{{title}}</b> trên lịch của bạn",
       "calendar_event_update": "Thay đổi sự kiện <b>{{title}}</b>",
-      "calendar_event_delete": "Xóa vĩnh viễn sự kiện <b>{{title}}</b>"
+      "calendar_event_delete": "Xóa vĩnh viễn sự kiện <b>{{title}}</b>",
+      "department_merge": "Gộp phòng ban <b>{{name}}</b> vào <b>{{into}}</b>"
     },
     "newDot": "Mới",
     "composerHint": "không có gì thay đổi nếu không có bạn"
@@ -4961,7 +4969,8 @@
       "changed_calendar_event_create": "Đã tạo sự kiện <b>{{title}}</b> trên lịch của bạn",
       "changed_calendar_event_update": "Đã thay đổi sự kiện <b>{{title}}</b>",
       "changed_calendar_event_delete": "Đã xóa sự kiện <b>{{title}}</b>",
-      "changed_drive_file_share": "Đã chia sẻ tệp <b>{{title}}</b> tại đây"
+      "changed_drive_file_share": "Đã chia sẻ tệp <b>{{title}}</b> tại đây",
+      "changed_department_merge": "Đã gộp phòng ban <b>{{name}}</b> vào <b>{{into}}</b>"
     },
     "other": "Đã thực hiện một thay đổi",
     "copyWebhook": "Sao chép địa chỉ webhook",
@@ -6048,7 +6057,18 @@
       "thisRoutine": "Quy trình này",
       "noteRoutine": "Từ nay về sau, {{routine}} sẽ tự thực hiện {{actions}} với mọi giá trị. Ngoài quy trình này, hệ thống vẫn sẽ hỏi lại. Để hoàn tác: cài đặt của quy trình.",
       "doneRoutine": "Đã phê duyệt. {{routine}} sẽ không hỏi lại việc này nữa.",
-      "undoRoutine": "Để hoàn tác, hãy vào cài đặt của quy trình."
+      "undoRoutine": "Để hoàn tác, hãy vào cài đặt của quy trình.",
+      "several_other": "Cho phép {{count}} thao tác này và các lần sau, với bất kỳ giá trị nào.",
+      "off": {
+        "level": "{{name}} đang đặt ở chế độ Luôn hỏi.",
+        "mail": "Thao tác với email luôn hỏi mỗi lần.",
+        "outside": "Yêu cầu này đến từ webhook hoặc ứng dụng tích hợp: chỉ áp dụng lần này.",
+        "asked": "{{name}} đã chủ động xin phép cho lần này.",
+        "once": "Yêu cầu này chỉ áp dụng cho lần này.",
+        "cover": "Khi duyệt thay người khác, bạn chỉ có thể duyệt cho lần này.",
+        "named": "Chỉ {{label}} mới có thể bật luôn cho phép thao tác này.",
+        "owner": "{{name}} đã được chuyển chủ sở hữu sau khi gửi yêu cầu."
+      }
     },
     "valueLine": "{{label}}: {{value}}",
     "email": {
@@ -11612,7 +11632,9 @@
     "next30": "30 ngày tới",
     "emptyDay": "Không có lịch nào trong ngày này.",
     "organizer": "Tổ chức bởi {{name}}",
-    "deleteAsk": "Xóa sự kiện này?"
+    "deleteAsk": "Xóa sự kiện này?",
+    "confirmAlone": "Xác nhận",
+    "confirmedAlone": "Đã tạo sự kiện."
   },
   "skills": {
     "installStep": {
@@ -18091,7 +18113,9 @@
     "agentGroup": {
       "notFound": "Bộ phận này không còn tồn tại.",
       "tooMany": "Không gian làm việc này đã có {{max}} bộ phận. Hãy xóa bớt một bộ phận trước.",
-      "ambiguous": "Có hai bộ phận cùng tên là {{name}}. Hãy đổi tên một trong hai rồi thử lại."
+      "ambiguous": "Có hai bộ phận cùng tên là {{name}}. Hãy đổi tên một trong hai rồi thử lại.",
+      "nameTaken": "Đã có phòng ban tên là {{name}}.",
+      "mergeSelf": "Hãy chọn một phòng ban khác để gộp vào."
     },
     "rightHand": {
       "permanent": "Cánh tay phải là một phần của không gian làm việc và không nằm trong các kênh. Bạn có thể @nhắc đến để gọi trong bất kỳ kênh nào.",
@@ -22577,7 +22601,9 @@
     "ownBucket": "Trên bucket riêng của bạn, không bị giới hạn từ chúng tôi",
     "connectors": "X trong tháng này",
     "shareUsed": "đã dùng {{share}}",
-    "storage": "Lưu trữ"
+    "storage": "Lưu trữ",
+    "platformAiRefused": "Các quyết định AI nhỏ đang gặp lỗi: không gian làm việc đã dùng hết hạn mức AI nền tảng trong tháng và khóa AI của bạn đã từ chối {{name}}. Hãy nâng hạn mức trong Gói & thanh toán hoặc cho phép {{name}} trên khóa của bạn.",
+    "platformAiRefusedPhone": "Các quyết định AI nhỏ đang gặp lỗi: không gian làm việc đã dùng hết hạn mức AI nền tảng trong tháng và khóa AI của bạn đã từ chối {{name}}. Hãy cho phép {{name}} trên khóa của bạn."
   },
   "referrals": {
     "open": "Đối tác giới thiệu",
@@ -26554,7 +26580,14 @@
       "gentle": "Dịu dàng",
       "bold": "Mạnh mẽ"
     },
-    "voiceNumbered": "{{word}} {{n}}"
+    "voiceNumbered": "{{word}} {{n}}",
+    "roster": {
+      "hand": "Đang giơ tay",
+      "screen": "Đang chia sẻ màn hình",
+      "camera": "Đang bật camera",
+      "silenced": "Đã tắt tiếng phía bạn",
+      "quiet": "Đã tạm tắt mic"
+    }
   },
   "callRecap": {
     "title": "{{title}} đã kết thúc",
