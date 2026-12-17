@@ -15,6 +15,7 @@ import {
   type GroupDialogFor,
   GroupMenu,
   GroupNameDialog,
+  MergeGroupDialog,
   useAgentDrag,
   useGroupEntries,
 } from "@/components/AgentGroups";
@@ -50,6 +51,7 @@ export function TeamSectors({ team, groups }: { team: Team; groups: AgentGroup[]
   const [dialog, setDialog] = useState<GroupDialogFor | null>(null);
   const [deleting, setDeleting] = useState<AgentGroup | null>(null);
   const [creatingChannelGroupId, setCreatingChannelGroupId] = useState<string | null>(null);
+  const [merging, setMerging] = useState<AgentGroup | null>(null);
   const agents = team.agents.filter((a) => !look.isLodi(a));
   const placed = new Set(groups.flatMap((g) => g.agentIds));
   const outside = agents.filter((a) => !placed.has(a.id));
@@ -92,6 +94,7 @@ export function TeamSectors({ team, groups }: { team: Team; groups: AgentGroup[]
               arranges={arranges}
               mayCreateChannel={mayCreateChannel}
               onRename={() => setDialog({ mode: "rename", group: g })}
+              onMerge={() => setMerging(g)}
               onDelete={() => setDeleting(g)}
               onNewChannel={() => setCreatingChannelGroupId(g.id)}
               menu={
@@ -101,6 +104,7 @@ export function TeamSectors({ team, groups }: { team: Team; groups: AgentGroup[]
                     index={i}
                     count={groups.length}
                     onRename={() => setDialog({ mode: "rename", group: g })}
+                    onMerge={() => setMerging(g)}
                     onDelete={() => setDeleting(g)}
                     onNewChannel={mayCreateChannel ? () => setCreatingChannelGroupId(g.id) : undefined}
                   />
@@ -139,6 +143,7 @@ export function TeamSectors({ team, groups }: { team: Team; groups: AgentGroup[]
         }}
         defaultGroupId={creatingChannelGroupId}
       />
+      {merging && <MergeGroupDialog group={merging} onClose={() => setMerging(null)} />}
     </section>
   );
 }
@@ -183,6 +188,7 @@ function SectorCard({
   arranges,
   mayCreateChannel,
   onRename,
+  onMerge,
   onDelete,
   onNewChannel,
   menu,
@@ -196,6 +202,7 @@ function SectorCard({
   arranges: boolean;
   mayCreateChannel: boolean;
   onRename: () => void;
+  onMerge: () => void;
   onDelete: () => void;
   onNewChannel: () => void;
   menu: ReactNode;
@@ -210,6 +217,8 @@ function SectorCard({
   const routines = (useRoutines(org.id).data ?? []).filter((r) => r.active && group.agentIds.includes(r.agentId));
   const reach = sectorReach(group, team.agents);
   const gap = sectorGap(group);
+  // Two of one name, made before names were unique: said on the card, with the way to make them one.
+  const twin = groups.some((g) => g.id !== group.id && g.name.trim().toLowerCase() === group.name.trim().toLowerCase());
   const people = look.dir.members;
   const pick = (key: "leadUserId" | "backupUserId", value: string) => {
     const id = value === NOBODY ? null : value;
@@ -257,6 +266,7 @@ function SectorCard({
                 index,
                 count,
                 onRename,
+                onMerge,
                 onDelete,
                 onNewChannel: mayCreateChannel ? onNewChannel : undefined,
               })
@@ -287,6 +297,19 @@ function SectorCard({
         </div>
         {menu && <span className="ac-mediarow__end">{menu}</span>}
       </header>
+      {twin && (
+        <p className="team-sector-card__twin small">
+          {t("team.sectors.sameName")}
+          {arranges && (
+            <>
+              {" "}
+              <Button variant="link" onClick={onMerge}>
+                {t("agentGroups.mergeAction")}
+              </Button>
+            </>
+          )}
+        </p>
+      )}
       <dl className="team-sector-card__rows">
         {/* Each in the label column: beside the lead, "Substitute" lost its select to the next line on a phone. */}
         <dt>{t("team.sectors.leadLabel")}</dt>
